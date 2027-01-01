@@ -99,6 +99,13 @@ var SAFE_ENH = 6;          /* 7차: +0~+6 안전 구간(파괴 0%) · +7 시도(
 /* 13차: 보스 장판 텔레그래프(1.2초 차징 후 폭발) · 콤보 카운터 */
 var BOSS_TELEGRAPH = { charge: 1.2, boom: 0.5, cdMin: 5.0, cdMax: 7.2, dmgMul: 1.35 };
 var COMBO_WINDOW = 3.2;
+/* 14차: 보스 약점 노출(장판 폭발 직후 경직 · 피해 증가) · 보스 자동 출현 처치 수 · 전투 로그 피드 */
+var BOSS_WEAK = { dur: 1.8, mul: 1.25 };
+var BOSS_COND_KILLS = 14;
+var FX_LOG_MAX = 5;
+var SAVE_BAK_KEY = 'ac:bak';
+function defaultSettings() { return { muted: false, autoPotion: 50, autoSkill: true, lowFx: false, log: true }; }
+function lowFxOn() { return !!(typeof S !== 'undefined' && S && S.settings && S.settings.lowFx); }
 
 /* ---------- deterministic-friendly RNG ---------- */
 var RNG = { next: function () { return Math.random(); } };
@@ -519,7 +526,7 @@ var S = {
   equip: { weapon: null, armor: null, helmet: null, ring: null },
   zone: { id: 'town' },
   warehouse: { inited: false, potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0, statReset: 0 }, scroll: { weapon: 0, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 0, transform: 0, identify: 0 }, mats: makeEmptyMats(), items: [] },
-  settings: { muted: false, autoPotion: 50, autoSkill: true },
+  settings: { muted: false, autoPotion: 50, autoSkill: true, lowFx: false, log: true },
   best: { kills: 0, bossKills: 0, maxEnh: 0, maxLevel: 1, bosses: {}, crafted: 0 },
   quest: null
 };
@@ -533,8 +540,15 @@ var G = {
   auto: false, wander: null, wanderT: 0,
   amb: [], ambT: 0, lightning: 0, lightT: 2.5, lightSeed: 1,
   telegraphs: [], combo: 0, comboT: 0, comboPop: 0,
+  log: [], logT: 0,
   frameDt: 0.016, camX: 0, camY: 0
 };
+/* 14차: 전투 로그 피드 — 최근 처치·드랍·스킬·보스 이벤트를 왼쪽에 짧게 쌓아 보여준다 */
+function pushLog(text, color) {
+  if (!G.log) G.log = [];
+  G.log.push({ text: String(text), color: color || '#e8dcc0', t: 0, life: 4.2 });
+  while (G.log.length > FX_LOG_MAX) G.log.shift();
+}
 
 /* ============================================================
    FX (파티클 · 데미지 숫자 · 참격 · 지면 이펙트 · 배너)
@@ -548,9 +562,10 @@ function fxFloat(x, y, text, color, size, big) {
   if (FX.floats.length > 60) FX.floats.shift();
   FX.floats.push({ x: x, y: y, text: String(text), color: color || '#fff2d0', size: size || 14, t: 0, life: big ? 1.15 : 0.8, vy: big ? -42 : -34, big: !!big });
 }
-function fxPart(o) { if (FX.parts.length > 260) return; FX.parts.push(o); }
+function fxPart(o) { if (FX.parts.length > (lowFxOn() ? 60 : 260)) return; FX.parts.push(o); }
 function fxBurst(x, y, n, color, opt) {
   opt = opt || {};
+  if (lowFxOn()) n = Math.max(1, Math.ceil(n * 0.45));
   for (var i = 0; i < n; i++) {
     var a = RNG.next() * 6.283, sp = rnd(opt.spMin || 40, opt.spMax || 150);
     fxPart({ x: x, y: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 30, life: rnd(0.35, 0.8), max: 0.8, size: rnd(1.6, 3.4), color: color, grav: 180, type: 'dot' });
@@ -677,6 +692,8 @@ function updateFx(dt) {
     if (o.t >= o.life) FX.parts.splice(i, 1);
   }
   if (FX.banner) { FX.banner.t += dt; if (FX.banner.t >= FX.banner.dur) FX.banner = null; }
+  /* 14차: 전투 로그 피드 수명 */
+  if (G.log) for (i = G.log.length - 1; i >= 0; i--) { o = G.log[i]; o.t += dt; if (o.t >= o.life) G.log.splice(i, 1); }
   FX.levelUp = Math.max(0, FX.levelUp - dt);
   FX.flash = Math.max(0, FX.flash - dt * 2.2);
   FX.shake = Math.max(0, FX.shake - dt);
@@ -697,6 +714,28 @@ function loadKey(name, def) {
   } catch (e) {}
   return def;
 }
+/* 14차: 저장 안전성 — 모든 조각을 한 번에 백업해 두고, 손상/소실 시 되살린다 */
+var _bakT = 0;
+function saveBackupNow() {
+  if (!S.meta) return false;
+  try {
+    var snap = { v: 13, t: Date.now(), meta: S.meta, wallet: S.wallet, bag: S.bag, equip: S.equip, zone: S.zone,
+      settings: S.settings, best: S.best, warehouse: S.warehouse, quest: S.quest };
+    localStorage.setItem(SAVE_BAK_KEY, JSON.stringify(snap));
+    _bakT = Date.now();
+    return true;
+  } catch (e) { return false; }
+}
+function loadBackup() {
+  try {
+    var raw = localStorage.getItem(SAVE_BAK_KEY);
+    if (!raw) return null;
+    var b = JSON.parse(raw);
+    if (!b || typeof b !== 'object' || !b.meta || typeof b.meta !== 'object') return null;
+    if (!hasOwnKey(CLASSES, b.meta.cls) || !CLASSES[b.meta.cls]) return null;
+    return b;
+  } catch (e) { return null; }
+}
 function hasOwnKey(obj, k) {
   return !!obj && typeof obj === 'object' && typeof k === 'string' && Object.prototype.hasOwnProperty.call(obj, k);
 }
@@ -716,22 +755,44 @@ function hasSave() {
     return !!(m && typeof m === 'object' && hasOwnKey(CLASSES, m.cls) && CLASSES[m.cls] && CLASSES[m.cls].base);
   } catch (e) { return false; }
 }
-function saveAll() {
-  if (!S.meta) return;
-  saveKey('meta', S.meta);
-  saveKey('wallet', S.wallet);
-  saveKey('bag', S.bag);
-  saveKey('equip', S.equip);
-  saveKey('zone', S.zone);
-  saveKey('settings', S.settings);
-  saveKey('best', S.best);
-  saveKey('warehouse', S.warehouse || makeEmptyWarehouse());
-  saveKey('quest', S.quest || makeQuestState());
+function saveAll(forceBak) {
+  if (!S.meta) return false;
+  var ok = true;
+  ok = saveKey('meta', S.meta) && ok;
+  ok = saveKey('wallet', S.wallet) && ok;
+  ok = saveKey('bag', S.bag) && ok;
+  ok = saveKey('equip', S.equip) && ok;
+  ok = saveKey('zone', S.zone) && ok;
+  ok = saveKey('settings', S.settings) && ok;
+  ok = saveKey('best', S.best) && ok;
+  ok = saveKey('warehouse', S.warehouse || makeEmptyWarehouse()) && ok;
+  ok = saveKey('quest', S.quest || makeQuestState()) && ok;
+  /* 14차: 15초에 한 번(또는 강제 시) 통짜 백업 갱신 — 한 조각이 깨져도 직전 상태로 되돌릴 수 있다 */
+  var nowT = Date.now();
+  if (ok && (forceBak === true || !_bakT || nowT - _bakT > 15000)) saveBackupNow();
+  /* 14차: 저장 실패(용량 초과 등)를 조용히 삼키지 않고 한 번만 알린다 */
+  if (!ok) {
+    if (!saveAll._warned || nowT - saveAll._warned > 5000) {
+      saveAll._warned = nowT;
+      try { toastMsg('저장 공간이 부족해 저장하지 못했습니다 — 보관함을 정리해 주세요', '#ff8a6a'); } catch (e2) {}
+    }
+  }
+  return ok;
 }
 function loadAll() {
   /* 손상된 저장값 복구: 직업·수치·가방·장비를 하나씩 검사해 기본값으로 되돌린다 */
   var meta = loadKey('meta', null);
+  var bk = null;
+  if (!meta || typeof meta !== 'object' || !hasOwnKey(CLASSES, meta.cls) || !CLASSES[meta.cls] || !CLASSES[meta.cls].base) {
+    /* 14차: 메인 저장이 없거나 깨졌으면 통짜 백업(ac:bak)에서 살려낸다 */
+    bk = loadBackup();
+    if (bk) { meta = bk.meta; bk._restored = true; }
+  }
   if (!meta || typeof meta !== 'object' || !hasOwnKey(CLASSES, meta.cls) || !CLASSES[meta.cls] || !CLASSES[meta.cls].base) return false;
+  var partOf = function (name) {
+    if (bk && hasOwnKey(bk, name) && bk[name] !== null && bk[name] !== undefined) return bk[name];
+    return loadKey(name, null);
+  };
   var c = CLASSES[meta.cls];
   var sp0 = hasOwnKey(meta, 'statPoints') ? meta.statPoints : meta.statPts;
   S.meta = {
@@ -761,9 +822,9 @@ function loadAll() {
     if (allocSum0 + S.meta.statPoints < STAT_LEGACY_MIN) S.meta.statPoints = STAT_LEGACY_MIN - allocSum0;
   }
   S.meta.statPts = S.meta.statPoints;
-  var wal = loadKey('wallet', null);
+  var wal = partOf('wallet');
   S.wallet = { adena: (wal && typeof wal === 'object') ? safeInt(wal.adena, 0, 0) : 0 };
-  var bag = loadKey('bag', null);
+  var bag = partOf('bag');
   if (!bag || typeof bag !== 'object') bag = {};
   S.bag = {
     potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0, statReset: 0 },
@@ -783,23 +844,34 @@ function loadAll() {
       if (S.bag.items.length >= MAX_BAG) break;
     }
   }
-  var eq = loadKey('equip', null);
+  var eq = partOf('equip');
   if (!eq || typeof eq !== 'object') eq = {};
   S.equip = { weapon: null, armor: null, helmet: null, ring: null };
   for (var i = 0; i < SLOTS.length; i++) {
     var s = SLOTS[i], it = eq[s];
-    if (it && typeof it === 'object' && hasOwnKey(ITEMS, it.k)) S.equip[s] = { u: (typeof it.u === 'string' && it.u) ? it.u : nextUid(), k: it.k, e: safeInt(it.e, 0, 0, MAX_ENH) };
+    if (it && typeof it === 'object' && hasOwnKey(ITEMS, it.k)) {
+      var idef = ITEMS[it.k];
+      /* 14차: 저장값에 다른 직업 전용 무기가 남아 있으면 장착을 풀고 가방으로 옮긴다(렌더 오류 방지) */
+      if (idef.cls && idef.cls !== S.meta.cls) {
+        if (S.bag.items.length < MAX_BAG) S.bag.items.push({ u: (typeof it.u === 'string' && it.u) ? it.u : nextUid(), k: it.k, e: safeInt(it.e, 0, 0, MAX_ENH) });
+        continue;
+      }
+      S.equip[s] = { u: (typeof it.u === 'string' && it.u) ? it.u : nextUid(), k: it.k, e: safeInt(it.e, 0, 0, MAX_ENH) };
+    }
   }
-  var zn = loadKey('zone', null);
+  var zn = partOf('zone');
   S.zone = { id: (zn && typeof zn === 'object' && hasOwnKey(ZONES, zn.id)) ? zn.id : 'town' };
-  var st = loadKey('settings', null);
+  var st = partOf('settings');
   if (!st || typeof st !== 'object') st = {};
   S.settings = {
     muted: !!st.muted,
     autoPotion: normAutoPotion(st.autoPotion),
-    autoSkill: st.autoSkill !== false
+    autoSkill: st.autoSkill !== false,
+    /* 14차: 그래픽 절전 · 전투 로그 피드 설정 */
+    lowFx: st.lowFx === true,
+    log: st.log !== false
   };
-  var bs = loadKey('best', null);
+  var bs = partOf('best');
   if (!bs || typeof bs !== 'object') bs = {};
   S.best = {
     kills: safeInt(bs.kills, 0, 0), bossKills: safeInt(bs.bossKills, 0, 0), maxEnh: safeInt(bs.maxEnh, 0, 0, MAX_ENH), maxLevel: safeInt(bs.maxLevel, 1, 1),
@@ -812,10 +884,10 @@ function loadAll() {
     grantCraftStarter();
   }
   /* 11차: 아덴 일일 의뢰 복원 — 다른 날짜면 새로 초기화 */
-  S.quest = normalizeQuest(loadKey('quest', null));
+  S.quest = normalizeQuest(partOf('quest'));
   ensureQuestDay();
   /* 9차: 개인창고 복원 — 없거나 손상된 옛 세이브는 빈 창고로 시작하고, warehouseInit이 false면 기본 보급품을 딱 1회 지급 */
-  var wh = loadKey('warehouse', null);
+  var wh = partOf('warehouse');
   S.warehouse = makeEmptyWarehouse();
   if (wh && typeof wh === 'object') {
     if (wh.potion && typeof wh.potion === 'object') for (var wpk in S.warehouse.potion) S.warehouse.potion[wpk] = safeInt(wh.potion[wpk], 0, 0);
@@ -834,6 +906,9 @@ function loadAll() {
   if (!S.warehouse.inited) {
     grantWarehouseSupply(S.meta.cls);
     saveAll();
+  } else if (bk && bk._restored) {
+    /* 백업에서 살려낸 경우 메인 저장을 즉시 다시 쓴다 */
+    saveAll(true);
   }
   ensureRuntime();
   refreshStats();
@@ -867,7 +942,12 @@ function newGame(cls) {
   S.zone = { id: 'town' };
   S.best = { kills: 0, bossKills: 0, maxEnh: 0, maxLevel: 1, bosses: {}, crafted: 0 };
   S.quest = makeQuestState();
-  if (!S.settings) S.settings = { muted: false, autoPotion: 50, autoSkill: true };
+  if (!S.settings) S.settings = defaultSettings();
+  else {
+    if (S.settings.lowFx === undefined) S.settings.lowFx = false;
+    if (S.settings.log === undefined) S.settings.log = true;
+  }
+  G.log = [];
   refreshStats();
   S.meta.hp = G.stats.maxHP; S.meta.mp = G.stats.maxMP;
   G.auto = false; G.buffs = { courage: 0, rush: 0, transform: 0, defUp: 0 };
@@ -875,7 +955,7 @@ function newGame(cls) {
   G.telegraphs = []; G.combo = 0; G.comboT = 0; G.comboPop = 0;
   if (G.player) { G.player.skillCd = [0, 0, 0]; G.player.shieldHp = 0; G.player.shieldMax = 0; G.player.shieldT = 0; G.player.shieldColor = null; }
   enterZone('town', true);
-  saveAll();
+  saveAll(true);
   psApplyPendingGrants();
   return S.meta;
 }
@@ -914,6 +994,9 @@ function ensureRuntime() {
   if (!G.rects) G.rects = [];
   if (!G.npcs) G.npcs = [];
   if (!G.stats) G.stats = {};
+  if (!G.log) G.log = [];
+  if (S.settings && S.settings.lowFx === undefined) S.settings.lowFx = false;
+  if (S.settings && S.settings.log === undefined) S.settings.log = true;
   if (G.auto === undefined) G.auto = false;
   if (G.boss === undefined) G.boss = null;
   if (G.killsInZone === undefined) G.killsInZone = 0;
@@ -1760,7 +1843,7 @@ function spawnMonster(type, x, y) {
     xp: d.xp, r: d.r, speed: d.speed, range: d.range, cd: d.cd, atkT: rnd(0.2, d.cd),
     stunT: 0, flash: 0, swing: 0, aggro: false, boss: !!d.boss, dead: false, deathT: 0,
     walk: rnd(0, 6), facing: 1, spawnX: x, spawnY: y, tx: x, ty: y, wanderT: rnd(0.5, 2), moving: false,
-    kbx: 0, kby: 0, groundCd: rnd(3.4, 5.2), castLock: 0
+    kbx: 0, kby: 0, groundCd: rnd(3.4, 5.2), castLock: 0, weakT: 0
   };
   G.mons.push(m);
   if (m.boss) G.boss = m;
@@ -1806,7 +1889,60 @@ function spawnBoss(zoneId, nearPlayer) {
   FX.shake = 0.55; FX.shakePow = 7;
   fxGround({ type: 'bossring', x: x, y: y, r: 95, life: 0.85, color: '#ff4040' });
   SFX.play('boss');
+  pushLog('보스 출현 — ' + MONSTERS[z.boss].name, '#ff6a5a');
   return mo;
+}
+
+/* ============================================================
+   14차: 보스 상태(교전/리젠/처치 진행) · 핵심 드랍 예고
+   ============================================================ */
+function bossStateOf(zoneId) {
+  var z = ZONES[zoneId || G.zoneId];
+  if (!z || !z.boss) return { state: 'none', text: '' };
+  if (G.boss && !G.boss.dead) return { state: 'alive', text: '보스 교전', boss: z.boss };
+  if ((G.bossT || 0) > 0) {
+    var s = Math.ceil(G.bossT);
+    return { state: 'respawn', text: '리젠 ' + Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2), secs: s };
+  }
+  var k = Math.max(0, Math.min(BOSS_COND_KILLS, (G.killsInZone || 0) | 0));
+  return { state: 'kills', text: '보스 ' + k + '/' + BOSS_COND_KILLS, kills: k, need: BOSS_COND_KILLS - k };
+}
+function bossDropPreview(zoneId) {
+  var z = ZONES[zoneId || G.zoneId];
+  if (!z || !z.boss) return null;
+  var mtab = MAT_DROPS[z.id] || [];
+  var sorted = mtab.slice().sort(function (a, b) { return b[1] - a[1]; });
+  var mats = [], i;
+  for (i = 0; i < sorted.length; i++) {
+    if (sorted[i][0] === 'adenToken' || !MAT_DEFS[sorted[i][0]]) continue;
+    mats.push(sorted[i][0]);
+  }
+  var pool = z.dropPool || [], bestKey = null, bestGi = -1;
+  for (i = 0; i < pool.length; i++) {
+    var it = ITEMS[pool[i]]; if (!it) continue;
+    var gi = GRADE_ORDER.indexOf(it.grade);
+    if (gi > bestGi) { bestGi = gi; bestKey = pool[i]; }
+  }
+  var eqNames = [];
+  for (i = 0; i < pool.length && eqNames.length < 3; i++) {
+    var it2 = ITEMS[pool[i]]; if (!it2) continue;
+    if (GRADE_ORDER.indexOf(it2.grade) === bestGi) eqNames.push(it2.name);
+  }
+  return {
+    mats: mats, matTop: mats.slice(0, 2), topGrade: bestGi >= 0 ? GRADE_ORDER[bestGi] : null,
+    topGradeName: bestGi >= 0 ? GRADE[GRADE_ORDER[bestGi]].name : '', eqNames: eqNames,
+    scrolls: ['축데이', '축젤']
+  };
+}
+/* HUD 배지용 짧은 라벨 3종: [증표·대표재료] [주문서] [최고등급 장비] */
+function bossDropBadges(zoneId) {
+  var dv = bossDropPreview(zoneId);
+  if (!dv) return [];
+  var m0 = dv.matTop.length ? MAT_DEFS[dv.matTop[0]].short : '재료';
+  var out = [{ label: '증표·' + m0, color: '#ffd76a' }];
+  out.push({ label: '축데이·축젤', color: '#ffe08a' });
+  if (dv.topGrade) out.push({ label: dv.topGradeName + ' 장비', color: GRADE[dv.topGrade].color });
+  return out;
 }
 
 /* ============================================================
@@ -1875,6 +2011,9 @@ function damageMonster(m, raw, opts) {
   var dmg = raw - m.def * 0.8;
   dmg = dmg * (0.9 + RNG.next() * 0.2);
   if (opts.crit) dmg *= 1.6;
+  /* 14차: 약점 노출(보스 장판 폭발 직후 경직) 중에는 피해가 커진다 */
+  var weakHit = !!(m.weakT > 0 && !opts.noWeak);
+  if (weakHit) dmg *= BOSS_WEAK.mul;
   dmg = Math.max(1, Math.round(dmg));
   m.hp -= dmg;
   m.flash = opts.crit ? 0.16 : 0.12;
@@ -1886,7 +2025,7 @@ function damageMonster(m, raw, opts) {
     var ksp = (opts.kb !== undefined ? opts.kb : (opts.crit ? 330 : 215));
     m.kbx = Math.cos(ka) * ksp; m.kby = Math.sin(ka) * ksp;
   }
-  fxFloat(m.x + rnd(-8, 8), m.y - m.r - 10, String(dmg), opts.crit ? '#ffe07a' : (m.boss ? '#ffbe6a' : (opts.color || '#fff2d0')), opts.crit ? 23 : (m.boss ? 16 : 14), !!opts.crit);
+  fxFloat(m.x + rnd(-8, 8), m.y - m.r - 10, String(dmg), opts.crit ? '#ffe07a' : (weakHit ? '#ffd76a' : (m.boss ? '#ffbe6a' : (opts.color || '#fff2d0'))), opts.crit ? 23 : (weakHit ? 17 : (m.boss ? 16 : 14)), !!opts.crit);
   /* 타격감: 짧은 히트스톱 + 미세 화면 흔들림(매 타격) + 타격 스파크 + 백색 플래시 링 */
   FX.hitStop = Math.max(FX.hitStop, opts.crit ? 0.05 : (m.boss ? 0.03 : 0.018));
   FX.shake = Math.max(FX.shake, opts.crit ? 0.11 : (opts.shake || 0.045));
@@ -1966,6 +2105,9 @@ function killMonster(m) {
   fxGround({ type: 'lootbeam', x: m.x, y: m.y, r: m.boss ? 30 : 13, life: m.boss ? 1.4 : 0.8, color: '#ffd76a', strong: !!m.boss });
   FX.shake = Math.max(FX.shake, m.boss ? 0.4 : 0.06); FX.shakePow = Math.max(FX.shakePow, m.boss ? 6 : 1.8);
   SFX.play('die');
+  /* 14차: 전투 로그 피드 — 처치 */
+  if (m.boss) pushLog('보스 격파 — ' + MONSTERS[m.type].name, '#ffd76a');
+  else pushLog(MONSTERS[m.type].name + ' 처치', '#d9cfbd');
   if (m.boss) {
     S.best.bossKills++;
     S.best.bosses[G.zoneId] = (S.best.bosses[G.zoneId] || 0) + 1;
@@ -2008,6 +2150,7 @@ function gainXp(n) {
     if (m.lv > S.best.maxLevel) S.best.maxLevel = m.lv;
     FX.levelUp = 1.5;
     FX.flash = 0.5; FX.flashColor = '#ffe6a0';
+    pushLog('레벨 업! Lv.' + m.lv + ' 달성', '#ffd76a');
     fxBanner('LEVEL UP!', 'Lv.' + m.lv + ' 달성 · 스탯 포인트 +' + (ups * STAT_POINTS_PER_LV), '#ffd76a');
     /* 11차: 월드 티커 — 레벨업 */
     tickerPush('전체', '아덴의 모험가 Lv.' + m.lv + ' 달성!', '#ffe08a');
@@ -2115,13 +2258,21 @@ function pickupDrop(d) {
     if (d.key === 'dragonScale' || d.key === 'adenToken' || d.key === 'oriharukon' || d.key === 'spiritCrystal') tickerPush('드랍', md.name + ' ×' + d.amount + ' 획득', md.color);
     SFX.play('pickup');
   } else if (d.type === 'equip') {
-    if (S.bag.items.length >= MAX_BAG) { toastMsg('가방이 가득 찼습니다', '#ff8a6a'); return false; }
+    if (S.bag.items.length >= MAX_BAG) {
+      /* 14차: 가방 가득 — 바닥에 드랍이 남아 있는 동안 토스트가 쏟아지지 않게 2초에 한 번만 알린다 */
+      if (!G.bagFullT || G.time - G.bagFullT > 2.0) { G.bagFullT = G.time; toastMsg('가방이 가득 찼습니다', '#ff8a6a'); }
+      return false;
+    }
     S.bag.items.push({ u: nextUid(), k: d.key, e: 0 });
     var def = ITEMS[d.key];
     msg = '획득: ' + def.name + ' [' + GRADE[def.grade].name + ']'; col = GRADE[def.grade].color;
     SFX.play('pickup');
   }
   if (msg) toastMsg(msg, col);
+  /* 14차: 전투 로그 피드 — 드랍 획득 (포션·아데나 제외) */
+  if (msg && d.type === 'scroll') pushLog('획득: ' + msg, col);
+  else if (msg && d.type === 'mat') pushLog('획득: ' + msg, col);
+  else if (msg && d.type === 'equip') pushLog('획득: ' + msg.replace('획득: ', ''), col);
   return ok;
 }
 
@@ -2224,6 +2375,8 @@ function castSkill(idx) {
   ensureSkillCd(p);
   if ((p.skillCd[idx] || 0) > 0) return false;
   if (m.mp < sk.mp) { if (!G.auto) { toastMsg('마나가 부족합니다', '#6fb6ff'); } return false; }
+  /* 14차: 전투 로그 피드 — 스킬 시전 */
+  pushLog(sk.name + ' 시전', skillColor(sk.id));
   var tgt, a, i, mo, d;
 
   /* ===== 기사 ===== */
@@ -2715,6 +2868,16 @@ function updateTelegraphs(dt) {
       if (g.t >= g.charge) {
         g.phase = 'boom'; g.t = 0;
         if (p && S.meta && S.meta.hp > 0 && dist(p.x, p.y, g.x, g.y) <= g.r) hurtPlayer(g.atk * BOSS_TELEGRAPH.dmgMul, 'ground');
+        /* 14차: 장판이 터진 직후 보스는 잠시 경직 — 약점 노출(피해 +25%) */
+        var own = null;
+        for (var oi = 0; oi < G.mons.length; oi++) { if (G.mons[oi].uid === g.ownerUid && !G.mons[oi].dead) { own = G.mons[oi]; break; } }
+        if (own) {
+          if (!(own.weakT > 0)) {
+            fxFloat(own.x, own.y - own.r * 2 - 8, '약점 노출!', '#ffd76a', 14, true);
+            pushLog(MONSTERS[own.type].name + ' 약점 노출 — 지금 공격!', '#ffd76a');
+          }
+          own.weakT = BOSS_WEAK.dur;
+        }
         fxGround({ type: 'explosion', x: g.x, y: g.y, r: g.r, life: 0.62, color: '#ff5a2a' });
         fxGround({ type: 'bossring', x: g.x, y: g.y, r: g.r, life: 0.5, color: '#ff8a3a' });
         fxBurst(g.x, g.y, 20, '#ff9a4a', { spMax: 270 });
@@ -2738,6 +2901,7 @@ function updateMonsters(dt) {
     var mo = G.mons[i];
     mo.flash = Math.max(0, mo.flash - dt);
     mo.swing = Math.max(0, (mo.swing || 0) - dt);
+    if (mo.weakT > 0) mo.weakT = Math.max(0, mo.weakT - dt);
     if (mo.dead) { mo.deathT -= dt; if (mo.deathT <= 0) G.mons.splice(i, 1); continue; }
     /* 13차: 피격 넉백 — 맞은 방향으로 짧게 밀려나고 빠르게 감쇠 */
     if (mo.kbx || mo.kby) {
@@ -2910,7 +3074,7 @@ function updateSpawn(dt) {
   if (!G.boss && G.bossT <= 0) {
     var pad = z.bossPad;
     if (dist(G.player.x, G.player.y, pad.x, pad.y) < 125) spawnBoss(G.zoneId);
-    else if (G.killsInZone >= 14) spawnBoss(G.zoneId, true);
+    else if (G.killsInZone >= BOSS_COND_KILLS) spawnBoss(G.zoneId, true);
   }
 }
 
@@ -2918,7 +3082,7 @@ function updateAmbient(dt) {
   var theme = S.screen === 'play' ? ZONES[G.zoneId].theme : 'title';
   var W = G.W, H = G.H, i;
   G.ambT -= dt;
-  if (G.ambT <= 0) {
+  if (G.ambT <= 0 && !lowFxOn()) {
     G.ambT = 0.1;
     var r = RNG.next();
     var a;
@@ -4556,6 +4720,8 @@ function paintClassSelect(ctx) {
   if (UI.confirmNew) {
     ctx.fillStyle = 'rgba(0,0,0,0.72)'; ctx.fillRect(0, 0, W, H);
     var mw = W - 60, mh = 210, mx = 30, my = H / 2 - mh / 2;
+    /* 14차: 모달이 열린 동안 뒤의 직업 카드·시작 버튼이 눌리지 않도록 탭 시작 인덱스를 기록 */
+    UI.modalStart = UI.btns.length;
     panelBox(ctx, mx, my, mw, mh);
     txt(ctx, '기존 모험 기록 덮어쓰기', mx + mw / 2, my + 38, 17, COL.goldHi, { align: 'center', weight: 700, serif: true });
     txtWrap(ctx, '저장된 캐릭터가 있습니다.\n새 캐릭터를 시작하면 기존 기록이 삭제됩니다.', mx + 24, my + 78, 12.5, COL.text, mw - 48, 20, { align: 'center' });
@@ -4571,7 +4737,7 @@ function paintGame(ctx) {
   V.camX = clamp(p.x - V.W / 2, 0, Math.max(0, z.w - V.W));
   V.camY = clamp(p.y - V.H / 2, 0, Math.max(0, z.h - V.H));
   var shx = 0, shy = 0;
-  if (FX.shake > 0) {
+  if (FX.shake > 0 && !lowFxOn()) {
     var k = (FX.shake / 0.28) * FX.shakePow;
     shx = Math.sin(G.time * 97) * k; shy = Math.cos(G.time * 113) * k;
   }
@@ -5693,7 +5859,8 @@ function wpnBolt(ctx, x0, y0, x1, y1, amps, tm, seed, color, lw, alpha) {
 function drawEquippedSword(ctx, st, ec, e, sw, tm, dir, a, def, key) {
   var grade = def.grade;
   var great = !!WPN_GREAT_KEYS[key];
-  var L = a.L * (great ? 1.07 : 1);
+  /* 14차: 활·지팡이 직업 앵커에는 L 이 없어 검을 들면 NaN 로 그라디언트가 깨졌다(저장값 손상 시 오류) — 기본값으로 방어 */
+  var L = (a.L || 132) * (great ? 1.07 : 1);
   var bw = great ? 12.4 : 8.6;               /* 칼날 반폭 */
   var gy = -12;                              /* 가드 중심 y */
   var gh = great ? 31 : 24;                  /* 가드 반폭 */
@@ -7127,7 +7294,7 @@ function paintScreenFx(ctx, z) {
   }
 
   /* 1.5 사냥터별 대기 연출 : 은은한 햇살 샤프트 · 안개 레이어 · 부유 먼지 */
-  paintZoneAtmos(ctx, z, tm);
+  if (!lowFxOn()) paintZoneAtmos(ctx, z, tm);
 
   /* 2) 고딕 비네트 : 가장자리를 깊게 눌러 중심 시선을 모은다 */
   var vg = ctx.createRadialGradient(W / 2, H * 0.46, H * 0.24, W / 2, H * 0.5, H * 0.76);
@@ -7143,7 +7310,7 @@ function paintScreenFx(ctx, z) {
   ctx.fillStyle = eb; ctx.fillRect(0, H - 120, W, 120);
 
   /* 3) 필름 그레인 : 화면 크기 캐시 시트를 한 번에 깔아 질감을 더한다 */
-  var gr = grainSheet(W, H);
+  var gr = lowFxOn() ? null : grainSheet(W, H);
   if (gr) { ctx.save(); ctx.globalAlpha = 0.5; ctx.drawImage(gr, 0, 0); ctx.restore(); }
 
   if (S.meta && S.meta.hp > 0 && G.stats.maxHP && S.meta.hp / G.stats.maxHP < 0.28 && S.screen === 'play') {
@@ -7172,6 +7339,7 @@ function paintScreenFx(ctx, z) {
 }
 
 function paintAmbient(ctx) {
+  if (lowFxOn()) return;
   for (var i = 0; i < G.amb.length; i++) {
     var a = G.amb[i];
     var k = a.max ? clamp(1 - a.life / a.max, 0, 1) : 0;
@@ -7230,6 +7398,46 @@ function skillBtn(i) {
 }
 function autoBtn() { var qy = V.H - V.pad - 60; return { x: 26, y: qy - 196, w: 98, h: 44 }; }
 
+function hudBuffCount() {
+  var n = 0;
+  if (G.buffs.courage > 0) n++;
+  if (G.buffs.rush > 0) n++;
+  if (G.buffs.transform > 0) n++;
+  if (G.buffs.defUp > 0) n++;
+  if (G.player && G.player.shieldHp > 0 && G.player.shieldT > 0) n++;
+  return n;
+}
+
+/* ---------- 14차: 전투 로그 피드 (왼쪽 상단 · 최근 4줄 · 4.2초 후 소멸) ---------- */
+function paintBattleLog(ctx) {
+  if (!S.settings || S.settings.log === false) return;
+  if (FX.banner) return;                 /* 배너 연출 중에는 비켜 준다 */
+  var list = G.log;
+  if (!list || !list.length) return;
+  var W = V.W, top = V.top, i;
+  var bossAlive = !!(G.boss && !G.boss.dead);
+  var bn = hudBuffCount();
+  var ab = autoBtn();
+  var topY = top + (bossAlive ? 162 : 136) + 27;       /* 토스트 줄 아래(토스트와 겹치지 않게 한 줄 비워 둠) */
+  var limY = (bn > 0) ? (ab.y - 26 - (bn - 1) * 23 - 4) : (ab.y - 18);
+  var lh = 16;
+  var maxRows = Math.floor((limY - topY) / lh);
+  if (maxRows < 1) return;
+  if (maxRows > FX_LOG_MAX) maxRows = FX_LOG_MAX;
+  var n = Math.min(list.length, maxRows);
+  var maxW = Math.min(196, W - 100);
+  for (i = list.length - n; i < list.length; i++) {
+    var it = list[i];
+    var a = it.t < 0.2 ? it.t / 0.2 : (it.t > it.life - 0.9 ? Math.max(0, (it.life - it.t) / 0.9) : 1);
+    if (a <= 0.02) continue;
+    var ry = topY + (i - (list.length - n)) * lh;
+    var tw = Math.min(maxW, textW(it.text, 9.2) + 16);
+    fillRR(ctx, 8, ry, tw, lh - 2, 5, rgba('#0a0812', 0.6 * a));
+    fillRR(ctx, 8, ry, 2.4, lh - 2, 1.2, rgba(it.color, 0.9 * a));
+    txtClip(ctx, it.text, 14, ry + (lh - 2) / 2 + 0.6, 9.2, it.color, Math.max(20, maxW - 10), { weight: 600, alpha: a });
+  }
+}
+
 /* ---------- 11차: 리니지 월드 알림 티커 렌더 (좌하단 반투명 · 최대 4줄 · 8초 후 페이드아웃) ---------- */
 function paintTicker(ctx) {
   var list = TICKER.items, n = list.length;
@@ -7238,12 +7446,23 @@ function paintTicker(ctx) {
   var lh = 17, fs = 9.2, fsTag = 9.0;
   var maxW = Math.min(W - 16, Math.max(200, Math.round(W * (W >= 360 ? 0.72 : 0.68))));
   var x = 8;
-  var buffN = (G.buffs.courage > 0 ? 1 : 0) + (G.buffs.rush > 0 ? 1 : 0) + (G.buffs.transform > 0 ? 1 : 0) + (G.buffs.defUp > 0 ? 1 : 0) + ((G.player && G.player.shieldHp > 0 && G.player.shieldT > 0) ? 1 : 0);
+  var buffN = hudBuffCount();
   var zzT = ZONES[G.zoneId];
   /* 13차: 사냥터에서는 3번째 스킬 버튼과 이름표를 피해 티커를 살짝 올린다 */
   var bottom = autoBtn().y - 24 - buffN * 23 - ((!zzT || zzT.safe) ? 0 : 26);
-  if (bottom - n * lh < V.top + 104) bottom = V.top + 104 + n * lh;
-  for (var i = 0; i < n; i++) {
+  /* 14차: 위쪽 한계선을 넘는 줄은 접어 — 320×568에서 보스 HP 바·드랍 배지·미니맵·토스트와 겹치던 문제 수정 */
+  var topBound = V.top + ((G.boss && !G.boss.dead) ? 176 : 104);
+  var chipTop = buffN > 0 ? (autoBtn().y - 26 - (buffN - 1) * 23) : 99999;
+  if (topBound + lh > chipTop - 2) return;              /* 버프 칩 위에 자리가 없으면 티커를 접는다 */
+  var showN = Math.floor((bottom - topBound) / lh);
+  if (showN < 1) { showN = 1; bottom = topBound + lh; }
+  if (showN > n) showN = n;
+  /* 14차: 배너 연출 중에는 배너 띠(화면 중앙)와 겹치지 않도록 티커를 잠시 접는다 */
+  if (FX.banner) {
+    var bnrTopT = Math.max(V.H * 0.26, V.top + 206) - 44;
+    if (bottom > bnrTopT) return;
+  }
+  for (var i = n - showN; i < n; i++) {
     var it = list[i];
     var rowY = bottom - (n - i) * lh;
     var a = it.t < 0.35 ? it.t / 0.35 : (it.t > it.life - 1.6 ? Math.max(0, (it.life - it.t) / 1.6) : 1);
@@ -7308,40 +7527,55 @@ function skillColor(id) {
   return '#ffd76a';
 }
 
+/* 14차: 콤보 배지 배치 계산 — 사냥터에서는 보스 상태 칩 아래로 비키고, 좁은 화면은 배지를 작게 그려 스킬 버튼과 겹치지 않게 한다 */
+function comboBox() {
+  if (!G.combo || G.combo < 2) return null;
+  var W = V.W, n = G.combo;
+  var zc0 = ZONES[G.zoneId];
+  var compact = !!(zc0 && !zc0.safe && zc0.boss);
+  var ry = V.top + 233 + (compact ? 29 : 0);
+  if (FX.banner) ry = Math.max(ry, Math.max(V.H * 0.26, V.top + 206) + 56);
+  var fNum = compact ? 19.5 : 25, fCom = compact ? 8.2 : 10.5;
+  var padL = compact ? 8 : 12, gapN = compact ? 4 : 6, hBox = compact ? 32 : 38;
+  var numW = textW(String(n), fNum), comW = textW('COMBO', fCom);
+  var boxW = padL + numW + gapN + comW + (compact ? 8 : 12);
+  return { x: W - 12 - boxW, y: ry - hBox / 2, w: boxW, h: hBox + 6, cx: W - 12, cy: ry, fNum: fNum, fCom: fCom, padL: padL, gapN: gapN, hBox: hBox, boxW: boxW, numW: numW, compact: compact };
+}
 function paintCombo(ctx) {
   if (!G.combo || G.combo < 2) return;
   var W = V.W, tm = G.time, n = G.combo;
-  var pop = 1 + (G.comboPop > 0 ? (G.comboPop / 0.24) * 0.42 : 0);
+  var cb = comboBox();
+  /* 14차: 좁은 화면(compact)에서는 팝 확대로 배지가 스킬 버튼을 덮지 않도록 확대 연출을 끈다 */
+  var pop = 1 + (cb.compact ? 0 : (G.comboPop > 0 ? (G.comboPop / 0.24) * 0.42 : 0));
   var col = n >= 10 ? '#ff7a3a' : (n >= 5 ? '#ffb347' : '#ffd76a');
   var col2 = n >= 10 ? '#ffe066' : (n >= 5 ? '#ffe6a0' : '#fff2c8');
   var fade = G.comboT < 0.5 ? Math.max(0, G.comboT / 0.5) : 1;
-  var rx = W - 12, ry = V.top + 233;
-  if (FX.banner) ry = Math.max(ry, Math.max(V.H * 0.26, V.top + 206) + 56);
-  var numW = textW(String(n), 25), comW = textW('COMBO', 10.5);
-  var boxW = numW + 6 + comW + 24;
+  var rx = cb.cx, ry = cb.cy;
+  var fNum = cb.fNum, fCom = cb.fCom, padL = cb.padL, gapN = cb.gapN, hBox = cb.hBox;
+  var numW = cb.numW, boxW = cb.boxW;
   ctx.save();
   ctx.translate(rx, ry); ctx.scale(pop, pop); ctx.globalAlpha = fade;
-  fillRR(ctx, -boxW, -19, boxW, 38, 12, n >= 10 ? 'rgba(72,22,8,0.84)' : 'rgba(18,12,26,0.8)');
+  fillRR(ctx, -boxW, -hBox / 2, boxW, hBox, 12, n >= 10 ? 'rgba(72,22,8,0.84)' : 'rgba(18,12,26,0.8)');
   if (n >= 10) glow(ctx, -boxW / 2, 0, 46, col, 0.3 + 0.12 * Math.sin(tm * 9));
-  goldStroke(ctx, -boxW, -19, boxW, 38, 12, 1.3, n >= 10 ? 0.95 : 0.6);
+  goldStroke(ctx, -boxW, -hBox / 2, boxW, hBox, 12, 1.3, n >= 10 ? 0.95 : 0.6);
   ctx.save();
   ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
-  setFont(ctx, 25, 800, false);
+  setFont(ctx, fNum, 800, false);
   ctx.textAlign = 'right';
   ctx.lineWidth = 4; ctx.strokeStyle = 'rgba(30,12,4,0.9)';
-  ctx.strokeText(String(n), -boxW + 12 + numW, 1);
+  ctx.strokeText(String(n), -boxW + padL + numW, 1);
   var g = ctx.createLinearGradient(0, -14, 0, 14);
   g.addColorStop(0, '#fffbe2'); g.addColorStop(0.5, col2); g.addColorStop(1, col);
-  ctx.fillStyle = g; ctx.fillText(String(n), -boxW + 12 + numW, 1);
-  setFont(ctx, 10.5, 800, false);
+  ctx.fillStyle = g; ctx.fillText(String(n), -boxW + padL + numW, 1);
+  setFont(ctx, fCom, 800, false);
   ctx.textAlign = 'left';
   ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(30,12,4,0.9)';
-  ctx.strokeText('COMBO', -boxW + 18 + numW, 4);
-  ctx.fillStyle = col2; ctx.fillText('COMBO', -boxW + 18 + numW, 4);
+  ctx.strokeText('COMBO', -boxW + padL + numW + gapN, 4);
+  ctx.fillStyle = col2; ctx.fillText('COMBO', -boxW + padL + numW + gapN, 4);
   ctx.restore();
   /* 남은 콤보 시간 게이지 */
-  fillRR(ctx, -boxW + 4, 22, boxW - 8, 3.2, 1.6, 'rgba(8,6,12,0.7)');
-  fillRR(ctx, -boxW + 4, 22, Math.max(2, (boxW - 8) * clamp(G.comboT / COMBO_WINDOW, 0, 1)), 3.2, 1.6, col);
+  fillRR(ctx, -boxW + 4, hBox / 2 + 3, boxW - 8, 3.2, 1.6, 'rgba(8,6,12,0.7)');
+  fillRR(ctx, -boxW + 4, hBox / 2 + 3, Math.max(2, (boxW - 8) * clamp(G.comboT / COMBO_WINDOW, 0, 1)), 3.2, 1.6, col);
   ctx.restore();
 }
 
@@ -7434,6 +7668,20 @@ function paintHud(ctx) {
   txt(ctx, qLab, qX + qW / 2, qY + qH / 2 + 0.6, qCl > 0 ? 9.6 : 9.4, qCl > 0 ? '#ffe6b0' : '#d6c9b0', { align: 'center', weight: 800 });
   UI.addBtn('hud:quest', qX, qY, qW, qH, function () { UI.openQuest(); }, { silent: true });
 
+  /* 14차: 보스 상태 칩 — 출현 중 / 리젠 타이머 / 남은 처치 수 · 탭하면 보스 정보 패널 */
+  var bossChipBot = qY + qH;
+  if (!z.safe && z.boss) {
+    var bSt = bossStateOf(G.zoneId);
+    var bcX = mmX, bcY = qY + qH + 4, bcW = mmW, bcH = 24;
+    var bcCol = bSt.state === 'alive' ? '#ff8f7a' : (bSt.state === 'respawn' ? '#b9cbea' : '#d6c39a');
+    fillRR(ctx, bcX, bcY, bcW, bcH, 8, bSt.state === 'alive' ? 'rgba(78,20,14,0.92)' : 'rgba(16,12,26,0.84)');
+    if (bSt.state === 'alive') glow(ctx, bcX + bcW / 2, bcY + bcH / 2, 24, '#ff5c4d', 0.28 + 0.1 * Math.sin(tm * 8));
+    goldStroke(ctx, bcX, bcY, bcW, bcH, 8, 1, bSt.state === 'alive' ? 0.95 : 0.5);
+    txt(ctx, bSt.text, bcX + bcW / 2, bcY + bcH / 2 + 0.6, 9.2, bcCol, { align: 'center', weight: 800 });
+    UI.addBtn('hud:boss', bcX, bcY, bcW, bcH, function () { UI.openBossInfo(); }, { silent: true });
+    bossChipBot = bcY + bcH;
+  }
+
   /* 보스 HP 바 : 금속 프레임 + 광택 */
   var bossAlive = G.boss && !G.boss.dead;
   if (bossAlive) {
@@ -7449,8 +7697,28 @@ function paintHud(ctx) {
     fillRR(ctx, bxx + 1.5, byy + 1.5, bfw, 12, 6, bgr);
     fillRR(ctx, bxx + 2.4, byy + 2.2, Math.max(1, bfw - 2), 4.4, 2.2, 'rgba(255,255,255,0.22)');
     glow(ctx, bxx + 1.5 + bfw, byy + 7.5, 12, '#ff8a4a', 0.45);
+    /* 14차: 장판 폭발 직후 경직 — 약점 노출 배지 */
+    if (bb.weakT > 0) {
+      var bwk = clamp(bb.weakT / BOSS_WEAK.dur, 0, 1);
+      glow(ctx, bxx + 24, byy + 7.5, 28, '#ffd76a', 0.3 + 0.2 * Math.sin(tm * 14));
+      fillRR(ctx, bxx + 3, byy + 2.2, 44, 10.6, 5.3, 'rgba(48,30,6,0.92)');
+      goldStroke(ctx, bxx + 3, byy + 2.2, 44, 10.6, 5.3, 1, 0.95 * bwk + 0.05);
+      txt(ctx, '약점 노출!', bxx + 25, byy + 8, 7.8, '#ffe6a0', { align: 'center', weight: 800 });
+    }
     txt(ctx, bdef.name + ' · Lv.' + bdef.lv, bxx + 2, byy + 25, 10.5, '#ffc0b0', { weight: 800 });
     txt(ctx, Math.ceil(bb.hp) + ' / ' + bb.maxHp, bxx + bwid - 2, byy + 25, 10, 'rgba(255,220,210,0.85)', { align: 'right', weight: 700 });
+    /* 14차: 핵심 드랍 배지 (제작 재료·아덴의 증표 · 주문서 · 최고 등급 장비) */
+    var bdb = bossDropBadges(G.zoneId);
+    var bdx = bxx;
+    for (var bi = 0; bi < bdb.length; bi++) {
+      var blw = textW(bdb[bi].label, 8.2) + 12;
+      if (bdx + blw > bxx + bwid) break;
+      fillRR(ctx, bdx, byy + 34, blw, 13, 6.5, 'rgba(12,9,20,0.88)');
+      goldStroke(ctx, bdx, byy + 34, blw, 13, 6.5, 1, 0.5);
+      circ(ctx, bdx + 6, byy + 40.5, 2.3, bdb[bi].color);
+      txt(ctx, bdb[bi].label, bdx + 10.5, byy + 41, 8.2, bdb[bi].color, { weight: 700 });
+      bdx += blw + 4;
+    }
   }
 
   /* 13차: 연속 처치 콤보 배지 (3 COMBO · 10 COMBO) */
@@ -7466,23 +7734,29 @@ function paintHud(ctx) {
   }
 
   /* 토스트 : 배너가 떠 있으면 배너 아래로 비켜 그려 겹침을 막고, 좁은 화면에서는 글자를 줄여 폭에 맞춘다 */
-  var ty0 = top + (bossAlive ? 140 : 104);
+  var ty0 = top + (bossAlive ? 162 : 104);
   if (bnrBand > 0) {
     var tShift = bnrBy + 60 - ty0;
     if (tShift > 0) ty0 += tShift * bnrBand;
   }
+  /* 14차: 미니맵·보스 칩이 있는 오른쪽 영역은 비워 두고, 토스트가 그 높이에 걸치면 왼쪽 영역 안에서 줄인다 */
+  var toastBandBot = (z.safe ? qY + qH : bossChipBot) + 2;
   for (i = 0; i < UI.toasts.length; i++) {
     var tt = UI.toasts[i];
     var ta = tt.t < 0.15 ? tt.t / 0.15 : (tt.t > tt.life - 0.4 ? Math.max(0, (tt.life - tt.t) / 0.4) : 1);
+    var rowCy = ty0 + i * 27;
+    var narrowT = (rowCy + 12 > mmY - 2) && (rowCy - 12 < toastBandBot);
+    var maxTw = narrowT ? (mmX - 12) : (W - 12);
+    var tcx = narrowT ? (mmX - 6) / 2 : W / 2;
     var tfs = 11.5;
     var tw = textW(tt.text, tfs) + 26;
-    if (tw > W - 12) {
-      tfs = Math.max(8.6, tfs * (W - 12 - 26) / Math.max(1, textW(tt.text, 11.5)));
-      tw = textW(tt.text, tfs) + 26;
+    if (tw > maxTw) {
+      tfs = Math.max(8.6, tfs * (maxTw - 26) / Math.max(1, textW(tt.text, 11.5)));
+      tw = Math.min(maxTw, textW(tt.text, tfs) + 26);
     }
-    fillRR(ctx, (W - tw) / 2, ty0 + i * 27 - 12, tw, 23, 11.5, rgba('#0d0a15', 0.9 * ta));
-    goldStroke(ctx, (W - tw) / 2, ty0 + i * 27 - 12, tw, 23, 11.5, 1, 0.55 * ta);
-    txt(ctx, tt.text, W / 2, ty0 + i * 27, tfs, tt.color || COL.text, { align: 'center', weight: 700, alpha: ta });
+    fillRR(ctx, tcx - tw / 2, rowCy - 12, tw, 23, 11.5, rgba('#0d0a15', 0.9 * ta));
+    goldStroke(ctx, tcx - tw / 2, rowCy - 12, tw, 23, 11.5, 1, 0.55 * ta);
+    txt(ctx, tt.text, tcx, rowCy, tfs, tt.color || COL.text, { align: 'center', weight: 700, alpha: ta });
   }
 
   /* 퀵슬롯 (입체 베벨 + 금박 림) */
@@ -7518,6 +7792,26 @@ function paintHud(ctx) {
   if (apOn) glow(ctx, apX + 9, apY + apH / 2, 8, '#ff7a6a', 0.45);
   txt(ctx, apLab, apX + 16, apY + apH / 2 + 0.6, 9.2, apOn ? '#ffe0b8' : '#9d907f', { weight: 700 });
   UI.addBtn('hud:autopot', apX, apY, apW, apH, function () { UI.cycleAutoPotion(); }, { silent: true });
+
+  /* 14차: 미니 퀵바 — 순줌(순간이동 주문서) 원탭 칩. 사냥터에서만, 퀵바 오른쪽 위에 나란히 */
+  if (!z.safe) {
+    var qtN = S.bag.scroll.teleport || 0;
+    var qtLab = '순줌 ×' + qtN;
+    var qtW = Math.max(62, textW(qtLab, 9.2) + 24);
+    var qtX = W - 10 - qtW, qtY = qr.y - 21, qtH = 18;
+    var qtPress = UI.isPressed('hud:qtp');
+    var qtOn = qtN > 0;
+    fillRR(ctx, qtX, qtY, qtW, qtH, 9, qtPress ? 'rgba(30,60,86,0.94)' : 'rgba(12,20,34,0.82)');
+    goldStroke(ctx, qtX, qtY, qtW, qtH, 9, 1, qtOn ? 0.8 : 0.32);
+    drawItemIcon(ctx, 'scroll', qtX + 11, qtY + qtH / 2, 12, qtOn ? '#6fd0ff' : '#5a6572');
+    if (qtOn) glow(ctx, qtX + 11, qtY + qtH / 2, 9, '#6fd0ff', 0.4);
+    txt(ctx, qtLab, qtX + 19, qtY + qtH / 2 + 0.6, 9.2, qtOn ? '#c9ecff' : '#7d8794', { weight: 700 });
+    /* 납작한 칩이지만 터치 영역은 24px 높이로 살짝 넓혀 누르기 쉽게 */
+    UI.addBtn('hud:qtp', qtX, qtY - 3, qtW, qtH + 6, function () { UI.quickTeleport(); }, { silent: true });
+  }
+
+  /* 14차: 전투 로그 피드 — 왼쪽 상단 */
+  paintBattleLog(ctx);
 
   /* 11차: 월드 알림 티커 (좌하단 반투명 · AUTO/버프 바로 위) */
   paintTicker(ctx, qr);
@@ -7590,8 +7884,14 @@ function paintHud(ctx) {
   if (G.player.nearNpc && z.safe) {
     var npc = G.player.nearNpc;
     var label = npc.role + ' · ' + npc.name + '  이용';
-    var nw = textW(label, 13) + 34, nx = (W - nw) / 2, ny = V.H - V.pad - 60 - 54;
-    UI.addBtn('hud:npc', nx, ny, nw, 44, function () { UI.openNpc(npc.id); }, { kind: 'gold', label: label, fs: 13.5, r: 22 });
+    /* 14차: 프롬프트가 조이스틱 터치 영역·자동물약 칩과 겹쳐 일부가 눌리지 않던 문제 — 조이스틱 오른쪽 빈 자리로 비켜 배치 */
+    var jcN = joyCenter();
+    var nx0 = jcN.x + jcN.r + 14, navW = W - 8 - nx0;
+    var nfs = 13.5, nw = textW(label, nfs) + 32;
+    while (nw > navW && nfs > 10) { nfs -= 0.5; nw = textW(label, nfs) + 32; }
+    var nw2 = Math.min(nw, navW);
+    var nx = nx0 + Math.max(0, (navW - nw2) / 2), ny = jcN.y - 22;
+    UI.addBtn('hud:npc', nx, ny, nw2, 44, function () { UI.openNpc(npc.id); }, { kind: 'gold', label: label, fs: nfs, r: 22 });
   }
 
   /* AUTO + 스킬 + 공격 (사냥터에서만) */
@@ -7753,6 +8053,88 @@ function paintOverlay(ctx) {
   else if (t === 'slam') paintSlam(ctx);
   else if (t === 'craft') paintCraft(ctx);
   else if (t === 'dead') paintDead(ctx);
+  else if (t === 'bossinfo') paintBossInfo(ctx);
+}
+
+/* ---------- 14차: 보스 정보 패널 (상태 · 약점 · 핵심 드랍 배지) ---------- */
+function paintBossInfo(ctx) {
+  overlayScrim(ctx);
+  var W = V.W, H = V.H;
+  var px = 12, pw = W - 24, py = V.top + 22, ph = H - py - V.pad - 16;
+  panelBox(ctx, px, py, pw, ph);
+  var z = ZONES[G.zoneId];
+  var bst = bossStateOf(G.zoneId);
+  var dv = bossDropPreview(G.zoneId);
+  panelTitle(ctx, px, py, pw, '보스 정보', z.name);
+  var closeY = py + ph - 58;
+  var cy = py + 82;
+  var avail = (closeY - 6) - cy;
+  var bone = avail >= 400 ? 0 : (avail >= 300 ? 1 : 2);
+  if (!z.boss || !dv) {
+    txt(ctx, '이 지역에는 보스가 없습니다', px + pw / 2, cy + 40, 13, COL.muted, { align: 'center' });
+    UI.addBtn('ov:close', (W - 150) / 2, closeY, 150, 44, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
+    return;
+  }
+  var bdef = MONSTERS[z.boss];
+  var gap = [8, 6, 5][bone];
+  var hA = [98, 68, 58][bone], hB = [100, 96, 84][bone];
+  var hC = Math.max(56, Math.min(avail - hA - hB - gap * 2, [168, 140, 124][bone]));
+  var fT = [13.5, 12.4, 11.4][bone], fB = [11.5, 10.6, 9.8][bone], fS = [10.4, 9.8, 9.0][bone];
+
+  /* A. 보스 상태 */
+  var ay = cy;
+  var stCol = bst.state === 'alive' ? '#ff8f7a' : (bst.state === 'respawn' ? '#b9cbea' : '#ffd76a');
+  fillRR(ctx, px + 12, ay, pw - 24, hA, 10, 'rgba(255,255,255,0.04)', rgba(stCol, 0.35), 1);
+  var icR = [24, 20, 17][bone], icX = px + 14 + icR + 8, icY = ay + hA / 2;
+  glow(ctx, icX, icY, icR + 6, stCol, bst.state === 'alive' ? 0.32 : 0.18);
+  circ(ctx, icX, icY, icR, 'rgba(12,8,18,0.9)', rgba(stCol, 0.8), 1.6);
+  drawItemIcon(ctx, 'sword', icX, icY, icR * 1.25, stCol);
+  var txA = icX + icR + 12, tMaxA = px + pw - 20 - txA;
+  if (bone === 0) {
+    txtClip(ctx, bdef.name + ' · Lv.' + bdef.lv, txA, ay + 22, fT + 1.5, COL.goldHi, tMaxA, { weight: 800, serif: true });
+    txtClip(ctx, '상태 — ' + (bst.state === 'alive' ? ('교전 중 · HP ' + Math.ceil(G.boss.hp) + ' / ' + G.boss.maxHp) : (bst.state === 'respawn' ? ('리젠까지 ' + bst.secs + '초') : ('출현까지 ' + bst.need + '마리 처치'))), txA, ay + 46, fB, stCol, tMaxA, { weight: 700 });
+    /* 14차: 안내문은 두 줄로 감싸 잘리지 않게 */
+    txtWrapClip(ctx, '보스 제단(미니맵 붉은 점) 또는 ' + BOSS_COND_KILLS + '처치 시 출현', txA, ay + 64, fS, COL.muted, tMaxA, 13, 2);
+  } else {
+    txtClip(ctx, bdef.name + ' · Lv.' + bdef.lv, txA, ay + hA * 0.3, fT, COL.goldHi, tMaxA, { weight: 800, serif: true });
+    txtClip(ctx, '상태 — ' + (bst.state === 'alive' ? ('교전 중 · HP ' + Math.ceil(G.boss.hp) + ' / ' + G.boss.maxHp) : (bst.state === 'respawn' ? ('리젠까지 ' + bst.secs + '초') : ('출현까지 ' + bst.need + '마리 처치'))), txA, ay + hA * 0.62, fB, stCol, tMaxA, { weight: 700 });
+    if (bone === 1) txtClip(ctx, '제단(미니맵 붉은 점) 또는 ' + BOSS_COND_KILLS + '처치 시 출현', txA, ay + hA * 0.86, fS, COL.muted, tMaxA);
+  }
+
+  /* B. 약점 */
+  var by2 = ay + hA + gap;
+  fillRR(ctx, px + 12, by2, pw - 24, hB, 10, 'rgba(96,66,16,0.2)', 'rgba(255,215,106,0.4)', 1);
+  txt(ctx, '약점 — 장판 폭발 직후 경직', px + 24, by2 + [19, 17, 14][bone], fT, '#ffd76a', { weight: 800 });
+  var bdW = pw - 48, bLh = [15, 14.5, 12.5][bone];
+  var bdY = by2 + [38, 36, 30][bone];
+  txtWrapClip(ctx, '보스가 장판을 터뜨린 직후 ' + BOSS_WEAK.dur + '초간 약점 노출 — 주는 피해 +' + Math.round((BOSS_WEAK.mul - 1) * 100) + '%', px + 24, bdY, fB, '#ffe6b0', bdW, bLh, 2);
+  txtWrapClip(ctx, '장판 예고 1.2초 안에 원 밖으로 피하면 무피해 · 상위 보스는 2장판', px + 24, bdY + bLh * 2 + 2, fS, COL.muted, bdW, bLh - 1.5, 2);
+
+  /* C. 핵심 드랍 */
+  var cy2 = by2 + hB + gap;
+  fillRR(ctx, px + 12, cy2, pw - 24, hC, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.26)', 1);
+  txt(ctx, '핵심 드랍', px + 24, cy2 + [19, 16, 13][bone], fT, COL.goldHi, { weight: 800 });
+  var matsFull = [];
+  for (var mi = 0; mi < dv.matTop.length; mi++) matsFull.push(MAT_DEFS[dv.matTop[mi]].name);
+  var eqLine = dv.eqNames.slice(0, 2).join(', ') + (dv.eqNames.length > 2 ? ' 외' : '');
+  var lines = [
+    ['아덴의 증표 ×1~2', '확정', '#ffd76a'],
+    ['제작 재료 — ' + matsFull.join(' · '), '', MAT_DEFS[dv.matTop[0]] ? MAT_DEFS[dv.matTop[0]].color : '#ffd76a'],
+    ['주문서 — 축데이 · 축젤 외', '', '#ffe08a'],
+    [dv.topGradeName + ' 장비 — ' + eqLine, '', GRADE[dv.topGrade].color]
+  ];
+  var ly0 = cy2 + [42, 34, 28][bone];
+  /* 14차: 카드 높이에 맞춰 줄 간격을 확장해 빈 공간을 줄인다 */
+  var lstep = clamp(Math.floor((hC - [50, 40, 34][bone]) / 4), [25, 21, 19][bone], 32);
+  for (var li = 0; li < lines.length; li++) {
+    if (ly0 + li * lstep > cy2 + hC - 6) break;
+    var ly = ly0 + li * lstep;
+    fillRR(ctx, px + 22, ly - 7, pw - 44, lstep - 4, 6, 'rgba(0,0,0,0.22)');
+    circ(ctx, px + 32, ly, 2.6, lines[li][2]);
+    txtClip(ctx, lines[li][0], px + 40, ly, fB, lines[li][2], pw - 78, { weight: 700 });
+    if (lines[li][1]) txt(ctx, lines[li][1], px + pw - 28, ly, fS, lines[li][2], { align: 'right', weight: 800 });
+  }
+  UI.addBtn('ov:close', (W - 150) / 2, closeY, 150, 44, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
 }
 
 /* ---------- 7차: 상점 주문서·물약 진열 패널 (잡화점 · 대장간 공용) ---------- */
@@ -7918,27 +8300,46 @@ function paintTeleport(ctx) {
   var px = 12, pw = W - 24, py = V.top + 22, ph = H - py - V.pad - 16;
   panelBox(ctx, px, py, pw, ph);
   panelTitle(ctx, px, py, pw, '텔레포터', '세라 · 목적지를 선택하세요');
-  var rowY = py + 86, rowH = 96, gap = 6;
-  for (i = 0; i < ZONE_ORDER.length; i++) {
+  /* 14차: 화면 높이에 맞춰 행 높이·글자 크기를 줄여 — 320×568·360×640에서도 6개 지역이
+     닫기 버튼과 겹치지 않고 모두 들어온다 (이전에는 행 높이 96 고정으로 3개가 잘렸다) */
+  var closeY = py + ph - 58;
+  var gap = 6, nZone = ZONE_ORDER.length;
+  var areaTop = py + 80, areaBot = closeY - 6;
+  var rowH = Math.floor((areaBot - areaTop - gap * (nZone - 1)) / nZone);
+  var bone = rowH >= 88 ? 0 : (rowH >= 64 ? 1 : 2);
+  if (bone !== 0) areaTop = py + (bone === 1 ? 74 : 70);
+  rowH = Math.min(96, Math.floor((areaBot - areaTop - gap * (nZone - 1)) / nZone));
+  var fName = [15, 13.6, 12.4][bone], fSub = [10.5, 10, 9.2][bone], fDesc = [9.8, 9.2, 8.4][bone], fSide = [11, 11, 10.2][bone];
+  var iconR = [22, 19, 16][bone];
+  var iconX = px + 12 + iconR + 14, tx = px + 12 + iconR * 2 + 26;
+  var nameYOff = [24, 21, 17][bone], subYOff = [44, 38, 31][bone], descYOff = [64, 54, 44][bone];
+  var descMax = px + pw - 24 - 70 - tx;
+  for (i = 0; i < nZone; i++) {
     var id = ZONE_ORDER[i], z = ZONES[id];
-    var y = rowY + i * (rowH + gap);
+    var y = areaTop + i * (rowH + gap), midY = y + rowH / 2;
     var acc = ZONE_ACCENT[id] || COL.gold;
     var locked = S.meta.lv < z.req;
     var cur = S.zone.id === id;
     fillRR(ctx, px + 12, y, pw - 24, rowH, 12, 'rgba(255,255,255,0.035)', rgba(acc, cur ? 0.6 : 0.25), cur ? 1.6 : 1);
-    glow(ctx, px + 48, y + rowH / 2, 26, acc, locked ? 0.08 : 0.24);
-    circ(ctx, px + 48, y + rowH / 2, 22, 'rgba(10,8,16,0.8)', rgba(acc, locked ? 0.3 : 0.75), 1.6);
-    if (id === 'town') { fillRR(ctx, px + 38, y + rowH / 2 - 4, 20, 12, 2, acc); poly(ctx, [[px + 36, y + rowH / 2 - 4], [px + 48, y + rowH / 2 - 14], [px + 60, y + rowH / 2 - 4]], acc); }
-    else { poly(ctx, [[px + 48, y + rowH / 2 - 12], [px + 58, y + rowH / 2], [px + 48, y + rowH / 2 + 12], [px + 38, y + rowH / 2]], acc); }
-    txt(ctx, z.name, px + 82, y + 24, 15, locked ? '#8a8072' : (cur ? acc : COL.text), { weight: 700, serif: true });
-    txt(ctx, z.sub, px + 82, y + 44, 10.5, locked ? '#c06a5a' : acc, { weight: 700 });
-    txtWrap(ctx, z.desc.split('\n')[0], px + 82, y + 64, 9.8, locked ? '#6f6558' : COL.muted, pw - 210, 13);
-    if (cur) txt(ctx, '현재 위치', px + pw - 24, y + rowH / 2, 11, acc, { align: 'right', weight: 700 });
-    else if (locked) txt(ctx, 'Lv.' + z.req + ' 필요', px + pw - 24, y + rowH / 2, 11, '#ff8a6a', { align: 'right', weight: 700 });
-    else txt(ctx, '이동 ›', px + pw - 24, y + rowH / 2, 12, COL.goldHi, { align: 'right', weight: 800 });
+    glow(ctx, iconX, midY, iconR + 4, acc, locked ? 0.08 : 0.24);
+    circ(ctx, iconX, midY, iconR, 'rgba(10,8,16,0.8)', rgba(acc, locked ? 0.3 : 0.75), 1.6);
+    if (id === 'town') {
+      var hs = iconR / 22;
+      fillRR(ctx, iconX - 10 * hs, midY - 4 * hs, 20 * hs, 12 * hs, 2, acc);
+      poly(ctx, [[iconX - 12 * hs, midY - 4 * hs], [iconX, midY - 14 * hs], [iconX + 12 * hs, midY - 4 * hs]], acc);
+    } else {
+      poly(ctx, [[iconX, midY - 12 * (iconR / 22)], [iconX + 10 * (iconR / 22), midY], [iconX, midY + 12 * (iconR / 22)], [iconX - 10 * (iconR / 22), midY]], acc);
+    }
+    txt(ctx, z.name, tx, y + nameYOff, fName, locked ? '#8a8072' : (cur ? acc : COL.text), { weight: 700, serif: true });
+    txt(ctx, z.sub, tx, y + subYOff, fSub, locked ? '#c06a5a' : acc, { weight: 700 });
+    if (bone === 0) txtWrap(ctx, z.desc.split('\n')[0], tx, y + descYOff, fDesc, locked ? '#6f6558' : COL.muted, descMax, 13);
+    else txtClip(ctx, z.desc.split('\n')[0], tx, y + descYOff, fDesc, locked ? '#6f6558' : COL.muted, descMax);
+    if (cur) txt(ctx, '현재 위치', px + pw - 24, midY, fSide, acc, { align: 'right', weight: 700 });
+    else if (locked) txt(ctx, 'Lv.' + z.req + ' 필요', px + pw - 24, midY, fSide, '#ff8a6a', { align: 'right', weight: 700 });
+    else txt(ctx, '이동 ›', px + pw - 24, midY, fSide + 0.6, COL.goldHi, { align: 'right', weight: 800 });
     if (!cur) (function (zz) { UI.addBtn('tp:' + zz, px + 12, y, pw - 24, rowH, function () { UI.travel(zz); }, { silent: true, disabled: locked }); })(id);
   }
-  UI.addBtn('ov:close', (W - 150) / 2, py + ph - 58, 150, 44, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
+  UI.addBtn('ov:close', (W - 150) / 2, closeY, 150, 44, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
 }
 
 /* ---------- 모험 메뉴 ---------- */
@@ -8072,10 +8473,12 @@ function paintMenu(ctx) {
   } else if (ov.tab === MENU_TAB_SETTING) {
     /* 10차: 화면 높이에 맞춰 설정 카드 높이·간격을 줄여 320×568에서도 잘리지 않게 */
     var sAvail = (py + ph - 64) - cy;
-    var sb = sAvail >= 470 ? 0 : (sAvail >= 360 ? 1 : 2);
-    var sH1 = [68, 56, 48][sb], sH2 = [108, 86, 74][sb], sGap = [8, 6, 5][sb];
-    var sBtnH = [44, 40, 34][sb], sFs = [13.5, 12.4, 11.4][sb], sDs = [10, 9.4, 8.8][sb];
-    var sT1 = [24, 19, 15][sb], sT2 = [46, 38, 30][sb];
+    var sb = sAvail >= 520 ? 0 : (sAvail >= 360 ? 1 : 2);
+    /* 14차: 편의 설정 카드(그래픽 절전 · 전투 로그)가 늘어난 만큼 높이를 다시 맞춤 */
+    var sH1 = [68, 54, 42][sb], sH2 = [108, 82, 66][sb], sH3 = [78, 62, 50][sb], sGap = [8, 5, 4][sb];
+    var sNote = [50, 32, 22][sb];
+    var sBtnH = [44, 38, 32][sb], sFs = [13.5, 12.0, 11.0][sb], sDs = [10, 9.2, 8.6][sb];
+    var sT1 = [24, 18, 14][sb], sT2 = [46, 36, 28][sb];
     var sTX = px + 24, sBMW = 84;
     /* --- 효과음 --- */
     var sy3 = cy;
@@ -8109,13 +8512,28 @@ function paintMenu(ctx) {
     if (sb === 0) txtClip(ctx, '자동사냥 중 쿨타임마다 스킬을 사용합니다', sTX, sy5 + sT2, sDs, COL.muted, pw - 150);
     UI.addBtn('menu:autoskill', px + pw - 108, sy5 + (sH1 - sBtnH) / 2, sBMW, sBtnH, function () { UI.toggleAutoSkill(); }, { kind: S.settings.autoSkill ? 'green' : 'dark', label: S.settings.autoSkill ? '켜짐' : '꺼짐', fs: 13, r: 10 });
 
+    /* --- 14차: 편의 설정 — 그래픽 절전(저사양) · 전투 로그 피드 --- */
+    var sy5b = sy5 + sH1 + sGap;
+    fillRR(ctx, px + 12, sy5b, pw - 24, sH3, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
+    var sColW = (pw - 24 - 16 - 8) / 2, sColX1 = px + 12 + 8, sColX2 = sColX1 + sColW + 8;
+    var sLFs = [12.4, 11.4, 10.2][sb], sLbY = [16, 14, 11][sb];
+    var sTogH = [30, 28, 26][sb], sTogY = sH3 - sTogH - [8, 6, 5][sb];
+    txt(ctx, '그래픽 절전', sColX1 + 2, sy5b + sLbY, sLFs, COL.text, { weight: 700 });
+    txt(ctx, '전투 로그', sColX2 + 2, sy5b + sLbY, sLFs, COL.text, { weight: 700 });
+    if (sb === 0) {
+      txtClip(ctx, '해상도·효과를 줄여 가볍게', sColX1 + 2, sy5b + 35, 9.2, COL.muted, sColW - 2);
+      txtClip(ctx, '처치·드랍·스킬 피드 표시', sColX2 + 2, sy5b + 35, 9.2, COL.muted, sColW - 2);
+    }
+    UI.addBtn('menu:gfx', sColX1, sy5b + sTogY, sColW, sTogH, function () { UI.toggleLowFx(); }, { kind: S.settings.lowFx ? 'green' : 'dark', label: S.settings.lowFx ? '켜짐' : '꺼짐', fs: sb === 2 ? 11 : 12, r: 9 });
+    UI.addBtn('menu:log', sColX2, sy5b + sTogY, sColW, sTogH, function () { UI.toggleLog(); }, { kind: S.settings.log !== false ? 'green' : 'dark', label: S.settings.log !== false ? '켜짐' : '꺼짐', fs: sb === 2 ? 11 : 12, r: 9 });
+
     /* --- 저장 안내 --- */
-    var noteY = sy5 + sH1 + sGap;
+    var noteY = sy5b + sH3 + sGap;
     var noteTxt = sb === 0 ? '모든 기록은 바뀔 때마다 이 기기의 저장소에 자동 저장됩니다.\n처음부터 다시 시작하려면 타이틀 화면에서 [새 캐릭터 시작]을 선택하세요.' : '기록은 자동 저장됩니다. 처음부터 시작하려면 타이틀의 [새 캐릭터 시작]을 선택하세요.';
-    txtWrap(ctx, noteTxt, px + 20, noteY + 8, [10.5, 9.2, 8.8][sb], COL.dim, pw - 40, [16, 12.5, 11.5][sb]);
+    txtWrap(ctx, noteTxt, px + 20, noteY + 8, [10.5, 9.2, 8.6][sb], COL.dim, pw - 40, [16, 12.5, 11][sb]);
 
     /* --- 스토어 상품 · 약관 · 구매 복원 (부분유료) --- */
-    var sy6 = noteY + [50, 36, 30][sb] + sGap;
+    var sy6 = noteY + sNote + sGap;
     fillRR(ctx, px + 12, sy6, pw - 24, sH1, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
     txt(ctx, '상점 · 약관 · 구매 복원', sTX, sy6 + sT1, sFs, COL.text, { weight: 700 });
     if (sb === 0) txtClip(ctx, '스토어 상품, 개인정보처리방침, 이용약관, 고객지원', sTX, sy6 + sT2, sDs, COL.muted, pw - 150);
@@ -8236,12 +8654,13 @@ function paintInventoryTab(ctx, px, pw, py, ph, cy, ov) {
   }
 
   /* ===== 상단 2: STR·DEX·CON·INT·WIS 5칸 미니 [+] 스탯 분배 바 ===== */
-  var cellH = [56, 48, 44][bone];
+  /* 14차: 320×568(bone=2)에서 [+] 버튼이 46×15로 너무 작아 누르기 어렵던 문제 — 칸을 키우고 버튼 높이 21px 확보 */
+  var cellH = [60, 54, 58][bone];
   var cellY = sy0 + sumH + [4, 3, 3][bone];
   var gapC = [4, 4, 3][bone];
   var cellW = (pw - 24 - gapC * 4) / 5;
-  var lblY = [10, 9.5, 7.2][bone], valY = [21.5, 19.5, 16.8][bone], valFs = [15.5, 13.5, 11][bone];
-  var plusH = [22, 19, 15][bone], plusFs = [15, 13, 12][bone];
+  var lblY = [10, 9.5, 8][bone], valY = [21.5, 19.5, 20][bone], valFs = [15.5, 13.5, 12.5][bone];
+  var plusH = [24, 24, 24][bone], plusFs = [15, 13, 13.5][bone];
   for (i = 0; i < STAT_KEYS.length; i++) {
     var sk2 = STAT_KEYS[i], cx0 = px + 12 + i * (cellW + gapC);
     fillRR(ctx, cx0, cellY, cellW, cellH, 8, 'rgba(255,255,255,0.035)', m.statPoints > 0 ? 'rgba(201,164,92,0.34)' : 'rgba(201,164,92,0.18)', 1);
@@ -8253,7 +8672,7 @@ function paintInventoryTab(ctx, px, pw, py, ph, cy, ov) {
   }
   /* 스탯 초기화 물약 버튼 */
   var resetY = cellY + cellH + [4, 3, 3][bone];
-  var resetH = [28, 24, 20][bone];
+  var resetH = [28, 24, 24][bone];
   var potN = S.bag.potion[STAT_RESET_KEY] || 0, allocN = allocatedStatPoints();
   var canR = potN > 0 && allocN > 0;
   var rLabel = '스탯 초기화 물약 ×' + potN + (allocN > 0 ? '  (회수 ' + allocN + 'P)' : '  (투자 0)');
@@ -9679,6 +10098,28 @@ UI.toggleAutoSkill = function () {
   saveAll();
   SFX.play('click');
 };
+/* ---------- 14차: 그래픽 절전 · 전투 로그 피드 · 원탭 순줌 · 보스 정보 ---------- */
+UI.toggleLowFx = function () {
+  S.settings.lowFx = !S.settings.lowFx;
+  saveAll();
+  resize();
+  SFX.play('click');
+  toastMsg(S.settings.lowFx ? '그래픽 절전 ON — 해상도와 효과를 줄여 가볍게 동작합니다' : '그래픽 절전 OFF — 전체 효과를 표시합니다', '#ffe6b0');
+};
+UI.toggleLog = function () {
+  S.settings.log = (S.settings.log === false);
+  saveAll();
+  SFX.play('click');
+  toastMsg(S.settings.log ? '전투 로그 켜짐' : '전투 로그 꺼짐', '#ffe6b0');
+};
+UI.quickTeleport = function () {
+  if (!S.meta || S.meta.hp <= 0 || UI.overlay) return false;
+  return useScroll('teleport', false);
+};
+UI.openBossInfo = function () {
+  if (UI.overlay) return;
+  UI.openOverlay({ type: 'bossinfo' });
+};
 UI.adjPotion = function (d) {
   /* 11차: OFF/30/50/70 4단계 — ± 방향으로 한 단계씩 이동(호환 유지) */
   var cur = normAutoPotion(S.settings.autoPotion);
@@ -10088,6 +10529,8 @@ function resize() {
   var w = Math.max(300, Math.min(ww, 560));
   var h = Math.max(480, wh);
   var dpr = (typeof window !== 'undefined' && window.devicePixelRatio) ? Math.min(2, window.devicePixelRatio) : 1;
+  /* 14차: 그래픽 절전(저사양) 모드 — 렌더 해상도를 1배로 낮춰 발열·배터리 부담을 줄인다 */
+  if (lowFxOn()) dpr = 1;
   V.W = w; V.H = h; V.dpr = dpr;
   G.W = w; G.H = h;
   var st = 0, sb = 0;
@@ -10181,8 +10624,11 @@ function bindEvents() {
     window.addEventListener('resize', resize);
     window.addEventListener('orientationchange', resize);
     document.addEventListener('visibilitychange', function () {
-      if (document.hidden) { saveAll(); G.input.attackHeld = false; G.input.joyActive = false; IN.joyId = null; }
+      if (document.hidden) { saveAll(true); G.input.attackHeld = false; G.input.joyActive = false; IN.joyId = null; }
     });
+    /* 14차: 앱을 닫거나 백그라운드로 갈 때 통짜 백업까지 확실히 남긴다 */
+    window.addEventListener('pagehide', function () { try { saveAll(true); } catch (e) {} });
+    window.addEventListener('beforeunload', function () { try { saveAll(true); } catch (e) {} });
     cv.addEventListener('contextmenu', function (e) { if (e.preventDefault) e.preventDefault(); });
   } catch (e) {}
 }

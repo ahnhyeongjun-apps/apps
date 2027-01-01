@@ -67,7 +67,7 @@ a { color: inherit; }
   max-width: 100vw;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto clamp(240px, 39vh, 372px) minmax(0, 1fr) auto;
+  grid-template-rows: auto clamp(206px, 39vh, 372px) minmax(0, 1fr) auto;
   background: #07050c;
 }
 
@@ -730,22 +730,125 @@ a { color: inherit; }
 }
 @keyframes toastIn { from { transform: translate(-50%, 8px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
 
+/* 9차: 강화 확률·보호석/파괴 위험 상세 미니 카드 (연속 성공 스트릭 배지 포함) */
+.mini-card {
+  border-color: rgba(255, 196, 110, .46);
+  background:
+    linear-gradient(180deg, rgba(255, 206, 130, .13) 0, rgba(255, 206, 130, 0) 1px),
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 170, 70, .14) 0%, rgba(255, 160, 70, 0) 58%),
+    linear-gradient(180deg, #1f172d 0%, #150f21 60%, #0f0a17 100%);
+  padding: 9px 11px 10px;
+}
+.md-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; }
+.md-title { font-family: "Galmuri11", monospace; font-size: 13px; color: #ffe2bd; letter-spacing: .01em; }
+.streak-badge {
+  display: inline-flex; align-items: center; gap: 3px; flex: 0 0 auto;
+  font-family: "Galmuri11", monospace; font-size: 11px; font-weight: 700; letter-spacing: .01em;
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  color: #9a8f86; background: rgba(12, 9, 18, .72); border: 1px solid rgba(214, 170, 100, .22);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 190, .06);
+}
+.streak-badge.on { color: #ffe08a; border-color: rgba(255, 206, 116, .55); background: linear-gradient(180deg, rgba(70, 44, 12, .9), rgba(30, 18, 6, .9)); }
+.streak-badge.hot {
+  color: #fff6d0; border-color: rgba(255, 224, 130, .95);
+  background: linear-gradient(180deg, #6b3d0c 0%, #9a5510 45%, #4a2606 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 200, .45), 0 0 12px rgba(255, 170, 50, .55), 0 2px 6px rgba(0, 0, 0, .45);
+  text-shadow: 0 1px 0 rgba(40, 16, 0, .9), 0 0 8px rgba(255, 200, 80, .6);
+  animation: streakPulse 1.5s ease-in-out infinite;
+}
+@keyframes streakPulse { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 240, 200, .45), 0 0 8px rgba(255, 170, 50, .40), 0 2px 6px rgba(0, 0, 0, .45); } 50% { box-shadow: inset 0 1px 0 rgba(255, 240, 200, .5), 0 0 16px rgba(255, 190, 70, .75), 0 2px 6px rgba(0, 0, 0, .45); } }
+.md-odds {
+  font-size: 11.5px; line-height: 1.45; color: #d9c9b4; margin: 0 0 7px;
+  padding: 4px 8px; border-radius: 8px; background: rgba(8, 5, 14, .52); border: 1px solid rgba(214, 170, 100, .16);
+}
+.md-odds b { font-family: "JetBrains Mono", monospace; font-size: 12px; color: #ffe08a; }
+.md-odds em { font-style: normal; color: #ffd23f; font-weight: 700; }
+.md-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.md-cell {
+  min-width: 0; padding: 7px 8px 8px; border-radius: 11px;
+  background: linear-gradient(180deg, rgba(22, 30, 40, .72), rgba(8, 12, 18, .78));
+  border: 1px solid rgba(110, 210, 235, .28);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .08);
+}
+.md-cell-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; margin-bottom: 3px; }
+.md-cell-head b { font-size: 11px; font-weight: 700; color: #bfe9f7; white-space: nowrap; }
+.md-cell-head em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #8fe6ff; white-space: nowrap; }
+.md-big { font-size: 12.5px; font-weight: 700; color: #eaf6ff; line-height: 1.3; }
+.md-sub { margin-top: 2px; font-size: 10.5px; line-height: 1.35; color: #a8b7c9; }
+.md-cell.on { border-color: rgba(110, 220, 255, .78); background: linear-gradient(180deg, rgba(14, 44, 62, .86), rgba(6, 20, 30, .88)); box-shadow: inset 0 1px 0 rgba(210, 246, 255, .16), 0 0 12px rgba(80, 190, 255, .18); }
+.md-cell.on .md-cell-head b { color: #c8f2ff; }
+.md-cell.on .md-cell-head em { color: #a8e8ff; }
+.md-cell.risk { border-color: rgba(255, 120, 100, .34); background: linear-gradient(180deg, rgba(44, 18, 16, .76), rgba(16, 8, 8, .82)); }
+.md-cell.risk .md-cell-head b { color: #ffc2b2; }
+.md-cell.risk .md-cell-head em { color: #ff9783; }
+.md-cell.risk .md-big { color: #ffe0d2; }
+.md-cell.risk.danger { border-color: rgba(255, 96, 76, .88); box-shadow: inset 0 1px 0 rgba(255, 210, 190, .16), 0 0 14px rgba(255, 70, 40, .32); }
+.md-cell.risk.safe { border-color: rgba(120, 220, 170, .55); background: linear-gradient(180deg, rgba(16, 48, 36, .84), rgba(8, 22, 16, .86)); }
+.md-cell.risk.safe .md-cell-head b { color: #a9efd0; }
+.md-cell.risk.safe .md-cell-head em { color: #8dffb8; }
+.md-cell.risk.safe .md-big { color: #d8ffe9; }
+
+/* 9차: 최근 강화 기록 로그 (최대 8줄) */
+.log-card { padding: 9px 11px 8px; }
+.forge-log { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.forge-log li.fl-row {
+  display: flex; align-items: center; gap: 6px; min-width: 0;
+  padding: 3px 7px; border-radius: 8px;
+  background: rgba(8, 5, 14, .55); border: 1px solid rgba(214, 170, 100, .12);
+  font-size: 11.5px; line-height: 1.3; color: #d6c6b2;
+}
+.forge-log li.fl-row:first-child { border-color: rgba(255, 206, 116, .38); background: rgba(40, 26, 10, .55); }
+.forge-log li.fl-empty { padding: 4px 2px 3px; font-size: 11.5px; color: #9a8b7c; line-height: 1.45; }
+.fl-dot { width: 7px; height: 7px; border-radius: 50%; flex: 0 0 auto; background: #667089; box-shadow: 0 0 6px rgba(0, 0, 0, .4); }
+.fl-mv { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; color: #f3ead9; white-space: nowrap; }
+.fl-tag { font-size: 10.5px; font-weight: 700; padding: 1px 6px; border-radius: 999px; white-space: nowrap; background: rgba(255, 255, 255, .06); border: 1px solid rgba(255, 255, 255, .10); }
+.fl-note { font-size: 10.5px; color: #9fe6ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-streak { font-size: 10.5px; font-weight: 700; color: #ffd23f; white-space: nowrap; }
+.fl-w { margin-left: auto; font-size: 10.5px; color: #9a8b7c; white-space: nowrap; }
+.fl-row.fl-great .fl-dot { background: #ffb81f; box-shadow: 0 0 7px rgba(255, 190, 60, .8); }
+.fl-row.fl-great .fl-tag { color: #2a1602; background: linear-gradient(180deg, #ffe98a, #ffb81f); border-color: #ffe9a0; }
+.fl-row.fl-ok .fl-dot { background: #35b866; }
+.fl-row.fl-ok .fl-tag { color: #83f0a8; border-color: rgba(53, 184, 102, .5); background: rgba(14, 48, 28, .7); }
+.fl-row.fl-maint .fl-dot { background: #667089; }
+.fl-row.fl-maint .fl-tag { color: #aab4c8; }
+.fl-row.fl-drop .fl-dot { background: #e06a1f; }
+.fl-row.fl-drop .fl-tag { color: #ffb08a; border-color: rgba(224, 106, 31, .5); background: rgba(60, 26, 8, .7); }
+.fl-row.fl-dest .fl-dot { background: #c2202c; }
+.fl-row.fl-dest .fl-tag { color: #ff8d84; border-color: rgba(194, 32, 44, .6); background: rgba(56, 10, 12, .72); }
+.fl-row.fl-guard .fl-dot { background: #39c7ff; }
+.fl-row.fl-guard .fl-tag { color: #9fe6ff; border-color: rgba(110, 220, 255, .55); background: rgba(10, 36, 50, .72); }
+
 /* small screens */
+@media (max-width: 430px) {
+  .topbar { gap: 6px; padding-left: calc(8px + env(safe-area-inset-left)); padding-right: calc(8px + env(safe-area-inset-right)); }
+  .brand { gap: 4px; }
+  .brand-name { font-size: 11.5px; letter-spacing: -0.03em; }
+  .wallet { gap: 4px; }
+  .cur { padding: 0 5px 0 4px; gap: 3px; }
+  .cur b { font-size: 11px; }
+}
 @media (max-width: 380px) {
   .brand-mark { display: none; }
-  .brand-name { font-size: 11.5px; }
-  .cur { padding: 0 6px 0 5px; gap: 3px; }
-  .cur b { font-size: 11.5px; }
+  .brand-name { font-size: 11px; }
+  .icobtn { width: 40px; height: 40px; margin-right: -6px; }
+  .md-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 360px) {
-  .brand-name { font-size: 12px; }
-  .cur { height: 28px; font-size: 12px; padding: 0 6px 0 5px; }
-  .cur b { font-size: 11.5px; }
+  .brand-name { font-size: 10.5px; }
+  .cur { height: 28px; font-size: 12px; padding: 0 5px 0 4px; }
+  .cur b { font-size: 11px; }
   .lvbig { font-size: 34px; min-width: 66px; }
   .bf-label { font-size: 16px; }
   .btn-forge { min-height: 57px; }
   .btn-sell { min-height: 57px; }
   .hud-lv { font-size: 28px; }
+  .icobtn { margin-right: -8px; }
+}
+@media (max-width: 340px) {
+  .brand-name { font-size: 10px; letter-spacing: -0.04em; }
+  .cur { padding: 0 4px 0 3px; }
+  .cur b { font-size: 10.5px; }
+  .icobtn { width: 36px; margin-right: -10px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -757,6 +860,322 @@ a { color: inherit; }
   .record-banner::after { animation: none; }
 }
 
+/* ===== 10차 UI MASTER START (ui-master-r10) ===== */
+/* ============================================================
+   10차 UI MASTER — 명품 RPG 대장간 HUD 마감
+   금박 베벨 강화 버튼 · 로그 줄 정렬 · 확률 카드 계층 · 탭 인디케이터
+   ============================================================ */
+
+/* ---------- 카드 표면·타이포 위계 통일 ---------- */
+.card {
+  border-radius: 15px;
+  padding: 12px 13px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 226, 180, .14),
+    inset 0 0 0 1px rgba(255, 190, 110, .06),
+    inset 0 -16px 26px rgba(0, 0, 0, .22),
+    0 .34em .8em rgba(0, 0, 0, .48);
+}
+.card-head > span:first-child {
+  font-size: 14.5px;
+  letter-spacing: .015em;
+  color: #ffe8c8;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, .8), 0 0 10px rgba(255, 170, 70, .22);
+}
+.costline { font-family: "Pretendard", sans-serif; color: #cbb9a3; }
+.costline b { font-variant-numeric: tabular-nums; }
+
+/* 스탯 셀: 안쪽 하이라이트 + 숫자 정렬 */
+.stat, .trial-info > div {
+  box-shadow: inset 0 1px 0 rgba(255, 226, 180, .10), inset 0 -2px 4px rgba(0, 0, 0, .34);
+}
+.stat b, .trial-info b { font-variant-numeric: tabular-nums; }
+
+/* ---------- 메인 강화 버튼: 입체 금박 베벨 ---------- */
+.actions { gap: 9px; }
+.btn-forge {
+  min-height: 64px;
+  border-radius: 17px;
+  border: 1.5px solid #fff3cc;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .55) 0%, rgba(255, 255, 255, 0) 18%),
+    linear-gradient(180deg, #fff0bf 0%, #ffdc85 16%, #ffc24f 34%, #f79a2a 62%, #d2690f 100%);
+  color: #2c1100;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, .82),
+    inset 0 0 0 2px rgba(255, 240, 200, .34),
+    inset 0 0 0 3px rgba(150, 84, 12, .32),
+    inset 0 -5px 9px rgba(112, 46, 0, .5),
+    0 0 0 1px #7a3d08,
+    0 6px 0 #8a4a10,
+    0 8px 0 #56280a,
+    0 14px 26px rgba(255, 120, 24, .44),
+    0 4px 10px rgba(0, 0, 0, .55);
+}
+.btn-forge::before {
+  left: 3px; right: 3px; top: 2px; height: 44%;
+  border-radius: 13px 13px 50% 50% / 13px 13px 40% 40%;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .72) 0%, rgba(255, 255, 255, .20) 52%, rgba(255, 255, 255, 0) 100%);
+}
+.btn-forge::after {
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 32%, rgba(255, 252, 228, .55) 46%, rgba(255, 255, 255, 0) 60%);
+}
+.bf-label {
+  font-size: 19px;
+  letter-spacing: .02em;
+  text-shadow: 0 1px 0 rgba(255, 248, 220, .72), 0 -1px 0 rgba(120, 50, 0, .35);
+}
+.bf-cost {
+  font-size: 13.5px;
+  padding: 4px 9px;
+  border-radius: 9px;
+  color: #fff6da;
+  background: linear-gradient(180deg, rgba(96, 40, 4, .78), rgba(54, 22, 2, .82));
+  border: 1px solid rgba(255, 232, 170, .55);
+  box-shadow: inset 0 1px 0 rgba(255, 244, 210, .28), 0 1px 2px rgba(0, 0, 0, .45);
+  text-shadow: 0 1px 0 rgba(40, 14, 0, .85);
+}
+.btn-forge:not(:disabled):active {
+  transform: translateY(5px) scale(.994);
+  filter: brightness(1.1) saturate(1.06);
+  box-shadow:
+    inset 0 4px 10px rgba(110, 44, 0, .55),
+    inset 0 1px 0 rgba(255, 255, 255, .42),
+    inset 0 0 0 2px rgba(255, 240, 200, .26),
+    0 0 0 1px #7a3d08,
+    0 2px 0 #8a4a10,
+    0 3px 0 #56280a,
+    0 4px 10px rgba(255, 120, 24, .3),
+    0 0 22px rgba(255, 170, 60, .5);
+}
+.btn-forge.is-charging {
+  box-shadow:
+    inset 0 2px 8px rgba(110, 44, 0, .5),
+    inset 0 1px 0 rgba(255, 255, 255, .55),
+    0 0 0 1px #7a3d08,
+    0 2px 0 #8a4a10,
+    0 0 26px rgba(255, 150, 44, .65);
+}
+.btn-forge:disabled {
+  border-color: #6b5f52;
+  background: linear-gradient(180deg, #6a5a4a 0%, #4a3f38 55%, #352c28 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 236, 210, .16), 0 0 0 1px #2a221c, 0 5px 0 #241d18;
+}
+
+/* 판매 버튼: 짙은 철판 + 금테, 눌림 2px */
+.btn-sell {
+  flex: 0 0 72px;
+  border: 1px solid rgba(255, 196, 120, .5);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, .08) 0%, rgba(255, 255, 255, 0) 46%),
+    linear-gradient(180deg, #2e223c 0%, #1b1228 55%, #120d1a 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 180, .18), 0 0 0 1px rgba(12, 8, 16, .8), 0 4px 0 #0a0710;
+  font-size: 14.5px;
+}
+.btn-sell:active:not(:disabled) { transform: translateY(2px); box-shadow: inset 0 2px 5px rgba(0, 0, 0, .45), 0 0 0 1px rgba(12, 8, 16, .8), 0 2px 0 #0a0710; }
+
+/* ---------- 확률 카드 계층 ---------- */
+.chance-card {
+  border-color: rgba(255, 204, 118, .46);
+  background:
+    linear-gradient(180deg, rgba(255, 206, 130, .16) 0, rgba(255, 206, 130, 0) 1px),
+    radial-gradient(120% 90% at 12% 0%, rgba(255, 178, 80, .16) 0%, rgba(255, 160, 70, 0) 58%),
+    linear-gradient(180deg, #211830 0%, #171022 60%, #100b19 100%);
+}
+.chance-card .card-head { margin-bottom: 9px; align-items: center; }
+.chance-card .costline {
+  font-size: 12px;
+  padding: 2px 9px 2px 10px;
+  border-radius: 999px;
+  background: rgba(10, 6, 14, .62);
+  border: 1px solid rgba(255, 214, 150, .22);
+  white-space: nowrap;
+}
+.chance-card .costline b { font-size: 13.5px; color: #ffd85a; }
+.odds-row { gap: 6px; margin-bottom: 9px; align-items: center; }
+.odds-pill {
+  padding: 4px 11px;
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .32), 0 0 0 1px rgba(60, 34, 8, .6), 0 2px 6px rgba(0, 0, 0, .42);
+}
+.odds-ok { background: linear-gradient(180deg, #7a5418 0%, #4a3010 55%, #2a1a08 100%); }
+.odds-ok b { font-size: 14.5px; color: #fff6d2; text-shadow: 0 .06em 0 rgba(60, 30, 0, .85), 0 0 .5em rgba(255, 200, 80, .5); }
+.odds-ok em { color: #ffe066; font-size: 11.5px; }
+.odds-dest b { font-size: 14px; }
+.bar {
+  position: relative;
+  height: 18px; border-radius: 9px;
+  border-color: rgba(255, 214, 130, .46);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, .68), inset 0 -1px 0 rgba(255, 220, 170, .14), 0 1px 0 rgba(255, 220, 170, .1);
+}
+.bar .seg { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), inset 0 -3px 4px rgba(0, 0, 0, .26); }
+.bar::after {
+  content: ""; position: absolute; inset: 0; border-radius: 8px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .34) 0%, rgba(255, 255, 255, .08) 44%, rgba(255, 255, 255, 0) 52%, rgba(0, 0, 0, .26) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 240, 205, .18);
+}
+.legend { gap: 5px 6px; margin-top: 9px; }
+.legend span {
+  gap: 5px;
+  padding: 2px 7px 2px 6px;
+  border-radius: 8px;
+  background: rgba(8, 5, 12, .52);
+  border: 1px solid rgba(214, 170, 100, .18);
+  color: #e2d2bc;
+  font-size: 11.5px;
+}
+.legend span.lg-wide { padding: 4px 8px; }
+.legend i { width: 9px; height: 9px; border-radius: 3px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px rgba(0, 0, 0, .55); }
+.legend b {
+  font-size: 12px; padding: 1px 5px; color: #fff2d8;
+  background: rgba(255, 214, 150, .08); border-color: rgba(255, 214, 150, .22);
+}
+
+/* 토글: 상단 하이라이트 한 겹 더 */
+.toggle { box-shadow: inset 0 1px 0 rgba(255, 228, 180, .14), inset 0 -3px 6px rgba(0, 0, 0, .34), 0 0 0 1px rgba(10, 6, 14, .7), 0 2px 4px rgba(0, 0, 0, .4); }
+.toggle.is-on { box-shadow: inset 0 0 0 1px rgba(130, 226, 255, .26), inset 0 1px 0 rgba(214, 248, 255, .28), 0 0 0 1px rgba(8, 30, 44, .8), 0 0 14px rgba(60, 190, 255, .26); }
+.tg-cnt { font-variant-numeric: tabular-nums; }
+
+/* ---------- 강화 상세 미니 카드 ---------- */
+.mini-card { padding: 10px 12px 11px; border-radius: 15px; }
+.md-title { font-size: 13.5px; letter-spacing: .015em; text-shadow: 0 1px 0 rgba(0, 0, 0, .8); }
+.md-odds { padding: 5px 9px; border-radius: 9px; line-height: 1.5; }
+.md-odds b { font-variant-numeric: tabular-nums; }
+.md-cell { box-shadow: inset 0 1px 0 rgba(255, 240, 205, .12), inset 0 -2px 4px rgba(0, 0, 0, .26); }
+.md-big { line-height: 1.32; }
+
+/* ---------- 강화 기록 로그: 줄 균일·아이콘 정렬 ---------- */
+.log-card { padding: 10px 12px 9px; border-radius: 15px; }
+.forge-log { gap: 5px; }
+.forge-log li.fl-row {
+  position: relative;
+  display: flex; align-items: center; gap: 6px;
+  min-height: 26px; padding: 4px 8px 4px 8px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, rgba(20, 14, 30, .72), rgba(8, 5, 14, .68));
+  border: 1px solid rgba(214, 170, 100, .14);
+  box-shadow: inset 0 1px 0 rgba(255, 226, 180, .06);
+  font-size: 11.5px; line-height: 1.3;
+  overflow: hidden;
+}
+.forge-log li.fl-row:first-child {
+  border-color: rgba(255, 206, 116, .5);
+  background: linear-gradient(180deg, rgba(58, 38, 14, .68), rgba(30, 20, 8, .72));
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, .2), inset 2px 0 0 rgba(255, 200, 96, .85), 0 0 12px rgba(255, 170, 60, .12);
+}
+.fl-dot {
+  width: 8px; height: 8px; flex: 0 0 auto; margin-right: 1px;
+  box-shadow: 0 0 7px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .45), 0 0 0 1px rgba(0, 0, 0, .5);
+}
+.fl-mv {
+  flex: 0 0 auto;
+  min-width: 74px;
+  font-variant-numeric: tabular-nums;
+  font-size: 11.5px; letter-spacing: -.01em; color: #f6eddc;
+}
+.fl-tag {
+  flex: 0 0 auto;
+  min-width: 42px; text-align: center;
+  padding: 1px 5px; font-size: 10.5px; line-height: 1.35;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14);
+}
+.fl-note {
+  flex: 0 1 auto; min-width: 0;
+  font-size: 10.5px; color: #a6e9ff;
+}
+.fl-streak { flex: 0 0 auto; font-variant-numeric: tabular-nums; }
+.fl-w {
+  flex: 0 0 auto; margin-left: auto; padding-left: 4px;
+  font-size: 10.5px; color: #a3937f;
+  border-left: 1px solid rgba(214, 170, 100, .16);
+  padding-left: 6px;
+}
+.forge-log li.fl-row:first-child .fl-w { color: #d9c6a8; border-left-color: rgba(255, 206, 116, .28); }
+.forge-log li.fl-empty { padding: 6px 2px 4px; font-size: 11.5px; color: #a3937f; }
+
+/* ---------- 시련/상점 컨트롤 ---------- */
+.target-sel { gap: 9px; }
+.tbtn {
+  border-radius: 15px;
+  box-shadow: inset 0 1px 0 rgba(255, 222, 170, .12), inset 0 -3px 6px rgba(0, 0, 0, .34), 0 0 0 1px rgba(10, 6, 14, .6), 0 2px 4px rgba(0, 0, 0, .38);
+  transition: transform .07s ease, box-shadow .1s ease;
+}
+.tbtn.is-on {
+  background: linear-gradient(180deg, #3d2612 0%, #24150b 60%, #180e07 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 214, 120, .3), inset 0 1px 0 rgba(255, 236, 190, .26), 0 0 16px rgba(255, 150, 50, .24), 0 0 0 1px rgba(90, 50, 10, .8);
+}
+.tbtn:active { transform: translateY(1px); }
+.btn-trial {
+  border: 1px solid #fff0c4;
+  background: linear-gradient(180deg, #fff0bf 0%, #ffd472 22%, #ffa439 58%, #e1701a 100%);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, .68), inset 0 -4px 8px rgba(120, 44, 0, .42), 0 0 0 1px #7a3d08, 0 5px 0 #8a4a10, 0 8px 16px rgba(255, 120, 24, .36);
+  text-shadow: 0 1px 0 rgba(255, 248, 220, .6);
+  transition: transform .08s ease, box-shadow .08s ease;
+}
+.btn-trial:active:not(:disabled) { transform: translateY(4px); box-shadow: inset 0 3px 8px rgba(110, 44, 0, .5), 0 0 0 1px #7a3d08, 0 1px 0 #8a4a10; }
+.btn-trial.is-fight { background: linear-gradient(180deg, #ff8f7e, #d42c2f 60%, #a01c20); box-shadow: inset 0 2px 0 rgba(255, 255, 255, .55), 0 0 0 1px #4a0808, 0 5px 0 #5c0c0c; }
+.claim-btn, .buy-btn, .btn-ghost, .btn-sell-go {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 3px 0 #7c2f08, 0 5px 12px rgba(0, 0, 0, .35);
+}
+.claim-btn:active:not(:disabled), .buy-btn:active:not(:disabled), .btn-ghost:active, .btn-sell-go:active { transform: translateY(2px); box-shadow: inset 0 2px 4px rgba(0, 0, 0, .35); }
+.chip.is-on { box-shadow: inset 0 1px 0 rgba(255, 236, 190, .22), 0 0 12px rgba(255, 170, 60, .22); }
+
+/* ---------- 탭 바 액티브 인디케이터 ---------- */
+.tabs {
+  border-top: 1px solid rgba(255, 196, 116, .44);
+  background:
+    linear-gradient(180deg, rgba(255, 220, 160, .09) 0%, rgba(255, 220, 160, 0) 1px),
+    linear-gradient(180deg, #1e152c 0%, #130e1e 55%, #0a0712 100%);
+  box-shadow: 0 -10px 24px rgba(0, 0, 0, .58), inset 0 1px 0 rgba(255, 222, 170, .14);
+}
+.tab { min-height: 60px; gap: 3px; transition: color .16s ease; }
+.tab i {
+  font-style: normal; font-size: 19px; line-height: 1.15;
+  filter: grayscale(.6) brightness(.82);
+  transition: transform .18s cubic-bezier(.2, 1.3, .4, 1), filter .18s ease;
+}
+.tab span { font-family: "Galmuri11", monospace; font-size: 12px; letter-spacing: .01em; transition: text-shadow .16s ease; }
+.tab.is-on { color: #ffe9b0; }
+.tab.is-on i { transform: translateY(-2px) scale(1.1); filter: drop-shadow(0 0 8px rgba(255, 170, 60, .95)); }
+.tab.is-on span { text-shadow: 0 0 10px rgba(255, 170, 60, .45); }
+.tab.is-on::before {
+  left: 50%; right: auto; width: 36px; height: 3.5px; top: 0;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(255, 190, 70, 0), #fff0c0 32%, #ffd06a 68%, rgba(255, 190, 70, 0));
+  box-shadow: 0 0 10px rgba(255, 170, 60, .95), 0 0 22px rgba(255, 140, 40, .55);
+}
+.tab.is-on::after {
+  content: ""; position: absolute; left: 50%; top: 6px; width: 48px; height: 34px;
+  transform: translateX(-50%);
+  border-radius: 13px;
+  background: radial-gradient(62% 72% at 50% 42%, rgba(255, 186, 86, .28), rgba(255, 150, 50, 0) 72%);
+  pointer-events: none;
+}
+.tab:active { background: rgba(255, 170, 90, .08); }
+.tab .dot { top: 9px; right: calc(50% - 23px); box-shadow: 0 0 8px rgba(255, 90, 74, .95), 0 0 0 2px rgba(12, 8, 18, .9); }
+
+/* ---------- 좁은 화면 미세 조정 ---------- */
+@media (max-width: 380px) {
+  .forge-log li.fl-row { gap: 5px; padding: 3px 6px; }
+  .fl-mv { min-width: 68px; font-size: 11px; }
+  .fl-tag { min-width: 40px; }
+  .bf-label { font-size: 17.5px; }
+  .chance-card .card-head { margin-bottom: 8px; }
+}
+@media (max-width: 340px) {
+  .forge-log li.fl-row { gap: 5px; }
+  .fl-mv { min-width: 64px; }
+  .fl-tag { min-width: 38px; }
+  /* 320px: 보호석 방어 문구가 잘리지 않도록 무기명 칸을 접는다 (DOM 텍스트는 유지) */
+  .fl-w { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab i, .tab span, .tbtn, .btn-trial { transition: none; }
+  .tab.is-on i { transform: none; }
+  .btn-forge::after { animation: none; }
+}
+/* ===== 10차 UI MASTER END ===== */
 </style>
 </head>
 <body>
@@ -846,9 +1265,30 @@ a { color: inherit; }
         </button>
         <button class="toggle" id="tgBless" data-act="tgBless" aria-pressed="false">
           <span class="tg-ico" aria-hidden="true">✨</span>
-          <span class="tg-txt"><b>축복의 돌</b><em>성공 +10%p</em></span>
+          <span class="tg-txt"><b>축복의 돌</b><em>성공 최대 +10%p</em></span>
           <span class="tg-cnt" id="cntBless">2</span>
         </button>
+      </div>
+
+      <!-- 9차: 강화 확률·보호석/파괴 위험 상세 미니 카드 -->
+      <div class="card mini-card" id="miniDetail" aria-label="강화 확률과 보호석·파괴 위험 상세">
+        <div class="md-head">
+          <span class="md-title">⚔ 강화 상세</span>
+          <span class="streak-badge" id="streakBadge">연속 성공 0</span>
+        </div>
+        <div class="md-odds" id="mdOdds"></div>
+        <div class="md-grid">
+          <div class="md-cell" id="mdGuardCell">
+            <div class="md-cell-head"><b>🛡 보호석</b><em id="mdGuardState">OFF</em></div>
+            <div class="md-big" id="mdGuardBig">파괴 시 +0 초기화</div>
+            <div class="md-sub" id="mdGuardSub"></div>
+          </div>
+          <div class="md-cell risk" id="mdRiskCell">
+            <div class="md-cell-head"><b>💥 파괴 위험</b><em id="mdRiskState">0%</em></div>
+            <div class="md-big" id="mdRiskBig"></div>
+            <div class="md-sub" id="mdRiskSub"></div>
+          </div>
+        </div>
       </div>
 
       <div class="actions">
@@ -857,6 +1297,12 @@ a { color: inherit; }
           <span class="bf-cost" id="bfCost">200 G</span>
         </button>
         <button class="btn-sell" id="btnSell" data-act="sellAsk">판매</button>
+      </div>
+
+      <!-- 9차: 최근 강화 기록 로그 (최대 8줄) -->
+      <div class="card log-card" id="forgeLogCard">
+        <div class="card-head"><span>최근 강화 기록</span><span class="costline" id="logCount">최근 0줄</span></div>
+        <ol class="forge-log" id="forgeLog"></ol>
       </div>
       <p class="note" id="forgeNote">보호석은 하락·파괴가 예정될 때만 1개 소모됩니다. 축복의 돌은 시도할 때마다 1개 소모됩니다. 골드가 부족하면 시련이나 무료 보급소를 이용하세요.</p>
     </div>
@@ -938,7 +1384,7 @@ var MAX_LV = 100;
 var K = {
   gold: 'wf:gold', gem: 'wf:gem', protect: 'wf:protect', bless: 'wf:bless', weapon: 'wf:weapon',
   lvPrefix: 'wf:lv:', unlocked: 'wf:unlocked', best: 'wf:best', stats: 'wf:stats',
-  quests: 'wf:quests', muted: 'wf:muted'
+  quests: 'wf:quests', muted: 'wf:muted', log: 'wf:log'
 };
 
 var WEAPON_ORDER = ['sword', 'greatsword', 'spear'];
@@ -1328,7 +1774,8 @@ function defaultState() {
       spent: 0, trialRuns: 0, trialGold: 0, bossKills: 0
     },
     quests: { dailyDate: '', dailyStreak: 0, freeAt: 0, bossGemDate: '', bossGemCount: 0, claimed: {} },
-    muted: false
+    muted: false,
+    log: []
   };
 }
 
@@ -1439,8 +1886,37 @@ function loadState() {
   v = storageGet(K.muted);
   if (v === null) storageSet(K.muted, '0'); else s.muted = (v === '1' || v === 'true');
 
+  /* 9차: 최근 강화 기록 로그(wf:log) — 앞서 저장한 다른 키는 그대로 두고 새 키만 읽는다 */
+  v = storageGet(K.log);
+  s.log = sanitizeLog(pjson(v, null));
+  if (v === null) storageSet(K.log, '[]');
+
   if (!s.unlocked[s.weapon]) s.weapon = 'sword';
   return s;
+}
+
+var LOG_OUTCOMES = { great: 1, success: 1, maintain: 1, drop: 1, destroy: 1, protected: 1 };
+function isLogOutcome(o) { return typeof o === 'string' && Object.prototype.hasOwnProperty.call(LOG_OUTCOMES, o); }
+function sanitizeLog(arr) {
+  var out = [];
+  if (!Array.isArray(arr)) return out;
+  for (var i = 0; i < arr.length && out.length < 8; i++) {
+    var e = arr[i];
+    if (!e || typeof e !== 'object') continue;
+    var o = String(e.o || '');
+    if (!isLogOutcome(o)) continue;
+    out.push({
+      o: o,
+      f: clamp(Math.floor(pnum(e.f, 0)), 0, MAX_LV),
+      t: clamp(Math.floor(pnum(e.t, 0)), 0, MAX_LV),
+      w: WEAPON_ORDER.indexOf(e.w) >= 0 ? e.w : 'sword',
+      b: e.b === true,
+      p: e.p === true,
+      k: isLogOutcome(String(e.k || '')) ? String(e.k) : o,
+      s: clamp(Math.floor(pnum(e.s, 0)), 0, 9999)
+    });
+  }
+  return out;
 }
 
 /* Persist selected keys from state S. names: 'gold','gem','protect','bless','weapon','unlocked','best','stats','quests','muted' or 'lv:sword' */
@@ -1457,6 +1933,7 @@ function persist(names) {
     else if (n === 'stats') storageSet(K.stats, JSON.stringify(S.stats));
     else if (n === 'quests') storageSet(K.quests, JSON.stringify(S.quests));
     else if (n === 'muted') storageSet(K.muted, S.muted ? '1' : '0');
+    else if (n === 'log') storageSet(K.log, JSON.stringify(Array.isArray(S.log) ? S.log : []));
     else if (n.indexOf('lv:') === 0) storageSet(K.lvPrefix + n.slice(3), S.lv[n.slice(3)]);
   }
 }
@@ -5276,7 +5753,8 @@ function resolveCharge() {
   var prevBest = S.best.weapon[w] || 0;
   commitEnhance(S, w, res);
   var isRecord = (res.outcome === 'success' || res.outcome === 'great') && res.to > prevBest && res.to > 0;
-  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats']);
+  recordEnhanceLog(res, w);
+  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log']);
   UI.busy = false;
   if (S.protect <= 0) UI.protectOn = false;
   if (S.bless <= 0) UI.blessOn = false;
@@ -5291,6 +5769,103 @@ function resolveCharge() {
   }
   if (UI.tab === 'codex') renderCodex();
   if (UI.tab === 'shop') renderShop();
+}
+
+/* 9차: 최근 강화 기록 로그(최대 8줄) — 새 키 wf:log에만 저장해 기존 저장값을 건드리지 않는다 */
+function recordEnhanceLog(res, w) {
+  if (!Array.isArray(S.log)) S.log = [];
+  S.log.unshift({
+    o: res.outcome, f: res.from, t: res.to, w: w,
+    b: !!res.blessUsed, p: !!res.protectUsed, k: res.preOutcome || res.outcome,
+    s: (S.stats && S.stats.streak) || 0
+  });
+  if (S.log.length > 8) S.log.length = 8;
+}
+function logOutcomeMeta(o) {
+  if (o === 'great') return { cls: 'great', tag: '대성공' };
+  if (o === 'success') return { cls: 'ok', tag: '성공' };
+  if (o === 'maintain') return { cls: 'maint', tag: '유지' };
+  if (o === 'drop') return { cls: 'drop', tag: '하락' };
+  if (o === 'destroy') return { cls: 'dest', tag: '파괴' };
+  if (o === 'protected') return { cls: 'guard', tag: '보호' };
+  return { cls: 'maint', tag: String(o || '?') };
+}
+function renderForgeLog() {
+  var host = el('forgeLog');
+  if (!host) return;
+  var list = Array.isArray(S.log) ? S.log : [];
+  var cnt = el('logCount');
+  if (cnt) cnt.textContent = '최근 ' + list.length + '줄 · 최대 8줄';
+  if (!list.length) {
+    host.innerHTML = '<li class="fl-empty">아직 강화 기록이 없습니다. 첫 강화를 지르면 여기에 최근 8줄이 쌓입니다.</li>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < list.length && i < 8; i++) {
+    var e = list[i] || {};
+    var m = logOutcomeMeta(e.o);
+    var wn = (WEAPONS[e.w] && WEAPONS[e.w].name) || '';
+    html += '<li class="fl-row fl-' + m.cls + '"><i class="fl-dot"></i>' +
+      '<span class="fl-mv">+' + fmt(e.f) + ' → +' + fmt(e.t) + '</span>' +
+      '<span class="fl-tag">' + m.tag + '</span>' +
+      (e.o === 'protected' ? '<span class="fl-note">🛡 ' + (e.k === 'destroy' ? '파괴 위기' : '하락 위기') + ' 방어</span>' : '') +
+      (e.b ? '<span class="fl-note">✨</span>' : '') +
+      ((e.s || 0) >= 2 ? '<span class="fl-streak">🔥' + e.s + '</span>' : '') +
+      '<span class="fl-w">' + wn + '</span></li>';
+  }
+  host.innerHTML = html;
+}
+/* 9차: 강화 확률·보호석/파괴 위험 상세 미니 카드 (연속 성공 스트릭 배지 포함) */
+function renderMiniDetail(r, blessOn, protOn, lv) {
+  var st = S.stats || {};
+  var streak = st.streak || 0, best = st.bestStreak || 0;
+  var sb = el('streakBadge');
+  if (sb) {
+    sb.className = 'streak-badge' + (streak >= 3 ? ' hot' : (streak > 0 ? ' on' : ''));
+    sb.textContent = streak > 0 ? ('🔥 ' + streak + '연속 성공') : ('연속 성공 0 · 최고 ' + best);
+    sb.setAttribute('title', '현재 ' + streak + '연속 · 최고 ' + best + '연속');
+  }
+  var od = el('mdOdds');
+  if (od) {
+    if (lv >= MAX_LV) od.innerHTML = '<b>+' + MAX_LV + '</b> 최고 강화 단계 — 더 이상 강화할 수 없습니다.';
+    else od.innerHTML = '성공 <b>' + pctStr(r.great + r.success) + '</b> <span>(대성공 ' + pctStr(r.great) + ' 포함)</span> · 유지 <b>' + pctStr(r.maintain) + '</b> · 하락 <b>' + pctStr(r.drop) + '</b> · 파괴 <b>' + pctStr(r.destroy) + '</b>' + (blessOn ? ' · <em>✨ 축복 적용</em>' : '');
+  }
+  var gc = el('mdGuardCell'), gs = el('mdGuardState'), gb = el('mdGuardBig'), gsub = el('mdGuardSub');
+  var guardEffective = protOn && (r.destroy > 0 || r.drop > 0);
+  if (gc && gs && gb && gsub) {
+    gc.className = 'md-cell' + (protOn ? ' on' : '');
+    gs.textContent = protOn ? 'ON' : 'OFF';
+    if (lv >= MAX_LV) {
+      gb.textContent = '최고 단계 완성';
+      gsub.textContent = '보유 ' + S.protect + '개';
+    } else if (protOn) {
+      gb.textContent = guardEffective ? '하락·파괴 → 단계 유지' : '이 구간은 방어 불필요';
+      gsub.textContent = guardEffective ? ('발동 시 1개 소모 · 남은 ' + S.protect + '개') : ('하락·파괴 없음 · 보유 ' + S.protect + '개');
+    } else {
+      gb.textContent = '파괴 시 +0 · 하락 시 −1';
+      gsub.textContent = S.protect > 0 ? ('보유 ' + S.protect + '개 — 켜면 1개 소모로 막아 줍니다') : '보유 0개 — 상점에서 구할 수 있어요';
+    }
+  }
+  var rc = el('mdRiskCell'), rs = el('mdRiskState'), rb = el('mdRiskBig'), rsub = el('mdRiskSub');
+  if (rc && rs && rb && rsub) {
+    var safe = protOn ? true : (r.destroy <= 0);
+    rc.className = 'md-cell risk' + (safe ? ' safe' : (r.destroy >= 30 ? ' danger' : ''));
+    if (lv >= MAX_LV) {
+      rs.textContent = '—'; rb.textContent = '최고 단계 — 위험 없음'; rsub.textContent = '최고 강화 단계에 도달했습니다';
+    } else if (protOn) {
+      rs.textContent = r.destroy > 0 ? (pctStr(r.destroy) + ' → 0%') : '0%';
+      rb.textContent = r.destroy > 0 ? '보호석이 막아 실제 0%' : '이 구간은 파괴 없음';
+      rsub.textContent = r.destroy > 0 ? ('보호석 없으면 파괴 ' + pctStr(r.destroy) + ' · 하락 ' + pctStr(r.drop)) : ('하락 ' + pctStr(r.drop) + ' · 유지 ' + pctStr(r.maintain));
+    } else if (r.destroy > 0) {
+      rs.textContent = pctStr(r.destroy);
+      rb.textContent = '파괴되면 +0으로 초기화';
+      rsub.textContent = '하락 ' + pctStr(r.drop) + ' · 유지 ' + pctStr(r.maintain) + (blessOn ? ' · 축복 적용 중' : '');
+    } else {
+      rs.textContent = '0%';
+      rb.textContent = '이 구간은 파괴 없음';
+      rsub.textContent = '하락 ' + pctStr(r.drop) + ' · 유지 ' + pctStr(r.maintain) + (blessOn ? ' · 축복 적용 중' : '');
+    }
+  }
 }
 
 /* 8차: 최고 강화 기록 축하 금박 배너 */
@@ -5609,8 +6184,11 @@ function updateTrialHud() {
 
 function estimateTrialGold(cfg) {
   if (cfg.target === 'boss') return Math.floor(cfg.hp / 10) + Math.floor(cfg.power * 3);
-  var hits = Math.floor((cfg.duration - 0.2) / WEAPONS[S.weapon].atk);
-  return Math.floor(hits * cfg.power / 10);
+  /* 9차: 자동 공격 첫 타(0.2초) 이후 atk 간격으로 벌 수 있는 횟수 + 치명타 15%×1.8 기대 피해 반영 */
+  var atk = WEAPONS[S.weapon].atk;
+  var hits = Math.floor((cfg.duration - 0.2) / atk + 1e-9) + 1;
+  var avg = cfg.power * (1 + CRIT_CHANCE * (CRIT_MULT - 1));
+  return Math.floor(hits * avg / 10);
 }
 
 function renderTrialPane() {
@@ -5957,6 +6535,8 @@ function renderForge() {
   var blessOn = UI.blessOn && S.bless > 0;
   var protOn = UI.protectOn && S.protect > 0;
   var r = ratesFor(lv, blessOn);
+  var baseR = ratesFor(lv, false);
+  var blessGain = (r.great + r.success) - (baseR.great + baseR.success);
   var segW = { segGreat: r.great, segOk: r.success, segMaint: r.maintain, segDrop: r.drop, segDest: r.destroy };
   for (var sid in segW) {
     var se = el(sid);
@@ -5969,7 +6549,7 @@ function renderForge() {
       orow.hidden = true;
     } else {
       orow.hidden = false;
-      setHtml('pillOk', '성공 <b>' + pctStr(r.great + r.success) + '</b>' + (blessOn ? ' <em>+10%p</em>' : ''));
+      setHtml('pillOk', '성공 <b>' + pctStr(r.great + r.success) + '</b>' + (blessOn && blessGain > 0.05 ? ' <em>+' + pctStr(blessGain) + 'p</em>' : ''));
       var pd = el('pillDest');
       if (pd) {
         if (r.destroy > 0) {
@@ -5993,7 +6573,7 @@ function renderForge() {
       '<span><i style="background:#667089"></i>유지 <b>' + pctStr(r.maintain) + '</b></span>' +
       '<span><i style="background:#e06a1f"></i>하락 <b>' + pctStr(r.drop) + '</b></span>' +
       '<span><i style="background:#c2202c"></i>파괴 <b>' + pctStr(r.destroy) + '</b></span>' +
-      (blessOn ? '<span style="color:#ffd23f">✨ 축복 +10%p 적용 중</span>' : ''));
+      (blessOn ? '<span style="color:#ffd23f">✨ 축복 +' + pctStr(blessGain) + 'p 적용 (' + pctStr(baseR.great + baseR.success) + ' → ' + pctStr(r.great + r.success) + ')</span>' : ''));
   }
   var cost = costFor(lv);
   setHtml('costLine', lv >= MAX_LV ? '비용 <b>—</b>' : '비용 <b>' + fmt(cost) + ' G</b>');
@@ -6036,6 +6616,10 @@ function renderForge() {
   }
   var sb = el('btnSell');
   if (sb) sb.disabled = (lv <= 0 || charging);
+
+  /* 9차: 상세 미니 카드 + 최근 강화 기록 로그 */
+  renderMiniDetail(r, blessOn, protOn, lv);
+  renderForgeLog();
 }
 
 /* ---------- clock driven bits (free supply countdown) ---------- */

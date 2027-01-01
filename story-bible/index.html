@@ -313,6 +313,133 @@ button, a, input, select { touch-action: manipulation; }
 .r-nextbar .nb-cap { font-size: 11px; font-weight: 800; color: var(--gold-d); letter-spacing: .02em; }
 .r-nextbar .nb-name { max-width: 100%; font-family: var(--serif); font-weight: 700; font-size: 14px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .r-nextbar button:disabled { opacity: .4; }
+/* ── 5차: 책갈피 모음 필터 칩 · 읽기 화면 미니 진도 바 · 읽은 기록 한 줄 복사 ── */
+.rf-bar { display: flex; align-items: center; gap: 6px; overflow-x: auto; padding: 10px 20px 0; margin: 0; scrollbar-width: none; min-width: 0; max-width: 100%; }
+.rf-bar::-webkit-scrollbar { display: none; }
+.rf-chip { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
+.rf-chip .n { font-size: 11px; font-weight: 700; opacity: .82; }
+.rf-chip.on { background: var(--navy); color: #FBF3E2; border-color: var(--navy); font-weight: 700; }
+@media (prefers-color-scheme: dark) { .rf-chip.on { background: var(--gold); color: #1A1D24; border-color: var(--gold); } }
+.prog-foot { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
+.prog-copy-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: #FBF3E2; background: var(--navy); border: 1px solid var(--navy); }
+.prog-copy-btn svg { width: 14px; height: 14px; }
+@media (prefers-color-scheme: dark) { .prog-copy-btn { background: var(--gold); color: #1A1D24; border-color: var(--gold); } }
+.r-pos { flex: none; font-size: 11px; font-weight: 800; color: var(--gold-d); background: var(--gold-bg); border-radius: 99px; padding: 3px 7px; white-space: nowrap; letter-spacing: -.01em; }
+.r-mini-track { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--gold-bg); overflow: hidden; pointer-events: none; }
+.r-mini-track > i { display: block; height: 100%; width: 1.5%; background: linear-gradient(90deg, var(--gold), #D9B25F); transition: width .3s ease; }
+
+/* ── 6차 UI 마스터: 리디·밀리급 독서 경험 — 타이포 리듬 · 표면 깊이 · 카드/읽기 바 촉감 ── */
+:root {
+  --lh: 1.86;
+  --sh-1: 0 1px 2px rgba(60,45,15,.06), 0 2px 6px rgba(60,45,15,.05);
+  --sh-2: 0 1px 2px rgba(60,45,15,.07), 0 6px 18px rgba(60,45,15,.08);
+  --hi: inset 0 1px 0 rgba(255,255,255,.75);
+  --inset-field: inset 0 1px 2px rgba(60,45,15,.08), inset 0 0 0 1px rgba(60,45,15,.04);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --sh-1: 0 1px 2px rgba(0,0,0,.35);
+    --sh-2: 0 1px 2px rgba(0,0,0,.4), 0 8px 20px rgba(0,0,0,.32);
+    --hi: inset 0 1px 0 rgba(255,255,255,.06);
+    --inset-field: inset 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+}
+body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font-smoothing: antialiased; }
+.hero-txt h1 { letter-spacing: -.02em; }
+
+/* 목록 상단 리듬 */
+.progress-wrap { padding: 16px 20px 6px; }
+.progress-top { margin-bottom: 8px; }
+.progress-top b { font-size: 15px; font-weight: 800; }
+.bar { height: 10px; box-shadow: var(--inset-field); }
+.bar > i { background: linear-gradient(90deg, var(--gold), #E0BC6A); }
+.continue { border-radius: 16px; padding: 12px 16px; min-height: 48px; box-shadow: var(--sh-1), var(--hi); transition: transform 120ms ease-out; }
+.continue:active { transform: scale(.985); }
+.prog-ring { width: 64px; height: 64px; }
+.prog-chip { border-radius: 14px; padding: 8px 11px 9px; box-shadow: var(--sh-1), var(--hi); }
+.prog-copy-btn, .prog-reset-btn { box-shadow: var(--sh-1), var(--hi); transition: transform 120ms ease-out; }
+.prog-copy-btn:active, .prog-reset-btn:active { transform: scale(.97); }
+.prog-reset-btn { min-height: 44px; }
+.reset-confirm { border-radius: 18px; box-shadow: var(--sh-2), var(--hi); }
+
+.controls { padding: 16px 20px 0; }
+.search { height: 48px; border-radius: 16px; box-shadow: var(--sh-1), var(--hi); transition: box-shadow 140ms ease-out; }
+.search:focus-within { box-shadow: 0 0 0 2px var(--gold), var(--sh-1); }
+.tab { min-height: 44px; border-radius: 13px; transition: background 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out, transform 120ms ease-out; }
+.tab:active { transform: scale(.97); }
+.tab.on { box-shadow: 0 4px 12px rgba(34,48,74,.24), inset 0 1px 0 rgba(255,255,255,.16); }
+.chip { min-height: 42px; transition: background 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out, transform 120ms ease-out; }
+.chip.on { box-shadow: 0 2px 8px rgba(184,135,47,.16), inset 0 0 0 1px var(--gold-l); }
+.chip:active, .rf-chip:active { transform: scale(.97); }
+.rf-bar { gap: 8px; }
+.rf-chip { min-height: 42px; transition: background 160ms ease-out, color 160ms ease-out, box-shadow 160ms ease-out, transform 120ms ease-out; }
+.rf-chip.on { box-shadow: 0 3px 10px rgba(34,48,74,.22); }
+
+/* 오늘의 추천·오늘의 구절 카드 균형 */
+.rec-wrap { padding: 16px 20px 0; }
+.rec-label { margin-bottom: 8px; letter-spacing: .01em; }
+.rec-card { border-radius: 20px; }
+.rec-thumb { width: 84px; }
+.tv-card { margin-top: 12px; padding: 14px 16px 15px; border-radius: 18px; box-shadow: var(--shadow), inset 0 1.5px 0 rgba(217,178,95,.45); }
+.tv-top { gap: 10px; }
+.tv-text { font-size: 15.5px; line-height: 1.68; margin-top: 8px; letter-spacing: -.005em; }
+.tv-copy { box-shadow: 0 3px 10px rgba(184,135,47,.24), inset 0 1px 0 rgba(255,255,255,.35); transition: transform 120ms ease-out; }
+
+/* 책 카드 1열/2열 간격·표면 깊이 */
+.list { padding: 14px 20px calc(44px + env(safe-area-inset-bottom)); gap: 12px; }
+.card { border-radius: 18px; min-height: 88px; box-shadow: var(--shadow), inset 0 1.5px 0 rgba(217,178,95,.45), inset 0 -1px 0 rgba(60,45,15,.05); transition: transform 120ms ease-out, box-shadow 140ms ease-out; }
+.card .num { width: 48px; font-size: 20px; letter-spacing: -.02em; }
+.card .body { padding: 12px 64px 12px 14px; }
+.card .k { padding: 2px 9px; letter-spacing: .01em; }
+.card .name { font-size: 18.5px; letter-spacing: -.01em; }
+.card .en { letter-spacing: 0; }
+.card .tag { margin-top: 5px; }
+.iconbtn { transition: transform 120ms ease-out, background 160ms ease-out; }
+.iconbtn:active { transform: scale(.92); }
+@media (min-width: 640px) { .list { gap: 14px; } }
+
+/* 읽기 화면: 리디·밀리급 본문 호흡 */
+.r-top .rt { letter-spacing: -.01em; }
+.r-pos { padding: 3px 8px; font-size: 11.5px; }
+.r-mini-track { height: 4px; }
+.r-mini-track > i { background: linear-gradient(90deg, var(--gold-d), var(--gold) 55%, #E8CE8E); box-shadow: 0 0 10px rgba(184,135,47,.45); }
+.r-tools { padding: 8px 16px; }
+.r-body { padding: 20px 22px calc(128px + env(safe-area-inset-bottom)); }
+.r-meta { font-size: 13px; letter-spacing: .02em; }
+.r-title { font-size: 32px; letter-spacing: -.02em; margin: 6px 0 4px; }
+.r-en { font-size: 13px; }
+.r-tag { margin: 18px 0 6px; padding-left: 16px; border-left-width: 4px; letter-spacing: -.01em; }
+.sec { margin-top: 24px; }
+.sec .lbl { margin-bottom: 8px; letter-spacing: .04em; }
+.sec p { letter-spacing: -.004em; }
+.verse { margin-top: 24px; border-left-width: 4px; border-radius: 0 16px 16px 0; padding: 15px 18px 16px; box-shadow: var(--sh-1), inset 0 1px 0 rgba(255,255,255,.5); }
+.verse .ref { margin-bottom: 6px; }
+.quest { margin-top: 16px; border-left-width: 4px; border-radius: 0 16px 16px 0; padding: 15px 18px 16px; }
+.quest .ref { margin-bottom: 6px; }
+.r-nextbar { margin-top: 26px; gap: 10px; }
+.r-nextbar button { min-height: 62px; border-radius: 16px; padding: 9px 14px; box-shadow: var(--sh-1), inset 0 1.5px 0 rgba(217,178,95,.4); transition: transform 120ms ease-out; }
+.r-nextbar button:active { transform: scale(.98); }
+
+/* 읽기 하단 바 촉감 */
+.r-nav { padding: 10px 14px calc(12px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(60,45,15,.08); }
+.r-nav button { min-height: 50px; border-radius: 14px; box-shadow: var(--sh-1), var(--hi); transition: transform 110ms ease-out, background 150ms ease-out; }
+.r-nav button:active { transform: scale(.96); }
+.r-nav .mid { background-image: linear-gradient(160deg, #2C3F5E, var(--navy) 60%); box-shadow: 0 4px 14px rgba(34,48,74,.25), inset 0 1px 0 rgba(255,255,255,.14); }
+
+.sb-links a, .sb-links button { box-shadow: var(--sh-1), var(--hi); transition: transform 120ms ease-out; }
+.sb-links a:active, .sb-links button:active { transform: scale(.97); }
+.info-panel { border-radius: 24px 24px 0 0; box-shadow: 0 -10px 34px rgba(0,0,0,.28); }
+.info-panel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 999px; background: var(--line); margin: 0 auto 10px; }
+@media (prefers-color-scheme: dark) {
+  .tab.on { box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+  .rf-chip.on { box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+  .tv-copy { box-shadow: 0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3); }
+  .verse { box-shadow: var(--sh-1), inset 0 1px 0 rgba(255,255,255,.06); }
+  .r-nav { box-shadow: 0 -8px 24px rgba(0,0,0,.35); }
+  .r-nav .mid { background-image: linear-gradient(160deg, #E3C07E, var(--gold) 60%); box-shadow: 0 4px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3); }
+}
+
+
 @media print {
   body * { visibility: hidden !important; }
   #sbWsOut, #sbWsOut * { visibility: visible !important; }
@@ -357,7 +484,7 @@ button, a, input, select { touch-action: manipulation; }
           <div class="pc-mini"><i id="pNtBar"></i></div>
         </div>
       </div>
-      <div class="prog-foot"><button type="button" class="prog-reset-btn" id="resetOpen" hidden aria-controls="resetConfirm">진행 기록 초기화</button></div>
+      <div class="prog-foot"><button type="button" class="prog-copy-btn" id="btnCopyRead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>읽은 기록 복사</button><button type="button" class="prog-reset-btn" id="resetOpen" hidden aria-controls="resetConfirm">진행 기록 초기화</button></div>
     </div>
     <div class="reset-confirm" id="resetConfirm" role="group" aria-labelledby="resetTitle" hidden>
       <div class="rc-title" id="resetTitle">진행 기록을 초기화할까요?</div>
@@ -403,6 +530,11 @@ button, a, input, select { touch-action: manipulation; }
       </div>
     </div>
     <div class="chips" id="chips"></div>
+    <div class="rf-bar" id="rfBar" role="group" aria-label="책갈피 모음 필터">
+      <button type="button" class="rf-chip on" data-rf="all" aria-pressed="true">전체 <span class="n" id="rfAllN">66</span></button>
+      <button type="button" class="rf-chip" data-rf="bm" aria-pressed="false">책갈피 <span class="n" id="rfBmN">0</span></button>
+      <button type="button" class="rf-chip" data-rf="unread" aria-pressed="false">미읽음 <span class="n" id="rfUnreadN">66</span></button>
+    </div>
     <div class="controls" style="position:static; padding-top:8px;">
       <div class="row2">
         <span class="count" id="cnt" aria-live="polite" aria-atomic="true"></span>
@@ -429,9 +561,11 @@ button, a, input, select { touch-action: manipulation; }
     <div class="r-top">
       <button class="back" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>목록</button>
       <div class="rt" id="rTop">이야기 성경 66권</div>
+      <span class="r-pos" id="rMiniTxt" aria-hidden="true">1 / 66</span>
       <button class="bm" id="rBm" aria-label="책갈피" aria-pressed="false">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
       </button>
+      <div class="r-mini-track" id="rMiniBar" role="progressbar" aria-valuemin="1" aria-valuemax="66" aria-valuenow="1" aria-label="66권 중 1번째 권 · 2%"><i id="rMiniFill"></i></div>
     </div>
     <div class="r-tools">
       <span class="lbl">글자 크기</span>
@@ -626,7 +760,7 @@ let scrollRestoring = false, scrollSaveTimer = null, scrollRestoreTimer = null;
 const FS = { s: 15, m: 17, l: 20 };
 function applyFont(){
   document.documentElement.style.setProperty('--fs', FS[fontKey] + 'px');
-  document.documentElement.style.setProperty('--lh', (fontKey === 'l' ? 1.7 : 1.78));
+  document.documentElement.style.setProperty('--lh', (fontKey === 'l' ? 1.74 : (fontKey === 's' ? 1.88 : 1.86)));
   document.querySelectorAll('.fs button').forEach(b => { const on = b.dataset.fs === fontKey; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.querySelectorAll('.r-fs button').forEach(b => { const on = b.dataset.rfs === fontKey; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 }
@@ -645,7 +779,11 @@ function hi(text, q){
 }
 
 // ── 상태 ──
-const state = { tab: 'all', group: 'all', q: '' };
+const RF_KEYS = ['all', 'bm', 'unread'];
+const savedRf = LS.get('sb:rf', 'all');
+const initRf = RF_KEYS.indexOf(savedRf) >= 0 ? savedRf : 'all';
+if (savedRf !== initRf) LS.set('sb:rf', initRf);
+const state = { tab: 'all', group: 'all', q: '', rf: initRf };
 let cur = null;
 let todayRecNo = null;
 let resetOpen = false;
@@ -662,6 +800,8 @@ function filtered(){
     if (state.tab === 'ot' && b.t !== '구약') return false;
     if (state.tab === 'nt' && b.t !== '신약') return false;
     if (state.tab === 'bm' && !bmSet.has(b.no)) return false;
+    if (state.rf === 'bm' && !bmSet.has(b.no)) return false;
+    if (state.rf === 'unread' && readSet.has(b.no)) return false;
     if (state.group !== 'all' && b.g !== state.group) return false;
     if (q) {
       const hay = (b.no + ' ' + b.ko + ' ' + b.en + ' ' + b.tag + ' ' + b.bg + ' ' + b.story + ' ' + b.vref + ' ' + b.vm + ' ' + b.q + ' ' + b.gn).toLowerCase();
@@ -699,6 +839,37 @@ function todayVerseLine(){
   return '[이야기 성경 66권 · 오늘의 구절] ' + b.ko + ' ' + b.vref + ' — ' + b.vm;
 }
 
+function readingRecordLine(){
+  const n = readSet.size;
+  const pct = Math.round(n / 66 * 100);
+  let ot = 0, nt = 0;
+  readSet.forEach(no => { const b = BOOKS[no - 1]; if (b) { if (b.t === '구약') ot++; else nt++; } });
+  let next = null;
+  for (let i = 0; i < BOOKS.length; i++) { if (!readSet.has(BOOKS[i].no)) { next = BOOKS[i]; break; } }
+  let line = '[이야기 성경 66권 · 나의 읽기 기록] 66권 중 ' + n + '권 읽음 (' + pct + '%) · 구약 ' + ot + '/39권 · 신약 ' + nt + '/27권 · 책갈피 ' + bmSet.size + '개';
+  if (n === 0) line += ' · 아직 첫 책을 읽기 전이에요';
+  else if (next) line += ' · 다음 읽을 권: ' + next.no + ' ' + next.ko;
+  else line += ' · 66권 완독!';
+  return line;
+}
+
+function renderRfChips(){
+  const bar = $('#rfBar');
+  if (!bar) return;
+  const unread = 66 - readSet.size;
+  const fa = $('#rfAllN'), fb = $('#rfBmN'), fu = $('#rfUnreadN');
+  if (fa) fa.textContent = 66;
+  if (fb) fb.textContent = bmSet.size;
+  if (fu) fu.textContent = unread;
+  bar.querySelectorAll('.rf-chip').forEach(c => {
+    const on = c.dataset.rf === state.rf;
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+    const label = c.dataset.rf === 'all' ? ('전체 66권 보기') : (c.dataset.rf === 'bm' ? ('책갈피한 책 ' + bmSet.size + '권만 보기') : ('아직 읽지 않은 책 ' + unread + '권만 보기'));
+    c.setAttribute('aria-label', label);
+  });
+}
+
 function renderChips(){
   const el = $('#chips');
   const list = (state.tab === 'ot' ? GROUPS.filter(g => g.t === '구약') : state.tab === 'nt' ? GROUPS.filter(g => g.t === '신약') : GROUPS);
@@ -716,8 +887,12 @@ function renderList(){
   const list = $('#list');
   if (!arr.length){
     if (state.tab === 'bm' && bmSet.size === 0) {
-      list.innerHTML = '<div class="empty">아직 책갈피한 책이 없어요.<br>책 오른쪽의 책갈피 아이콘을 눌러 저장해 보세요.</div>';
-    } else if (state.q.trim() || state.group !== 'all' || state.tab !== 'all') {
+      list.innerHTML = '<div class="empty">아직 책갈피한 책이 없어요.<br>책 오른쪽의 책갈피 아이콘을 눌러 저장해 보세요.<br><button class="empty-reset" type="button" data-reset="1">전체 책 보기</button></div>';
+    } else if (state.rf === 'bm' && bmSet.size === 0) {
+      list.innerHTML = '<div class="empty">아직 책갈피한 책이 없어요.<br>책 오른쪽의 책갈피 아이콘을 눌러 모아 보세요.<br><button class="empty-reset" type="button" data-reset="1">전체 책 보기</button></div>';
+    } else if (state.rf === 'unread' && readSet.size >= 66) {
+      list.innerHTML = '<div class="empty">66권을 모두 읽었어요!<br>읽지 않은 책이 없어요.<br><button class="empty-reset" type="button" data-reset="1">전체 책 보기</button></div>';
+    } else if (state.q.trim() || state.group !== 'all' || state.tab !== 'all' || state.rf !== 'all') {
       list.innerHTML = '<div class="empty">조건에 맞는 책이 없어요.<br>검색어나 필터를 바꿔 보세요.<br><button class="empty-reset" type="button" data-reset="1">검색·필터 초기화</button></div>';
     } else {
       list.innerHTML = '<div class="empty">표시할 책이 없어요.</div>';
@@ -780,6 +955,7 @@ function updateProgress(){
   const ro = $('#resetOpen');
   if (ro) ro.hidden = !hasProgress;
   if (!hasProgress && resetOpen) closeResetConfirm();
+  renderRfChips();
 }
 
 function openResetConfirm(){
@@ -844,6 +1020,14 @@ function openBook(no){
   cur = no;
   lastNo = no; LS.set('sb:last', no);
   $('#rTop').textContent = b.no + ' ' + b.ko;
+  const rmp = Math.round(b.no / 66 * 100);
+  const rmt = $('#rMiniTxt'), rmf = $('#rMiniFill'), rmb = $('#rMiniBar');
+  if (rmt) rmt.textContent = b.no + ' / 66';
+  if (rmf) rmf.style.width = (b.no / 66 * 100).toFixed(1) + '%';
+  if (rmb) {
+    rmb.setAttribute('aria-valuenow', String(b.no));
+    rmb.setAttribute('aria-label', '66권 중 ' + b.no + '번째 권 · ' + rmp + '%');
+  }
   $('#rImg').src = 'images/' + b.img;
   $('#rImg').alt = b.ko + ' 삽화';
   $('#rBadge').textContent = b.t + '성서 · ' + b.gn;
@@ -911,7 +1095,8 @@ function toggleBm(no){
 
 // ── 이벤트 ──
 function resetFilters(){
-  state.q = ''; state.group = 'all'; state.tab = 'all';
+  state.q = ''; state.group = 'all'; state.tab = 'all'; state.rf = 'all';
+  LS.set('sb:rf', 'all');
   $('#q').value = ''; $('#clr').hidden = true;
   document.querySelectorAll('.tab').forEach(x => {
     const on = x.dataset.tab === 'all';
@@ -956,6 +1141,17 @@ $('#q').addEventListener('input', e => {
   state.q = e.target.value; $('#clr').hidden = !state.q; renderList();
 });
 $('#clr').addEventListener('click', () => { state.q = ''; $('#q').value = ''; $('#clr').hidden = true; renderList(); });
+$('#rfBar').addEventListener('click', e => {
+  const b = e.target.closest('[data-rf]');
+  if (!b) return;
+  state.rf = RF_KEYS.indexOf(b.dataset.rf) >= 0 ? b.dataset.rf : 'all';
+  LS.set('sb:rf', state.rf);
+  renderList();
+});
+$('#btnCopyRead').addEventListener('click', () => {
+  const text = readingRecordLine();
+  copyText(text).then(ok => showToastSafe(ok ? '읽은 기록을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요'));
+});
 document.querySelectorAll('.fs button, .r-fs button').forEach(b => b.addEventListener('click', () => {
   fontKey = b.dataset.fs || b.dataset.rfs; LS.set('sb:font', fontKey); applyFont();
 }));
@@ -1216,6 +1412,7 @@ window.__appBack = function(){
   if (!$('#readerView').hidden) { closeReader(); return true; }
   if (resetOpen) { closeResetConfirm(); return true; }
   if (state.q) { state.q = ''; $('#q').value = ''; $('#clr').hidden = true; renderList(); return true; }
+  if (state.rf !== 'all') { state.rf = 'all'; LS.set('sb:rf', 'all'); renderList(); return true; }
   if (state.group !== 'all') { state.group = 'all'; renderList(); return true; }
   if (state.tab !== 'all') { setTab('all'); return true; }
   return false;
