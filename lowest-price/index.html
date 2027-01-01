@@ -1418,6 +1418,53 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   .sheet { box-shadow: 0 -10px 36px rgba(0,0,0,.5); }
 }
 
+/* ── 7차 플래그십: 가격 차이 미니 바 · 무료배송 스마트 팁 · 구매 체크리스트 ── */
+.offer-viz { display: flex; flex-direction: column; gap: 3px; margin-top: 5px; max-width: 100%; }
+.offer-bar { display: flex; align-items: stretch; width: 100%; height: 7px; border-radius: 999px; background: var(--card); box-shadow: inset 0 0 0 1px rgba(128,128,128,.16); overflow: hidden; }
+.offer-bar .obar-base { display: block; height: 100%; background: linear-gradient(90deg,#8E97A8,#C2C9D6); }
+.offer-bar .obar-extra { display: block; height: 100%; background: repeating-linear-gradient(135deg, var(--red) 0 4px, #FF9FA1 4px 8px); }
+.offer-row.winner .offer-bar .obar-base { background-color: #B1873A; background-image: linear-gradient(90deg,#A97C2B 0%,#D9B25F 45%,#F3DDA8 100%); box-shadow: inset 0 1px 0 rgba(255,255,255,.45); }
+.offer-bar-cap { font-size: 10.5px; font-weight: 700; color: var(--quiet); line-height: 1.3; letter-spacing: -.01em; }
+.offer-row.winner .offer-bar-cap { color: #08603D; }
+@media (prefers-color-scheme: dark) { .offer-row.winner .offer-bar-cap { color: var(--green); } }
+.ship-smart { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--amber-bg); color: var(--amber); font-size: 10.5px; font-weight: 800; line-height: 1.3; white-space: normal; word-break: keep-all; max-width: 100%; }
+
+.checklist-card { padding: 16px 18px 15px; display: flex; flex-direction: column; gap: 10px; }
+.ck-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.ck-cap { display: block; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.ck-title { margin: 3px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.ck-progress { flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 2px 11px; border-radius: 999px; background: var(--green-bg); color: var(--green); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.ck-tip { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--amber); background: var(--amber-bg); border-radius: 12px; padding: 8px 11px; line-height: 1.45; }
+.ck-list { display: flex; flex-direction: column; gap: 6px; }
+.ck-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 8px 12px; border-radius: 12px; background: var(--fill); color: var(--text); text-align: left; font-size: 13.5px; font-weight: 600; line-height: 1.35; transition: transform 110ms ease-out, background 140ms ease-out; }
+.ck-item:active { transform: scale(.985); }
+.ck-box { flex: none; width: 24px; height: 24px; border-radius: 8px; border: 1.5px solid var(--faint); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; line-height: 1; color: transparent; background: var(--card); }
+.ck-item[aria-pressed="true"] { background: var(--green-bg); }
+.ck-item[aria-pressed="true"] .ck-box { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.ck-label { flex: 1; min-width: 0; }
+.ck-state { flex: none; font-size: 11.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.ck-item[aria-pressed="true"] .ck-state { color: var(--green); }
+.ck-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.ck-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 13px; font-weight: 700; white-space: nowrap; }
+.ck-copy:active { transform: scale(.97); }
+.ck-copy .glyph { width: 15px; height: 15px; }
+@media (max-width: 359px) {
+  .ck-title { font-size: 15.5px; }
+  .ck-item { font-size: 12.5px; }
+}
+
+/* 대비 4.5:1 보강 — 반투명 배경 합산 실측 기준 (라이트/다크) */
+.offer-memo { color: var(--quiet); }
+.preview-label, .preview-price { color: #08603D; }
+.ck-progress, .ck-item[aria-pressed="true"] .ck-state { color: #08603D; }
+@media (prefers-color-scheme: dark) {
+  .offer-memo { color: var(--quiet); }
+  .preview-label, .preview-price { color: #6EE7B7; }
+  .ck-progress, .ck-item[aria-pressed="true"] .ck-state { color: #6EE7B7; }
+  .ship-chip.free, .diff-badge.less, .offer-diff.best { color: #6EE7B7; }
+  .offer-row.winner .offer-bar-cap { color: #6EE7B7; }
+}
+
 </style>
 </head>
 <body>
@@ -1560,6 +1607,17 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           </div>
         </div>
         <div class="offer-list" id="offerList"></div>
+      </section>
+      <section class="card checklist-card hidden" id="checklistCard" aria-labelledby="checklistTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">주문 전 구매 체크리스트</span><h2 class="ck-title" id="checklistTitle">5가지만 확인하고 결제해요</h2></div>
+          <span class="ck-progress" id="checklistProgress">0/5</span>
+        </div>
+        <p class="ck-tip" id="checklistTip"></p>
+        <div class="ck-list" id="checklistList" role="group" aria-label="구매 체크리스트 항목"></div>
+        <div class="ck-foot">
+          <button type="button" class="ck-copy" id="btnCopyChecklist" aria-label="선택 항목 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>선택 항목 요약 복사</button>
+        </div>
       </section>
     </div>
   </main>
@@ -1940,6 +1998,106 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   let shipFilter = 'all';
   let savingFreq = 1;
   const SAVING_FREQS = [1, 2, 4];
+
+  /* =========================================================
+     7차: 구매 체크리스트 (lp:check 정규화 저장) · 무료배송 스마트 팁
+     ========================================================= */
+  const CHECK_ITEMS = [
+    { id: 'price', label: '최종 결제 금액(배송비·할인 포함) 확인' },
+    { id: 'ship', label: '배송비·무료배송 조건(금액·수량) 확인' },
+    { id: 'coupon', label: '쿠폰·포인트 중복 적용 여부 확인' },
+    { id: 'qty', label: '수량·단위당 가격 확인' },
+    { id: 'stock', label: '품절·배송 기간 확인' }
+  ];
+  const CHECK_IDS = CHECK_ITEMS.map(function(it) { return it.id; });
+  let checkState = {};
+
+  function sanitizeCheck(v) {
+    const out = {};
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    Object.keys(v).forEach(function(k) {
+      if (k === '__proto__' || k === 'constructor' || k === 'prototype') return;
+      if (!/^[A-Za-z0-9_-]{1,40}$/.test(k)) return;
+      const arr = v[k];
+      if (!Array.isArray(arr)) return;
+      const res = [];
+      for (let i = 0; i < arr.length; i++) {
+        if (typeof arr[i] === 'string' && CHECK_IDS.indexOf(arr[i]) >= 0 && res.indexOf(arr[i]) < 0) res.push(arr[i]);
+      }
+      if (res.length) out[k] = res;
+    });
+    return out;
+  }
+
+  function loadCheck() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:check'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    checkState = sanitizeCheck(parsed);
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(checkState); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:check', JSON.stringify(checkState)); } catch (e) {} }
+  }
+
+  function saveCheck() {
+    try { localStorage.setItem('lp:check', JSON.stringify(checkState)); } catch (e) {}
+  }
+
+  function toggleCheck(pid, id) {
+    if (CHECK_IDS.indexOf(id) < 0) return;
+    const arr = checkState[pid] ? checkState[pid].slice() : [];
+    const i = arr.indexOf(id);
+    if (i >= 0) arr.splice(i, 1); else arr.push(id);
+    if (arr.length) checkState[pid] = arr; else delete checkState[pid];
+    saveCheck();
+  }
+
+  function buildChecklistSummary(prod, enriched) {
+    const checked = checkState[prod.id] || [];
+    const lines = ['[최저가 배송비 비교 · 구매 체크리스트] ' + prod.name + ' (' + prod.qty + '개)'];
+    if (enriched && enriched.length) {
+      const best = enriched[0];
+      lines.push('1위 ' + (best.offer.mall || '판매처') + ' · 최종 ' + fmtWon(best.calc.total) + '원');
+    }
+    const done = [];
+    for (let i = 0; i < CHECK_ITEMS.length; i++) {
+      if (checked.indexOf(CHECK_ITEMS[i].id) >= 0) done.push('✓ ' + CHECK_ITEMS[i].label);
+    }
+    lines.push('완료 ' + done.length + '/' + CHECK_ITEMS.length + (done.length ? ' · ' + done.join(' / ') : ' · 아직 체크한 항목이 없어요'));
+    return lines.join('\n');
+  }
+
+  function renderChecklist(prod, enriched) {
+    const card = document.getElementById('checklistCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const checked = checkState[prod.id] || [];
+    let done = 0;
+    let html = '';
+    for (let i = 0; i < CHECK_ITEMS.length; i++) {
+      const it = CHECK_ITEMS[i];
+      const on = checked.indexOf(it.id) >= 0;
+      if (on) done++;
+      html += '<button type="button" class="ck-item" data-ck="' + it.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+        '<span class="ck-box" aria-hidden="true">✓</span>' +
+        '<span class="ck-label">' + escapeHtml(it.label) + '</span>' +
+        '<span class="ck-state">' + (on ? '완료' : '확인 전') + '</span></button>';
+    }
+    document.getElementById('checklistList').innerHTML = html;
+    document.getElementById('checklistProgress').textContent = done + '/' + CHECK_ITEMS.length;
+    const tipEl = document.getElementById('checklistTip');
+    if (tipEl) {
+      const best = enriched[0];
+      let maxShipSave = 0;
+      for (let k = 0; k < enriched.length; k++) {
+        if (enriched[k].calc.totalShip > maxShipSave) maxShipSave = enriched[k].calc.totalShip;
+      }
+      tipEl.textContent = maxShipSave > 0
+        ? ('무료배송 조건 확인 시 최대 ₩' + fmtWon(maxShipSave) + ' 절약 가능 · 1위 ' + (best.offer.mall || '판매처') + ' 최종 ' + fmtWon(best.calc.total) + '원')
+        : ('모든 판매처 무료배송 · 1위 ' + (best.offer.mall || '판매처') + ' 최종 ' + fmtWon(best.calc.total) + '원');
+    }
+  }
 
   function loadSavingPref() {
     let raw = null, parsed = null;
@@ -2751,6 +2909,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       offerCount.textContent = '0곳';
       document.getElementById('shipFilterRow').hidden = true;
       document.getElementById('btnClearOffers').classList.add('hidden');
+      const ck0 = document.getElementById('checklistCard');
+      if (ck0) ck0.classList.add('hidden');
       document.getElementById('btnShare').classList.add('hidden');
       document.getElementById('btnSaveShared').classList.add('hidden');
       document.getElementById('btnAddOffer').classList.remove('hidden');
@@ -2799,6 +2959,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       renderSaving(prod, enriched);
       if (summarySubEl) summarySubEl.textContent = summarySubText(prod, enriched);
     }
+    renderChecklist(prod, enriched);
 
     if (enriched.length === 0) {
       if (isPreview) {
@@ -2864,9 +3025,11 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       if (c.totalShip === 0) {
         shipChip = '<span class="ship-chip free">' + (c.condFreeApplied ? '조건부 무료배송' : '무료배송') + '</span>';
       } else if (c.needForFree > 0) {
-        shipChip = '<span class="ship-chip need">무료배송까지 ' + fmtWon(c.needForFree) + '원</span>';
+        shipChip = '<span class="ship-chip need">무료배송까지 ' + fmtWon(c.needForFree) + '원</span>' +
+          '<span class="ship-smart">무료배송 조건 확인 시 최대 ₩' + fmtWon(c.totalShip) + ' 절약 가능</span>';
       } else {
-        shipChip = '<span class="ship-chip paid">배송비 ' + fmtWon(c.totalShip) + '원 포함</span>';
+        shipChip = '<span class="ship-chip paid">배송비 ' + fmtWon(c.totalShip) + '원 포함</span>' +
+          '<span class="ship-smart">무료배송 조건 확인 시 최대 ₩' + fmtWon(c.totalShip) + ' 절약 가능</span>';
       }
 
       let diffHtml;
@@ -2894,6 +3057,20 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         ? '<span class="offer-memo">' + escapeHtml(o.memo) + '</span>'
         : '';
 
+      const basePct = worstTotal > 0 ? Math.min(100, best.calc.total / worstTotal * 100) : 100;
+      const extraPct = (!isWinner && worstTotal > 0) ? Math.max(0, (c.total - best.calc.total) / worstTotal * 100) : 0;
+      const ratioPct = best.calc.total > 0 ? Math.round(c.total / best.calc.total * 100) : 100;
+      const barCap = isWinner
+        ? '1위 최저가 기준 100%'
+        : (diff === 0 ? '1위 최저가와 같은 가격 (100%)' : ('1위 최저가 대비 ' + ratioPct + '% · 차액 +' + fmtWon(diff) + '원'));
+      const vizHtml = '<div class="offer-viz' + (isWinner ? ' win' : '') + '">' +
+        '<div class="offer-bar" aria-hidden="true">' +
+          '<span class="obar-base" style="width:' + basePct.toFixed(1) + '%"></span>' +
+          (extraPct > 0.05 ? '<span class="obar-extra" style="width:' + extraPct.toFixed(1) + '%"></span>' : '') +
+        '</div>' +
+        '<span class="offer-bar-cap">' + escapeHtml(barCap) + '</span>' +
+      '</div>';
+
       btn.innerHTML =
         (isWinner ? '<span class="gold-ribbon"><span class="gr-left">★ 1위 최저가</span><span class="gr-right">배송비·쿠폰 포함 최종 결제액 기준</span></span>' : '') +
         '<div class="offer-left">' +
@@ -2904,6 +3081,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           '<span class="offer-tags">' + shipChip + '</span>' +
           '<span class="offer-breakdown">' + escapeHtml(buildBreakdown(o, c, prod.qty)) + '</span>' +
           memoHtml +
+          vizHtml +
         '</div>' +
         '<div class="offer-right">' +
           '<span class="offer-total">' + fmtWon(c.total) + '원</span>' +
@@ -3303,6 +3481,29 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     document.getElementById('btnAddOffer').addEventListener('click', function() { openOfferSheet(null); });
     document.getElementById('btnSaveOffer').addEventListener('click', saveOfferFromSheet);
     document.getElementById('btnSaveProduct').addEventListener('click', saveProductFromSheet);
+
+    const ckList = document.getElementById('checklistList');
+    if (ckList) {
+      ckList.addEventListener('click', function(e) {
+        const b = e.target.closest ? e.target.closest('[data-ck]') : null;
+        if (!b) return;
+        const prod = getViewProduct();
+        if (!prod) return;
+        toggleCheck(prod.id, b.getAttribute('data-ck'));
+        render();
+      });
+    }
+    const ckCopy = document.getElementById('btnCopyChecklist');
+    if (ckCopy) {
+      ckCopy.addEventListener('click', function() {
+        const prod = getViewProduct();
+        if (!prod) return;
+        const text = buildChecklistSummary(prod, sortedOffers(prod));
+        copyText(text).then(function(ok) {
+          showToast(ok ? '선택 항목 요약을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+        });
+      });
+    }
 
     document.getElementById('btnClearExample').addEventListener('click', function() {
       products = [];
@@ -3766,6 +3967,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
 
   loadState();
   loadSavingPref();
+  loadCheck();
   bindEvents();
   applySharedFromHash(true);
   render();

@@ -1355,6 +1355,103 @@ button { font-family: inherit; color: inherit; }
   .dock-btn.suggest { animation: none; }
 }
 /* ===== 10차 UI MASTER END ===== */
+/* ===== 11차 FLAGSHIP START (flagship-r15) ===== */
+/* ---------- 대국 화면: 추천 수 무료 맏보기 칩 ---------- */
+.rec-row { display: flex; align-items: center; gap: 8px; margin: -2px 1px 0; min-width: 0; }
+.rec-chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; gap: 5px;
+  min-height: 32px; padding: 4px 11px 4px 9px; border-radius: 999px;
+  font-family: Pretendard, system-ui, sans-serif; font-size: 12.5px; font-weight: 800; color: #2a1a02;
+  background: linear-gradient(180deg, #fff3c4 0%, #ffd678 42%, #e6a436 100%);
+  border: 1px solid #fff0c8;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 2px 0 #8a5210, 0 4px 10px rgba(0, 0, 0, .4), 0 0 10px rgba(255, 196, 90, .35);
+  cursor: pointer; white-space: nowrap;
+}
+.rec-chip svg { width: 15px; height: 15px; flex: none; }
+.rec-chip em { font-style: normal; font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: rgba(42, 26, 2, .82); color: #ffe9a8; letter-spacing: .01em; }
+.rec-chip:active { transform: translateY(1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 0 #8a5210, 0 2px 6px rgba(0, 0, 0, .4); }
+.rec-chip.used { color: #c9c0ae; background: linear-gradient(180deg, #2a2c36, #191b23); border-color: rgba(214, 178, 112, .26); box-shadow: inset 0 1px 0 rgba(255, 240, 205, .08), 0 2px 0 #0c0d12, 0 3px 8px rgba(0, 0, 0, .35); }
+.rec-chip.used em { background: rgba(12, 13, 18, .8); color: #d6b870; }
+.rec-chip[disabled] { opacity: .45; }
+.rec-note { flex: 1 1 auto; min-width: 0; font-size: 10.5px; color: var(--ink-3, #9a8f7a); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
+.rec-note b { color: var(--gold-2, #ffe9b8); }
+
+/* ---------- 결과 시트: 수순 되감기 미니 복기 바 ---------- */
+.mr-box {
+  display: flex; flex-direction: column; gap: 8px; align-items: center;
+  padding: 9px 10px 10px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 236, 190, .07) 0, rgba(255, 236, 190, 0) 1px), linear-gradient(180deg, #1a1d28 0%, #101219 100%);
+  border: 1px solid rgba(214, 178, 112, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 235, 190, .1), 0 6px 16px rgba(0, 0, 0, .38);
+}
+.mr-head { width: 100%; display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.mr-head span { font-size: 11.5px; font-weight: 800; letter-spacing: .04em; color: var(--gold-2, #ffe9b8); }
+.mr-head b { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; color: #d8dde8; font-variant-numeric: tabular-nums; }
+.mr-board-wrap { padding: 4px; border-radius: 13px; background: linear-gradient(180deg, #2a2418, #15110a); box-shadow: inset 0 1px 0 rgba(255, 240, 205, .18), 0 0 0 1px rgba(214, 178, 112, .34), 0 6px 14px rgba(0, 0, 0, .45); }
+.mr-board { display: block; width: 156px; height: 156px; border-radius: 9px; }
+.mr-ctrl { width: 100%; display: grid; grid-template-columns: 1fr auto 1fr; gap: 7px; }
+.mr-btn {
+  min-height: 40px; padding: 6px 10px; border-radius: 12px; cursor: pointer;
+  font-family: Pretendard, system-ui, sans-serif; font-size: 12.5px; font-weight: 800; color: #f1e6cf;
+  background: linear-gradient(180deg, #262a37, #161822); border: 1px solid rgba(214, 178, 112, .3);
+  box-shadow: inset 0 1px 0 rgba(255, 240, 205, .12), 0 3px 8px rgba(0, 0, 0, .4);
+  white-space: nowrap;
+}
+.mr-btn:active { transform: translateY(1px); }
+.mr-btn[disabled] { opacity: .36; }
+.mr-btn.mr-mid { min-width: 46px; padding: 6px 8px; color: #ffe9b8; }
+
+/* ---------- 사활 목록: 완주 트로피 진행 바 ---------- */
+.trophy-card {
+  margin: 0 0 13px; padding: 10px 12px 11px; border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(255, 236, 190, .12) 0, rgba(255, 236, 190, 0) 1px),
+    linear-gradient(180deg, rgba(64, 46, 18, .72) 0%, rgba(26, 19, 9, .88) 62%, rgba(14, 10, 5, .92) 100%);
+  border: 1px solid rgba(233, 201, 140, .5);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 214, .25), 0 0 18px rgba(255, 190, 70, .1), 0 6px 16px rgba(0, 0, 0, .42);
+}
+.tf-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.tf-title { font-family: Hahmlet, "Noto Serif KR", serif; font-size: 15px; font-weight: 800; color: #ffe9b8; letter-spacing: .01em; text-shadow: 0 0 10px rgba(255, 190, 70, .35); }
+.tf-count { font-size: 12px; font-weight: 700; color: #d9c79a; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tf-count b { font-family: "JetBrains Mono", monospace; font-size: 15px; color: #fff3c4; }
+.tf-bar {
+  position: relative; height: 10px; border-radius: 999px;
+  background: linear-gradient(180deg, #0b0805, #1d160c);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, .75), 0 1px 0 rgba(255, 226, 180, .08);
+  border: 1px solid rgba(214, 170, 100, .24);
+}
+.tf-fill {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #a25c12 0%, #f0a63a 42%, #ffe98a 78%, #fff6c8 100%);
+  box-shadow: 0 0 10px rgba(255, 190, 70, .65), inset 0 1px 0 rgba(255, 255, 255, .55);
+  overflow: hidden;
+}
+.tf-fill::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, rgba(255, 255, 255, 0) 30%, rgba(255, 250, 220, .55) 50%, rgba(255, 255, 255, 0) 70%);
+  background-size: 220% 100%; animation: tfSweep 2.4s linear infinite;
+}
+@keyframes tfSweep { from { background-position: 160% 0; } to { background-position: -60% 0; } }
+.tf-mark { position: absolute; top: -2px; width: 2px; height: 13px; margin-left: -1px; border-radius: 1px; background: rgba(255, 226, 160, .34); }
+.tf-mark.hit { background: #fff6c8; box-shadow: 0 0 6px rgba(255, 210, 90, .9); }
+.tf-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-top: 6px; font-size: 11px; color: #c8b78e; }
+.tf-meta b { color: #fff3c4; font-variant-numeric: tabular-nums; }
+.tf-perfect b { font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
+.tf-goal { color: #ffd98a; white-space: nowrap; }
+.tf-card.done .tf-title { color: #fff6d0; }
+
+@media (max-width: 360px) {
+  .rec-row { gap: 6px; }
+  .rec-chip { font-size: 12px; min-height: 30px; padding: 3px 9px 3px 8px; }
+  .rec-note { font-size: 10px; }
+  .mr-board { width: 142px; height: 142px; }
+  .trophy-card { padding: 9px 10px 10px; margin-bottom: 11px; }
+  .tf-title { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tf-fill::after { animation: none; }
+}
+/* ===== 11차 FLAGSHIP END ===== */
 </style>
 </head>
 <body>
@@ -2130,6 +2227,66 @@ button { font-family: inherit; color: inherit; }
     return r.p;
   };
 
+  /* 11차: 추천 수 무료 맏보기 — 현재 합법수 중 간단한 평가 함수(단수·활로·중앙·귀 선호)로
+     좋은 한 수를 고른다. (상급 AI 탐색 없이 가볍게 계산 · 결정적(같은 형세 → 같은 추천)) */
+  AI.recommend = function (game) {
+    var n = game.size, N = n * n, board = game.board, nb = neighbors(n);
+    var own = game.turn, opp = 3 - own;
+    var info = analyze(board, n);
+    var cx = (n - 1) / 2, cy = (n - 1) / 2;
+    var best = { p: -1, score: -1e9, why: '', caps: 0, saves: 0, atari: 0 };
+    for (var p = 0; p < N; p++) {
+      if (board[p] !== 0 || p === game.koPoint) continue;
+      if (isTrueEye(board, n, p, own)) continue;
+      var copy = board.slice();
+      var res = placeOn(copy, n, p, own, game.koPoint);
+      if (!res) continue;                       // 합법수만 (자살수·패 금지점 제외)
+      var after = analyze(copy, n);
+      var ownG = after.groups[after.gid[p]];
+      if (!ownG) continue;
+      var libs = ownG.libCount;
+      var caps = res.captured ? res.captured.length : 0;
+      // 이 수로 구출된 아군 단수 그룹
+      var ns = nb[p], seen = {}, saves = 0, x, q;
+      for (x = 0; x < ns.length; x++) {
+        q = ns[x];
+        if (board[q] === own) {
+          var gidq = info.gid[q];
+          if (!seen[gidq]) { seen[gidq] = 1; if (info.groups[gidq].libCount === 1) saves += info.groups[gidq].stones.length; }
+        }
+      }
+      // 이 수로 단수에 몰리는 상대 그룹
+      var atariOpp = 0, seenO = {};
+      for (x = 0; x < ns.length; x++) {
+        q = ns[x];
+        if (copy[q] === opp) {
+          var gido = after.gid[q];
+          if (!seenO[gido]) { seenO[gido] = 1; if (after.groups[gido].libCount === 1) atariOpp += after.groups[gido].stones.length; }
+        }
+      }
+      var val = 0;
+      if (caps > 0) val += caps * 120 + 40;                   // 단수 따내기
+      if (saves > 0) val += 140 + 16 * saves;                 // 아군 구출
+      val += atariOpp * 8;                                    // 상대 단수로 몰기
+      val += Math.min(libs, 6) * 4 + ownG.stones.length * 2;  // 활로·연결
+      if (libs === 1 && caps === 0) val -= 180;               // 자살수 회피
+      var px = p % n, py = (p - px) / n;
+      var line = Math.min(px, py, n - 1 - px, n - 1 - py);
+      if (line === 0) val -= 12; else if (line === 1) val += 4; else if (line === 2) val += 9; else if (line === 3) val += 8; else val += 4;
+      val += Math.max(0, 6 - (Math.abs(px - cx) + Math.abs(py - cy)) * 0.55);   // 중앙 선호
+      if (val > best.score) {
+        var why;
+        if (caps > 0) why = '상대 ' + caps + '점을 바로 따낼 수 있는 자리';
+        else if (saves > 0) why = '단수에 몰린 아군 ' + saves + '점을 구하는 자리';
+        else if (atariOpp > 0) why = '상대를 단수로 몰 수 있는 자리';
+        else if (line <= 2) why = '귀·변의 세력을 넓히기 좋은 자리';
+        else why = '중앙의 세력과 형태를 넓히기 좋은 자리';
+        best = { p: p, score: val, why: why, caps: caps, saves: saves, atari: atariOpp };
+      }
+    }
+    return best;
+  };
+
   // ─────────────────────────────── 설정 · 지갑 · 상점 (가상)
   var KEYS = {
     settings: 'hs:settings', wallet: 'hs:wallet', save: 'hs:save',
@@ -2373,8 +2530,19 @@ button { font-family: inherit; color: inherit; }
 
   function loadPuzzles() {
     var p = readJSON(KEYS.puzzles, null);
-    if (!p || typeof p !== 'object') return { solved: {}, tries: 0 };
-    if (!p.solved) p.solved = {};
+    if (!p || typeof p !== 'object' || Array.isArray(p)) return { solved: {}, perfect: {}, tries: 0 };
+    if (!p.solved || typeof p.solved !== 'object' || Array.isArray(p.solved)) p.solved = {};
+    /* 11차: 무결점(힌트 0·오답 0)으로 맞힌 문제 — 알려진 문제 ID의 true 값만 남긴다 */
+    var pf = {};
+    if (p.perfect && typeof p.perfect === 'object' && !Array.isArray(p.perfect)) {
+      var pzList = (global.HS && global.HS.PUZZLES) || [];
+      for (var i = 0; i < pzList.length; i++) {
+        var id = pzList[i].id;
+        if (p.perfect[id] === true) pf[id] = true;
+      }
+    }
+    p.perfect = pf;
+    if (typeof p.tries !== 'number' || !isFinite(p.tries)) p.tries = 0;
     return p;
   }
   function savePuzzles(p) { return writeJSON(KEYS.puzzles, p); }
@@ -2892,6 +3060,7 @@ button { font-family: inherit; color: inherit; }
   // ── 착수 파문(ripple) · 사석 사라짐 페이드 애니메이션 상태 (8차 강화)
   var ripple = null, fade = null, rippleRaf = 0, lastSeenMove = -1, lastSeenFadeToken = -1, latestCanvas = null, latestView = null;
   var RIPPLE_MS = 640;
+  var GOLD_PULSE_MS = 3600;   /* 11차: 추천 수 황금 링 펄스 지속 시간 */
   var FADE_MS = 460;
   function nowMs() {
     if (global.performance && global.performance.now) return global.performance.now();
@@ -3015,7 +3184,9 @@ button { font-family: inherit; color: inherit; }
       if (fade && nowT - fade.t0 >= FADE_MS) fade = null;
       if (latestCanvas && latestView) draw(latestCanvas, latestView);
       var wrongAlive = !!(latestView && latestView.wrong && latestView.wrong.p >= 0 && (Date.now() - latestView.wrong.t) < WRONG_MS);
-      if ((ripple || fade || wrongAlive) && !rippleRaf) rippleRaf = global.requestAnimationFrame(tick);
+      /* 11차: 추천 수 황금 링 펄스 루프 */
+      var goldAlive = !!(latestView && latestView.gold && latestView.gold.p >= 0 && (nowT - latestView.gold.t0) < GOLD_PULSE_MS);
+      if ((ripple || fade || wrongAlive || goldAlive) && !rippleRaf) rippleRaf = global.requestAnimationFrame(tick);
     };
     rippleRaf = global.requestAnimationFrame(tick);
   }
@@ -3523,6 +3694,51 @@ button { font-family: inherit; color: inherit; }
       ctx.beginPath(); ctx.arc(hx, hy, r * 0.14, 0, TAU); ctx.fill();
     }
 
+    // 11차: 추천 수(무료 맛보기) — 황금 링 펄스 하이라이트
+    if (view.gold && view.gold.p >= 0 && view.gold.p < n * n) {
+      var gx = pad + (view.gold.p % n) * cell, gy = pad + Math.floor(view.gold.p / n) * cell;
+      var gel = nowMs() - (view.gold.t0 || 0);
+      if (gel < 0) gel = 0;
+      var gpulsing = gel < GOLD_PULSE_MS;
+      var gph = gpulsing ? (0.5 + 0.5 * Math.sin(gel * 0.0115)) : 0.5;
+      var gA = gpulsing ? (0.72 + 0.28 * gph) : 1;
+      var gRad = r * (1.20 + (gpulsing ? 0.34 * gph : 0.12));
+      var gg2 = ctx.createRadialGradient(gx, gy, 0, gx, gy, gRad * 1.25);
+      gg2.addColorStop(0, 'rgba(255, 220, 130,' + (0.34 * gA).toFixed(3) + ')');
+      gg2.addColorStop(0.6, 'rgba(255, 200, 90,' + (0.16 * gA).toFixed(3) + ')');
+      gg2.addColorStop(1, 'rgba(255, 200, 90, 0)');
+      ctx.fillStyle = gg2;
+      ctx.beginPath(); ctx.arc(gx, gy, gRad * 1.25, 0, TAU); ctx.fill();
+      /* 바깥 펄스 링(점점 퍼지며 사그라드는 황금 파동) */
+      if (gpulsing) {
+        var gk = (gel % 900) / 900;
+        ctx.strokeStyle = 'rgba(255, 226, 150,' + ((1 - gk) * 0.85).toFixed(3) + ')';
+        ctx.lineWidth = Math.max(1.4, r * 0.12);
+        ctx.beginPath(); ctx.arc(gx, gy, r * (0.78 + gk * 0.62), 0, TAU); ctx.stroke();
+      }
+      /* 어두운 받침 + 샴페인 골드 링 */
+      ctx.strokeStyle = 'rgba(30, 14, 2, 0.8)';
+      ctx.lineWidth = Math.max(4.8, r * 0.38);
+      ctx.beginPath(); ctx.arc(gx, gy, r * 0.62, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = '#ffe08a';
+      ctx.lineWidth = Math.max(2.2, r * 0.2);
+      ctx.beginPath(); ctx.arc(gx, gy, r * 0.62, 0, TAU); ctx.stroke();
+      /* 네 방향 금빛 눈금 + 중심 별 */
+      ctx.strokeStyle = '#fff3cc';
+      ctx.lineWidth = Math.max(1.5, r * 0.12);
+      ctx.lineCap = 'round';
+      for (var gtk = 0; gtk < 4; gtk++) {
+        var gta = gtk * Math.PI / 2 + Math.PI / 4;
+        ctx.beginPath();
+        ctx.moveTo(gx + Math.cos(gta) * r * 0.70, gy + Math.sin(gta) * r * 0.70);
+        ctx.lineTo(gx + Math.cos(gta) * r * 1.0, gy + Math.sin(gta) * r * 1.0);
+        ctx.stroke();
+      }
+      ctx.fillStyle = '#fff6d8';
+      ctx.beginPath(); ctx.arc(gx, gy, Math.max(1.6, r * 0.16), 0, TAU); ctx.fill();
+      if (gpulsing) scheduleRipple();
+    }
+
     // 정답 수 공개 표시(사활) — 금빛 링 + 발광
     if (view.solution >= 0 && view.solution < n * n) {
       var vx = pad + (view.solution % n) * cell, vy = pad + Math.floor(view.solution / n) * cell;
@@ -3599,7 +3815,8 @@ button { font-family: inherit; color: inherit; }
     paintWood: paintWood,
     SKIN_PALETTES: SKIN_PALETTES,
     STONE_COLORS: STONE_COLORS,
-    starCoords: starCoords
+    starCoords: starCoords,
+    now: nowMs
   };
 })(typeof window !== 'undefined' ? window : globalThis);
 
@@ -3622,6 +3839,7 @@ button { font-family: inherit; color: inherit; }
     book: '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5v-15z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19"/></svg>',
     shop: '<svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 8h13l1 12.5h-15L5.5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>',
     undo: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5L4 9l4 4"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>',
+    spark: '<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.2 6.1 6.3 2.2-6.3 2.2L12 19.1l-2.2-6.1-6.3-2.2 6.3-2.2L12 2.5z"/><path d="M19 15.5l.9 2.4 2.4.9-2.4.9-.9 2.4-.9-2.4-2.4-.9 2.4-.9.9-2.4z"/></svg>',
     hint: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 21h4"/><path d="M12 3a6.5 6.5 0 0 0-3.8 11.8c.5.4.8 1 .8 1.7v.5h6v-.5c0-.7.3-1.3.8-1.7A6.5 6.5 0 0 0 12 3z"/></svg>',
     pass: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6l6 6-6 6"/><path d="M13 6l6 6-6 6"/></svg>',
     score: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M6 20h12"/><path d="M5 8l-3 6a3.2 3.2 0 0 0 6 0L5 8z"/><path d="M19 8l-3 6a3.2 3.2 0 0 0 6 0L19 8z"/><path d="M5 4h14"/></svg>',
@@ -3663,6 +3881,12 @@ button { font-family: inherit; color: inherit; }
     pending: -1,
     hintMove: -1,
     hintText: '',
+    /* 11차: 추천 수 무료 맏보기(판당 1회)·황금 링 하이라이트·결과 시트 미니 복기 단계 */
+    freeUsed: false,
+    goldMove: -1,
+    goldT0: 0,
+    goldWhy: '',
+    mrStep: 0,
     notice: null,
     aiThinking: false,
     aiTimer: null,
@@ -3989,6 +4213,13 @@ button { font-family: inherit; color: inherit; }
           '<button class="btn-primary btn-sm" data-act="confirm-pending">여기에 두기</button></div>';
       }
       var canAct = !(g.mode === 'ai' && g.turn !== g.humanColor) && !state.aiThinking;
+      /* 11차: 추천 수 무료 맏보기 칩 (무료 1회/판 · 바둑 패스 보유 시 무제한 — 실제 결제 호출 없음) */
+      var passOn = HS.Store.passActive(state.wallet, now());
+      var freeLeft = passOn ? -1 : (state.freeUsed ? 0 : 1);
+      h += '<div class="rec-row">' +
+        '<button class="rec-chip' + (freeLeft === 0 ? ' used' : '') + '" data-act="recommend" aria-label="추천 수 보기"' + (canAct ? '' : ' disabled') + '>' +
+        ICON.spark + '<span>추천 수</span><em>' + (passOn ? '무제한' : (freeLeft > 0 ? '무료 1회' : '사용 완료')) + '</em></button>' +
+        '<span class="rec-note">' + (passOn ? '바둑 패스 보유 · <b>무제한 추천</b>' : '이 판 1회 무료 · 패스 보유 시 <b>무제한</b>') + '</span></div>';
       h += '<div class="dock dock-5">' +
         '<button class="dock-btn" data-act="undo"' + (canAct ? '' : ' disabled') + '>' + ICON.undo + '<span>무르기</span><em>' + remainingFree('undo') + '</em></button>' +
         '<button class="dock-btn" data-act="hint"' + (canAct ? '' : ' disabled') + '>' + ICON.hint + '<span>힌트</span><em>' + remainingFree('hint') + '</em></button>' +
@@ -4037,6 +4268,20 @@ button { font-family: inherit; color: inherit; }
       '<p class="pl-sub">따내기 · 단수 · 축 · 환격 · 살리기 · 패 · 집 지키기</p></div>' +
       '<div class="pl-progress"><b>' + done + '</b><span>/ ' + HS.PUZZLES.length + ' 완료</span></div></div>';
     h += '<div class="pl-bar"><span style="width:' + pct + '%"></span></div>';
+    /* 11차: 사활 완주율 트로피 진행 바 + 퍼펙트 클리어(힌트 0·오답 0) 카운트 */
+    var perfect = 0;
+    var pfm = state.puzzles.perfect || {};
+    for (i = 0; i < HS.PUZZLES.length; i++) if (pfm[HS.PUZZLES[i].id] === true) perfect++;
+    var allDone = done >= HS.PUZZLES.length;
+    h += '<div class="trophy-card' + (allDone ? ' done' : '') + '" id="pzTrophy">' +
+      '<div class="tf-head"><span class="tf-title">🏆 사활 완주 트로피</span><span class="tf-count"><b id="pzTrophyN">' + done + '</b>/' + HS.PUZZLES.length + ' 완주 · ' + pct + '%</span></div>' +
+      '<div class="tf-bar" id="pzTrophyBar" role="progressbar" aria-label="사활 완주율" aria-valuemin="0" aria-valuemax="' + HS.PUZZLES.length + '" aria-valuenow="' + done + '">' +
+      '<i class="tf-fill" id="pzTrophyFill" style="width:' + pct + '%"></i>' +
+      '<i class="tf-mark' + (done >= 3 ? ' hit' : '') + '" style="left:25%"></i><i class="tf-mark' + (done >= 6 ? ' hit' : '') + '" style="left:50%"></i><i class="tf-mark' + (done >= 9 ? ' hit' : '') + '" style="left:75%"></i>' +
+      '</div>' +
+      '<div class="tf-meta"><span class="tf-perfect">✨ 퍼펙트 클리어 <b id="pzPerfectN">' + perfect + '</b> / ' + HS.PUZZLES.length + '</span>' +
+      '<span class="tf-goal">' + (allDone ? ('완주 달성!' + (perfect >= HS.PUZZLES.length ? ' 전부 무결점!' : '')) : ('다음 목표까지 ' + (HS.PUZZLES.length - done) + '문제')) + '</span></div>' +
+      '</div>';
     h += '<div class="pz-grid">';
     for (i = 0; i < HS.PUZZLES.length; i++) {
       var p = HS.PUZZLES[i];
@@ -4294,12 +4539,26 @@ button { font-family: inherit; color: inherit; }
         ' · ' + rec.size + '줄' + (rec.handicap ? ' · 접' + rec.handicap + '점' : '') + ' · ' + rec.totalMoves + '수';
       var detail = res.reason === 'score' ? ('흑 ' + fmtScore(res.black) + '집 · 백 ' + fmtScore(res.white) + '집 (덤 ' + fmtScore(rec.komi) + ' 포함)') : '돌을 거두어 대국을 마쳤습니다.';
       var isWin = !!(res.winner && res.winner !== 0 && (rec.mode === 'ai' ? res.winner === rec.humanColor : true));
+      /* 11차: 결과 시트 안 미니 복기 바 — ◀ 이전 / 다음 ▶ 로 마지막 대국 수순을 1수씩 되감기 */
+      var mTotal = rec.moves.length;
+      var mStep = (typeof state.mrStep === 'number' && isFinite(state.mrStep)) ? Math.floor(state.mrStep) : mTotal;
+      mStep = Math.max(0, Math.min(mTotal, mStep));
+      state.mrStep = mStep;
+      var mInfo = mStep + ' / ' + mTotal + '수' + (mStep > 0 ? (' · ' + colorName(rec.moves[mStep - 1][0]) + ' ' + HS.coordLabel(rec.size, rec.moves[mStep - 1][1])) : ' · 시작 국면');
       h += '<div class="sheet-backdrop"></div>' +
         '<div class="sheet result-sheet"><div class="sheet-handle"></div>' +
         '<div class="result-kicker">대국 종료</div>' +
         '<div class="result-headline">' + esc(res.label || '') + '</div>' +
         '<div class="result-sub">' + esc(sub) + '</div>' +
         '<div class="result-detail">' + esc(detail) + '</div>' +
+        '<div class="mr-box" id="mrBox">' +
+        '<div class="mr-head"><span>수순 되감기 · 미니 복기</span><b id="mrInfo">' + esc(mInfo) + '</b></div>' +
+        '<div class="mr-board-wrap"><canvas id="mrBoard" class="mr-board" aria-label="대국 수순 복기 판"></canvas></div>' +
+        '<div class="mr-ctrl">' +
+        '<button class="mr-btn" data-act="mr-prev" id="mrPrev"' + (mStep <= 0 ? ' disabled' : '') + '>◀ 이전</button>' +
+        '<button class="mr-btn mr-mid" data-act="mr-first"' + (mStep <= 0 ? ' disabled' : '') + ' aria-label="처음 수순">⏮</button>' +
+        '<button class="mr-btn" data-act="mr-next" id="mrNext"' + (mStep >= mTotal ? ' disabled' : '') + '>다음 ▶</button>' +
+        '</div></div>' +
         '<div class="sheet-actions"><button class="btn-primary" data-act="go-replay">복기하기</button><button class="btn-ghost" data-act="new-game">새 대국</button></div>' +
         '<button class="link-btn" data-act="go-home">홈으로</button></div>' + (isWin ? confettiHtml(20) : '');
     } else if (sh.kind === 'solved') {
@@ -4389,6 +4648,7 @@ button { font-family: inherit; color: inherit; }
       var view = {
         size: g.size, board: g.board, lastMove: g.lastMove,
         pending: state.pending, turnColor: g.turn, hint: state.hintMove,
+        gold: (state.goldMove >= 0 ? { p: state.goldMove, t0: state.goldT0 || 0 } : null),
         showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
         numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(g.moves) : null,
         capture: state.captureFx || null
@@ -4426,19 +4686,49 @@ button { font-family: inherit; color: inherit; }
     return null;
   }
 
+  /* 11차: 결과 시트 미니 복기 판 — mrStep 수수째 국면을 작은 캔버스에 그린다 */
+  function miniReviewState() {
+    var sh = state.sheet;
+    if (!sh || sh.kind !== 'result' || !sh.rec) return null;
+    var rec = sh.rec, total = rec.moves.length;
+    var step = (typeof state.mrStep === 'number' && isFinite(state.mrStep)) ? Math.floor(state.mrStep) : total;
+    step = Math.max(0, Math.min(total, step));
+    state.mrStep = step;
+    return { rec: rec, step: step, total: total };
+  }
+  function drawMiniReview() {
+    var m = miniReviewState();
+    if (!m) return;
+    var canvas = $('mrBoard');
+    if (!canvas) return;
+    var pos = HS.replayPosition(m.rec, m.step);
+    var lastMove = m.step > 0 ? m.rec.moves[m.step - 1][1] : -1;
+    try {
+      global.BoardRenderer.draw(canvas, {
+        size: m.rec.size, board: pos.board, lastMove: lastMove, pending: -1, turnColor: pos.turn, hint: -1,
+        showCoords: false, skinBoard: state.settings.boardSkin, skinStone: state.settings.stoneSkin,
+        numbersOn: false, numbers: null
+      });
+    } catch (e) { /* ignore */ }
+  }
+
   function afterRender() {
     var view = boardView();
-    if (!view) return;
-    var canvas = $('board');
-    if (!canvas) return;
-    if (!canvas._hsBound) {
-      canvas._hsBound = true;
-      canvas.addEventListener('click', function (ev) {
-        var p = global.BoardRenderer.pointFromTap(canvas, ev.clientX, ev.clientY);
-        if (p >= 0) boardTap(p);
-      });
+    if (view) {
+      var canvas = $('board');
+      if (canvas) {
+        if (!canvas._hsBound) {
+          canvas._hsBound = true;
+          canvas.addEventListener('click', function (ev) {
+            var p = global.BoardRenderer.pointFromTap(canvas, ev.clientX, ev.clientY);
+            if (p >= 0) boardTap(p);
+          });
+        }
+        global.BoardRenderer.draw(canvas, view);
+      }
     }
-    global.BoardRenderer.draw(canvas, view);
+    /* 11차: 결과 시트가 열려 있으면 미니 복기 판도 다시 그린다 */
+    if (state.sheet && state.sheet.kind === 'result') drawMiniReview();
   }
 
   // ─────────────────────────────── 대국 진행
@@ -4462,6 +4752,11 @@ button { font-family: inherit; color: inherit; }
     state.screen = 'game';
     state.captureFx = null;
     state.capPop = null;
+    /* 11차: 새 판 — 무료 추천 수 1회·황금 링·미니 복기 초기화 */
+    state.freeUsed = false;
+    state.goldMove = -1;
+    state.goldWhy = '';
+    state.mrStep = 0;
     setNotice('info', g.handicap ? ('접바둑 ' + g.handicap + '점 — 백이 먼저 둡니다.') : (g.moves.length === 0 ? '흑 차례입니다. 판 위의 교점을 눌러 착수하세요.' : ''));
     if (st.mode === 'ai' && st.color === 'random') {
       setNotice('info', '돌가리기 결과 — ' + colorName(humanColor) + '을 잡았습니다.');
@@ -4484,6 +4779,9 @@ button { font-family: inherit; color: inherit; }
     state.aiThinking = false;
     state.sheet = null;
     state.screen = 'game';
+    state.freeUsed = false;
+    state.goldMove = -1;
+    state.goldWhy = '';
     setNotice('info', g.phase === 'scoring' ? '계가 중이던 대국입니다. 죽은 돌을 확인하세요.' : '두던 대국을 이어갑니다.');
     render();
     maybeAI();
@@ -4517,6 +4815,8 @@ button { font-family: inherit; color: inherit; }
       state.pending = -1;
       state.hintMove = -1;
       state.hintText = '';
+      state.goldMove = -1;
+      state.goldWhy = '';
       var label = HS.coordLabel(cur.size, res.p);
       var baseText = 'AI가 ' + label + '에 두었습니다.';
       state.notice = null;
@@ -4575,6 +4875,8 @@ button { font-family: inherit; color: inherit; }
     state.pending = -1;
     state.hintMove = -1;
     state.hintText = '';
+    state.goldMove = -1;
+    state.goldWhy = '';
     handleAfterHumanPlay(g, res, p);
     saveCurrentGame();
     render();
@@ -4590,6 +4892,8 @@ button { font-family: inherit; color: inherit; }
     state.pending = -1;
     state.hintMove = -1;
     state.hintText = '';
+    state.goldMove = -1;
+    state.goldWhy = '';
     SFX.pass();
     if (res.scoring) {
       enterScoring();
@@ -4613,6 +4917,8 @@ button { font-family: inherit; color: inherit; }
     state.pending = -1;
     state.hintMove = -1;
     state.hintText = '';
+    state.goldMove = -1;
+    state.goldWhy = '';
     state.aiThinking = false;
     state.notice = null; /* 이전 차례의 안내 문구를 지워 상태줄이 ‘계가 단계’로 또렷하게 보이도록 */
     SFX.score();
@@ -4625,6 +4931,8 @@ button { font-family: inherit; color: inherit; }
     state.games = HS.loadGames();
     state.stats = HS.loadStats();
     state.wallet = HS.loadWallet();
+    /* 11차: 미니 복기는 마지막 수(現在 국면)부터 시작 */
+    state.mrStep = (rec && rec.moves) ? rec.moves.length : 0;
     if (rec && rec.result) {
       if (rec.mode === 'ai') {
         if (rec.result.winner === rec.humanColor) SFX.win(); else if (rec.result.winner !== 0) SFX.lose();
@@ -4672,6 +4980,8 @@ button { font-family: inherit; color: inherit; }
     state.pending = -1;
     state.hintMove = -1;
     state.hintText = '';
+    state.goldMove = -1;
+    state.goldWhy = '';
     SFX.undo();
     setNotice('info', '한 수 되돌렸습니다.');
     saveCurrentGame();
@@ -4723,6 +5033,38 @@ button { font-family: inherit; color: inherit; }
     state.hintMove = p;
     state.hintText = describeHint(g, p);
     state.pending = -1;
+    state.goldMove = -1;
+    state.goldWhy = '';
+    SFX.hint();
+    render();
+  }
+
+  /* 11차: 추천 수 무료 맏보기 — 판당 1회 무료(바둑 패스 보유 시 무제한).
+     실제 결제 호출 없음 · HS.Store.passActive 로 기존 체험 패스만 확인한다. */
+  function doRecommend() {
+    var g = state.game;
+    if (!g || g.phase !== 'play') return;
+    if (g.mode === 'ai' && g.turn !== g.humanColor) return;
+    if (state.aiThinking) return;
+    var t = now();
+    var pass = HS.Store.passActive(state.wallet, t);
+    if (!pass && state.freeUsed) {
+      SFX.wrong();
+      toast('이 판의 무료 추천 수를 사용했어요 · 바둑 패스 보유 시 무제한');
+      setNotice('info', '이 판의 무료 추천 수를 사용했어요. 바둑 패스 보유 시 무제한입니다.');
+      render();
+      return;
+    }
+    var rec = HS.AI.recommend(g);
+    if (!rec || rec.p < 0) { toast('지금은 추천할 수 있는 합법수가 없습니다.'); return; }
+    if (!pass) state.freeUsed = true;
+    state.goldMove = rec.p;
+    state.goldT0 = (global.BoardRenderer && global.BoardRenderer.now) ? global.BoardRenderer.now() : Date.now();
+    state.goldWhy = rec.why;
+    state.pending = -1;
+    state.hintMove = -1;
+    state.hintText = '';
+    setNotice('info', '추천 수 · ' + HS.coordLabel(g.size, rec.p) + ' — ' + rec.why + (pass ? ' (패스 무제한)' : ' (이 판 무료 1회 사용)'));
     SFX.hint();
     render();
   }
@@ -4777,6 +5119,9 @@ button { font-family: inherit; color: inherit; }
     if (res.solved) {
       state.pzFeedback = null;
       state.puzzles.solved[pz.id] = true;
+      /* 11차:힌트 0회·오답 0회로 맞히면 퍼펙트 클리어로 기록 */
+      if (!state.puzzles.perfect || typeof state.puzzles.perfect !== 'object') state.puzzles.perfect = {};
+      if ((pz.hintsUsed || 0) === 0 && (pz.wrongCount || 0) === 0) state.puzzles.perfect[pz.id] = true;
       state.puzzles.tries = (state.puzzles.tries || 0) + 1;
       HS.savePuzzles(state.puzzles);
       SFX.win();
@@ -4894,6 +5239,21 @@ button { font-family: inherit; color: inherit; }
       case 'cancel-pending': state.pending = -1; render(); return;
       case 'undo': doUndo(); return;
       case 'hint': doHint(); return;
+      case 'recommend': doRecommend(); return;
+      case 'mr-prev': case 'mr-next': case 'mr-first': case 'mr-last': {
+        var msh = state.sheet;
+        if (!msh || msh.kind !== 'result' || !msh.rec) return;
+        var mTotal = msh.rec.moves.length;
+        var mCur = (typeof state.mrStep === 'number' && isFinite(state.mrStep)) ? Math.floor(state.mrStep) : mTotal;
+        if (act === 'mr-prev') mCur -= 1;
+        else if (act === 'mr-next') mCur += 1;
+        else if (act === 'mr-first') mCur = 0;
+        else mCur = mTotal;
+        state.mrStep = Math.max(0, Math.min(mTotal, mCur));
+        SFX.tick();
+        render();
+        return;
+      }
       case 'pass': doPass(false); return;
       case 'score': enterScoring(); return;
       case 'position': doPosition(); return;

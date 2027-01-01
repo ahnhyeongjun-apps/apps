@@ -984,6 +984,64 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   .row:hover .bar-fill { filter: brightness(.9); }
 }
 
+/* ── 7차 플래그십: 16개 시도 미니 막대 차트 · 지역 A vs B 맞비교 ── */
+:root { --chart-low: #0E9F6E; --chart-mid: #7C8595; --chart-high: #E06D5A; --chart-avg: #C08A1E; }
+@media (prefers-color-scheme: dark) {
+  :root { --chart-low: #3DDC97; --chart-mid: #9AA4B5; --chart-high: #FF8A76; --chart-avg: #F5B547; }
+}
+.rchart-card, .cmp-card { padding: 16px 18px 15px; }
+.rc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.rc-cap { display: block; font-size: 11.5px; font-weight: 700; color: var(--quiet); letter-spacing: .01em; }
+.rc-title { margin: 3px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.rc-head .tag { flex: none; margin-top: 2px; }
+.rc-legend { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin-top: 10px; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.rc-lg { display: inline-flex; align-items: center; gap: 4px; }
+.rc-lg i { width: 14px; height: 6px; border-radius: 99px; display: inline-block; }
+.rc-lg.low i { background: var(--chart-low); }
+.rc-lg.high i { background: var(--chart-high); }
+.rc-lg.avg i { width: 0; height: 12px; border-left: 2px dashed var(--chart-avg); border-radius: 0; }
+.rchart { display: flex; flex-direction: column; gap: 3px; margin-top: 10px; }
+.mbar-row { display: flex; align-items: center; gap: 8px; min-height: 21px; }
+.mbar-name { flex: none; width: 34px; font-size: 12px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
+.mbar-row.lowest .mbar-name { color: var(--good); }
+.mbar-row.highest .mbar-name { color: var(--bad); }
+.mbar-track { position: relative; flex: 1; min-width: 0; height: 10px; border-radius: 99px; background: var(--fill); overflow: hidden; }
+.mbar-fill { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 99px; background: var(--chart-mid); }
+.mbar-row.lowest .mbar-fill { background: var(--chart-low); }
+.mbar-row.highest .mbar-fill { background: var(--chart-high); }
+.mbar-avg { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--chart-avg); z-index: 2; transform: translateX(-1px); }
+.mbar-price { flex: none; width: 48px; text-align: right; font-size: 12px; font-weight: 700; color: var(--text); white-space: nowrap; }
+.rchart-note { margin: 10px 0 0; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+
+.cmp-sel-row { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; }
+.cmp-sel { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cmp-sel-cap { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.cmp-sel select { width: 100%; min-width: 0; }
+.cmp-vs { flex: none; min-height: 44px; display: inline-flex; align-items: center; font-size: 12px; font-weight: 800; color: var(--quiet); }
+.cmp-result { margin-top: 12px; }
+.cmp-prices { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 10px 12px; }
+.cmp-pcell { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cmp-pcell.end { text-align: right; align-items: flex-end; }
+.cmp-pcap { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.cmp-pnum { font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.cmp-pvs { flex: none; font-size: 11px; font-weight: 800; color: var(--quiet); }
+.cmp-line { margin: 10px 0 0; font-size: 13.5px; line-height: 1.5; font-weight: 600; color: var(--text); }
+.cmp-line b { font-weight: 800; }
+.cmp-cheap { color: var(--good); }
+.cmp-pricier { color: var(--bad); }
+.cmp-who { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.cmp-mets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.cmp-met { min-width: 0; display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 12px; padding: 9px 11px; }
+.cm-cap { font-size: 11px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+.cmp-met b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.cmp-note { margin: 10px 0 0; font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+@media (max-width: 359px) {
+  .mbar-name { width: 30px; font-size: 11.5px; }
+  .mbar-price { width: 44px; font-size: 11.5px; }
+  .cmp-pnum { font-size: 15.5px; }
+  .cmp-met b { font-size: 14.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -1031,6 +1089,23 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     <!-- 1인 예상 예산 계산기 요약 스트립 (4차 · 탭에 따라 카페 히어로 아래로 이동) -->
     <section class="card budget" id="budgetStrip" aria-label="1인 예상 예산 계산기" hidden></section>
     <div class="sortbar" id="food-sort" role="group" aria-label="지역 정렬"></div>
+    <!-- 7차: 16개 시도 미니 막대 차트 + 지역 A vs B 맞비교 -->
+    <section class="card rchart-card" id="regionChartCard" aria-labelledby="rchartTitle">
+      <div class="rc-head"><div><span class="rc-cap">16개 시도 한눈에</span><h2 class="rc-title" id="rchartTitle">지역별 가격 미니 차트</h2></div><span class="tag" id="rchartTag"></span></div>
+      <div class="rc-legend" aria-hidden="true"><span class="rc-lg low"><i></i>최저</span><span class="rc-lg avg"><i></i>평균선</span><span class="rc-lg high"><i></i>최고</span></div>
+      <div class="rchart" id="regionChart" role="img" aria-label="16개 시도 가격 막대 차트"></div>
+      <p class="rchart-note">막대가 짧을수록 싸요 · 금색 점선이 16개 시도 평균이에요.</p>
+    </section>
+    <section class="card cmp-card" id="cmpCard" aria-labelledby="cmpTitle">
+      <div class="rc-head"><div><span class="rc-cap">지역 맞비교</span><h2 class="rc-title" id="cmpTitle">지역 A vs 지역 B</h2></div><span class="tag" id="cmpTag"></span></div>
+      <div class="cmp-sel-row">
+        <label class="cmp-sel"><span class="cmp-sel-cap">지역 A</span><select id="cmpA" class="input" aria-label="비교할 지역 A"></select></label>
+        <span class="cmp-vs" aria-hidden="true">VS</span>
+        <label class="cmp-sel"><span class="cmp-sel-cap">지역 B</span><select id="cmpB" class="input" aria-label="비교할 지역 B"></select></label>
+      </div>
+      <div class="cmp-result" id="cmpResult" aria-live="polite"></div>
+      <p class="cmp-note">연간 차액은 ‘주 1회 × 52주’ 단순 곱셈으로 계산한 추정치예요. 실제 소비·가격 변동에 따라 달라질 수 있어요.</p>
+    </section>
     <div class="card list" id="food-list"></div>
     <p class="note">출처: <a href="https://www.price.go.kr/tprice/portal/servicepriceinfo/dineoutprice/dineOutPriceList.do" target="_blank" rel="noopener">한국소비자원 참가격 외식비</a>(행정안전부 지방물가정보) · 2026년 11월 공표 기준 · 16개 시도(세종 제외) · 조사 업소 평균 잠정치 · 삼겹살은 200g 환산 · *전국 평균은 16개 시도 값의 단순평균(계산값)이에요. 지역·시점마다 조사 업소가 달라 단순 비교에 주의하세요.</p>
   </section>
@@ -1585,6 +1660,125 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   }
 
   /* =========================================================
+     7차: 16개 시도 미니 막대 차트 · 지역 A vs B 맞비교 (fp:cmp)
+     ========================================================= */
+  var CMP_DEFAULT = { a: '서울', b: '부산' };
+  var cmpSel = { a: CMP_DEFAULT.a, b: CMP_DEFAULT.b };
+
+  function sanitizeCmp(v) {
+    var out = { a: CMP_DEFAULT.a, b: CMP_DEFAULT.b };
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      if (typeof v.a === 'string' && REGIONS.indexOf(v.a) >= 0) out.a = v.a;
+      if (typeof v.b === 'string' && REGIONS.indexOf(v.b) >= 0) out.b = v.b;
+    }
+    if (out.a === out.b) out.b = (out.a === '부산') ? '서울' : '부산';
+    return out;
+  }
+
+  function loadCmp() {
+    var raw = null, parsed = null;
+    try { raw = localStorage.getItem('fp:cmp'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    cmpSel = sanitizeCmp(parsed);
+    var same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(cmpSel); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('fp:cmp', JSON.stringify(cmpSel)); } catch (e) { /* ignore */ } }
+  }
+
+  function saveCmp() {
+    try { localStorage.setItem('fp:cmp', JSON.stringify(sanitizeCmp(cmpSel))); } catch (e) { /* ignore */ }
+  }
+
+  function fillCmpSelects() {
+    var a = $('cmpA'), b = $('cmpB');
+    if (!a || !b) return;
+    if (!a.options.length) {
+      var opts = '';
+      for (var i = 0; i < REGIONS.length; i++) opts += '<option value="' + esc(REGIONS[i]) + '">' + esc(REGIONS[i]) + '</option>';
+      a.innerHTML = opts;
+      b.innerHTML = opts;
+    }
+    a.value = cmpSel.a;
+    b.value = cmpSel.b;
+  }
+
+  function renderRegionChart() {
+    var box = $('regionChart');
+    if (!box) return;
+    var item = findFood(state.foodItem);
+    if (!item) { box.innerHTML = ''; return; }
+    var st = foodStats(item);
+    var max = st.max.price > 0 ? st.max.price : 1;
+    var avgPct = Math.max(0, Math.min(100, st.avg / max * 100));
+    var title = $('rchartTitle');
+    if (title) title.textContent = item.name + ' · 16개 시도 가격';
+    var tag = $('rchartTag');
+    if (tag) tag.textContent = item.unit + ' · ' + SURVEY.month;
+    var rows = st.sorted.slice();
+    var html = '';
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var w = Math.max(8, Math.round(r.price / max * 100));
+      var cls = (i === 0) ? ' lowest' : ((i === rows.length - 1) ? ' highest' : '');
+      html += '<div class="mbar-row' + cls + '" data-mbar-region="' + esc(r.region) + '" data-rank="' + (i + 1) + '">' +
+        '<span class="mbar-name">' + esc(r.region) + '</span>' +
+        '<span class="mbar-track"><span class="mbar-fill" style="width:' + w + '%"></span><span class="mbar-avg" style="left:' + avgPct.toFixed(1) + '%"></span></span>' +
+        '<span class="mbar-price">' + fmt(r.price) + '</span></div>';
+    }
+    box.innerHTML = html;
+    box.setAttribute('aria-label', item.name + ' 16개 시도 가격 막대 차트 · 최저 ' + st.min.region + ' ' + won(st.min.price) + ' · 평균 ' + won(st.avg) + ' · 최고 ' + st.max.region + ' ' + won(st.max.price));
+  }
+
+  function subjectJosa(name) {
+    var str = String(name || '');
+    if (!str.length) return str + '가';
+    var c = str.charCodeAt(str.length - 1);
+    var hasBatchim = (c >= 0xAC00 && c <= 0xD7A3) ? ((c - 0xAC00) % 28 !== 0) : false;
+    return str + (hasBatchim ? '이' : '가');
+  }
+
+  function renderCmp() {
+    var card = $('cmpCard');
+    if (!card) return;
+    var item = findFood(state.foodItem);
+    if (!item) return;
+    fillCmpSelects();
+    var ia = REGIONS.indexOf(cmpSel.a), ib = REGIONS.indexOf(cmpSel.b);
+    if (ia < 0 || ib < 0) return;
+    var pa = item.vals[ia], pb = item.vals[ib];
+    var diff = pa - pb;
+    var title = $('cmpTitle');
+    if (title) title.textContent = item.name + ' · 지역 A vs 지역 B';
+    var tag = $('cmpTag');
+    if (tag) tag.textContent = item.unit + ' · ' + SURVEY.month;
+    var res = $('cmpResult');
+    if (!res) return;
+    var html = '<div class="cmp-prices">' +
+        '<div class="cmp-pcell"><span class="cmp-pcap">' + esc(cmpSel.a) + '</span><b class="cmp-pnum" id="cmpPriceA">' + won(pa) + '</b></div>' +
+        '<span class="cmp-pvs" aria-hidden="true">VS</span>' +
+        '<div class="cmp-pcell end"><span class="cmp-pcap">' + esc(cmpSel.b) + '</span><b class="cmp-pnum" id="cmpPriceB">' + won(pb) + '</b></div>' +
+      '</div>';
+    if (diff === 0) {
+      html += '<p class="cmp-line">두 지역 가격이 같아요 · 차액 <b class="cmp-diff">0원</b></p>' +
+        '<div class="cmp-mets">' +
+          '<span class="cmp-met"><span class="cm-cap">가격 차액</span><b>0원</b></span>' +
+          '<span class="cmp-met"><span class="cm-cap">연간 차액 추정 (주 1회)</span><b class="cmp-annual">0원</b></span>' +
+        '</div>';
+    } else {
+      var cheaper = diff < 0 ? cmpSel.a : cmpSel.b;
+      var pricier = diff < 0 ? cmpSel.b : cmpSel.a;
+      var gap = Math.abs(diff);
+      var annual = gap * 52;
+      html += '<p class="cmp-line"><b class="cmp-cheap">' + esc(subjectJosa(cheaper)) + '</b> <b class="cmp-pricier">' + esc(pricier) + '</b>보다 <b class="cmp-diff">' + won(gap) + '</b> 저렴해요</p>' +
+        '<div class="cmp-mets">' +
+          '<span class="cmp-met"><span class="cm-cap">가격 차액</span><b class="cmp-diff-amt">' + won(gap) + '</b></span>' +
+          '<span class="cmp-met"><span class="cm-cap">연간 차액 추정 (주 1회 × 52주)</span><b class="cmp-annual">' + won(annual) + '</b></span>' +
+        '</div>';
+    }
+    res.innerHTML = html;
+  }
+
+  /* =========================================================
      로컬 저장 (항목별 키 분리: fp:index, fp:item:<id>)
      ========================================================= */
 
@@ -1966,6 +2160,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         '</button>';
     }
     $('food-list').innerHTML = listHTML;
+    renderRegionChart();
+    renderCmp();
     renderInsight();
     renderBudget();
     renderFavBar();
@@ -2525,6 +2721,19 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       renderFood();
     });
 
+    $('cmpA').addEventListener('change', function (e) {
+      cmpSel.a = e.target.value;
+      if (cmpSel.a === cmpSel.b) cmpSel.b = (cmpSel.a === '부산') ? '서울' : '부산';
+      saveCmp();
+      renderCmp();
+    });
+    $('cmpB').addEventListener('change', function (e) {
+      cmpSel.b = e.target.value;
+      if (cmpSel.a === cmpSel.b) cmpSel.a = (cmpSel.b === '부산') ? '서울' : '부산';
+      saveCmp();
+      renderCmp();
+    });
+
     $('food-sort').addEventListener('click', function (e) {
       var b = e.target.closest('[data-food-sort]');
       if (!b) return;
@@ -3065,6 +3274,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     loadUi();
     loadFavs();
     loadBudget();
+    loadCmp();
     $('mine-q').value = state.mineQ;
     $('mine-q-clr').hidden = !state.mineQ;
     renderFood();

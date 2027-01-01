@@ -336,6 +336,8 @@ var MENU_TABS = ['인벤토리', '스탯', '기록', '주문서', '설정', '창
 var MENU_TAB_BAG = 0, MENU_TAB_STATS = 1, MENU_TAB_RECORD = 2, MENU_TAB_SCROLL = 3, MENU_TAB_SETTING = 4, MENU_TAB_WAREHOUSE = 5, MENU_TAB_CRAFT = 6;
 /* 11차: 아덴 일일 의뢰 탭(8번째) · 자동 물약 임계치 4단계 */
 var MENU_TAB_QUEST = 7;
+/* 15차: 메뉴 상단 CP 배지·팝업 위치 계산에 쓰는 탭 제목 목록(paintMenu 와 같은 순서) */
+var CP_MENU_TITLES = ['인벤토리', '스탯 분배', '모험 기록', '주문서', '설정', '개인창고', '제작 대장간', '아덴 일일 의뢰'];
 var AUTO_POTION_OPTS = [0, 30, 50, 70];
 function normAutoPotion(v) {
   if (v === 0 || v === '0' || v === 'off' || v === 'OFF' || v === false) return 0;
@@ -541,6 +543,7 @@ var G = {
   amb: [], ambT: 0, lightning: 0, lightT: 2.5, lightSeed: 1,
   telegraphs: [], combo: 0, comboT: 0, comboPop: 0,
   log: [], logT: 0,
+  cpLast: 0,
   frameDt: 0.016, camX: 0, camY: 0
 };
 /* 14차: 전투 로그 피드 — 최근 처치·드랍·스킬·보스 이벤트를 왼쪽에 짧게 쌓아 보여준다 */
@@ -556,7 +559,8 @@ function pushLog(text, color) {
 var FX = {
   parts: [], floats: [], slashes: [], gfx: [], banner: null,
   levelUp: 0, flash: 0, flashColor: '#fff', shake: 0, shakePow: 4,
-  hitStop: 0
+  hitStop: 0,
+  cpPops: []          /* 15차: CP 증감 플로팅 팝업(화면 좌표 · 오버레이 위에 그린다) */
 };
 function fxFloat(x, y, text, color, size, big) {
   if (FX.floats.length > 60) FX.floats.shift();
@@ -576,7 +580,48 @@ function fxSlash(x, y, facing, range, color, arc) {
 }
 function fxGround(o) { o.t = 0; FX.gfx.push(o); }
 function fxBanner(title, sub, color) { FX.banner = { title: title, sub: sub || '', color: color || '#ffd76a', t: 0, dur: 2.4 }; }
-function fxClean() { FX.parts = []; FX.floats = []; FX.slashes = []; FX.gfx = []; FX.banner = null; FX.levelUp = 0; FX.flash = 0; FX.shake = 0; FX.hitStop = 0; }
+function fxClean() { FX.parts = []; FX.floats = []; FX.slashes = []; FX.gfx = []; FX.banner = null; FX.levelUp = 0; FX.flash = 0; FX.shake = 0; FX.hitStop = 0; FX.cpPops = []; }
+
+/* ============================================================
+   15차: CP 런타임 — 기준값 추적 · 증감 팝업(FX.cpPops) · 전투 로그 한 줄
+   ============================================================ */
+function cpNow() { return (S && S.meta) ? calcCP(S, (typeof G !== 'undefined' && G) ? G.buffs : null) : 0; }
+function cpBaseline() { G.cpLast = cpNow(); return G.cpLast; }
+function cpFloat(d, reason) {
+  d = Math.round(Number(d) || 0);
+  if (!d) return null;
+  var up = d > 0;
+  var text = (up ? '▲ +' : '▼ -') + Math.abs(d) + ' CP';
+  var col = up ? '#ffd76a' : '#ff6a5a';
+  var an = cpPopAnchor();
+  if (!FX.cpPops) FX.cpPops = [];
+  var pop = { text: text, color: col, up: up, delta: d, x: an.x, y: an.y, rise: an.rise, size: an.size, t: 0, life: an.life || 1.15 };
+  FX.cpPops.push(pop);
+  while (FX.cpPops.length > 4) FX.cpPops.shift();
+  if (reason) pushLog(text + ' — ' + reason, col);
+  return pop;
+}
+/* CP가 바뀐 이유(장비·강화·레벨·스탯·버프)마다 호출 — 달라졌을 때만 팝업과 로그를 남긴다 */
+function cpSync(reason) {
+  if (!S || !S.meta) return 0;
+  var now = cpNow();
+  if (G.cpLast === undefined || G.cpLast === null) { G.cpLast = now; return 0; }
+  var d = now - G.cpLast;
+  if (!d) return 0;
+  G.cpLast = now;
+  cpFloat(d, reason);
+  return d;
+}
+/* 팝업이 떠오르는 자리: 메뉴가 열려 있으면 메뉴 상단 CP 배지 바로 아래(배지와 금박 구분선 사이 띄), 아니면 HUD CP 배지 아래 */
+function cpPopAnchor() {
+  if (typeof UI !== 'undefined' && UI.overlay && UI.overlay.type === 'menu' && S && S.meta) {
+    var px = 12, pw = V.W - 24, py = V.top + 22;
+    var pill = cpMenuPill(px, py, pw, CP_MENU_TITLES[UI.overlay.tab] || '모험 메뉴');
+    return { x: pill.x + pill.w / 2, y: pill.y + pill.h + 11, rise: -3, size: 12.5 };
+  }
+  var b = cpHudBox();
+  return { x: b.x + b.w / 2, y: b.y + b.h + 18, rise: -32, size: 15 };
+}
 
 /* ============================================================
    11차: 리니지 월드 알림 티커 (좌하단 반투명 실시간 로그 · 최대 4줄 · 8초 유지)
@@ -694,6 +739,8 @@ function updateFx(dt) {
   if (FX.banner) { FX.banner.t += dt; if (FX.banner.t >= FX.banner.dur) FX.banner = null; }
   /* 14차: 전투 로그 피드 수명 */
   if (G.log) for (i = G.log.length - 1; i >= 0; i--) { o = G.log[i]; o.t += dt; if (o.t >= o.life) G.log.splice(i, 1); }
+  /* 15차: CP 증감 팝업 수명 */
+  if (FX.cpPops) for (i = FX.cpPops.length - 1; i >= 0; i--) { o = FX.cpPops[i]; o.t += dt; if (o.t >= o.life) FX.cpPops.splice(i, 1); }
   FX.levelUp = Math.max(0, FX.levelUp - dt);
   FX.flash = Math.max(0, FX.flash - dt * 2.2);
   FX.shake = Math.max(0, FX.shake - dt);
@@ -915,6 +962,7 @@ function loadAll() {
   if (S.meta.hp > G.stats.maxHP) S.meta.hp = G.stats.maxHP;
   if (S.meta.mp > G.stats.maxMP) S.meta.mp = G.stats.maxMP;
   if (S.meta.hp <= 0) S.meta.hp = Math.round(G.stats.maxHP * 0.5);
+  cpBaseline();
   return true;
 }
 
@@ -957,6 +1005,7 @@ function newGame(cls) {
   enterZone('town', true);
   saveAll(true);
   psApplyPendingGrants();
+  cpBaseline();
   return S.meta;
 }
 
@@ -995,6 +1044,7 @@ function ensureRuntime() {
   if (!G.npcs) G.npcs = [];
   if (!G.stats) G.stats = {};
   if (!G.log) G.log = [];
+  if (G.cpLast === undefined || G.cpLast === null) G.cpLast = (S.meta ? calcCP(S, G.buffs) : 0);
   if (S.settings && S.settings.lowFx === undefined) S.settings.lowFx = false;
   if (S.settings && S.settings.log === undefined) S.settings.log = true;
   if (G.auto === undefined) G.auto = false;
@@ -1047,6 +1097,103 @@ function refreshStats() {
   if (S.meta.hp > G.stats.maxHP) S.meta.hp = G.stats.maxHP;
   if (S.meta.mp > G.stats.maxMP) S.meta.mp = G.stats.maxMP;
 }
+
+/* ============================================================
+   15차: 실시간 전투력(CP) — 결정적 순수 함수 calcCP(S, buffs)
+   레벨·5대 스탯·장착 장비(무기/갑옷/투구/반지)의 +0~+10 강화·버프를 합산한다.
+   같은 입력이면 항상 같은 정수(0 이상)를 돌려주고, 입력 상태를 바꾸지 않는다.
+   ============================================================ */
+var CP_WEIGHT = { atk: 3.2, hp: 0.55, def: 2.6, crit: 1.5, enh: 3 };
+var CP_BUFF_PCT = { courage: 8, rush: 5, transform: 10, defUp: 6 };
+var CP_ZONE_REC = { town: 0, plain: 300, forest: 650, graveyard: 900, lair: 1300, tower: 1800 };
+var CP_ZONE_SAFE = 1.15;   /* 권장 CP의 115% 이상 → '안전' */
+var CP_ZONE_FIT = 0.85;    /* 권장 CP의 85% 이상 → '적정', 그 미만 → '위험' */
+var CP_ZONE_BADGE = {
+  town:   { key: 'town',   label: '마을', color: '#a8d8ff', bg: 'rgba(14,30,50,0.92)',  border: 'rgba(120,190,255,0.85)' },
+  safe:   { key: 'safe',   label: '안전', color: '#8ff0b0', bg: 'rgba(10,40,24,0.92)',  border: 'rgba(110,230,160,0.85)' },
+  fit:    { key: 'fit',    label: '적정', color: '#ffe08a', bg: 'rgba(58,40,10,0.92)',  border: 'rgba(255,215,106,0.85)' },
+  danger: { key: 'danger', label: '위험', color: '#ffb0a0', bg: 'rgba(74,18,14,0.92)',  border: 'rgba(255,106,90,0.9)' }
+};
+function cpNum(v, d, min, max) {
+  if (v === null || v === undefined || v === '' || typeof v === 'boolean') return d;
+  var n = Number(v);
+  if (!isFinite(n)) return d;
+  if (min !== undefined && n < min) n = min;
+  if (max !== undefined && n > max) n = max;
+  return n;
+}
+function calcCP(st, buffs) {
+  try {
+    if (st === undefined || st === null) st = (typeof S !== 'undefined') ? S : null;
+    if (!st || typeof st !== 'object') return 0;
+    var m = st.meta;
+    if (!m || typeof m !== 'object') return 0;
+    if (!CLASSES[m.cls]) return 0;
+    var c = CLASSES[m.cls];
+    var lv = Math.floor(cpNum(m.lv, 1, 1, 999));
+    var str = cpNum(m.str, c.base.str, 0, 99999), dex = cpNum(m.dex, c.base.dex, 0, 99999), con = cpNum(m.con, c.base.con, 0, 99999);
+    var intel = cpNum(m.int, c.base.int, 0, 99999), wis = cpNum(m.wis, c.base.wis, 0, 99999);
+    var eq = (st.equip && typeof st.equip === 'object') ? st.equip : {};
+    var slotOf = function (slot) {
+      var it = eq[slot];
+      if (!it || typeof it !== 'object' || Object.prototype.toString.call(it) === '[object Array]') return null;
+      if (!hasOwnKey(ITEMS, it.k)) return null;
+      var def = ITEMS[it.k];
+      if (!def || def.slot !== slot) return null;
+      if (def.cls && def.cls !== m.cls) return null;   /* 타 직업 전용 무기는 전투력에도 넣지 않는다 */
+      return { k: it.k, e: Math.floor(cpNum(it.e, 0, 0, MAX_ENH)) };
+    };
+    var wep = slotOf('weapon'), arm = slotOf('armor'), hel = slotOf('helmet'), ring = slotOf('ring');
+    /* 아래 수치는 computeStats() 와 같은 공식 — 실제 능력치와 CP가 따로 놀지 않는다 */
+    var wAtk = wep ? ITEMS[wep.k].atk + wep.e * (2 + ITEMS[wep.k].atk * 0.07) : 3;
+    var ringAtk = ring ? (ITEMS[ring.k].atk || 0) + ring.e * 1 : 0;
+    var ringDef = ring ? (ITEMS[ring.k].def || 0) + ring.e * 0.5 : 0;
+    var ringInt = ring ? (ITEMS[ring.k].int || 0) : 0;
+    var intB = intel + ringInt;
+    var maxHP = c.baseHP + (lv - 1) * c.hpPerLv + con * 6;
+    var atk;
+    if (c.atkType === 'melee') atk = 6 + str * 1.6 + lv * 1.2 + wAtk;
+    else if (c.atkType === 'bow') atk = 6 + dex * 1.5 + str * 0.6 + lv * 1.1 + wAtk;
+    else atk = 5 + intB * 1.8 + lv * 1.2 + wAtk * 0.85;
+    atk += ringAtk;
+    var def = 0;
+    if (arm) def += ITEMS[arm.k].def + arm.e * 2;
+    if (hel) def += ITEMS[hel.k].def + hel.e * 1.5;
+    def += ringDef + con * 0.3 + lv * 0.5;
+    var crit = c.critBase + dex * 0.35;
+    var enh = (wep ? wep.e : 0) + (arm ? arm.e : 0) + (hel ? hel.e : 0) + (ring ? ring.e : 0);
+    var base = atk * CP_WEIGHT.atk + maxHP * CP_WEIGHT.hp + def * CP_WEIGHT.def + crit * CP_WEIGHT.crit + enh * CP_WEIGHT.enh;
+    /* 버프: 지속 시간이 남아 있는 버프만 퍼센트로 합산 */
+    var bf = (buffs === undefined) ? ((typeof G !== 'undefined' && G && G.buffs) ? G.buffs : null) : buffs;
+    var pct = 0;
+    if (bf && typeof bf === 'object') {
+      for (var bk in CP_BUFF_PCT) if (Object.prototype.hasOwnProperty.call(CP_BUFF_PCT, bk) && cpNum(bf[bk], 0, 0, 1e9) > 0) pct += CP_BUFF_PCT[bk];
+    }
+    var cp = Math.round(base * (1 + pct / 100));
+    if (!isFinite(cp) || cp < 0) return 0;
+    return cp;
+  } catch (e) { return 0; }
+}
+/* 사냥터 위험도 배지 — 현재 CP를 권장 CP와 비교해 안전 / 적정 / 위험 / 마을로 나눈다 */
+function cpZoneRating(zoneId, cp) {
+  if (zoneId === 'town') {
+    var t = CP_ZONE_BADGE.town;
+    return { key: t.key, label: t.label, color: t.color, bg: t.bg, border: t.border, rec: 0 };
+  }
+  var rec = cpNum(CP_ZONE_REC[zoneId], 0, 0);
+  var v = cpNum(cp, 0, 0);
+  var key = 'danger';
+  if (rec <= 0) key = 'fit';
+  else if (v >= rec * CP_ZONE_SAFE) key = 'safe';
+  else if (v >= rec * CP_ZONE_FIT) key = 'fit';
+  var b = CP_ZONE_BADGE[key];
+  return { key: b.key, label: b.label, color: b.color, bg: b.bg, border: b.border, rec: rec };
+}
+function cpRecLabel(zoneId, rating) {
+  if (zoneId === 'town') return '전투 없음';
+  var rt = rating || cpZoneRating(zoneId, 0);
+  return '권장 CP ' + fmt(rt.rec || CP_ZONE_REC[zoneId] || 0);
+}
 function effAtkInterval() {
   return G.stats.atkInterval * (G.buffs.courage > 0 ? 0.8 : 1) * (G.buffs.rush > 0 ? 0.75 : 1) * (G.buffs.transform > 0 ? 0.8 : 1);
 }
@@ -1078,6 +1225,7 @@ function investStat(k) {
   if (S.meta.hp > G.stats.maxHP) S.meta.hp = G.stats.maxHP;
   if (S.meta.mp > G.stats.maxMP) S.meta.mp = G.stats.maxMP;
   saveAll();
+  cpSync('스탯 투자 ' + String(k).toUpperCase());
   return true;
 }
 /* 9차: 스탯 초기화 물약 — 투자한 포인트를 100% 회수해 재분배 */
@@ -1102,6 +1250,7 @@ function resetStats() {
   if (m.mp > G.stats.maxMP) m.mp = G.stats.maxMP;
   if (m.hp < 1) m.hp = 1;
   saveAll();
+  cpSync('스탯 초기화');
   return { ok: true, refunded: total };
 }
 
@@ -1159,6 +1308,7 @@ function equipItem(uid) {
   refreshStats();
   saveAll();
   SFX.play('equip');
+  cpSync('장비 장착');
   return true;
 }
 function unequipSlot(slot) {
@@ -1170,6 +1320,7 @@ function unequipSlot(slot) {
   refreshStats();
   saveAll();
   SFX.play('click');
+  cpSync('장비 해제');
   return true;
 }
 function sellItem(uid) {
@@ -1241,6 +1392,7 @@ function usePotion(kind, silent) {
     SFX.play('potion');
   } else if (kind === 'courage') {
     G.buffs.courage = p.dur;
+    cpSync('용기 물약');
     fxGround({ type: 'buff', x: G.player.x, y: G.player.y, r: 34, life: 0.7, color: '#ffb340' });
     fxFloat(G.player.x, G.player.y - 48, '용기 UP!', '#ffb340', 16, true);
     SFX.play('buff');
@@ -1302,6 +1454,7 @@ function enhanceItem(uid, scrollKind) {
     it.e = Math.max(0, it.e - 1);
     refreshStats();
     saveAll();
+    cpSync('강화 하락');
     return { outcome: 'curse', before: before, after: it.e, gained: it.e - before, destroyed: false, scroll: scrollKind, chance: 1, item: it, key: it.k };
   }
   var chance = enhanceChance(it);
@@ -1319,6 +1472,7 @@ function enhanceItem(uid, scrollKind) {
     if (it.e >= 7) tickerPush('전체', def.name + ' +' + it.e + ' 강화 성공' + (gained > 1 ? ' (축복 대성공)' : '') + '!', '#8fd0ff');
     refreshStats();
     saveAll();
+    cpSync(gained > 1 ? '강화 대성공' : '강화 성공');
     return { outcome: gained > 1 ? 'great' : 'success', before: before, after: it.e, gained: gained, destroyed: false, scroll: scrollKind, chance: chance, item: it, key: it.k };
   }
   if (before < SAFE_ENH) {
@@ -1333,6 +1487,7 @@ function enhanceItem(uid, scrollKind) {
   tickerPush('전체', def.name + ' +' + before + ' 강화 실패 — 증발!', '#ff8a6a');
   refreshStats();
   saveAll();
+  cpSync('강화 실패 — 증발');
   return { outcome: 'destroy', before: before, after: 0, destroyed: true, scroll: scrollKind, chance: chance, item: it, key: it.k };
 }
 
@@ -1395,6 +1550,7 @@ function useScroll(kind, silent, focusUid) {
     S.bag.scroll[kind]--;
     G.buffs.transform = s.dur || 60;
     p.trail = [];
+    cpSync('변신 주문서');
     fxGround({ type: 'buff', x: p.x, y: p.y, r: 46, life: 0.9, color: '#ffd76a' });
     fxBurst(p.x, p.y - 26, 20, '#ffe08a', { spMax: 190 });
     fxFloat(p.x, p.y - 70, '변신! 60초', '#ffe08a', 16, true);
@@ -2148,6 +2304,7 @@ function gainXp(n) {
     refreshStats();
     m.hp = G.stats.maxHP; m.mp = G.stats.maxMP;
     if (m.lv > S.best.maxLevel) S.best.maxLevel = m.lv;
+    cpSync('레벨 업');
     FX.levelUp = 1.5;
     FX.flash = 0.5; FX.flashColor = '#ffe6a0';
     pushLog('레벨 업! Lv.' + m.lv + ' 달성', '#ffd76a');
@@ -2421,6 +2578,7 @@ function castSkill(idx) {
     m.mp -= sk.mp; p.skillCd[idx] = sk.cd; p.atkCd = 0.3; p.castT = 0.4;
     var sAmt = grantShield(st.maxHP * 0.30 + st.def * 2, 10, '#ffd76a');
     G.buffs.defUp = 10;
+    cpSync('방패의 축복');
     fxGround({ type: 'runering', x: p.x, y: p.y, r: 54, life: 0.9, color: '#ffd76a' });
     fxGround({ type: 'buff', x: p.x, y: p.y, r: 48, life: 0.8, color: '#ffe6a0' });
     fxFloat(p.x, p.y - 52, '방패의 축복!', '#ffe6a0', 15, true);
@@ -2475,6 +2633,7 @@ function castSkill(idx) {
     m.hp = Math.min(st.maxHP, m.hp + Math.round(st.maxHP * 0.22));
     var hpGain = Math.round(m.hp - hpBefore);
     G.buffs.rush = 10;
+    cpSync('자연의 가호');
     fxGround({ type: 'heal', x: p.x, y: p.y, r: 46, life: 0.8, color: '#6fe08a' });
     fxGround({ type: 'runering', x: p.x, y: p.y, r: 42, life: 0.8, color: '#8fe0a8' });
     fxFloat(p.x, p.y - 48, hpGain > 0 ? '+' + hpGain : '자연의 가호!', '#6fe08a', 17, true);
@@ -2792,13 +2951,16 @@ function updatePlayer(dt) {
 }
 
 function updateBuffs(dt) {
-  if (G.buffs.courage > 0) G.buffs.courage = Math.max(0, G.buffs.courage - dt);
-  if (G.buffs.rush > 0) G.buffs.rush = Math.max(0, G.buffs.rush - dt);
-  if (G.buffs.defUp > 0) G.buffs.defUp = Math.max(0, G.buffs.defUp - dt);
+  /* 15차: 버프가 끝나면 CP도 함께 내려간다 — 이번 프레임에 막 끝난 버프를 감지해 한 번만 팝업/로그 */
+  var ended = null;
+  if (G.buffs.courage > 0) { G.buffs.courage = Math.max(0, G.buffs.courage - dt); if (G.buffs.courage === 0) ended = ended || '용기 종료'; }
+  if (G.buffs.rush > 0) { G.buffs.rush = Math.max(0, G.buffs.rush - dt); if (G.buffs.rush === 0) ended = ended || '가호 종료'; }
+  if (G.buffs.defUp > 0) { G.buffs.defUp = Math.max(0, G.buffs.defUp - dt); if (G.buffs.defUp === 0) ended = ended || '방패 축복 종료'; }
   if (G.buffs.transform > 0) {
     G.buffs.transform = Math.max(0, G.buffs.transform - dt);
-    if (G.buffs.transform === 0) { toastMsg('변신 효과가 끝났습니다', '#9d907f'); G.player.trail = []; }
+    if (G.buffs.transform === 0) { toastMsg('변신 효과가 끝났습니다', '#9d907f'); G.player.trail = []; ended = ended || '변신 종료'; }
   }
+  if (ended) cpSync(ended);
   /* 13차: 보호막 지속시간 · 콤보 유지시간 */
   var p = G.player;
   if (p && p.shieldT > 0) {
@@ -4256,6 +4418,126 @@ function artCoverRect(ctx, img, x, y, w, h, fx, fy) {
   return true;
 }
 
+/* ============================================================
+   15차: 타이틀 — 금빛 상승 입자 · 금박 로고 셔머 · 이어하기 글래스 캡슐
+   ============================================================ */
+var TITLE_MOTES = 26;
+/* i번째 금빛 입자의 위치·밝기 — 시간 t만으로 결정(난수 없음) */
+function titleMote(i, t, W, H) {
+  var seed = tileHash(i, 31, 1501);
+  var sp = 0.040 + ((seed % 100) / 100) * 0.050;          /* 초당 화면 비율만큼 천천히 상승 */
+  var ph = ((seed >>> 8) % 1000) / 1000;
+  var k = (t * sp + ph + i * 0.1379) % 1;                  /* 0(아래) → 1(위) */
+  var x0 = (((seed >>> 16) % 1000) / 1000) * W;
+  var x = x0 + Math.sin(t * 0.55 + i * 1.7) * (9 + (i % 5) * 4);
+  var y = H * (0.99 - k * 0.88);
+  var a = Math.sin(Math.PI * k);
+  a = a * a * (0.40 + ((seed >>> 4) % 55) / 100);
+  return { x: x, y: y, a: Math.max(0, Math.min(1, a)), r: 1.1 + (i % 5) * 0.34, k: k };
+}
+/* 부드러운 금빛 상승 입자 — lowFx(그래픽 절전)에서는 0개(자동 정지) */
+function paintTitleMotes(ctx, W, H, t) {
+  if (lowFxOn()) return 0;
+  var n = 0;
+  for (var i = 0; i < TITLE_MOTES; i++) {
+    var m = titleMote(i, t, W, H);
+    if (m.a <= 0.02) continue;
+    n++;
+    var col = i % 3 === 0 ? '#ffd070' : (i % 3 === 1 ? '#ffe6a0' : '#ffb04a');
+    glow(ctx, m.x, m.y, m.r * 5.5, col, m.a * 0.7);
+    circ(ctx, m.x, m.y, m.r, 'rgba(255,238,186,' + Math.min(1, m.a + 0.2).toFixed(3) + ')');
+    if (i % 6 === 0) {
+      glow(ctx, m.x, m.y, m.r * 2.6, '#fff6d8', m.a);
+      seg(ctx, m.x - 3.4, m.y, m.x + 3.4, m.y, 'rgba(255,246,214,' + (m.a * 0.85).toFixed(3) + ')', 0.8, 'round');
+      seg(ctx, m.x, m.y - 3.4, m.x, m.y + 3.4, 'rgba(255,246,214,' + (m.a * 0.85).toFixed(3) + ')', 0.8, 'round');
+    }
+  }
+  return n;
+}
+/* 금박 로고 위를 훑고 지나가는 미세 셔머(광택) — lowFx에서는 생략 */
+function titleLogoShimmer(ctx, title, cx, cy, size, t) {
+  if (lowFxOn()) return false;
+  var period = 5.4;
+  var k = (t % period) / period;
+  var half = Math.max(70, textW(title, size) / 2 + 26);
+  var bx = cx - half - 40 + k * (half * 2 + 80);
+  var g = ctx.createLinearGradient(bx - 34, cy - size * 0.5, bx + 34, cy + size * 0.5);
+  g.addColorStop(0, 'rgba(255,246,214,0)');
+  g.addColorStop(0.5, 'rgba(255,248,226,0.62)');
+  g.addColorStop(1, 'rgba(255,246,214,0)');
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  setFont(ctx, size, 800, true);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = g;
+  ctx.fillText(String(title), cx, cy);
+  ctx.restore();
+  if (k > 0.05 && k < 0.95) {
+    var sx = bx, sy = cy - size * 0.24 + Math.sin(t * 2.1) * 2;
+    glow(ctx, sx, sy, 13, '#fff2c8', 0.5);
+    seg(ctx, sx - 5.5, sy, sx + 5.5, sy, 'rgba(255,248,220,0.85)', 1.0, 'round');
+    seg(ctx, sx, sy - 5.5, sx, sy + 5.5, 'rgba(255,248,220,0.85)', 1.0, 'round');
+  }
+  return true;
+}
+/* 저장 파일에서 이어하기 캡슐 정보(이름·레벨·CP)를 읽는다 — 손상된 값은 안전하게 기본값으로 */
+function titleSaveInfo() {
+  try {
+    if (!hasSave()) return null;
+    var meta = loadKey('meta', null);
+    if (!meta || typeof meta !== 'object') return null;
+    var equip = loadKey('equip', null);
+    var best = loadKey('best', null);
+    if (!best || typeof best !== 'object') best = {};
+    var c = CLASSES[meta.cls] || CLASSES.knight;
+    var lv = safeInt(meta.lv, 1, 1, 999);
+    var name = (typeof meta.name === 'string' && meta.name.length) ? meta.name : '아덴의 모험가';
+    return { name: name, lv: lv, cp: calcCP({ meta: meta, equip: equip }, null), clsName: c.name,
+      kills: safeInt(best.kills, 0, 0), maxEnh: safeInt(best.maxEnh, 0, 0, MAX_ENH) };
+  } catch (e) { return null; }
+}
+/* '{이름} Lv.{N} · CP {X}' 이어하기 글래스 캡슐 — 반투명 유리 + 금박 테두리 + 지나가는 광택 */
+function paintTitleCapsule(ctx, info, W, H, t) {
+  if (!info) return null;
+  var tm = (typeof t === 'number') ? t : G.time;
+  var twoLine = H >= 700;
+  var capH = twoLine ? 56 : 38;
+  var capW = Math.min(W - 28, 316);
+  var cx = W / 2, x = cx - capW / 2, y = H - 306 - capH;
+  ctx.save();
+  glow(ctx, cx, y + capH / 2, capW * 0.56, '#ffb64a', 0.16 + 0.05 * Math.sin(tm * 2.2));
+  fillRR(ctx, x, y + 2, capW, capH, capH / 2, 'rgba(0,0,0,0.45)');
+  var g = ctx.createLinearGradient(0, y, 0, y + capH);
+  g.addColorStop(0, 'rgba(78,68,112,0.72)'); g.addColorStop(0.45, 'rgba(32,26,50,0.62)'); g.addColorStop(1, 'rgba(12,9,22,0.8)');
+  fillRR(ctx, x, y, capW, capH, capH / 2, g);
+  ctx.save();
+  rrPath(ctx, x, y, capW, capH, capH / 2); ctx.clip();
+  var hg = ctx.createLinearGradient(0, y, 0, y + capH * 0.5);
+  hg.addColorStop(0, 'rgba(255,255,255,0.26)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = hg; ctx.fillRect(x + 8, y, capW - 16, capH * 0.5);
+  var sk = (tm * 0.22) % 1;
+  var shx = x - 60 + sk * (capW + 120);
+  var sg = ctx.createLinearGradient(shx - 30, y, shx + 30, y + capH);
+  sg.addColorStop(0, 'rgba(255,255,255,0)'); sg.addColorStop(0.5, 'rgba(255,244,214,0.16)'); sg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = sg; ctx.fillRect(shx - 30, y, 60, capH);
+  ctx.restore();
+  goldStroke(ctx, x + 0.8, y + 0.8, capW - 1.6, capH - 1.6, capH / 2, 1.6, 0.92);
+  goldStroke(ctx, x + 4, y + 4, capW - 8, capH - 8, capH / 2 - 4, 1, 0.3);
+  var l1 = info.name + ' Lv.' + info.lv + ' · CP ' + fmt(info.cp);
+  var fs = twoLine ? 15 : 12.8;
+  var maxW = capW - 26;
+  while (fs > 9.6 && textW(l1, fs) > maxW) fs -= 0.4;
+  var l1y = twoLine ? y + capH * 0.36 : y + capH / 2 + 0.5;
+  if (textW(l1, fs) <= maxW) goldText(ctx, l1, cx, l1y, fs, 800, false, 'center', twoLine ? '#ff9a3a' : null);
+  else txtClip(ctx, l1, cx, l1y, fs, COL.goldHi, maxW, { align: 'center', weight: 800 });
+  if (twoLine) {
+    var l2 = info.clsName + ' · 처치 ' + fmt(info.kills) + ' · 최고 강화 +' + info.maxEnh;
+    txtClip(ctx, l2, cx, y + capH * 0.70, 10.3, '#cdbfa6', maxW, { align: 'center', weight: 600 });
+  }
+  ctx.restore();
+  return { x: x, y: y, w: capW, h: capH, fs: fs, line1: l1 };
+}
+
 function paintTitle(ctx) {
   var W = V.W, H = V.H, t = G.time, i;
   var art = ART_TITLE.img;
@@ -4425,6 +4707,9 @@ function paintTitle(ctx) {
     ctx.restore();
   }
 
+  /* 15차: 부드러운 금빛 상승 입자 (lowFx면 자동 정지) */
+  paintTitleMotes(ctx, W, H, t);
+
   /* 고딕 금박 프레임 (화면 둘레) */
   ctx.save();
   ctx.strokeStyle = 'rgba(201,164,92,0.34)'; ctx.lineWidth = 1.4;
@@ -4449,6 +4734,8 @@ function paintTitle(ctx) {
   seg(ctx, W / 2 + 58, ty - 52, W / 2 + 84, ty - 52, 'rgba(201,164,92,0.45)', 1);
   glow(ctx, W / 2, ty, 190, '#ffb04a', 0.14 + 0.03 * Math.sin(t * 1.6));
   goldText(ctx, '아덴 크로니클', W / 2, ty, 45, 800, true, 'center', '#ff9a3a');
+  /* 15차: 금박 로고 미세 셔머 */
+  titleLogoShimmer(ctx, '아덴 크로니클', W / 2, ty, 45, t);
   goldDivider(ctx, W / 2, ty + 34, 122, 0.8);
   if (aa > 0) {
     /* 키아트 배경 위에서도 부제가 또렷하도록 어두운 그림자를 더한다 */
@@ -4460,19 +4747,10 @@ function paintTitle(ctx) {
     txt(ctx, '어둠이 삼킨 대륙, 전설이 깨어난다', W / 2, ty + 60, 13.5, '#d6c8ae', { align: 'center' });
   }
 
-  /* 최고 기록 / 이어하기 정보 */
+  /* 15차: 저장 캐릭터가 있으면 '{이름} Lv.{N} · CP {X}' 이어하기 글래스 캡슐을 강조 */
   var has = hasSave();
-  if (has) {
-    var meta = loadKey('meta', null), best = loadKey('best', {});
-    if (meta) {
-      var cname = CLASSES[meta.cls] ? CLASSES[meta.cls].name : '';
-      var info = cname + ' · Lv.' + meta.lv + ' · 처치 ' + fmt(best.kills || 0) + ' · 최고 강화 +' + (best.maxEnh || 0);
-      var pw = Math.min(W - 40, textW(info, 12) + 36);
-      fillRR(ctx, (W - pw) / 2, H - 344, pw, 34, 17, 'rgba(14,10,22,0.86)');
-      goldStroke(ctx, (W - pw) / 2, H - 344, pw, 34, 17, 1.2, 0.6);
-      txt(ctx, info, W / 2, H - 327, 12, COL.goldHi, { align: 'center', weight: 600 });
-    }
-  }
+  var tinfo = has ? titleSaveInfo() : null;
+  if (tinfo) paintTitleCapsule(ctx, tinfo, W, H, t);
 
   /* 버튼 (좌표·동작 동일) */
   var bw = 250, bx0 = (W - bw) / 2;
@@ -7579,6 +7857,79 @@ function paintCombo(ctx) {
   ctx.restore();
 }
 
+/* ============================================================
+   15차: 금박 CP 배지 · CP 증감 플로팅 팝업
+   ============================================================ */
+function cpHudBox() { return { x: V.W - 86, y: V.top + 292, w: 76, h: 24 }; }
+/* 메뉴 패널 상단 오른쪽 CP 배지 자리 — 제목이 길면 배지를 왼쪽으로 밀고 폭을 줄여 겹침 0 */
+function cpMenuPill(px, py, pw, title) {
+  var W = V.W, h = 22, w = 74;
+  var right = px + pw - 12;
+  var lim = W / 2 + textW(String(title || ''), 19) / 2 + 6;
+  var x = right - w;
+  if (x < lim) { x = lim; w = right - lim; }
+  return { x: x, y: py + 12, w: Math.max(48, w), h: h };
+}
+function cpBadgeLabel(cp) { return 'CP ' + fmt(cpNum(cp, 0, 0)); }
+/* 흑요석+금박 캡슐 배지 : 금빛 이중 테두리 · 금박 'CP 1,280' · 좁으면 글자를 줄여 잘림 0 */
+function paintCPBadge(ctx, x, y, w, h, cp, opt) {
+  opt = opt || {};
+  var tm = (typeof G !== 'undefined' && G) ? G.time : 0;
+  var cy = y + h / 2;
+  fillRR(ctx, x, y + 1.6, w, h, h / 2, 'rgba(0,0,0,0.5)');
+  var g = ctx.createLinearGradient(0, y, 0, y + h);
+  g.addColorStop(0, '#4a3315'); g.addColorStop(0.42, '#26180a'); g.addColorStop(1, '#0f0a06');
+  fillRR(ctx, x, y, w, h, h / 2, g);
+  glow(ctx, x + w / 2, cy, w * 0.58, '#ffb64a', 0.16 + 0.04 * Math.sin(tm * 2.6 + (opt.phase || 0)));
+  ctx.save();
+  rrPath(ctx, x + 1.5, y + 1.2, w - 3, Math.max(3, h * 0.44), h / 2); ctx.clip();
+  var hg = ctx.createLinearGradient(0, y, 0, y + h * 0.5);
+  hg.addColorStop(0, 'rgba(255,236,186,0.22)'); hg.addColorStop(1, 'rgba(255,236,186,0)');
+  ctx.fillStyle = hg; ctx.fillRect(x, y, w, h * 0.5);
+  ctx.restore();
+  goldStroke(ctx, x + 0.6, y + 0.6, w - 1.2, h - 1.2, h / 2, 1.4, 0.95);
+  goldStroke(ctx, x + 2.8, y + 2.8, w - 5.6, h - 5.6, Math.max(2, h / 2 - 2.2), 0.7, 0.32);
+  var label = cpBadgeLabel(cp);
+  var fs = opt.fs || 9.8;
+  var emb = 5.5, gapE = 3.2, padR = 5;
+  while (fs > 7.4 && emb + gapE + textW(label, fs) + padR > w - 4) fs -= 0.3;
+  var total = emb + gapE + textW(label, fs) + padR;
+  var sx = x + Math.max(3, (w - total) / 2);
+  ctx.save(); ctx.translate(sx + emb / 2, cy); ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = '#ffe6a8'; ctx.fillRect(-2.1, -2.1, 4.2, 4.2);
+  ctx.strokeStyle = 'rgba(60,36,10,0.85)'; ctx.lineWidth = 0.8; ctx.strokeRect(-2.1, -2.1, 4.2, 4.2);
+  ctx.restore();
+  goldText(ctx, label, sx + emb + gapE, cy + 0.5, fs, 800, false, 'left', opt.textGlow || null);
+  return { x: x, y: y, w: w, h: h, fs: fs, text: label, tx: sx + emb + gapE, tw: textW(label, fs) };
+}
+function paintCPPops(ctx) {
+  var list = FX.cpPops;
+  if (!list || !list.length) return;
+  for (var i = 0; i < list.length; i++) {
+    var p = list[i];
+    var k = clamp(p.t / p.life, 0, 1);
+    var a = k < 0.1 ? k / 0.1 : (k > 0.58 ? Math.max(0, (1 - k) / 0.42) : 1);
+    if (a <= 0.01) continue;
+    var y = p.y + (p.rise || 0) * (1 - Math.pow(1 - k, 2));
+    var baseSz = p.size || 15;
+    var sz = k < 0.12 ? baseSz * (0.72 + (k / 0.12) * 0.44) : (k < 0.3 ? baseSz * (1.16 - ((k - 0.12) / 0.18) * 0.16) : baseSz);
+    ctx.save();
+    ctx.globalAlpha = a;
+    setFont(ctx, sz, 800, false);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.lineJoin = 'round';
+    ctx.shadowColor = p.color; ctx.shadowBlur = 14;
+    ctx.lineWidth = Math.max(2.6, sz * 0.24);
+    ctx.strokeStyle = p.up ? 'rgba(42,24,4,0.9)' : 'rgba(40,6,4,0.9)';
+    ctx.strokeText(p.text, p.x, y);
+    var g = ctx.createLinearGradient(0, y - sz * 0.62, 0, y + sz * 0.58);
+    if (p.up) { g.addColorStop(0, '#fffbe2'); g.addColorStop(0.45, '#ffd76a'); g.addColorStop(1, '#d98a24'); }
+    else { g.addColorStop(0, '#ffe6dc'); g.addColorStop(0.45, '#ff6a5a'); g.addColorStop(1, '#9a2418'); }
+    ctx.fillStyle = g;
+    ctx.fillText(p.text, p.x, y);
+    ctx.restore();
+  }
+}
+
 function paintHud(ctx) {
   var W = V.W, H = V.H, m = S.meta, st = G.stats, z = ZONES[G.zoneId], tm = G.time, i;
   if (!m) return;
@@ -7681,6 +8032,11 @@ function paintHud(ctx) {
     UI.addBtn('hud:boss', bcX, bcY, bcW, bcH, function () { UI.openBossInfo(); }, { silent: true });
     bossChipBot = bcY + bcH;
   }
+
+  /* 15차: 실시간 전투력(CP) 금박 배지 — 미니맵 열(보스 칩 아래), 탭하면 스탯 화면 */
+  var cpHb = cpHudBox();
+  paintCPBadge(ctx, cpHb.x, cpHb.y, cpHb.w, cpHb.h, cpNow());
+  UI.addBtn('hud:cp', cpHb.x, cpHb.y, cpHb.w, cpHb.h, function () { UI.openCP(); }, { silent: true });
 
   /* 보스 HP 바 : 금속 프레임 + 광택 */
   var bossAlive = G.boss && !G.boss.dead;
@@ -8294,6 +8650,40 @@ function paintForge(ctx) {
 }
 
 /* ---------- 텔레포터 ---------- */
+/* 15차: 텔레포터 행 레이아웃(반응형) — 이름·위험도 배지·권장 CP·우측 안내가 겹치지 않도록 좌표를 한 곳에서 계산 */
+function tpPanelLayout(px, pw, py, ph) {
+  var gap = 6, nZone = ZONE_ORDER.length, i;
+  var closeY = py + ph - 58;
+  var areaTop = py + 80, areaBot = closeY - 6;
+  var rowH = Math.floor((areaBot - areaTop - gap * (nZone - 1)) / nZone);
+  var bone = rowH >= 88 ? 0 : (rowH >= 64 ? 1 : 2);
+  if (bone !== 0) areaTop = py + (bone === 1 ? 74 : 70);
+  rowH = Math.min(96, Math.floor((areaBot - areaTop - gap * (nZone - 1)) / nZone));
+  var fName = [15, 13.6, 12.4][bone], fSub = [10.5, 10, 9.2][bone], fDesc = [9.8, 9.2, 8.4][bone], fSide = [11, 11, 10.2][bone];
+  var fBadge = [9.4, 9.0, 8.4][bone], fRec = [9.4, 9.0, 8.2][bone];
+  var iconR = [22, 19, 16][bone];
+  var iconX = px + 12 + iconR + 14, tx = px + 12 + iconR * 2 + 26;
+  var nameYOff = [24, 21, 17][bone], subYOff = [44, 38, 31][bone], descYOff = [64, 54, 44][bone];
+  var descMax = px + pw - 24 - 70 - tx;
+  var rightX = px + pw - 24;
+  var badgePad = [10, 9, 7][bone], badgeH = [17, 16, 15][bone], badgeGap = [7, 6, 5][bone];
+  var badgeW = Math.max([40, 38, 32][bone], Math.ceil(textW('위험', fBadge) + badgePad * 2));
+  var rows = [];
+  for (i = 0; i < nZone; i++) {
+    var id = ZONE_ORDER[i], z = ZONES[id];
+    var y = areaTop + i * (rowH + gap);
+    var nameW = textW(z.name, fName);
+    rows.push({
+      id: id, y: y, h: rowH, midY: y + rowH / 2,
+      nameY: y + nameYOff, subY: y + subYOff, descY: y + descYOff, nameW: nameW,
+      badge: { x: tx + nameW + badgeGap, y: y + nameYOff - badgeH / 2, w: badgeW, h: badgeH },
+      recY: y + subYOff
+    });
+  }
+  return { closeY: closeY, gap: gap, areaTop: areaTop, areaBot: areaBot, rowH: rowH, bone: bone,
+    fName: fName, fSub: fSub, fDesc: fDesc, fSide: fSide, fBadge: fBadge, fRec: fRec,
+    iconR: iconR, iconX: iconX, tx: tx, descMax: descMax, rightX: rightX, rows: rows };
+}
 function paintTeleport(ctx) {
   overlayScrim(ctx);
   var W = V.W, H = V.H, i;
@@ -8301,45 +8691,46 @@ function paintTeleport(ctx) {
   panelBox(ctx, px, py, pw, ph);
   panelTitle(ctx, px, py, pw, '텔레포터', '세라 · 목적지를 선택하세요');
   /* 14차: 화면 높이에 맞춰 행 높이·글자 크기를 줄여 — 320×568·360×640에서도 6개 지역이
-     닫기 버튼과 겹치지 않고 모두 들어온다 (이전에는 행 높이 96 고정으로 3개가 잘렸다) */
-  var closeY = py + ph - 58;
-  var gap = 6, nZone = ZONE_ORDER.length;
-  var areaTop = py + 80, areaBot = closeY - 6;
-  var rowH = Math.floor((areaBot - areaTop - gap * (nZone - 1)) / nZone);
-  var bone = rowH >= 88 ? 0 : (rowH >= 64 ? 1 : 2);
-  if (bone !== 0) areaTop = py + (bone === 1 ? 74 : 70);
-  rowH = Math.min(96, Math.floor((areaBot - areaTop - gap * (nZone - 1)) / nZone));
-  var fName = [15, 13.6, 12.4][bone], fSub = [10.5, 10, 9.2][bone], fDesc = [9.8, 9.2, 8.4][bone], fSide = [11, 11, 10.2][bone];
-  var iconR = [22, 19, 16][bone];
-  var iconX = px + 12 + iconR + 14, tx = px + 12 + iconR * 2 + 26;
-  var nameYOff = [24, 21, 17][bone], subYOff = [44, 38, 31][bone], descYOff = [64, 54, 44][bone];
-  var descMax = px + pw - 24 - 70 - tx;
-  for (i = 0; i < nZone; i++) {
-    var id = ZONE_ORDER[i], z = ZONES[id];
-    var y = areaTop + i * (rowH + gap), midY = y + rowH / 2;
+     닫기 버튼과 겹치지 않고 모두 들어온다 (이전에는 행 높이 96 고정으로 3개가 잘렸다)
+     15차: 좌표 계산을 tpPanelLayout 으로 모아 위험도 배지·권장 CP까지 겹침·잘림 0 */
+  var L = tpPanelLayout(px, pw, py, ph);
+  var cp = cpNow();
+  for (i = 0; i < L.rows.length; i++) {
+    var row = L.rows[i];
+    var id = row.id, z = ZONES[id];
+    var y = row.y, rowH = row.h, midY = row.midY;
     var acc = ZONE_ACCENT[id] || COL.gold;
     var locked = S.meta.lv < z.req;
     var cur = S.zone.id === id;
     fillRR(ctx, px + 12, y, pw - 24, rowH, 12, 'rgba(255,255,255,0.035)', rgba(acc, cur ? 0.6 : 0.25), cur ? 1.6 : 1);
-    glow(ctx, iconX, midY, iconR + 4, acc, locked ? 0.08 : 0.24);
-    circ(ctx, iconX, midY, iconR, 'rgba(10,8,16,0.8)', rgba(acc, locked ? 0.3 : 0.75), 1.6);
+    glow(ctx, L.iconX, midY, L.iconR + 4, acc, locked ? 0.08 : 0.24);
+    circ(ctx, L.iconX, midY, L.iconR, 'rgba(10,8,16,0.8)', rgba(acc, locked ? 0.3 : 0.75), 1.6);
     if (id === 'town') {
-      var hs = iconR / 22;
-      fillRR(ctx, iconX - 10 * hs, midY - 4 * hs, 20 * hs, 12 * hs, 2, acc);
-      poly(ctx, [[iconX - 12 * hs, midY - 4 * hs], [iconX, midY - 14 * hs], [iconX + 12 * hs, midY - 4 * hs]], acc);
+      var hs = L.iconR / 22;
+      fillRR(ctx, L.iconX - 10 * hs, midY - 4 * hs, 20 * hs, 12 * hs, 2, acc);
+      poly(ctx, [[L.iconX - 12 * hs, midY - 4 * hs], [L.iconX, midY - 14 * hs], [L.iconX + 12 * hs, midY - 4 * hs]], acc);
     } else {
-      poly(ctx, [[iconX, midY - 12 * (iconR / 22)], [iconX + 10 * (iconR / 22), midY], [iconX, midY + 12 * (iconR / 22)], [iconX - 10 * (iconR / 22), midY]], acc);
+      poly(ctx, [[L.iconX, midY - 12 * (L.iconR / 22)], [L.iconX + 10 * (L.iconR / 22), midY], [L.iconX, midY + 12 * (L.iconR / 22)], [L.iconX - 10 * (L.iconR / 22), midY]], acc);
     }
-    txt(ctx, z.name, tx, y + nameYOff, fName, locked ? '#8a8072' : (cur ? acc : COL.text), { weight: 700, serif: true });
-    txt(ctx, z.sub, tx, y + subYOff, fSub, locked ? '#c06a5a' : acc, { weight: 700 });
-    if (bone === 0) txtWrap(ctx, z.desc.split('\n')[0], tx, y + descYOff, fDesc, locked ? '#6f6558' : COL.muted, descMax, 13);
-    else txtClip(ctx, z.desc.split('\n')[0], tx, y + descYOff, fDesc, locked ? '#6f6558' : COL.muted, descMax);
-    if (cur) txt(ctx, '현재 위치', px + pw - 24, midY, fSide, acc, { align: 'right', weight: 700 });
-    else if (locked) txt(ctx, 'Lv.' + z.req + ' 필요', px + pw - 24, midY, fSide, '#ff8a6a', { align: 'right', weight: 700 });
-    else txt(ctx, '이동 ›', px + pw - 24, midY, fSide + 0.6, COL.goldHi, { align: 'right', weight: 800 });
+    txt(ctx, z.name, L.tx, row.nameY, L.fName, locked ? '#8a8072' : (cur ? acc : COL.text), { weight: 700, serif: true });
+    /* 15차: 현재 CP 기준 위험도 배지 — 안전 / 적정 / 위험 / 마을 */
+    var rt = cpZoneRating(id, cp);
+    var bd = row.badge;
+    fillRR(ctx, bd.x, bd.y, bd.w, bd.h, bd.h / 2, rt.bg);
+    rrPath(ctx, bd.x + 0.5, bd.y + 0.5, bd.w - 1, bd.h - 1, bd.h / 2);
+    ctx.strokeStyle = rt.border; ctx.lineWidth = 1.1; ctx.stroke();
+    txt(ctx, rt.label, bd.x + bd.w / 2, bd.y + bd.h / 2 + 0.5, L.fBadge, rt.color, { align: 'center', weight: 800 });
+    txt(ctx, z.sub, L.tx, row.subY, L.fSub, locked ? '#c06a5a' : acc, { weight: 700 });
+    /* 15차: 권장 CP(사냥터) — 둘째 줄 오른쪽, 배지와 같은 색으로 */
+    txt(ctx, cpRecLabel(id, rt), L.rightX, row.recY, L.fRec, rt.key === 'town' ? '#9fc0e0' : rt.color, { align: 'right', weight: 700 });
+    if (L.bone === 0) txtWrap(ctx, z.desc.split('\n')[0], L.tx, row.descY, L.fDesc, locked ? '#6f6558' : COL.muted, L.descMax, 13);
+    else txtClip(ctx, z.desc.split('\n')[0], L.tx, row.descY, L.fDesc, locked ? '#6f6558' : COL.muted, L.descMax);
+    if (cur) txt(ctx, '현재 위치', L.rightX, row.nameY, L.fSide, acc, { align: 'right', weight: 700 });
+    else if (locked) txt(ctx, 'Lv.' + z.req + ' 필요', L.rightX, row.nameY, L.fSide, '#ff8a6a', { align: 'right', weight: 700 });
+    else txt(ctx, '이동 ›', L.rightX, row.nameY, L.fSide + 0.6, COL.goldHi, { align: 'right', weight: 800 });
     if (!cur) (function (zz) { UI.addBtn('tp:' + zz, px + 12, y, pw - 24, rowH, function () { UI.travel(zz); }, { silent: true, disabled: locked }); })(id);
   }
-  UI.addBtn('ov:close', (W - 150) / 2, closeY, 150, 44, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
+  UI.addBtn('ov:close', (W - 150) / 2, L.closeY, 150, 44, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
 }
 
 /* ---------- 모험 메뉴 ---------- */
@@ -8351,6 +8742,9 @@ function paintMenu(ctx) {
   panelBox(ctx, px, py, pw, ph);
   var titles = ['인벤토리', '스탯 분배', '모험 기록', '주문서', '설정', '개인창고', '제작 대장간', '아덴 일일 의뢰'];
   panelTitle(ctx, px, py, pw, titles[ov.tab] || '모험 메뉴', null);
+  /* 15차: 메뉴(인벤토리·스탯 등) 상단 금박 CP 배지 — 가장 긴 제목과도 겹치지 않게 자동 축소 */
+  var cpmp = cpMenuPill(px, py, pw, titles[ov.tab] || '모험 메뉴');
+  paintCPBadge(ctx, cpmp.x, cpmp.y, cpmp.w, cpmp.h, cpNow(), { fs: 9.2 });
   /* 10차: 2줄 탭바 — 윗줄 주요 4탭(인벤토리·스탯·제작·창고) + 아랫줄 보조 4탭(주문서·의뢰·기록·설정) — 11차: 의뢰 탭 추가(menu:tab:7) · 기존 0~6 호환 유지 */
   var prim = [[MENU_TAB_BAG, '인벤토리'], [MENU_TAB_STATS, '스탯'], [MENU_TAB_CRAFT, '제작'], [MENU_TAB_WAREHOUSE, '창고']];
   var qClm = questClaimableCount();
@@ -9950,6 +10344,8 @@ function paint() {
     paintTitle(ctx);
   }
   drawButtons(ctx);
+  /* 15차: CP 증감 플로팅 팝업 — HUD·오버레이·버튼 위에 마지막으로 그린다 */
+  if (FX.cpPops && FX.cpPops.length) paintCPPops(ctx);
 }
 
 
@@ -10119,6 +10515,11 @@ UI.quickTeleport = function () {
 UI.openBossInfo = function () {
   if (UI.overlay) return;
   UI.openOverlay({ type: 'bossinfo' });
+};
+/* 15차: HUD·메뉴의 CP 배지 탭 → 스탯 화면(능력치·스탯 분배)으로 */
+UI.openCP = function () {
+  if (UI.overlay || !S.meta) return;
+  UI.openOverlay({ type: 'menu', tab: MENU_TAB_STATS, page: 0 });
 };
 UI.adjPotion = function (d) {
   /* 11차: OFF/30/50/70 4단계 — ± 방향으로 한 단계씩 이동(호환 유지) */

@@ -32,6 +32,9 @@
 <meta name="twitter:title" content="이야기 성경 66권 — 초·중·고 쉬운 성경 전자책">
 <meta name="twitter:description" content="구약 39권·신약 27권 총 66권을 따뜻한 수채화 일러스트 26컷과 함께 쉽게 읽는 전자책(읽음 체크·책갈피·검색 지원)">
 <meta name="twitter:image" content="https://story-bible-66.netlify.app/icons/icon-512.png">
+<script>
+(function(){try{var raw=localStorage.getItem('sb:theme');var t=raw;try{t=JSON.parse(raw);}catch(e){t=null;}if(t!=='light'&&t!=='dark'&&t!=='sepia'){t=(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';}document.documentElement.setAttribute('data-theme',t);}catch(e){document.documentElement.setAttribute('data-theme','light');}})();
+</script>
 <style>
 :root{
   --bg:#FBF6EC; --card:#FFFDF8; --ink:#2F3440; --navy:#22304A; --gold:#B8872F; --gold-d:#7C5C1B;
@@ -42,11 +45,9 @@
   --serif:Hahmlet,"Noto Serif KR",Batang,serif;
   --title:Jua,Pretendard,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --bg:#181B22; --card:#21252E; --ink:#E8E2D6; --navy:#F1E9DA; --gold:#D6AE62; --gold-d:#E3C07E;
+html[data-theme="dark"] { --bg:#181B22; --card:#21252E; --ink:#E8E2D6; --navy:#F1E9DA; --gold:#D6AE62; --gold-d:#E3C07E;
     --gold-l:#5A4C30; --teal:#8DBFC9; --teal-bg:#22363B; --gold-bg:#332B1C; --muted:#A69D8B;
     --line:#3A3E48; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); }
-}
 *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
 html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);}
 body{font-family:var(--sans); font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%;}
@@ -86,7 +87,7 @@ input{font:inherit; color:inherit;}
 .tab{flex:1; min-height:42px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:14px; font-weight:600; color:var(--muted); padding:0 6px;}
 .tab .n{font-weight:500; font-size:11.5px; margin-left:2px; opacity:.8;}
 .tab.on{background:var(--navy); color:#FBF3E2; border-color:var(--navy);}
-@media (prefers-color-scheme: dark){ .tab.on{background:var(--gold); color:#1A1D24; border-color:var(--gold);} }
+html[data-theme="dark"] .tab.on {background:var(--gold); color:#1A1D24; border-color:var(--gold);}
 
 .chips{display:flex; gap:8px; overflow-x:auto; padding:12px 20px 4px; margin:0; scrollbar-width:none; min-width:0; max-width:100%;}
 .chips::-webkit-scrollbar{display:none;}
@@ -96,11 +97,11 @@ input{font:inherit; color:inherit;}
 .fs{display:flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:3px;}
 .fs button{min-width:44px; min-height:40px; border-radius:99px; font-size:12.5px; color:var(--muted); padding:0 10px;}
 .fs button.on{background:var(--navy); color:#FBF3E2; font-weight:700;}
-@media (prefers-color-scheme: dark){ .fs button.on{background:var(--gold); color:#1A1D24;} }
+html[data-theme="dark"] .fs button.on {background:var(--gold); color:#1A1D24;}
 .r-fs{display:flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:3px;}
 .r-fs button{min-width:44px; min-height:40px; border-radius:99px; font-size:12.5px; color:var(--muted); padding:0 10px;}
 .r-fs button.on{background:var(--navy); color:#FBF3E2; font-weight:700;}
-@media (prefers-color-scheme: dark){ .r-fs button.on{background:var(--gold); color:#1A1D24;} }
+html[data-theme="dark"] .r-fs button.on {background:var(--gold); color:#1A1D24;}
 mark.hl{background:var(--gold-bg); color:var(--gold-d); font-weight:800; border-radius:3px; padding:0 2px; box-shadow:inset 0 0 0 1px var(--gold-l);}
 .count{font-size:12.5px; color:var(--muted);}
 
@@ -162,7 +163,8 @@ mark.hl{background:var(--gold-bg); color:var(--gold-d); font-weight:800; border-
 .r-nav button:disabled{opacity:.35;}
 .r-nav .mid{flex:1.25; background:var(--navy); color:#FBF3E2; border-color:var(--navy);}
 .r-nav .mid.on{background:var(--gold); border-color:var(--gold); color:#2A1E05;}
-@media (prefers-color-scheme: dark){ .r-nav .mid{background:var(--gold); border-color:var(--gold); color:#1A1D24;} .r-nav .mid.on{color:#1A1D24;} }
+html[data-theme="dark"] .r-nav .mid {background:var(--gold); border-color:var(--gold); color:#1A1D24;}
+html[data-theme="dark"] .r-nav .mid.on {color:#1A1D24;}
 .r-nav svg{width:18px; height:18px;}
 .done-tag{font-size:11px; font-weight:700; background:var(--gold); color:#2A1E05; border-radius:99px; padding:2px 8px; margin-left:6px; vertical-align:middle;}
 @media (min-width:640px){
@@ -270,7 +272,7 @@ button, a, input, select { touch-action: manipulation; }
 .card-open .tag { display: block; }
 /* ── 4차 프리미엄: 가죽·금박 성경 마감 · 오늘의 구절 복사 · 이전/다음 권 이동 바 · 완독 링·배지 ── */
 :root { --leather:#3A1F1C; --leather-d:#24110F; --foil:#F3DDA8; --foil-line:#D9BE7A; --card-edge:#DCCB9F; }
-@media (prefers-color-scheme: dark) { :root { --leather:#241417; --leather-d:#160C0E; --foil:#F0DCA8; --foil-line:#7A6636; --card-edge:#4A4536; } }
+html[data-theme="dark"] { --leather:#241417; --leather-d:#160C0E; --foil:#F0DCA8; --foil-line:#7A6636; --card-edge:#4A4536; }
 .hero { background: var(--leather); }
 .hero img { opacity: .64; filter: saturate(.86) contrast(1.03); }
 .hero::after { background: linear-gradient(180deg, rgba(40,20,16,.34) 0%, rgba(52,24,20,.66) 44%, rgba(30,14,13,.96) 100%); }
@@ -298,14 +300,14 @@ button, a, input, select { touch-action: manipulation; }
 .prog-ring.complete .ring-num { color: var(--navy); }
 .done-badge { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; background-color: #E9C877; background-image: linear-gradient(135deg, #F7E7B8, #E9C877); color: #3A2604; font-size: 13px; font-weight: 700; line-height: 1.45; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 8px rgba(120,85,20,.18); }
 .done-badge .db-ico { flex: none; font-size: 18px; }
-@media (prefers-color-scheme: dark) { .done-badge { background-color: #4A3A17; background-image: linear-gradient(135deg, #4A3A17, #5C4718); color: #F7E7B8; } }
+html[data-theme="dark"] .done-badge { background-color: #4A3A17; background-image: linear-gradient(135deg, #4A3A17, #5C4718); color: #F7E7B8; }
 /* 오늘의 구절 + 1줄 복사 */
 .tv-card { margin-top: 10px; padding: 12px 14px 13px; border-radius: 16px; background-color: var(--card); border: 1px solid var(--card-edge); box-shadow: var(--shadow), inset 0 1.5px 0 rgba(217,178,95,.45); }
 .tv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .tv-label { font-size: 12px; font-weight: 800; color: var(--gold-d); letter-spacing: .01em; min-width: 0; }
 .tv-copy { flex: none; min-width: 68px; min-height: 40px; padding: 0 14px; border-radius: 99px; background-color: #B8872F; background-image: linear-gradient(160deg, #C99C43, #A97C2B); color: #2A1E05; font-size: 12.5px; font-weight: 800; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
 .tv-text { margin: 6px 0 0; font-family: var(--serif); font-weight: 700; font-size: 15px; line-height: 1.6; color: var(--navy); word-break: keep-all; }
-@media (prefers-color-scheme: dark) { .tv-copy { background-color: #E3C07E; background-image: linear-gradient(160deg, #EBCB8E, #D0A757); color: #1A1408; } }
+html[data-theme="dark"] .tv-copy { background-color: #E3C07E; background-image: linear-gradient(160deg, #EBCB8E, #D0A757); color: #1A1408; }
 /* 읽기 화면: 이전 권 / 다음 권 연속 이동 바 */
 .r-nextbar { display: flex; gap: 8px; margin-top: 22px; }
 .r-nextbar button { flex: 1; min-width: 0; min-height: 58px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--card-edge); background-color: var(--card); color: var(--navy); text-align: left; box-shadow: inset 0 1.5px 0 rgba(217,178,95,.4); }
@@ -319,11 +321,11 @@ button, a, input, select { touch-action: manipulation; }
 .rf-chip { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap; }
 .rf-chip .n { font-size: 11px; font-weight: 700; opacity: .82; }
 .rf-chip.on { background: var(--navy); color: #FBF3E2; border-color: var(--navy); font-weight: 700; }
-@media (prefers-color-scheme: dark) { .rf-chip.on { background: var(--gold); color: #1A1D24; border-color: var(--gold); } }
+html[data-theme="dark"] .rf-chip.on { background: var(--gold); color: #1A1D24; border-color: var(--gold); }
 .prog-foot { display: flex; justify-content: flex-end; align-items: center; gap: 8px; flex-wrap: wrap; }
 .prog-copy-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: #FBF3E2; background: var(--navy); border: 1px solid var(--navy); }
 .prog-copy-btn svg { width: 14px; height: 14px; }
-@media (prefers-color-scheme: dark) { .prog-copy-btn { background: var(--gold); color: #1A1D24; border-color: var(--gold); } }
+html[data-theme="dark"] .prog-copy-btn { background: var(--gold); color: #1A1D24; border-color: var(--gold); }
 .r-pos { flex: none; font-size: 11px; font-weight: 800; color: var(--gold-d); background: var(--gold-bg); border-radius: 99px; padding: 3px 7px; white-space: nowrap; letter-spacing: -.01em; }
 .r-mini-track { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--gold-bg); overflow: hidden; pointer-events: none; }
 .r-mini-track > i { display: block; height: 100%; width: 1.5%; background: linear-gradient(90deg, var(--gold), #D9B25F); transition: width .3s ease; }
@@ -336,14 +338,12 @@ button, a, input, select { touch-action: manipulation; }
   --hi: inset 0 1px 0 rgba(255,255,255,.75);
   --inset-field: inset 0 1px 2px rgba(60,45,15,.08), inset 0 0 0 1px rgba(60,45,15,.04);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+html[data-theme="dark"] {
     --sh-1: 0 1px 2px rgba(0,0,0,.35);
     --sh-2: 0 1px 2px rgba(0,0,0,.4), 0 8px 20px rgba(0,0,0,.32);
     --hi: inset 0 1px 0 rgba(255,255,255,.06);
     --inset-field: inset 0 1px 2px rgba(0,0,0,.35), inset 0 0 0 1px rgba(255,255,255,.05);
   }
-}
 body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font-smoothing: antialiased; }
 .hero-txt h1 { letter-spacing: -.02em; }
 
@@ -430,15 +430,79 @@ body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font
 .sb-links a:active, .sb-links button:active { transform: scale(.97); }
 .info-panel { border-radius: 24px 24px 0 0; box-shadow: 0 -10px 34px rgba(0,0,0,.28); }
 .info-panel::before { content: ""; display: block; width: 40px; height: 4px; border-radius: 999px; background: var(--line); margin: 0 auto 10px; }
-@media (prefers-color-scheme: dark) {
-  .tab.on { box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); }
-  .rf-chip.on { box-shadow: 0 3px 10px rgba(0,0,0,.4); }
-  .tv-copy { box-shadow: 0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3); }
-  .verse { box-shadow: var(--sh-1), inset 0 1px 0 rgba(255,255,255,.06); }
-  .r-nav { box-shadow: 0 -8px 24px rgba(0,0,0,.35); }
-  .r-nav .mid { background-image: linear-gradient(160deg, #E3C07E, var(--gold) 60%); box-shadow: 0 4px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3); }
-}
+html[data-theme="dark"] .tab.on { box-shadow: 0 4px 12px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.25); }
+html[data-theme="dark"] .rf-chip.on { box-shadow: 0 3px 10px rgba(0,0,0,.4); }
+html[data-theme="dark"] .tv-copy { box-shadow: 0 3px 10px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.3); }
+html[data-theme="dark"] .verse { box-shadow: var(--sh-1), inset 0 1px 0 rgba(255,255,255,.06); }
+html[data-theme="dark"] .r-nav { box-shadow: 0 -8px 24px rgba(0,0,0,.35); }
+html[data-theme="dark"] .r-nav .mid { background-image: linear-gradient(160deg, #E3C07E, var(--gold) 60%); box-shadow: 0 4px 14px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.3); }
 
+
+/* ── 7차 플래그십: 세피아 테마 · 연속 읽기 스트릭 · 책갈피·하이라이트 모아보기 시트 ── */
+html[data-theme="sepia"] {
+  --bg:#F3E9D2; --card:#FBF4E2; --ink:#352E22; --navy:#2A3446; --gold:#9A7226; --gold-d:#6A4D13;
+  --gold-l:#D9C395; --teal:#2F5F6B; --teal-bg:#DDE8E4; --gold-bg:#EBDCBE; --muted:#685C47;
+  --line:#D9C7A4; --shadow:0 1px 2px rgba(70,50,20,.08),0 4px 14px rgba(70,50,20,.08);
+  --leather:#33201A; --leather-d:#1E110D; --foil:#F3DDA8; --foil-line:#C9A866; --card-edge:#D2BC8E;
+  --sh-1:0 1px 2px rgba(70,50,20,.08),0 2px 6px rgba(70,50,20,.06);
+  --sh-2:0 1px 2px rgba(70,50,20,.09),0 6px 18px rgba(70,50,20,.09);
+  --hi:inset 0 1px 0 rgba(255,250,235,.8);
+  --inset-field:inset 0 1px 2px rgba(70,50,20,.10),inset 0 0 0 1px rgba(70,50,20,.05);
+}
+html[data-theme="sepia"] .r-mini-track > i { background: linear-gradient(90deg, var(--gold-d), var(--gold) 55%, #C9A866); box-shadow: 0 0 10px rgba(154,114,38,.35); }
+
+/* 연속 읽기 스트릭 */
+.streak-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.streak-badge { display: inline-flex; align-items: center; min-height: 30px; padding: 3px 11px; border-radius: 99px; background: var(--gold-bg); color: var(--gold-d); font-size: 13px; font-weight: 800; letter-spacing: -.01em; box-shadow: inset 0 0 0 1px var(--gold-l); white-space: nowrap; }
+.streak-badge.on { background: #E9C877; background-image: linear-gradient(135deg, #F7E7B8, #E9C877); color: #3A2604; box-shadow: inset 0 1px 0 rgba(255,255,255,.55), 0 2px 8px rgba(120,85,20,.2); }
+html[data-theme="dark"] .streak-badge.on { background-color: #4A3A17; background-image: linear-gradient(135deg, #5C4718, #4A3A17); color: #F7E7B8; }
+.streak-sub { font-size: 12px; color: var(--muted); line-height: 1.4; min-width: 0; }
+
+/* 화면 테마 3모드 (라이트 · 다크 · 세피아) */
+.theme-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.theme-lbl { font-size: 12px; font-weight: 700; color: var(--muted); }
+.theme-seg { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 3px; box-shadow: var(--sh-1), var(--hi); }
+.theme-seg button { min-width: 56px; min-height: 40px; padding: 0 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.theme-seg button.on { background: var(--navy); color: #FBF3E2; font-weight: 700; box-shadow: 0 3px 10px rgba(34,48,74,.22); }
+html[data-theme="dark"] .theme-seg button.on { background: var(--gold); color: #1A1D24; }
+.theme-seg button:active { transform: scale(.96); }
+.r-tools-theme { position: static; }
+
+/* 책갈피·하이라이트 모아보기 버튼 & 시트 */
+.prog-bm-btn { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 14px; border-radius: 99px; font-size: 12.5px; font-weight: 700; color: var(--gold-d); background: var(--gold-bg); border: 1px solid var(--gold-l); box-shadow: var(--sh-1), var(--hi); transition: transform 120ms ease-out; }
+.prog-bm-btn:active { transform: scale(.97); }
+.prog-bm-btn .n { font-size: 11.5px; font-weight: 800; }
+.bms-desc { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.bms-list { display: flex; flex-direction: column; gap: 8px; }
+.bms-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; padding: 10px 12px; min-height: 58px; border-radius: 16px; background: var(--bg); border: 1px solid var(--line); box-shadow: var(--sh-1); transition: transform 120ms ease-out; }
+.bms-row:active { transform: scale(.985); }
+.bms-num { flex: none; width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-family: var(--title); font-size: 15px; color: #fff; background-color: #8F6520; background-image: linear-gradient(160deg,#C99C43,#A97C2B); }
+.bms-row:nth-child(even) .bms-num { background-color: #35606D; background-image: linear-gradient(160deg,#4E8492,#35606D); }
+.bms-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bms-name { font-family: var(--serif); font-weight: 700; font-size: 16px; color: var(--navy); line-height: 1.25; }
+.bms-gn { font-family: var(--sans); font-weight: 500; font-size: 11.5px; color: var(--muted); margin-left: 6px; }
+.bms-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+.bms-tag { display: inline-flex; align-items: center; min-height: 22px; padding: 1px 7px; border-radius: 99px; font-size: 11px; font-weight: 800; background: var(--gold-bg); color: var(--gold-d); }
+.bms-tag.hl { background: var(--teal-bg); color: var(--teal); }
+.bms-verse { font-size: 12px; color: var(--ink); opacity: .86; line-height: 1.45; }
+.bms-memo { font-size: 12.5px; color: var(--ink); line-height: 1.45; word-break: break-word; }
+.bms-go { flex: none; font-size: 12px; font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+.bms-empty { text-align: center; color: var(--muted); font-size: 13.5px; line-height: 1.7; padding: 26px 12px 18px; }
+
+/* 읽기 화면: 구절 하이라이트 + 한 줄 메모 */
+.r-memo { margin-top: 16px; padding: 13px 14px 12px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); box-shadow: var(--sh-1), inset 0 1.5px 0 rgba(217,178,95,.35); }
+.r-memo-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.r-memo-top .lbl { font-size: 12.5px; font-weight: 800; color: var(--gold-d); letter-spacing: .02em; }
+.r-hl-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--gold-l); background: var(--gold-bg); color: var(--gold-d); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.r-hl-btn.on { background: var(--teal-bg); color: var(--teal); border-color: var(--teal); }
+.r-memo-input { display: block; width: 100%; min-height: 56px; margin-top: 8px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 14px; line-height: 1.55; resize: vertical; }
+.r-memo-input::placeholder { color: var(--muted); }
+.r-memo-input:focus { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+.r-memo-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.r-memo-status { flex: 1; min-width: 0; font-size: 12px; color: var(--muted); }
+.r-memo-save { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 99px; background: var(--navy); color: #FBF3E2; font-size: 13px; font-weight: 800; box-shadow: var(--sh-1), var(--hi); }
+html[data-theme="dark"] .r-memo-save { background: var(--gold); color: #1A1D24; }
+.r-memo-save:active { transform: scale(.97); }
 
 @media print {
   body * { visibility: hidden !important; }
@@ -473,6 +537,10 @@ body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font
           <span class="ring-num" id="pRingPct">0%</span>
         </div>
       </div>
+      <div class="streak-row" id="streakRow">
+        <span class="streak-badge" id="streakBadge" role="status" aria-live="polite">🔥 0일 연속</span>
+        <span class="streak-sub" id="streakSub">오늘 한 권 읽으면 스트릭이 시작돼요</span>
+      </div>
       <div class="done-badge" id="doneBadge" role="status" hidden><span class="db-ico" aria-hidden="true">🏅</span><span>66권 완독을 축하해요! 구약 39권 · 신약 27권을 모두 읽었어요.</span></div>
       <div class="prog-split" role="group" aria-label="구약·신약 개별 진도">
         <div class="prog-chip ot" id="pOtChip">
@@ -484,7 +552,15 @@ body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font
           <div class="pc-mini"><i id="pNtBar"></i></div>
         </div>
       </div>
-      <div class="prog-foot"><button type="button" class="prog-copy-btn" id="btnCopyRead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>읽은 기록 복사</button><button type="button" class="prog-reset-btn" id="resetOpen" hidden aria-controls="resetConfirm">진행 기록 초기화</button></div>
+      <div class="prog-foot"><button type="button" class="prog-bm-btn" id="openBmSheet" aria-haspopup="dialog" aria-controls="bmSheet">📑 모아보기 <span class="n" id="bmSheetN">0</span></button><button type="button" class="prog-copy-btn" id="btnCopyRead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>읽은 기록 복사</button><button type="button" class="prog-reset-btn" id="resetOpen" hidden aria-controls="resetConfirm">진행 기록 초기화</button></div>
+      <div class="theme-row">
+        <span class="theme-lbl">화면 테마</span>
+        <div class="theme-seg" role="group" aria-label="화면 테마">
+          <button type="button" data-theme-set="light" aria-pressed="false">라이트</button>
+          <button type="button" data-theme-set="dark" aria-pressed="false">다크</button>
+          <button type="button" data-theme-set="sepia" aria-pressed="false">세피아</button>
+        </div>
+      </div>
     </div>
     <div class="reset-confirm" id="resetConfirm" role="group" aria-labelledby="resetTitle" hidden>
       <div class="rc-title" id="resetTitle">진행 기록을 초기화할까요?</div>
@@ -573,6 +649,14 @@ body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font
         <button type="button" data-rfs="s">작게</button><button type="button" data-rfs="m">보통</button><button type="button" data-rfs="l">크게</button>
       </div>
     </div>
+    <div class="r-tools r-tools-theme">
+      <span class="lbl">화면 테마</span>
+      <div class="theme-seg" role="group" aria-label="읽기 화면 테마">
+        <button type="button" data-theme-set="light" aria-pressed="false">라이트</button>
+        <button type="button" data-theme-set="dark" aria-pressed="false">다크</button>
+        <button type="button" data-theme-set="sepia" aria-pressed="false">세피아</button>
+      </div>
+    </div>
     <div class="r-img"><img id="rImg" alt=""><span class="badge" id="rBadge"></span></div>
     <div class="r-body">
       <div class="r-meta" id="rMeta"></div>
@@ -583,6 +667,14 @@ body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font
       <div class="sec"><div class="lbl"><i></i>쉬운 이야기</div><p id="rStory"></p></div>
       <div class="verse"><div class="ref" id="rVref"></div><p id="rVm"></p></div>
       <div class="quest"><div class="ref">생각해 볼 질문</div><p id="rQ"></p></div>
+      <div class="r-memo" id="rMemoBox">
+        <div class="r-memo-top">
+          <span class="lbl">나의 읽기 메모</span>
+          <button type="button" class="r-hl-btn" id="rHlBtn" aria-pressed="false">✦ 구절 하이라이트</button>
+        </div>
+        <textarea id="rMemo" class="r-memo-input" maxlength="140" rows="2" placeholder="이 권에서 기억하고 싶은 한 줄을 적어 보세요 (최대 140자)"></textarea>
+        <div class="r-memo-foot"><span class="r-memo-status" id="rMemoStatus" role="status"></span><button type="button" class="r-memo-save" id="rMemoSave">메모 저장</button></div>
+      </div>
       <nav class="r-nextbar" id="rNextBar" aria-label="이전 권·다음 권 연속 이동">
         <button type="button" id="nbPrev"><span class="nb-cap">‹ 이전 권</span><span class="nb-name" id="nbPrevName"></span></button>
         <button type="button" class="nb-next" id="nbNext"><span class="nb-cap">다음 권 ›</span><span class="nb-name" id="nbNextName"></span></button>
@@ -645,6 +737,18 @@ body { font-variant-numeric: tabular-nums; letter-spacing: -.003em; -webkit-font
       <h3>가족 친화 · 등급 안내</h3>
       <p class="pb-note">폭력·선정·도박·유해 요소가 없는 가족 친화 콘텐츠입니다. 회원가입·채팅·댓글 기능이 없고, 현재 광고를 표시하지 않습니다.</p>
     </section>
+  </div>
+</div>
+
+<!-- 7차: 책갈피 · 하이라이트 · 읽기 메모 모아보기 시트 -->
+<div class="info-sheet" id="bmSheet" role="dialog" aria-modal="true" aria-labelledby="bmSheetTitle" hidden>
+  <div class="info-panel">
+    <div class="info-head">
+      <h2 id="bmSheetTitle">책갈피 · 하이라이트 모아보기</h2>
+      <button type="button" class="info-x" id="btnCloseBmSheet" aria-label="닫기">✕</button>
+    </div>
+    <p class="bms-desc" id="bmSheetDesc"></p>
+    <div class="bms-list" id="bmSheetList"></div>
   </div>
 </div>
 
@@ -756,6 +860,181 @@ function toScrollMap(v){
 }
 let scrollMap = toScrollMap(LS.get('sb:scroll', null));
 let scrollRestoring = false, scrollSaveTimer = null, scrollRestoreTimer = null;
+
+/* ── 7차: 화면 테마 3모드 (라이트 · 다크 · 세피아) ── */
+const THEME_KEYS = ['light', 'dark', 'sepia'];
+let themeKey = (function(){
+  const saved = LS.get('sb:theme', null);
+  if (THEME_KEYS.indexOf(saved) >= 0) return saved;
+  const sys = (typeof matchMedia === 'function' && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  LS.set('sb:theme', sys);
+  return sys;
+})();
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', themeKey);
+  document.querySelectorAll('.theme-seg button').forEach(b => {
+    const on = b.dataset.themeSet === themeKey;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+
+/* ── 7차: 연속 읽기 스트릭 (sb:streak 정규화 저장 · 손상 값 방어) ── */
+function localDateKey(d){
+  const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), day = String(d.getDate()).padStart(2, '0');
+  return y + '-' + m + '-' + day;
+}
+function parseDateKey(s){
+  if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+  const p = s.split('-').map(Number);
+  const d = new Date(p[0], p[1] - 1, p[2]);
+  if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return null;
+  return d;
+}
+function toStreakList(v){
+  const out = [];
+  if (!Array.isArray(v)) return out;
+  const today = localDateKey(new Date());
+  for (let i = 0; i < v.length && out.length < 400; i++) {
+    const s = v[i];
+    if (!parseDateKey(s)) continue;
+    if (s > today) continue;
+    if (out.indexOf(s) === -1) out.push(s);
+  }
+  out.sort();
+  return out;
+}
+const rawStreak = LS.get('sb:streak', null);
+let streakList = toStreakList(rawStreak);
+(function(){
+  let same = false;
+  try { same = JSON.stringify(rawStreak) === JSON.stringify(streakList); } catch (e) { same = false; }
+  if (!same) LS.set('sb:streak', streakList);
+})();
+function currentStreak(){
+  if (!streakList.length) return 0;
+  const now = new Date();
+  const today = localDateKey(now);
+  const yestDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  const yest = localDateKey(yestDate);
+  let cursor;
+  if (streakList.indexOf(today) >= 0) cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  else if (streakList.indexOf(yest) >= 0) cursor = yestDate;
+  else return 0;
+  let count = 0;
+  while (streakList.indexOf(localDateKey(cursor)) >= 0) {
+    count++;
+    cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+  }
+  return count;
+}
+function renderStreak(){
+  const badge = $('#streakBadge'), sub = $('#streakSub');
+  if (!badge) return;
+  const n = currentStreak();
+  badge.textContent = '🔥 ' + n + '일 연속';
+  badge.classList.toggle('on', n > 0);
+  badge.setAttribute('aria-label', '연속 읽기 ' + n + '일');
+  if (sub) {
+    const today = localDateKey(new Date());
+    if (n === 0) sub.textContent = '오늘 한 권 읽으면 스트릭이 시작돼요';
+    else if (streakList.indexOf(today) >= 0) sub.textContent = '오늘도 읽었어요 · 내일도 이어 보세요';
+    else sub.textContent = '오늘 한 권 더 읽으면 스트릭이 이어져요';
+  }
+}
+function recordReadingDay(){
+  const t = localDateKey(new Date());
+  if (streakList.indexOf(t) >= 0) { renderStreak(); return; }
+  streakList.push(t);
+  streakList.sort();
+  if (streakList.length > 400) streakList = streakList.slice(-400);
+  LS.set('sb:streak', streakList);
+  renderStreak();
+}
+
+/* ── 7차: 읽기 메모 (sb:memos) · 구절 하이라이트 (sb:hl) · 모아보기 시트 ── */
+function toMemoMap(v){
+  const out = {};
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+  Object.keys(v).forEach(k => {
+    const no = Number(k);
+    if (!(Number.isInteger(no) && no >= 1 && no <= 66)) return;
+    if (typeof v[k] !== 'string') return;
+    const str = v[k].replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+    if (str) out[no] = str;
+  });
+  return out;
+}
+const rawMemos = LS.get('sb:memos', null);
+let memoMap = toMemoMap(rawMemos);
+(function(){
+  let same = false;
+  try { same = JSON.stringify(rawMemos) === JSON.stringify(memoMap); } catch (e) { same = false; }
+  if (!same) LS.set('sb:memos', memoMap);
+})();
+function toHlList(v){
+  return toReadList(v).sort((a, b) => a - b);
+}
+const rawHl = LS.get('sb:hl', null);
+let hlSet = new Set(toHlList(rawHl));
+(function(){
+  const arr = [...hlSet].sort((a, b) => a - b);
+  let same = false;
+  try { same = JSON.stringify(rawHl) === JSON.stringify(arr); } catch (e) { same = false; }
+  if (!same) LS.set('sb:hl', arr);
+})();
+function saveMemo(no, text){
+  const str = String(text == null ? '' : text).replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140);
+  if (str) memoMap[no] = str; else delete memoMap[no];
+  LS.set('sb:memos', memoMap);
+}
+function toggleHighlight(no){
+  if (hlSet.has(no)) hlSet.delete(no); else hlSet.add(no);
+  LS.set('sb:hl', [...hlSet].sort((a, b) => a - b));
+  updateReaderBtns();
+  renderBmCount();
+}
+function bmSheetBooks(){
+  const set = new Set();
+  bmSet.forEach(n => set.add(n));
+  hlSet.forEach(n => set.add(n));
+  Object.keys(memoMap).forEach(k => set.add(Number(k)));
+  return [...set].filter(n => Number.isInteger(n) && n >= 1 && n <= 66).sort((a, b) => a - b);
+}
+function renderBmCount(){
+  const arr = bmSheetBooks();
+  const el = $('#bmSheetN');
+  if (el) el.textContent = arr.length;
+  const btn = $('#openBmSheet');
+  if (btn) btn.setAttribute('aria-label', '책갈피·하이라이트 모아보기 ' + arr.length + '권');
+}
+function renderBmSheet(){
+  const list = $('#bmSheetList');
+  if (!list) return;
+  const arr = bmSheetBooks();
+  const desc = $('#bmSheetDesc');
+  if (desc) desc.textContent = arr.length ? ('책갈피·하이라이트·메모가 있는 ' + arr.length + '권이에요. 누르면 바로 그 권으로 이동해요.') : '아직 저장한 책갈피·하이라이트·메모가 없어요.';
+  if (!arr.length) {
+    list.innerHTML = '<div class="bms-empty">책을 읽다가 책갈피나 구절 하이라이트, 한 줄 메모를 남기면 여기에 모여요.</div>';
+    return;
+  }
+  list.innerHTML = arr.map(no => {
+    const b = BOOKS[no - 1];
+    if (!b) return '';
+    const tags = [];
+    if (bmSet.has(no)) tags.push('<span class="bms-tag">🔖 책갈피</span>');
+    if (hlSet.has(no)) tags.push('<span class="bms-tag hl">✦ 하이라이트</span>');
+    const verse = hlSet.has(no) ? '<span class="bms-verse">' + esc(b.vref) + ' — ' + esc(b.vm) + '</span>' : '';
+    const memo = memoMap[no] ? '<span class="bms-memo">' + esc(memoMap[no]) + '</span>' : '';
+    return '<button type="button" class="bms-row" data-bms-open="' + no + '" aria-label="' + esc(no + ' ' + b.ko + ' 읽기') + '">' +
+      '<span class="bms-num" aria-hidden="true">' + String(no).padStart(2, '0') + '</span>' +
+      '<span class="bms-body"><span class="bms-name">' + esc(b.ko) + '<span class="bms-gn">' + esc(b.gn) + '</span></span>' +
+      (tags.length ? '<span class="bms-tags">' + tags.join('') + '</span>' : '') + verse + memo + '</span>' +
+      '<span class="bms-go" aria-hidden="true">읽기 ›</span></button>';
+  }).join('');
+}
+function openBmSheet(){ renderBmSheet(); $('#bmSheet').hidden = false; }
+function closeBmSheet(){ $('#bmSheet').hidden = true; }
 
 const FS = { s: 15, m: 17, l: 20 };
 function applyFont(){
@@ -956,6 +1235,7 @@ function updateProgress(){
   if (ro) ro.hidden = !hasProgress;
   if (!hasProgress && resetOpen) closeResetConfirm();
   renderRfChips();
+  renderBmCount();
 }
 
 function openResetConfirm(){
@@ -1019,6 +1299,7 @@ function openBook(no){
   clearTimeout(scrollSaveTimer);
   cur = no;
   lastNo = no; LS.set('sb:last', no);
+  recordReadingDay();
   $('#rTop').textContent = b.no + ' ' + b.ko;
   const rmp = Math.round(b.no / 66 * 100);
   const rmt = $('#rMiniTxt'), rmf = $('#rMiniFill'), rmb = $('#rMiniBar');
@@ -1041,6 +1322,10 @@ function openBook(no){
   $('#rVm').textContent = b.vm;
   $('#rQ').textContent = b.q;
   updateReaderBtns();
+  const mEl = $('#rMemo');
+  if (mEl) mEl.value = memoMap[no] || '';
+  const ms = $('#rMemoStatus');
+  if (ms) ms.textContent = memoMap[no] ? '저장된 메모가 있어요' : '';
   $('#listView').hidden = true;
   const rv = $('#readerView'); rv.hidden = false;
   restoreScroll(no);
@@ -1057,6 +1342,13 @@ function updateReaderBtns(){
   bm.classList.toggle('on', isBm);
   bm.setAttribute('aria-pressed', isBm ? 'true' : 'false');
   bm.innerHTML = isBm ? svgBm : svgBmO;
+  const hl = $('#rHlBtn');
+  if (hl) {
+    const on = hlSet.has(cur);
+    hl.classList.toggle('on', on);
+    hl.setAttribute('aria-pressed', on ? 'true' : 'false');
+    hl.textContent = on ? '✦ 하이라이트됨' : '✦ 구절 하이라이트';
+  }
   $('#prevBtn').disabled = cur <= 1;
   $('#nextBtn').disabled = cur >= 66;
   const prevBook = cur > 1 ? BOOKS[cur - 2] : null;
@@ -1083,7 +1375,7 @@ function closeReader(){
 }
 
 function toggleRead(no){
-  if (readSet.has(no)) readSet.delete(no); else readSet.add(no);
+  if (readSet.has(no)) readSet.delete(no); else { readSet.add(no); recordReadingDay(); }
   LS.set('sb:read', [...readSet].sort((a, b) => a - b));
   updateProgress();
 }
@@ -1091,6 +1383,7 @@ function toggleBm(no){
   if (bmSet.has(no)) bmSet.delete(no); else bmSet.add(no);
   LS.set('sb:bookmarks', [...bmSet].sort((a, b) => a - b));
   $('#bmN').textContent = bmSet.size;
+  renderBmCount();
 }
 
 // ── 이벤트 ──
@@ -1172,6 +1465,32 @@ $('#btnCopyVerse').addEventListener('click', () => {
   const text = todayVerseLine();
   if (!text) return;
   copyText(text).then(ok => showToastSafe(ok ? '오늘의 구절을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요'));
+});
+document.querySelectorAll('.theme-seg button').forEach(b => b.addEventListener('click', () => {
+  const t = b.dataset.themeSet;
+  if (THEME_KEYS.indexOf(t) < 0) return;
+  themeKey = t;
+  LS.set('sb:theme', themeKey);
+  applyTheme();
+}));
+$('#openBmSheet').addEventListener('click', openBmSheet);
+$('#btnCloseBmSheet').addEventListener('click', closeBmSheet);
+$('#bmSheet').addEventListener('click', e => { if (e.target === $('#bmSheet')) closeBmSheet(); });
+$('#bmSheetList').addEventListener('click', e => {
+  const row = e.target.closest('[data-bms-open]');
+  if (!row) return;
+  closeBmSheet();
+  openBook(+row.dataset.bmsOpen);
+});
+$('#rHlBtn').addEventListener('click', () => { if (cur) toggleHighlight(cur); });
+$('#rMemoSave').addEventListener('click', () => {
+  if (!cur) return;
+  const val = $('#rMemo').value;
+  saveMemo(cur, val);
+  const ms = $('#rMemoStatus');
+  if (ms) ms.textContent = memoMap[cur] ? '메모를 저장했어요' : '메모를 비웠어요';
+  renderBmCount();
+  showToastSafe(memoMap[cur] ? '메모를 저장했어요' : '메모를 비웠어요');
 });
 
 
@@ -1408,6 +1727,7 @@ $('#btnPrint').addEventListener('click', () => {
 });
 
 window.__appBack = function(){
+  if (!$('#bmSheet').hidden) { closeBmSheet(); return true; }
   if (!$('#infoSheet').hidden) { closeInfoSheet(); return true; }
   if (!$('#readerView').hidden) { closeReader(); return true; }
   if (resetOpen) { closeResetConfirm(); return true; }
@@ -1419,7 +1739,9 @@ window.__appBack = function(){
 };
 
 // ── 시작 ──
+applyTheme();
 applyFont();
+renderStreak();
 renderRec();
 renderList();
 initBilling();
