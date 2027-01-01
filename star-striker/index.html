@@ -872,6 +872,70 @@ body.no-crt .crt { display: none; }
   .ach-toast::after { animation: none; }
 }
 /* ===== 11차 FLAGSHIP END ===== */
+/* ===== 12차 STAR STRIKER v9 START (games3-r16) ===== */
+/* ---------- 일시정지 컨트롤: 음소거 토글 · 감도 세그먼트 · 즉시 재시작 확인 ---------- */
+.pause-ctrl { flex-wrap: nowrap; width: 100%; max-width: 17.5em; gap: .4em; }
+.pause-ctrl .tbtn { min-height: 36px; padding: .28em .62em; font-size: .78em; white-space: nowrap; }
+.tbtn.tg-on { color: #fff3c4; border-color: rgba(243, 207, 135, .74); box-shadow: inset 0 1px 0 rgba(255, 246, 214, .26), 0 0 .8em rgba(255, 205, 100, .28); padding-right: 1.35em; }
+.tbtn.tg-on::after { content: ""; position: absolute; right: .48em; top: 50%; width: .44em; height: .44em; margin-top: -.26em; border-radius: 50%; background: #8dffc0; box-shadow: 0 0 .42em rgba(125, 255, 176, .9); }
+.sens-row { display: flex; align-items: center; justify-content: center; gap: .3em; width: 100%; max-width: 17.5em; padding: .2em .42em; border-radius: .5em; background: linear-gradient(180deg, rgba(26, 32, 62, .86), rgba(6, 8, 20, .9)); border: 1px solid rgba(243, 207, 135, .34); box-shadow: inset 0 1px 0 rgba(255, 246, 214, .16), 0 .14em .45em rgba(0, 0, 0, .42); }
+.sens-label { flex: none; font-family: "Galmuri11", monospace; font-size: .72em; color: #ffe9a8; letter-spacing: .08em; margin-right: .1em; }
+.sens-btn { flex: 1; min-width: 0; min-height: 32px; padding: .2em .24em; font-family: "Galmuri11", monospace; font-size: .76em; color: #c8d6ee; background: linear-gradient(180deg, rgba(30, 40, 78, .9), rgba(8, 11, 26, .92)); border: 1px solid rgba(127, 233, 255, .24); border-radius: .4em; letter-spacing: .02em; }
+.sens-btn.on { color: #2a1600; font-weight: 700; background: linear-gradient(180deg, #fff3c4, #ffd166 55%, #d99a2b); border-color: rgba(255, 240, 200, .88); box-shadow: 0 0 .55em rgba(255, 205, 90, .5); }
+.restart-confirm { display: flex; flex-direction: column; align-items: center; gap: .3em; width: 100%; max-width: 17.5em; padding: .32em .5em .42em; border-radius: .55em; background: linear-gradient(180deg, rgba(60, 16, 30, .94), rgba(20, 6, 12, .95)); border: 1px solid rgba(255, 107, 138, .62); box-shadow: 0 0 .9em rgba(255, 80, 110, .26), inset 0 1px 0 rgba(255, 200, 210, .18); }
+.restart-confirm p { margin: 0; font-family: "Galmuri11", monospace; font-size: .7em; color: #ffd6de; letter-spacing: .02em; line-height: 1.35; }
+.restart-confirm .rc-btns { display: flex; gap: .42em; }
+.restart-confirm .tbtn { min-height: 36px; padding: .28em .72em; font-size: .8em; }
+.tbtn.danger-solid { color: #fff; background: linear-gradient(180deg, #b81a36 0%, #8a1027 58%, #550814 100%); border-color: #ffb3c0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .34), 0 0 .8em rgba(255, 80, 110, .4); }
+@media (max-width: 380px) {
+  .pause-ctrl { gap: .32em; }
+  .pause-ctrl .tbtn { padding: .24em .5em; font-size: .72em; }
+  .sens-row { gap: .24em; padding: .16em .34em; }
+  .sens-btn { min-height: 30px; font-size: .7em; }
+  .restart-confirm p { font-size: .64em; }
+  .restart-confirm .tbtn { min-height: 34px; padding: .24em .6em; font-size: .74em; }
+}
+
+/* ---------- 전투 리포트 카드 (게임 오버 · 2열 금박 그리드) ---------- */
+.report-card {
+  position: relative; width: 100%; max-width: 17.5em; padding: .42em .46em .5em; border-radius: .62em; text-align: left; overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(255, 236, 190, .14) 0, rgba(255, 236, 190, 0) 1px),
+    linear-gradient(180deg, rgba(56, 38, 12, .94) 0%, rgba(24, 16, 6, .95) 58%, rgba(10, 7, 3, .96) 100%);
+  border: 2px solid #f6d88c;
+  box-shadow: 0 0 0 1px rgba(90, 54, 10, .95), 0 0 0 3px rgba(255, 224, 130, .22), 0 0 1.1em rgba(255, 200, 80, .28), inset 0 1px 0 rgba(255, 246, 210, .42), inset 0 0 0 3px rgba(50, 30, 6, .5), 0 .3em .8em rgba(0, 0, 0, .55);
+}
+.report-card::before { content: ""; position: absolute; inset: 2px; border-radius: .46em; border: 1px solid rgba(255, 240, 200, .3); pointer-events: none; }
+.rp-head { display: flex; align-items: baseline; justify-content: space-between; gap: .4em; padding: 0 .12em .3em; border-bottom: 1px solid rgba(255, 224, 150, .28); margin-bottom: .34em; }
+.rp-title { font-family: "Galmuri11", monospace; font-size: .78em; color: #ffe9a8; letter-spacing: .08em; text-shadow: 0 0 .45em rgba(255, 205, 90, .5); }
+.rp-kicker { font-family: "Press Start 2P", monospace; font-size: .4em; color: #e2c07a; letter-spacing: .1em; }
+.rp-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .3em .34em; }
+.rp-cell { display: flex; flex-direction: column; gap: .08em; padding: .26em .42em .3em; border-radius: .38em; min-width: 0; background: linear-gradient(180deg, rgba(66, 46, 14, .62), rgba(14, 10, 4, .74)); border: 1px solid rgba(243, 207, 135, .36); box-shadow: inset 0 1px 0 rgba(255, 246, 210, .14), inset 0 -1px 0 rgba(0, 0, 0, .42); }
+.rp-cell span { font-family: "Galmuri11", monospace; font-size: .58em; color: #e8cf98; letter-spacing: .04em; }
+.rp-cell b { font-family: "JetBrains Mono", monospace; font-size: .88em; font-weight: 700; color: #fff8e6; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rp-cell small { font-family: "Galmuri11", monospace; font-size: .54em; color: #cdb98c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rp-cell.rp-high { border-color: rgba(255, 224, 150, .5); }
+.rp-cell.rp-high.is-new { border-color: #ffe98a; background: linear-gradient(180deg, rgba(112, 74, 14, .88), rgba(36, 24, 4, .92)); box-shadow: 0 0 .8em rgba(255, 205, 90, .42), inset 0 1px 0 rgba(255, 246, 214, .32); }
+.rp-badge { font-style: normal; align-self: flex-start; font-family: "Galmuri11", monospace; font-size: .54em; color: #d9c79a; white-space: nowrap; }
+.rp-cell.rp-high.is-new .rp-badge { color: #2a1600; font-weight: 700; background: linear-gradient(180deg, #fff3c4, #ffd166 55%, #d99a2b); border-radius: .3em; padding: .08em .34em; box-shadow: 0 0 .4em rgba(255, 205, 90, .55); }
+.rp-cell.rp-high.is-new b { color: #fff3c4; text-shadow: 0 0 .45em rgba(255, 205, 90, .6); }
+.ov-over .ov-stats { max-width: 17.5em; }
+.ov-over .ov-stats .st-score { padding: .34em .4em .38em; }
+
+/* ---------- 하단 EMP 폭탄 버튼: 5칸 게이지 pips ---------- */
+.bomb-gauge { display: flex; gap: 2px; margin-top: 1px; }
+.bomb-gauge i { width: 3px; height: 3px; border-radius: 1px; background: rgba(42, 13, 0, .34); border: 1px solid rgba(42, 13, 0, .42); box-sizing: content-box; }
+.bomb-gauge i.on { background: #fffbe6; border-color: #7a2d00; box-shadow: 0 0 3px rgba(255, 246, 200, .9); }
+@media (max-width: 380px) {
+  .report-card { padding: .34em .38em .4em; }
+  .rp-head { padding-bottom: .24em; margin-bottom: .28em; }
+  .rp-grid { gap: .24em .28em; }
+  .rp-cell { padding: .22em .36em .24em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sens-btn, .tbtn.danger-solid { transition: none; }
+}
+/* ===== 12차 STAR STRIKER v9 END ===== */
 </style>
 </head>
 <body>
@@ -989,14 +1053,29 @@ body.no-crt .crt { display: none; }
           <span class="play-en">RESUME</span>
           <span class="play-kr">계속하기</span>
         </button>
-        <div class="ov-tools">
-          <button class="tbtn" id="btnSndP" type="button">사운드 ON</button>
+        <!-- 12차: 일시정지 컨트롤 — 음소거 토글 + 조작 감도(낮음/보통/높음 · ss:sens) -->
+        <div class="ov-tools pause-ctrl" id="pauseCtrl">
+          <button class="tbtn tg-on" id="pauseMute" type="button" aria-pressed="false" aria-label="음소거 토글">🔊 사운드 ON</button>
           <button class="tbtn" id="btnCrtP" type="button">스캔라인 ON</button>
         </div>
-        <div class="ov-links">
+        <div class="sens-row" id="sensRow" role="group" aria-label="조작 감도">
+          <span class="sens-label">감도</span>
+          <button class="sens-btn" type="button" data-sens="low" id="sensLow" aria-pressed="false">낮음</button>
+          <button class="sens-btn on" type="button" data-sens="mid" id="sensMid" aria-pressed="true">보통</button>
+          <button class="sens-btn" type="button" data-sens="high" id="sensHigh" aria-pressed="false">높음</button>
+        </div>
+        <div class="ov-links" id="pauseLinks">
           <button class="tbtn" id="btnRestartP" type="button">처음부터</button>
           <button class="tbtn" id="btnSettingsP" type="button">⚙ 설정·상점</button>
           <button class="tbtn danger" id="btnTitleP" type="button">타이틀로</button>
+        </div>
+        <!-- 12차: 즉시 재시작 확인 버튼 -->
+        <div class="restart-confirm" id="restartConfirm" hidden>
+          <p>지금 바로 재시작할까요? 이번 판 기록은 저장되지 않아요.</p>
+          <div class="rc-btns">
+            <button class="tbtn danger-solid" id="btnRestartYes" type="button">즉시 재시작</button>
+            <button class="tbtn" id="btnRestartNo" type="button">취소</button>
+          </div>
         </div>
       </section>
 
@@ -1006,9 +1085,18 @@ body.no-crt .crt { display: none; }
         <div class="stamp" id="newRecord" hidden>NEW RECORD!</div>
         <div class="ov-stats">
           <div class="st-score"><span>SCORE</span><b id="overScore">0</b></div>
-          <div><span>WAVE</span><b id="overWave">W1</b></div>
-          <div><span>KILLS</span><b id="overKills">0</b></div>
-          <div><span>MAX COMBO</span><b id="overCombo">×1</b></div>
+        </div>
+        <!-- 12차: 전투 리포트 카드 — 웨이브·콤보·격추·보스·생존 시간·최고 기록 갱신 배지 (2열 금박 그리드) -->
+        <div class="report-card" id="reportCard" aria-label="전투 리포트">
+          <div class="rp-head"><span class="rp-title">✦ 전투 리포트</span><span class="rp-kicker">BATTLE REPORT</span></div>
+          <div class="rp-grid">
+            <div class="rp-cell"><span>웨이브 도달</span><b id="overWave">W1</b><small id="rpWaveSub">최고 W1</small></div>
+            <div class="rp-cell"><span>최대 콤보</span><b id="overCombo">×1</b><small id="rpComboSub">배율 ×1</small></div>
+            <div class="rp-cell"><span>격추 수</span><b id="overKills">0</b><small>적 격추</small></div>
+            <div class="rp-cell"><span>보스 처치</span><b id="rpBoss">0</b><small>보스 격파</small></div>
+            <div class="rp-cell"><span>생존 시간</span><b id="rpTime">00:00</b><small>이번 판</small></div>
+            <div class="rp-cell rp-high" id="rpHighCell"><span>최고 기록</span><b id="rpHigh">0</b><em class="rp-badge" id="rpHighBadge">최고 기록 유지</em></div>
+          </div>
         </div>
         <div class="over-rank" id="overRank"></div>
         <button class="btn-play" id="btnRetry" type="button">
@@ -1052,6 +1140,7 @@ body.no-crt .crt { display: none; }
     <button class="bomb" id="btnBomb" type="button" aria-label="EMP 폭탄 사용">
       <span class="bomb-ico">EMP</span>
       <span class="bomb-kr">폭탄</span>
+      <span class="bomb-gauge" id="bombGauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
       <span class="bomb-n" id="bombCount">2</span>
     </button>
   </footer>
@@ -1098,7 +1187,11 @@ SPR["boss3"] = { pal: {"A": "#9fb0d0", "B": "#5b6a92", "C": "#2a3352", "D": "#15
    ============================================================ */
 const W = 270, H = 480;
 const TAU = Math.PI * 2;
-const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach' };
+const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach', sens: 'ss:sens' };
+/* 12차: 조작 감도 프리셋(드래그 이동 배율) — ss:sens 에 'low'|'mid'|'high' 저장 */
+const SENS_PRESETS = { low: 0.55, mid: 1, high: 1.6 };
+const SENS_NAMES = { low: '낮음', mid: '보통', high: '높음' };
+let sensKey = 'mid';
 const COMBO_TIME = 135;
 const WARN_T = 170;
 
@@ -1155,6 +1248,46 @@ function loadRecords() {
   const c = lsGet(SS.crt);
   crtOn = (c === '0') ? false : true;   // default: scanlines ON (weak)
   if (recordsRepaired) lsSet(SS.board, JSON.stringify(board));
+}
+
+/* ---------------- 12차: 조작 감도(ss:sens) — 손상된 저장값은 'mid'로 자동 복구 ---------------- */
+function loadSens() {
+  const raw = lsGet(SS.sens);
+  if (raw !== null && Object.prototype.hasOwnProperty.call(SENS_PRESETS, raw)) {
+    sensKey = raw;
+  } else {
+    sensKey = 'mid';
+    if (raw !== null) lsSet(SS.sens, 'mid');
+  }
+}
+function sensMult() { return SENS_PRESETS[sensKey] || 1; }
+function syncSensUI() {
+  const map = { low: UI.sensLow, mid: UI.sensMid, high: UI.sensHigh };
+  for (const k in map) {
+    const b = map[k];
+    if (!b) continue;
+    const on = (k === sensKey);
+    if (b.classList) b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+function setSens(k) {
+  if (!Object.prototype.hasOwnProperty.call(SENS_PRESETS, k)) return;
+  sensKey = k;
+  lsSet(SS.sens, k);
+  syncSensUI();
+  showToast('조작 감도 · ' + SENS_NAMES[k]);
+}
+
+/* ---------------- 12차: 전투 리포트 · 일시정지 컨트롤 헬퍼 ---------------- */
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return pad(Math.floor(s / 60), 2) + ':' + pad(s % 60, 2);
+}
+function armRestart(on) {
+  restartArm = !!on;
+  if (UI.restartConfirm) UI.restartConfirm.hidden = !restartArm;
+  if (UI.pauseLinks) UI.pauseLinks.hidden = restartArm;
 }
 
 /* ---------------- 11차: 업적 5종 (ss:ach 정규화 저장) ---------------- */
@@ -1621,6 +1754,8 @@ let drag = { active: false, id: null, sx: 0, sy: 0, px: 0, py: 0 };
 let keys = { left: false, right: false, up: false, down: false };
 let uiTick = 0;
 let recordThisRun = false;
+let bossKills = 0;            /* 12차: 전투 리포트 — 한 판에서 격파한 보스 수 */
+let restartArm = false;       /* 12차: 일시정지 즉시 재시작 확인 상태 */
 let liveRecordShown = false, recordPulse = 0, hudSafeX = 190, recordToastTimer = 0;
 let lastTs = 0;
 
@@ -3265,6 +3400,7 @@ function bossDie(b) {
   if (b.dead) return;
   b.dead = true;
   b.deathT = 0;
+  bossKills++;   /* 12차: 전투 리포트 — 보스 처치 수 */
   /* 11차: 첫 보스 격파 업적 · 남은 예고선 정리 */
   clearTelegraphs();
   unlockAch('boss');
@@ -3456,6 +3592,7 @@ function resetAttract() {
 }
 function enterTitle() {
   state = 'title';
+  armRestart(false);
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
   flashes = []; puffs = []; pillars = []; pendingBooms = []; phaseFx = [];
   boss = null; player = null; clearTelegraphs();
@@ -3480,7 +3617,8 @@ function enterTitle() {
 function startGame() {
   initAudio();
   state = 'playing';
-  score = 0; wave = 1; loop = 1; kills = 0;
+  armRestart(false);
+  score = 0; wave = 1; loop = 1; kills = 0; bossKills = 0;
   maxCombo = 0; maxMult = 1; combo = 0; comboTimer = 0; comboMult = 1;
   volleyCount = 0; shootAlt = 0;
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
@@ -3506,15 +3644,19 @@ function togglePause(force) {
   if (state === 'playing') {
     state = 'paused';
     drag.active = false; drag.id = null;
+    armRestart(false);
     if (UI.pauseScore) UI.pauseScore.textContent = fmt(score);
     if (UI.pauseWave) UI.pauseWave.textContent = waveLabel();
     updatePauseSummary();
     refreshAchUI();
+    syncSensUI();
+    syncToggles();
     if (UI.ovPause) UI.ovPause.hidden = false;
     setAppState('paused');
     syncToggles();
   } else if (state === 'paused' && !force) {
     state = 'playing';
+    armRestart(false);
     if (UI.ovPause) UI.ovPause.hidden = true;
     setAppState('playing');
     syncToggles();
@@ -3535,6 +3677,12 @@ function syncToggles() {
   const sndTxt = muted ? '사운드 OFF' : '사운드 ON';
   if (UI.btnSnd) UI.btnSnd.textContent = sndTxt;
   if (UI.btnSndP) UI.btnSndP.textContent = sndTxt;
+  /* 12차: 일시정지 음소거 토글 (aria-pressed = 음소거 상태) */
+  if (UI.pauseMute) {
+    UI.pauseMute.textContent = muted ? '🔇 음소거' : '🔊 사운드 ON';
+    UI.pauseMute.setAttribute('aria-pressed', muted ? 'true' : 'false');
+    if (UI.pauseMute.classList) UI.pauseMute.classList.toggle('tg-on', !muted);
+  }
   const crtTxt = crtOn ? '스캔라인 ON' : '스캔라인 OFF';
   if (UI.btnCrt) UI.btnCrt.textContent = crtTxt;
   if (UI.btnCrtP) UI.btnCrtP.textContent = crtTxt;
@@ -3588,8 +3736,15 @@ function endGame() {
   saveAch();
   if (UI.overScore) UI.overScore.textContent = fmt(score);
   if (UI.overWave) UI.overWave.textContent = 'W' + wave + (loop > 1 ? ' · L' + loop : '');
+  if (UI.rpWaveSub) UI.rpWaveSub.textContent = '최고 W' + (bestWave || 1);
+  if (UI.overCombo) UI.overCombo.textContent = '×' + maxCombo;
+  if (UI.rpComboSub) UI.rpComboSub.textContent = '최고 배율 ×' + maxMult;
   if (UI.overKills) UI.overKills.textContent = String(kills);
-  if (UI.overCombo) UI.overCombo.textContent = '×' + maxMult;
+  if (UI.rpBoss) UI.rpBoss.textContent = String(bossKills);
+  if (UI.rpTime) UI.rpTime.textContent = fmtTime(runFrames / 60);
+  if (UI.rpHigh) UI.rpHigh.textContent = fmt(highScore);
+  if (UI.rpHighBadge) UI.rpHighBadge.textContent = recordThisRun ? '🏆 신기록 갱신!' : '최고 기록 유지';
+  if (UI.rpHighCell && UI.rpHighCell.classList) UI.rpHighCell.classList.toggle('is-new', !!recordThisRun);
   if (UI.overRank) {
     if (rank >= 1) UI.overRank.textContent = 'TOP 5 ' + rank + '위 등록!';
     else if (score > 0) UI.overRank.textContent = '아쉽게 TOP 5 밖이에요';
@@ -3619,6 +3774,14 @@ function syncHud() {
   if (UI.sidePower) UI.sidePower.textContent = 'Lv.' + (player ? player.power : 1);
   if (UI.sideCombo) UI.sideCombo.textContent = '×' + comboMult;
   if (UI.bombCount) UI.bombCount.textContent = String(player ? player.bombs : 0);
+  /* 12차: 하단 EMP 폭탄 버튼 5칸 게이지 pips */
+  if (UI.bombGauge) {
+    const pips = UI.bombGauge.children || [];
+    const nb = player ? player.bombs : 0, mb = player ? player.maxBombs : 5;
+    for (let i = 0; i < pips.length; i++) {
+      if (pips[i].classList) pips[i].classList.toggle('on', i < nb && i < mb);
+    }
+  }
   if (UI.btnBomb) {
     if (!player || player.bombs <= 0 || state !== 'playing') UI.btnBomb.classList.add('empty');
     else UI.btnBomb.classList.remove('empty');
@@ -4289,45 +4452,83 @@ function drawHUD(g) {
   const wvTxt = loop > 1 ? ('W' + wave + '·L' + loop) : ('WAVE ' + wave);
   drawText(g, wvTxt, 122, 13.2, loop > 1 ? '#ffc2f2' : '#d2f8ff', loop > 1 ? 8 : 9, 'arcade', 'center', 1, 'rgba(0,20,50,0.92)');
 
-  // hearts with glow — 좌측에 5개(최대 라이프)까지 컴팩트하게
+  // hearts — 좌측에 5개(최대 라이프)까지 컴팩트하게
+  const deckY = 39.1, deckH = 10.6;
   for (let i = 0; i < player.maxHp; i++) {
-    const hx = 9 + i * 8, hy = 44;
+    const hx = 9 + i * 7.2, hy = 44;
     if (i < player.hp) drawGlow(g, '#ff4d6d', hx, hy, 6, 0.42);
     drawSprite(g, i < player.hp ? 'heart' : 'heartEmpty', hx, hy);
   }
-  // weapon power pips (metallic cells)
-  drawText(g, 'PWR', 46, 43, '#8fb4e0', 6, 'arcade', 'left');
+  /* 12차: HUD 게이지 데크 — PWR / BOMB(5칸 캡슐) / SHIELD 게이지 캡슐을 hudSafeX 안에 그린다 */
+  glassCapsule(g, 43.5, deckY, 45, deckH, 5.1, { top: 'rgba(18,32,58,0.94)', mid: 'rgba(7,12,30,0.92)', bot: 'rgba(3,5,16,0.9)', edge: 'rgba(127,233,255,0.5)', gold: 'rgba(243,207,135,0.22)' });
+  drawText(g, 'PWR', 46.3, 44.4, '#a9c6e6', 4.8, 'arcade', 'left');
   for (let i = 0; i < 5; i++) {
-    const px = 62 + i * 6, py = 40;
-    g.fillStyle = 'rgba(2,3,10,0.9)';
-    g.fillRect(px - 1, py - 1, 6, 8);
+    const px = 63.4 + i * 4.9, py = 41.6;
     if (i < player.power) {
-      drawGlow(g, '#39e7ff', px + 2, py + 3, 5.5, 0.35);
+      drawGlow(g, '#39e7ff', px + 1.9, py + 3, 4.6, 0.34);
       const pg = g.createLinearGradient(0, py, 0, py + 6);
-      pg.addColorStop(0, '#c8fbff'); pg.addColorStop(0.45, '#39e7ff'); pg.addColorStop(1, '#0d7fb0');
+      pg.addColorStop(0, '#d6fdff'); pg.addColorStop(0.45, '#39e7ff'); pg.addColorStop(1, '#0d7fb0');
       g.fillStyle = pg;
     } else {
-      g.fillStyle = '#131d3a';
+      g.fillStyle = '#12203f';
     }
-    g.fillRect(px, py, 4.4, 6);
-    if (i < player.power) { g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(px, py, 4.4, 1); }
+    g.fillRect(px, py, 3.8, 6);
+    if (i < player.power) { g.fillStyle = 'rgba(255,255,255,0.62)'; g.fillRect(px, py, 3.8, 0.9); }
   }
-  // EMP bombs — count + metallic charge cells (좁은 화면에서도 버튼을 피해 158px 안에)
-  drawText(g, 'BOMB ' + player.bombs, 95, 43, '#ffb866', 6, 'arcade', 'left');
+  // BOMB 게이지 — 5칸 금빛 캡슐 (0이면 붉게 점멸)
+  const bmbLow = player.bombs <= 0;
+  const bmbBlink = bmbLow ? (0.55 + 0.45 * Math.abs(Math.sin(time * 0.22))) : 1;
+  glassCapsule(g, 90.5, deckY, 48, deckH, 5.1, {
+    top: 'rgba(56,34,12,0.94)', mid: 'rgba(22,12,4,0.92)', bot: 'rgba(8,4,2,0.9)',
+    edge: bmbLow ? ('rgba(255,120,110,' + (0.42 + 0.38 * bmbBlink).toFixed(2) + ')') : 'rgba(255,179,102,0.62)',
+    gold: 'rgba(243,207,135,0.30)'
+  });
+  drawText(g, 'BMB', 93.3, 44.4, '#ffb866', 4.8, 'arcade', 'left', bmbBlink);
   for (let i = 0; i < player.maxBombs; i++) {
-    const ex = 120 + i * 5.5, ey = 40;
-    g.fillStyle = 'rgba(2,3,10,0.9)';
-    g.fillRect(ex - 0.8, ey - 1, 5.2, 8);
+    const ex = 109.6 + i * 4.9, ey = 41.6;
     if (i < player.bombs) {
-      drawGlow(g, '#ff9f1c', ex + 1.8, ey + 3, 5, 0.32);
+      drawGlow(g, '#ff9f1c', ex + 1.9, ey + 3, 4.8, 0.34);
       const eg = g.createLinearGradient(0, ey, 0, ey + 6);
-      eg.addColorStop(0, '#fff0c8'); eg.addColorStop(0.45, '#ffb347'); eg.addColorStop(1, '#b5560c');
+      eg.addColorStop(0, '#fff3cf'); eg.addColorStop(0.45, '#ffb347'); eg.addColorStop(1, '#b5560c');
       g.fillStyle = eg;
     } else {
-      g.fillStyle = '#241a1c';
+      g.fillStyle = '#2a1a16';
     }
-    g.fillRect(ex, ey, 3.6, 6);
-    if (i < player.bombs) { g.fillStyle = 'rgba(255,255,255,0.55)'; g.fillRect(ex, ey, 3.6, 1); }
+    g.fillRect(ex, ey, 3.8, 6);
+    if (i < player.bombs) { g.fillStyle = 'rgba(255,255,255,0.6)'; g.fillRect(ex, ey, 3.8, 0.9); }
+  }
+  // SHIELD 게이지 — 실드 활성 시 청록빛으로 가득 차고 파동글로우
+  const shdX = 140.5, shdW = Math.max(24, hudSafeX - 1 - shdX);
+  const shOn = !!player.shield;
+  glassCapsule(g, shdX, deckY, shdW, deckH, 5.1, {
+    top: shOn ? 'rgba(14,54,40,0.95)' : 'rgba(16,24,46,0.94)',
+    mid: shOn ? 'rgba(6,26,20,0.92)' : 'rgba(6,10,24,0.92)',
+    bot: 'rgba(2,4,12,0.9)',
+    edge: shOn ? 'rgba(141,255,192,0.85)' : 'rgba(127,233,255,0.4)',
+    gold: 'rgba(243,207,135,0.22)'
+  });
+  if (shOn) drawGlow(g, '#8dffc0', shdX + shdW * 0.6, 44.4, 11, 0.34 + 0.10 * Math.abs(Math.sin(time * 0.16)));
+  drawText(g, 'SHD', shdX + 2.6, 44.4, shOn ? '#8dffc0' : '#a9c6e6', 4.4, 'arcade', 'left', shOn ? 1 : 0.9);
+  const shBarX = shdX + 16, shBarW = Math.max(6, shdW - 19), shBarY = 41.6, shBarH = 5.4;
+  rrPath(g, shBarX, shBarY, shBarW, shBarH, 2.7);
+  g.fillStyle = 'rgba(2,3,10,0.94)';
+  g.fill();
+  g.strokeStyle = shOn ? 'rgba(141,255,192,0.55)' : 'rgba(127,233,255,0.18)';
+  g.lineWidth = 0.6;
+  g.stroke();
+  if (shOn) {
+    g.save();
+    rrPath(g, shBarX, shBarY, shBarW, shBarH, 2.7);
+    g.clip();
+    const sg = g.createLinearGradient(shBarX, 0, shBarX + shBarW, 0);
+    sg.addColorStop(0, '#1f9d6b'); sg.addColorStop(0.55, '#39e7a0'); sg.addColorStop(1, '#d8ffee');
+    g.fillStyle = sg;
+    g.fillRect(shBarX, shBarY, shBarW, shBarH);
+    const sgl = g.createLinearGradient(0, shBarY, 0, shBarY + shBarH);
+    sgl.addColorStop(0, 'rgba(255,255,255,0.7)'); sgl.addColorStop(0.5, 'rgba(255,255,255,0.06)'); sgl.addColorStop(1, 'rgba(0,0,0,0.2)');
+    g.fillStyle = sgl;
+    g.fillRect(shBarX, shBarY, shBarW, shBarH);
+    g.restore();
   }
 
   // combo multiplier badge — gold-trimmed notched plate with pop animation
@@ -4592,8 +4793,10 @@ function onPointerDown(e) {
 function onPointerMove(e) {
   if (!drag.active || e.pointerId !== drag.id || state !== 'playing' || !player) return;
   const p = toLogical(e);
-  player.tx = drag.px + (p.x - drag.sx);
-  player.ty = drag.py + (p.y - drag.sy);
+  /* 12차: 조작 감도 프리셋(ss:sens)을 드래그 이동량에 곱한다 */
+  const sm = sensMult();
+  player.tx = drag.px + (p.x - drag.sx) * sm;
+  player.ty = drag.py + (p.y - drag.sy) * sm;
   clampPlayerTarget();
   if (e.preventDefault) e.preventDefault();
 }
@@ -4709,13 +4912,18 @@ function bindEvents() {
   click(UI.btnPlay, function () { startGame(); });
   click(UI.btnRetry, function () { startGame(); });
   click(UI.btnResume, function () { togglePause(); });
-  click(UI.btnRestartP, function () { startGame(); });
+  click(UI.btnRestartP, function () { armRestart(true); });
+  click(UI.btnRestartYes, function () { armRestart(false); startGame(); });
+  click(UI.btnRestartNo, function () { armRestart(false); });
   click(UI.btnTitleP, function () { enterTitle(); });
   click(UI.btnTitleO, function () { enterTitle(); });
   click(UI.btnPause, function () { if (state === 'playing' || state === 'paused') togglePause(); });
   click(UI.btnMute, function () { toggleMute(); });
   click(UI.btnSnd, function () { toggleMute(); });
-  click(UI.btnSndP, function () { toggleMute(); });
+  click(UI.pauseMute, function () { toggleMute(); });
+  click(UI.sensLow, function () { setSens('low'); });
+  click(UI.sensMid, function () { setSens('mid'); });
+  click(UI.sensHigh, function () { setSens('high'); });
   click(UI.btnCrt, function () { toggleCrt(); });
   click(UI.btnCrtP, function () { toggleCrt(); });
   click(UI.btnBomb, function () { useBomb(); });
@@ -4757,8 +4965,10 @@ function bindEvents() {
 function cacheUI() {
   const ids = ['app', 'stage', 'screen', 'game', 'btnPause', 'btnMute', 'ovTitle', 'ovPause', 'ovOver',
     'btnPlay', 'btnRank', 'btnSnd', 'btnCrt', 'rankPanel', 'rankList', 'titleHigh', 'titleBestWave',
-    'pauseScore', 'pauseWave', 'btnResume', 'btnSndP', 'btnCrtP', 'btnTitleP', 'btnRestartP',
+    'pauseScore', 'pauseWave', 'btnResume', 'pauseMute', 'pauseLinks', 'pauseCtrl', 'btnCrtP', 'btnTitleP', 'btnRestartP',
+    'restartConfirm', 'btnRestartYes', 'btnRestartNo', 'sensRow', 'sensLow', 'sensMid', 'sensHigh',
     'overScore', 'overWave', 'overKills', 'overCombo', 'newRecord', 'overRank', 'btnRetry', 'btnTitleO',
+    'reportCard', 'rpWaveSub', 'rpComboSub', 'rpBoss', 'rpTime', 'rpHigh', 'rpHighBadge', 'rpHighCell', 'bombGauge',
     'sideScore', 'sideWave', 'sidePower', 'sideCombo', 'sideBoard', 'btnBomb', 'bombCount', 'controls', 'btnShare', 'toast',
     'btnSettings', 'btnSettingsP', 'proBadge', 'recordToast', 'pauseSummary', 'pauseWaveProg', 'pausePower', 'pauseShield',
     'pauseShieldCell', 'pauseLife', 'pauseBomb', 'pauseCombo', 'pauseComboCell', 'pauseNext',
@@ -4772,6 +4982,7 @@ function boot() {
   cacheUI();
   loadRecords();
   loadAch();
+  loadSens();
   const canvas = UI.game;
   if (canvas && canvas.getContext) {
     ctx = canvas.getContext('2d');
@@ -4785,6 +4996,7 @@ function boot() {
   applyPlayStorePerks();
   resetAttract();
   syncToggles();
+  syncSensUI();
   renderBoard();
   if (recordsRepaired) showToast('손상된 랭킹 기록을 정리했어요');
   if (UI.titleHigh) UI.titleHigh.textContent = fmt(highScore);
@@ -4804,6 +5016,7 @@ if (document.readyState === 'loading' && document.addEventListener) {
 /* ---------------- Android 하드웨어 뒤로가기 ----------------
    뒤로가기: 설정 모달(공통 셸) → 랭킹 패널 → 일시정지/재개 → 타이틀 → 앱 종료 순으로 처리한다. */
 window.__hsBackGame = function () {
+  if (state === 'paused' && restartArm) { armRestart(false); return true; }
   if (UI.achPanel && !UI.achPanel.hidden) {
     UI.achPanel.hidden = true;
     refreshAchUI();

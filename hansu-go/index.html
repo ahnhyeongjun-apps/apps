@@ -1452,6 +1452,61 @@ button { font-family: inherit; color: inherit; }
   .tf-fill::after { animation: none; }
 }
 /* ===== 11차 FLAGSHIP END ===== */
+/* ===== 12차 HANSU-GO v9 START (games3-r16) ===== */
+/* ---------- 사활 즐겨찾기 (hs:favs) ---------- */
+.fav-bar { display: flex; align-items: center; gap: 8px; margin: 0 2px 10px; flex-wrap: wrap; }
+.fav-toggle { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; padding: 4px 12px; border-radius: 999px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: #e9d9b4; background: linear-gradient(180deg, #1c1e28, #12141b); border: 1px solid rgba(214, 178, 112, .3); box-shadow: inset 0 1px 0 rgba(255, 235, 190, .1), 0 3px 8px rgba(0, 0, 0, .35); }
+.fav-toggle b { font-family: "JetBrains Mono", monospace; font-size: 12.5px; color: #fff3c4; }
+.fav-toggle.on { color: #2a1600; background: linear-gradient(180deg, #fff3c4, #ffd166 55%, #d99a2b); border-color: rgba(255, 240, 200, .85); box-shadow: 0 0 12px rgba(255, 205, 90, .4), inset 0 1px 0 rgba(255, 255, 255, .5); }
+.fav-toggle.on b { color: #2a1600; }
+.fav-hint { font-size: 11px; color: var(--ink-3); line-height: 1.35; }
+.pz-card { font-family: inherit; color: inherit; }
+.pz-card:focus-visible { outline: 2px solid #ffe08a; outline-offset: 2px; }
+.pz-pills { display: inline-flex; align-items: center; gap: 4px; min-width: 0; }
+.pz-pills .theme-pill { overflow: hidden; text-overflow: ellipsis; }
+.pz-star { flex: none; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border-radius: 50%; font-size: 14px; line-height: 1; color: #c9b485; background: rgba(8, 9, 14, .66); border: 1px solid rgba(214, 178, 112, .34); box-shadow: inset 0 1px 0 rgba(255, 235, 190, .12); }
+.pz-star.on { color: #2a1600; background: linear-gradient(180deg, #fff3c4, #ffd166 55%, #d99a2b); border-color: #ffeeb8; box-shadow: 0 0 8px rgba(255, 205, 90, .55); }
+.pz-card.fav { border-color: rgba(255, 220, 140, .55); }
+.pz-card.fav.done { border-color: rgba(255, 220, 140, .62); }
+.fav-empty { margin-top: 4px; }
+
+/* ---------- 기보 내보내기 / 불러오기 ---------- */
+.kifu-io { display: flex; gap: 8px; margin: -4px 0 12px; }
+.io-btn { flex: 1; min-width: 0; min-height: 40px; padding: 6px 8px; border-radius: 12px; font-family: inherit; font-size: 12.5px; font-weight: 700; color: #ffe9b8; background: linear-gradient(180deg, #24273a, #14161f); border: 1px solid rgba(214, 178, 112, .36); box-shadow: inset 0 1px 0 rgba(255, 235, 190, .14), 0 3px 8px rgba(0, 0, 0, .35); }
+.io-btn:active { transform: translateY(1px); }
+.kifu-sheet { max-height: 88vh; }
+.kifu-text { width: 100%; min-height: 110px; max-height: 34vh; resize: vertical; padding: 9px 10px; border-radius: 12px; background: #0a0c12; border: 1px solid rgba(214, 178, 112, .28); color: #f2ead8; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 11px; line-height: 1.45; word-break: break-all; box-sizing: border-box; }
+.kifu-meta { font-size: 11px; color: var(--ink-3); text-align: left; }
+.kifu-msg { font-size: 12px; font-weight: 700; padding: 7px 10px; border-radius: 10px; text-align: left; line-height: 1.4; }
+.kifu-msg.warn { color: #ffd0c8; background: rgba(70, 20, 16, .7); border: 1px solid rgba(255, 138, 120, .45); }
+.kifu-msg.ok { color: #c9ffe8; background: rgba(14, 48, 38, .72); border: 1px solid rgba(98, 212, 176, .45); }
+
+/* ---------- AI 난이도별 전적 · 승률 통계 카드 (hs:stats) ---------- */
+.stats-card { padding: 11px 12px 11px; margin: 0 0 12px; }
+.sc-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 7px; }
+.sc-title { font-family: Hahmlet, "Noto Serif KR", serif; font-size: 15px; font-weight: 800; color: #ffe9b8; letter-spacing: .01em; text-shadow: 0 0 10px rgba(255, 190, 70, .3); }
+.sc-total { font-size: 11.5px; color: #d9c79a; font-variant-numeric: tabular-nums; }
+.sc-total b { font-family: "JetBrains Mono", monospace; color: #fff3c4; font-size: 12.5px; }
+.sc-rows { display: flex; flex-direction: column; gap: 5px; }
+.sc-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 58px; align-items: center; gap: 6px; padding: 5px 8px; border-radius: 10px; background: rgba(8, 9, 14, .55); border: 1px solid rgba(214, 178, 112, .16); }
+.sc-lv { display: flex; align-items: baseline; gap: 4px; }
+.sc-lv b { font-size: 12.5px; font-weight: 800; color: #ffe9b8; }
+.sc-lv small { font-size: 10px; color: var(--ink-3); }
+.sc-rec { font-size: 11.5px; color: #c8b78e; font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sc-rec b { font-family: "JetBrains Mono", monospace; font-size: 12.5px; }
+.sc-rec .w { color: #8ae8c9; }
+.sc-rec .l { color: #ffb4a8; }
+.sc-rec .d { color: #d9c79a; }
+.sc-rate { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700; color: #c8b78e; font-variant-numeric: tabular-nums; }
+.sc-rate.has { color: #fff3c4; }
+.sc-foot { margin: 7px 1px 0; font-size: 10.5px; color: var(--ink-3); line-height: 1.4; }
+@media (max-width: 360px) {
+  .sc-row { grid-template-columns: 56px minmax(0, 1fr) 50px; padding: 4px 6px; }
+  .sc-title { font-size: 14px; }
+  .pz-star { width: 26px; height: 26px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .io-btn, .fav-toggle { transition: none; } }
+/* ===== 12차 HANSU-GO v9 END ===== */
 </style>
 </head>
 <body>
@@ -2290,7 +2345,7 @@ button { font-family: inherit; color: inherit; }
   // ─────────────────────────────── 설정 · 지갑 · 상점 (가상)
   var KEYS = {
     settings: 'hs:settings', wallet: 'hs:wallet', save: 'hs:save',
-    games: 'hs:games', puzzles: 'hs:puzzles', stats: 'hs:stats'
+    games: 'hs:games', puzzles: 'hs:puzzles', stats: 'hs:stats', favs: 'hs:favs'
   };
 
   function defaultSettings() {
@@ -2301,7 +2356,12 @@ button { font-family: inherit; color: inherit; }
     return { coins: 3000, passUntil: 0, noAds: false, boards: [], stones: [], quota: { day: '', hints: 0, undos: 0 }, starter: true };
   }
 
-  function defaultStats() { return { played: 0, wins: 0, losses: 0, draws: 0 }; }
+  function defaultDiffStats() {
+    var o = {};
+    for (var i = 0; i < AI_LEVELS.length; i++) o[String(i + 1)] = { played: 0, wins: 0, losses: 0, draws: 0 };
+    return o;
+  }
+  function defaultStats() { return { played: 0, wins: 0, losses: 0, draws: 0, byDiff: defaultDiffStats() }; }
 
   var BOARDS = [
     { id: 'kaya', name: '비자나무', price: '기본 무료', desc: '전통 기원의 따뜻한 비자나무', swatch: ['#e2b46a', '#c88f45'] },
@@ -2519,14 +2579,63 @@ button { font-family: inherit; color: inherit; }
   }
   function saveWallet(w) { return writeJSON(KEYS.wallet, w); }
 
+  /* 12차: AI 난이도별 전적(byDiff) 포함 — 손상된 hs:stats 는 정규화 후 자동 복구 저장 */
   function loadStats() {
-    var s = readJSON(KEYS.stats, null);
+    var raw = readJSON(KEYS.stats, null);
     var d = defaultStats();
-    if (!s || typeof s !== 'object') return d;
-    for (var k in d) if (typeof s[k] !== 'number') s[k] = d[k];
+    var s = { played: 0, wins: 0, losses: 0, draws: 0, byDiff: d.byDiff };
+    function cnt(v) { return (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.min(1000000000, Math.floor(v)) : 0; }
+    if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      s.played = cnt(raw.played); s.wins = cnt(raw.wins); s.losses = cnt(raw.losses); s.draws = cnt(raw.draws);
+      var bd = (raw.byDiff && typeof raw.byDiff === 'object' && !Array.isArray(raw.byDiff)) ? raw.byDiff : {};
+      for (var i = 1; i <= AI_LEVELS.length; i++) {
+        var r = bd[String(i)];
+        if (r && typeof r === 'object' && !Array.isArray(r)) {
+          s.byDiff[String(i)] = { played: cnt(r.played), wins: cnt(r.wins), losses: cnt(r.losses), draws: cnt(r.draws) };
+        }
+      }
+    }
+    try {
+      var orig = (typeof global.localStorage !== 'undefined') ? global.localStorage.getItem(KEYS.stats) : null;
+      if (orig !== null && orig !== JSON.stringify(s)) writeJSON(KEYS.stats, s);
+    } catch (e) { /* ignore */ }
     return s;
   }
   function saveStats(s) { return writeJSON(KEYS.stats, s); }
+
+  /* 12차: 사활 즐겨찾기(hs:favs) — 알려진 문제 ID만 배열로 정규화, 손상 시 자동 복구 */
+  function loadFavs() {
+    var pz = (global.HS && global.HS.PUZZLES) || [];
+    var valid = {};
+    for (var i = 0; i < pz.length; i++) valid[pz[i].id] = true;
+    var store = null;
+    try { store = (typeof global.localStorage !== 'undefined') ? global.localStorage.getItem(KEYS.favs) : null; } catch (e) { store = null; }
+    if (store === null) return [];
+    var list = [], changed = false, parsed = null;
+    try { parsed = JSON.parse(store); } catch (e) { parsed = null; changed = true; }
+    if (Array.isArray(parsed)) {
+      for (var j = 0; j < parsed.length && list.length < pz.length; j++) {
+        var id = parsed[j];
+        if (typeof id === 'string' && valid[id] === true) {
+          if (list.indexOf(id) < 0) list.push(id); else changed = true;
+        } else changed = true;
+      }
+      if (parsed.length > pz.length) changed = true;
+    } else changed = true;
+    if (changed) writeJSON(KEYS.favs, list);
+    return list;
+  }
+  function saveFavs(list) {
+    var out = [], pz = (global.HS && global.HS.PUZZLES) || [];
+    if (Array.isArray(list)) {
+      for (var i = 0; i < list.length && out.length < pz.length; i++) {
+        var id = list[i];
+        if (typeof id !== 'string' || out.indexOf(id) >= 0) continue;
+        for (var j = 0; j < pz.length; j++) if (pz[j].id === id) { out.push(id); break; }
+      }
+    }
+    return writeJSON(KEYS.favs, out);
+  }
 
   function loadPuzzles() {
     var p = readJSON(KEYS.puzzles, null);
@@ -2624,9 +2733,13 @@ button { font-family: inherit; color: inherit; }
     var stats = loadStats();
     stats.played += 1;
     if (game.mode === 'ai') {
-      if (res.winner === game.humanColor) stats.wins += 1;
-      else if (res.winner === 0) stats.draws += 1;
-      else stats.losses += 1;
+      var dk = String(Math.max(1, Math.min(AI_LEVELS.length, Math.round(Number(game.difficulty)) || 3)));
+      if (!stats.byDiff || typeof stats.byDiff !== 'object') stats.byDiff = defaultDiffStats();
+      if (!stats.byDiff[dk]) stats.byDiff[dk] = { played: 0, wins: 0, losses: 0, draws: 0 };
+      stats.byDiff[dk].played += 1;
+      if (res.winner === game.humanColor) { stats.wins += 1; stats.byDiff[dk].wins += 1; }
+      else if (res.winner === 0) { stats.draws += 1; stats.byDiff[dk].draws += 1; }
+      else { stats.losses += 1; stats.byDiff[dk].losses += 1; }
     }
     saveStats(stats);
     return rec;
@@ -2694,6 +2807,8 @@ button { font-family: inherit; color: inherit; }
     saveWallet: saveWallet,
     loadStats: loadStats,
     saveStats: saveStats,
+    loadFavs: loadFavs,
+    saveFavs: saveFavs,
     loadPuzzles: loadPuzzles,
     savePuzzles: savePuzzles,
     loadGames: loadGames,
@@ -3874,6 +3989,8 @@ button { font-family: inherit; color: inherit; }
     wallet: null,
     stats: null,
     puzzles: null,
+    favs: [],
+    favOnly: false,
     games: [],
     savedGame: null,
     setup: { size: 9, mode: 'ai', difficulty: 3, color: 'black', handicap: 0, komi: 6.5 },
@@ -3925,6 +4042,13 @@ button { font-family: inherit; color: inherit; }
 
   function toast(text) {
     state.toast = text;
+    /* 즉시 DOM에도 반영(복사 등 render() 없는 흐름에서도 토스트가 바로 보이게) */
+    try {
+      var elNow = $('toast');
+      var innerNow = $('toastText');
+      if (elNow) elNow.className = 'toast show';
+      if (innerNow) innerNow.textContent = text;
+    } catch (e) { /* ignore */ }
     if (state.toastTimer) global.clearTimeout(state.toastTimer);
     state.toastTimer = global.setTimeout(function () {
       state.toastTimer = null;
@@ -3942,6 +4066,7 @@ button { font-family: inherit; color: inherit; }
     state.stats = HS.loadStats();
     state.puzzles = HS.loadPuzzles();
     state.games = HS.loadGames();
+    state.favs = HS.loadFavs();
     state.savedGame = HS.loadSavedGame();
     SFX.setEnabled(state.settings.sound);
   }
@@ -4268,6 +4393,11 @@ button { font-family: inherit; color: inherit; }
       '<p class="pl-sub">따내기 · 단수 · 축 · 환격 · 살리기 · 패 · 집 지키기</p></div>' +
       '<div class="pl-progress"><b>' + done + '</b><span>/ ' + HS.PUZZLES.length + ' 완료</span></div></div>';
     h += '<div class="pl-bar"><span style="width:' + pct + '%"></span></div>';
+    /* 12차: 사활 즐겨찾기(hs:favs) 필터 토글 */
+    var favs = state.favs || [];
+    h += '<div class="fav-bar" id="favBar">' +
+      '<button class="fav-toggle' + (state.favOnly ? ' on' : '') + '" id="favFilter" type="button" data-act="pz-fav-filter" aria-pressed="' + (state.favOnly ? 'true' : 'false') + '">★ 즐겨찾기만 <b id="favN">' + favs.length + '</b></button>' +
+      '<span class="fav-hint">문제 오른쪽 ☆ 별을 눌러 모아 보세요</span></div>';
     /* 11차: 사활 완주율 트로피 진행 바 + 퍼펙트 클리어(힌트 0·오답 0) 카운트 */
     var perfect = 0;
     var pfm = state.puzzles.perfect || {};
@@ -4282,17 +4412,27 @@ button { font-family: inherit; color: inherit; }
       '<div class="tf-meta"><span class="tf-perfect">✨ 퍼펙트 클리어 <b id="pzPerfectN">' + perfect + '</b> / ' + HS.PUZZLES.length + '</span>' +
       '<span class="tf-goal">' + (allDone ? ('완주 달성!' + (perfect >= HS.PUZZLES.length ? ' 전부 무결점!' : '')) : ('다음 목표까지 ' + (HS.PUZZLES.length - done) + '문제')) + '</span></div>' +
       '</div>';
+    var shownPz = 0;
     h += '<div class="pz-grid">';
     for (i = 0; i < HS.PUZZLES.length; i++) {
       var p = HS.PUZZLES[i];
       var ok = !!solved[p.id];
-      h += '<button class="pz-card' + (ok ? ' done' : '') + '" data-act="open-puzzle" data-id="' + p.id + '">' +
-        '<span class="pz-top"><span class="pz-num">' + pad2(p.num) + '</span><span class="theme-pill theme-' + p.theme + '">' + esc(p.theme) + '</span></span>' +
+      var fav = favs.indexOf(p.id) >= 0;
+      if (state.favOnly && !fav) continue;
+      shownPz++;
+      h += '<div class="pz-card' + (ok ? ' done' : '') + (fav ? ' fav' : '') + '" role="button" tabindex="0" data-act="open-puzzle" data-id="' + p.id + '">' +
+        '<span class="pz-top"><span class="pz-num">' + pad2(p.num) + '</span><span class="pz-pills"><span class="theme-pill theme-' + p.theme + '">' + esc(p.theme) + '</span>' +
+        '<button type="button" class="pz-star' + (fav ? ' on' : '') + '" id="fav-' + p.id + '" data-act="pz-fav" data-id="' + p.id + '" aria-pressed="' + (fav ? 'true' : 'false') + '" aria-label="' + esc(p.title) + ' 즐겨찾기">' + (fav ? '★' : '☆') + '</button></span></span>' +
         '<span class="pz-name">' + esc(p.title) + '</span>' +
         '<span class="pz-meta"><span class="pz-stars">' + stars(p.level) + '</span><span>' + colorName(p.toPlay) + ' 차례</span>' + (ok ? '<span class="pz-done">✓ 완료</span>' : '') + '</span>' +
-        '</button>';
+        '</div>';
     }
-    h += '</div></section>';
+    h += '</div>';
+    if (!shownPz) {
+      h += '<div class="empty-card fav-empty" id="favEmpty"><b>즐겨찾기한 사활이 없습니다</b><p>문제 카드의 ☆ 별을 누르면 즐겨찾기에 담기고, 여기에서 모아 볼 수 있습니다.</p>' +
+        '<button class="btn-primary btn-block" data-act="pz-fav-filter">전체 사활 보기</button></div>';
+    }
+    h += '</section>';
     return h;
   }
 
@@ -4338,11 +4478,156 @@ button { font-family: inherit; color: inherit; }
     return m + ' · ' + g.totalMoves + '수';
   }
 
+  /* 12차: AI 난이도별 전적 · 승률 통계 카드 (hs:stats) */
+  function pct1(w, p) {
+    if (!(p > 0)) return '—';
+    var v = Math.round(w / p * 1000) / 10;
+    return v.toFixed(1) + '%';
+  }
+  function renderStatsCard() {
+    var st = state.stats || HS.defaultStats();
+    var bd = (st.byDiff && typeof st.byDiff === 'object') ? st.byDiff : {};
+    var aiPlayed = 0;
+    for (var k = 0; k < HS.AI_LEVELS.length; k++) {
+      var rr = bd[String(HS.AI_LEVELS[k].level)] || {};
+      aiPlayed += (rr.wins || 0) + (rr.losses || 0) + (rr.draws || 0);
+    }
+    var totRate = pct1(st.wins, aiPlayed);
+    var h = '<div class="card stats-card" id="hsStatsCard" aria-label="AI 난이도별 전적">' +
+      '<div class="sc-head"><span class="sc-title">📊 AI 난이도별 전적</span>' +
+      '<span class="sc-total" id="scTotal">AI ' + fmt(aiPlayed) + '판 · ' + fmt(st.wins) + '승 ' + fmt(st.losses) + '패 ' + fmt(st.draws) + '무 · 승률 <b>' + totRate + '</b></span></div>' +
+      '<div class="sc-rows">';
+    for (var i = 0; i < HS.AI_LEVELS.length; i++) {
+      var lv = HS.AI_LEVELS[i];
+      var r = bd[String(lv.level)] || { played: 0, wins: 0, losses: 0, draws: 0 };
+      var played = (r.wins || 0) + (r.losses || 0) + (r.draws || 0);
+      var rate = pct1(r.wins || 0, played);
+      h += '<div class="sc-row" data-lv="' + lv.level + '">' +
+        '<span class="sc-lv"><b>' + esc(lv.short) + '</b><small>' + lv.level + '단계</small></span>' +
+        '<span class="sc-rec"><b class="w">' + fmt(r.wins || 0) + '</b>승 <b class="l">' + fmt(r.losses || 0) + '</b>패 <b class="d">' + fmt(r.draws || 0) + '</b>무</span>' +
+        '<span class="sc-rate' + (played > 0 ? ' has' : '') + '" id="scRate' + lv.level + '">' + rate + '</span></div>';
+    }
+    h += '</div><p class="sc-foot">AI 대국만 집계 · 입문·초급·중급·고급·고수 난이도별 승률</p></div>';
+    return h;
+  }
+
+  /* 12차: 기보 내보내기/불러오기 (JSON 복사·붙여넣기 · 손상 데이터 안전 검증) */
+  function buildKifuExport() {
+    var gs = state.games || HS.loadGames();
+    var out = [];
+    for (var i = 0; i < gs.length && i < 20; i++) {
+      var g = gs[i];
+      var mv = [];
+      for (var j = 0; j < g.moves.length; j++) mv.push([g.moves[j][0], g.moves[j][1]]);
+      var rs = g.result || {};
+      out.push({
+        id: g.id, date: g.date, size: g.size, mode: g.mode, difficulty: g.difficulty,
+        humanColor: g.humanColor, handicap: g.handicap, komi: g.komi,
+        result: { winner: rs.winner, reason: rs.reason, diff: rs.diff || 0, black: rs.black, white: rs.white, label: rs.label || '' },
+        moves: mv, totalMoves: mv.length
+      });
+    }
+    return JSON.stringify({ app: 'hansu-go', kind: 'kifu', v: 1, exportedAt: now(), count: out.length, games: out });
+  }
+  function sanitizeImportedGame(r, idx) {
+    if (!r || typeof r !== 'object' || Array.isArray(r)) return null;
+    if (r.size !== 9 && r.size !== 13 && r.size !== 19) return null;
+    if (!Array.isArray(r.moves) || r.moves.length > 800) return null;
+    var maxN = r.size * r.size;
+    var moves = [];
+    for (var j = 0; j < r.moves.length; j++) {
+      var m = r.moves[j];
+      if (!Array.isArray(m) || m.length < 2) return null;
+      var c = m[0], p = m[1];
+      if (c !== 1 && c !== 2) return null;
+      if (typeof p !== 'number' || !isFinite(p) || Math.floor(p) !== p) return null;
+      if (p !== -1 && (p < 0 || p >= maxN)) return null;
+      moves.push([c, p]);
+    }
+    var mode = (r.mode === 'ai') ? 'ai' : 'local';
+    var diff = Math.max(1, Math.min(HS.AI_LEVELS.length, Math.round(Number(r.difficulty)) || 3));
+    var hc = (r.humanColor === 2) ? 2 : 1;
+    var handicap = (typeof r.handicap === 'number' && isFinite(r.handicap) && r.handicap >= 0) ? Math.min(9, Math.floor(r.handicap)) : 0;
+    var komi = (typeof r.komi === 'number' && isFinite(r.komi) && r.komi >= 0 && r.komi <= 50) ? r.komi : 6.5;
+    var date = (typeof r.date === 'number' && isFinite(r.date) && r.date > 0) ? Math.floor(r.date) : now();
+    var res = (r.result && typeof r.result === 'object' && !Array.isArray(r.result)) ? r.result : {};
+    var winner = (res.winner === 1 || res.winner === 2) ? res.winner : 0;
+    var reason = (typeof res.reason === 'string') ? res.reason.slice(0, 16) : '';
+    var label = (typeof res.label === 'string' && res.label) ? res.label.slice(0, 60) : HS.resultLabel(winner, 0, reason || 'resign');
+    var num = function (v) { return (typeof v === 'number' && isFinite(v)) ? v : null; };
+    return {
+      id: 'x' + now() + '_' + idx + '_' + Math.floor(Math.random() * 1000),
+      date: date, size: r.size, mode: mode, difficulty: diff, humanColor: hc, handicap: handicap, komi: komi,
+      result: { winner: winner, reason: reason, diff: (typeof res.diff === 'number' && isFinite(res.diff)) ? res.diff : 0, black: num(res.black), white: num(res.white), label: label },
+      moves: moves, totalMoves: moves.length
+    };
+  }
+  function doKifuImport(txt) {
+    var out = { added: 0, skipped: 0, msg: '' };
+    if (typeof txt !== 'string' || !txt.replace(/\s+/g, '')) { out.msg = '붙여넣은 기보 JSON이 비어 있습니다.'; return out; }
+    if (txt.length > 200000) { out.msg = '기보 JSON이 너무 큽니다 (최대 200,000자).'; return out; }
+    var data;
+    try { data = JSON.parse(txt); } catch (e) { out.msg = '기보 JSON을 읽을 수 없습니다. 형식을 확인해 주세요.'; return out; }
+    var list;
+    if (Array.isArray(data)) list = data;
+    else if (data && typeof data === 'object' && Array.isArray(data.games)) list = data.games;
+    else if (data && typeof data === 'object' && Array.isArray(data.moves)) list = [data];
+    else { out.msg = '기보 데이터 형식이 아닙니다. (한수 기보 JSON을 붙여넣어 주세요)'; return out; }
+    if (list.length > 20) { out.skipped += list.length - 20; list = list.slice(0, 20); }
+    var cur = HS.loadGames();
+    var added = [];
+    for (var i = 0; i < list.length; i++) {
+      var g = sanitizeImportedGame(list[i], i);
+      if (!g) { out.skipped++; continue; }
+      var dup = false;
+      for (var k = 0; k < cur.length; k++) {
+        if (cur[k].date === g.date && cur[k].size === g.size && cur[k].moves.length === g.moves.length) { dup = true; break; }
+      }
+      if (dup) { out.skipped++; continue; }
+      added.push(g);
+    }
+    out.added = added.length;
+    if (added.length) {
+      var merged = added.concat(cur);
+      if (merged.length > 20) merged = merged.slice(0, 20);
+      HS.saveGames(merged);
+      state.games = HS.loadGames();
+      state.stats = HS.loadStats();
+    }
+    if (added.length) out.msg = '기보 ' + added.length + '판을 불러왔습니다.' + (out.skipped ? (' (건너뜀 ' + out.skipped + '건)') : '');
+    else out.msg = '불러올 수 있는 기보가 없습니다.' + (out.skipped ? (' (건너뜀 ' + out.skipped + '건)') : '') + ' 형식이 올바른 기보만 불러옵니다.';
+    return out;
+  }
+  function copyText(txt, okMsg) {
+    function fallback() {
+      try {
+        var ta = document.getElementById('kifuIoText');
+        if (ta) { ta.focus(); try { ta.select(); ta.setSelectionRange(0, ta.value.length); } catch (e1) {} }
+        var ok = false;
+        try { ok = !!(doc.execCommand && doc.execCommand('copy')); } catch (e2) { ok = false; }
+        toast(ok ? okMsg : '복사가 차단되었어요. 텍스트를 길게 눌러 복사해 주세요.');
+        return ok;
+      } catch (e) { toast('복사가 차단되었어요. 텍스트를 길게 눌러 복사해 주세요.'); return false; }
+    }
+    try {
+      if (global.navigator && global.navigator.clipboard && global.navigator.clipboard.writeText) {
+        global.navigator.clipboard.writeText(txt).then(function () { toast(okMsg); }, function () { fallback(); });
+        return;
+      }
+    } catch (e) { /* fallback */ }
+    fallback();
+  }
+
   function renderRecords() {
     var h = '<section class="records">';
     var stt = state.stats;
     var statsLine = stt.played ? ('전적 ' + stt.wins + '승 ' + stt.losses + '패' + (stt.draws ? ' ' + stt.draws + '무' : '')) : '아직 대국 기록이 없습니다';
     h += '<div class="rec-head"><h1 class="pl-title">기보 · 복기</h1><p class="pl-sub">' + esc(statsLine) + ' · 최근 20판 보관</p></div>';
+    /* 12차: 기보 내보내기/불러오기 버튼 + AI 난이도별 전적 통계 카드 */
+    h += '<div class="kifu-io">' +
+      '<button class="io-btn" id="btnKifuExport" type="button" data-act="kifu-export">⬆ 기보 내보내기</button>' +
+      '<button class="io-btn" id="btnKifuImport" type="button" data-act="kifu-import">⬇ 기보 불러오기</button></div>';
+    h += renderStatsCard();
     if (!state.games.length) {
       h += '<div class="empty-card"><div class="empty-stones" aria-hidden="true"><span class="hs-stone b"></span><span class="hs-stone w"></span></div>' +
         '<b>아직 저장된 기보가 없습니다</b><p>대국을 마치면 기보가 여기에 자동으로 저장되어 한 수씩 되짚어 볼 수 있습니다.</p>' +
@@ -4561,6 +4846,23 @@ button { font-family: inherit; color: inherit; }
         '</div></div>' +
         '<div class="sheet-actions"><button class="btn-primary" data-act="go-replay">복기하기</button><button class="btn-ghost" data-act="new-game">새 대국</button></div>' +
         '<button class="link-btn" data-act="go-home">홈으로</button></div>' + (isWin ? confettiHtml(20) : '');
+    } else if (sh.kind === 'kifu-export') {
+      h += '<div class="sheet-backdrop" data-act="sheet-close"></div>' +
+        '<div class="sheet kifu-sheet" id="kifuExportSheet"><div class="sheet-handle"></div>' +
+        '<div class="sheet-title">기보 내보내기 <small>JSON</small></div>' +
+        '<div class="sheet-body">저장된 기보 ' + state.games.length + '판을 JSON으로 복사해 다른 기기·브라우저로 옮길 수 있습니다.</div>' +
+        '<textarea id="kifuIoText" class="kifu-text" readonly aria-label="내보낼 기보 JSON">' + esc(sh.text) + '</textarea>' +
+        '<div class="kifu-meta" id="kifuMeta">' + fmt(sh.text.length) + '자 · ' + state.games.length + '판</div>' +
+        '<div class="sheet-actions"><button class="btn-primary" data-act="kifu-copy" id="kifuCopyBtn">JSON 복사</button><button class="btn-ghost" data-act="sheet-close">닫기</button></div></div>';
+    } else if (sh.kind === 'kifu-import') {
+      h += '<div class="sheet-backdrop" data-act="sheet-close"></div>' +
+        '<div class="sheet kifu-sheet" id="kifuImportSheet"><div class="sheet-handle"></div>' +
+        '<div class="sheet-title">기보 불러오기 <small>JSON 붙여넣기</small></div>' +
+        '<div class="sheet-body">내보낸 기보 JSON을 붙여넣고 <b>불러오기</b>를 누르세요. 형식이 잘못된 데이터는 건너뛰고 안전하게 검사합니다.</div>' +
+        (sh.msg ? '<div class="kifu-msg ' + (sh.msgOk ? 'ok' : 'warn') + '" id="kifuMsg">' + esc(sh.msg) + '</div>' : '') +
+        '<textarea id="kifuIoText" class="kifu-text" placeholder=\'{"app":"hansu-go","games":[...]}\' aria-label="불러올 기보 JSON">' + esc(sh.text || '') + '</textarea>' +
+        '<div class="kifu-meta">최근 20판까지 보관 · 중복 기보는 건너뜁니다</div>' +
+        '<div class="sheet-actions"><button class="btn-primary" data-act="kifu-do-import" id="kifuImportBtn">불러오기</button><button class="btn-ghost" data-act="sheet-close">닫기</button></div></div>';
     } else if (sh.kind === 'solved') {
       var p = sh.puzzle;
       var nid = nextPuzzleId(p.id);
@@ -5189,7 +5491,7 @@ button { font-family: inherit; color: inherit; }
     if (v === 'home') { state.games = HS.loadGames(); state.savedGame = HS.loadSavedGame(); }
     if (v === 'records') { state.games = HS.loadGames(); state.stats = HS.loadStats(); }
     if (v === 'shop') { state.wallet = HS.loadWallet(); }
-    if (v === 'puzzleList') { state.puzzles = HS.loadPuzzles(); }
+    if (v === 'puzzleList') { state.puzzles = HS.loadPuzzles(); state.favs = HS.loadFavs(); }
     state.screen = v;
     render();
   }
@@ -5260,6 +5562,54 @@ button { font-family: inherit; color: inherit; }
       case 'resign': state.sheet = { kind: 'resign' }; render(); return;
       case 'resign-yes': doResign(); return;
       case 'sheet-close': state.sheet = null; render(); return;
+      case 'pz-fav': {
+        var fid = ds.id;
+        if (!HS.findPuzzle(fid)) return;
+        var favs = (state.favs || []).slice();
+        var fidx = favs.indexOf(fid);
+        if (fidx >= 0) favs.splice(fidx, 1); else favs.push(fid);
+        state.favs = favs;
+        HS.saveFavs(favs);
+        SFX.tick();
+        toast(fidx >= 0 ? '즐겨찾기에서 뺐습니다.' : '즐겨찾기에 추가했습니다.');
+        render();
+        return;
+      }
+      case 'pz-fav-filter':
+        state.favOnly = !state.favOnly;
+        SFX.tick();
+        render();
+        return;
+      case 'kifu-export':
+        state.sheet = { kind: 'kifu-export', text: buildKifuExport() };
+        render();
+        return;
+      case 'kifu-import':
+        state.sheet = { kind: 'kifu-import', text: '', msg: '' };
+        render();
+        return;
+      case 'kifu-copy': {
+        var shE = state.sheet;
+        if (!shE || shE.kind !== 'kifu-export') return;
+        copyText(shE.text, '기보 JSON을 복사했습니다 (' + state.games.length + '판 · ' + fmt(shE.text.length) + '자)');
+        return;
+      }
+      case 'kifu-do-import': {
+        var ta = document.getElementById('kifuIoText');
+        var txt = ta ? ta.value : ((state.sheet && state.sheet.text) || '');
+        var res = doKifuImport(txt);
+        if (res.added > 0) {
+          state.sheet = null;
+          SFX.purchase();
+          toast(res.msg);
+        } else {
+          state.sheet = { kind: 'kifu-import', text: txt, msg: res.msg, msgOk: false };
+          SFX.wrong();
+          toast(res.msg);
+        }
+        render();
+        return;
+      }
       case 'auto-dead':
         g = state.game;
         if (g && g.phase === 'scoring') { g.deadList = HS.estimateDead(g.board, g.size); g.refreshScore(); SFX.tick(); render(); }
@@ -5299,6 +5649,7 @@ button { font-family: inherit; color: inherit; }
         state.puzzleId = null;
         state.screen = 'puzzleList';
         state.puzzles = HS.loadPuzzles();
+        state.favs = HS.loadFavs();
         render();
         return;
       case 'pz-hint': {

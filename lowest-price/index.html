@@ -1465,6 +1465,59 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   .offer-row.winner .offer-bar-cap { color: #6EE7B7; }
 }
 
+/* ── 8차(v7): 목표가 도달 배지(lp:target) · 장바구니 묶음 합산 시뮬레이터(lp:bundle) ── */
+:root { --hit-ink: #065F46; --hit-bg: #D1FAE5; --over-ink: #9A3412; --over-bg: #FFEDD5; }
+@media (prefers-color-scheme: dark) {
+  :root { --hit-ink: #6EE7B7; --hit-bg: rgba(16, 185, 129, 0.18); --over-ink: #FDBA74; --over-bg: rgba(249, 115, 22, 0.18); }
+}
+.target-card { padding: 16px 18px 15px; display: flex; flex-direction: column; gap: 10px; }
+.tg-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.tg-cap { display: block; font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.tg-title { margin: 3px 0 0; font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.tg-state { flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 2px 11px; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.tg-state.on { background: var(--hit-bg); color: var(--hit-ink); }
+.tg-input-row { display: flex; align-items: flex-end; gap: 8px; }
+.tg-field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.tg-field-cap { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.tg-field input { width: 100%; min-width: 0; min-height: 44px; }
+.tg-clear { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.tg-clear:disabled { opacity: .5; }
+.tg-line { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+.tg-line.on { color: var(--text); }
+.target-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 9px; border-radius: var(--radius-pill); font-size: 10.5px; font-weight: 800; line-height: 1.3; white-space: normal; max-width: 100%; }
+.target-badge.hit { background: var(--hit-bg); color: var(--hit-ink); box-shadow: inset 0 0 0 1px rgba(16, 185, 129, .42); }
+.target-badge.over { background: var(--over-bg); color: var(--over-ink); box-shadow: inset 0 0 0 1px rgba(249, 115, 22, .34); }
+.bundle-card { padding: 16px 18px 15px; display: flex; flex-direction: column; gap: 10px; }
+.bn-tip { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--amber); background: var(--amber-bg); border-radius: 12px; padding: 8px 11px; line-height: 1.45; }
+.bn-list { display: flex; flex-direction: column; gap: 6px; }
+.bn-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 6px 8px; border-radius: 12px; background: var(--fill); }
+.bn-check { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 2px; border: 0; border-radius: 10px; background: transparent; color: var(--text); text-align: left; font-size: 13px; font-weight: 700; }
+.bn-box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--faint); display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 900; line-height: 1; color: transparent; background: var(--card); }
+.bn-check[aria-pressed="true"] .bn-box { background: var(--green); border-color: var(--green); color: #FFFFFF; }
+.bn-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bn-price { flex: none; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.bn-qty { flex: none; display: inline-flex; align-items: center; gap: 2px; }
+.bn-step { width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--card); color: var(--text); font-size: 18px; font-weight: 700; line-height: 1; box-shadow: var(--sh-1), var(--hi); }
+.bn-step:disabled { opacity: .38; }
+.bn-qv { min-width: 34px; text-align: center; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.bn-sum { display: flex; flex-direction: column; gap: 6px; }
+.bn-empty { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+.bn-sum-line { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; background: var(--fill); border-radius: 12px; padding: 8px 11px; font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.45; }
+.bn-line-main { min-width: 0; overflow-wrap: anywhere; }
+.bn-line-main b { font-weight: 800; }
+.bn-free { display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 999px; background: var(--hit-bg); color: var(--hit-ink); font-size: 11px; font-weight: 800; line-height: 1.35; }
+.bn-need { font-size: 11.5px; font-weight: 700; color: var(--text); line-height: 1.4; }
+.bn-total { display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+.bn-total-cap { font-size: 11.5px; font-weight: 700; color: var(--text); }
+.bn-total-num { font-size: 22px; font-weight: 800; letter-spacing: -.02em; color: var(--text); line-height: 1.2; }
+.bn-total-sub { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.45; }
+@media (max-width: 359px) {
+  .tg-title { font-size: 15.5px; }
+  .bn-step { width: 40px; }
+  .bn-qv { min-width: 28px; }
+  .bn-total-num { font-size: 20px; }
+}
+
 </style>
 </head>
 <body>
@@ -1527,6 +1580,20 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           </button>
         </div>
         <div id="heroContent"></div>
+      </section>
+
+      <section class="card target-card hidden" id="targetCard" aria-labelledby="targetTitle">
+        <div class="tg-head">
+          <div><span class="tg-cap">목표가 설정</span><h2 class="tg-title" id="targetTitle">이 가격 이하이면 목표가 달성!</h2></div>
+          <span class="tg-state" id="targetState">미설정</span>
+        </div>
+        <div class="tg-input-row">
+          <label class="tg-field"><span class="tg-field-cap">목표 총액 (원)</span>
+            <input type="number" id="targetInput" inputmode="numeric" min="0" step="100" placeholder="예: 15000" aria-label="목표 총액 (원)" autocomplete="off">
+          </label>
+          <button type="button" class="tg-clear" id="targetClear" aria-label="목표가 해제">해제</button>
+        </div>
+        <p class="tg-line" id="targetLine">목표 총액을 입력하면 목표 이하 판매처에 🎯 목표가 달성! 배지, 초과한 곳에는 +N원 초과를 표시해요.</p>
       </section>
 
       <section class="card saving-card hidden" id="savingCard" aria-label="연간 절약 추정">
@@ -1617,6 +1684,18 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         <div class="ck-list" id="checklistList" role="group" aria-label="구매 체크리스트 항목"></div>
         <div class="ck-foot">
           <button type="button" class="ck-copy" id="btnCopyChecklist" aria-label="선택 항목 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>선택 항목 요약 복사</button>
+        </div>
+      </section>
+      <section class="card bundle-card hidden" id="bundleCard" aria-labelledby="bundleTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">장바구니 묶음 합산</span><h2 class="ck-title" id="bundleTitle">담을 판매처를 체크하면 합계를 계산해요</h2></div>
+          <span class="ck-progress" id="bundleCount">0곳</span>
+        </div>
+        <p class="bn-tip" id="bundleTip">판매처를 체크하면 수량(1~10개)과 무료배송 조건을 자동으로 계산해 총 결제 예상액을 알려드려요.</p>
+        <div class="bn-list" id="bundleList" role="group" aria-label="묶음 합산 판매처"></div>
+        <div class="bn-sum" id="bundleSummary" aria-live="polite"></div>
+        <div class="ck-foot">
+          <button type="button" class="ck-copy" id="btnCopyBundle" aria-label="묶음 합산 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>묶음 합산 요약 복사</button>
         </div>
       </section>
     </div>
@@ -2050,6 +2129,230 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     if (i >= 0) arr.splice(i, 1); else arr.push(id);
     if (arr.length) checkState[pid] = arr; else delete checkState[pid];
     saveCheck();
+  }
+
+  /* =========================================================
+     8차(v7): 목표가 설정·도달 배지 (lp:target) · 장바구니 묶음 합산 (lp:bundle)
+     ========================================================= */
+  const TARGET_MAX = 100000000;
+  const BUNDLE_MIN = 1, BUNDLE_MAX = 10;
+  let targetAmount = 0;
+  let bundleState = {};
+
+  function sanitizeTarget(v) {
+    let n = 0;
+    if (v && typeof v === 'object' && !Array.isArray(v) && typeof v.amount === 'number' && isFinite(v.amount)) {
+      n = Math.round(v.amount);
+      if (n < 1 || n > TARGET_MAX) n = 0;
+    }
+    return { amount: n };
+  }
+
+  function loadTarget() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:target'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    const t = sanitizeTarget(parsed);
+    targetAmount = t.amount;
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(t); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:target', JSON.stringify(t)); } catch (e) {} }
+    const inp = document.getElementById('targetInput');
+    if (inp) inp.value = targetAmount > 0 ? String(targetAmount) : '';
+  }
+
+  function saveTarget() {
+    try { localStorage.setItem('lp:target', JSON.stringify({ amount: targetAmount })); } catch (e) {}
+  }
+
+  function parseTargetInput(raw) {
+    const digits = String(raw == null ? '' : raw).replace(/[^0-9]/g, '');
+    if (!digits) return 0;
+    let n = Number(digits);
+    if (!isFinite(n)) return 0;
+    n = Math.round(n);
+    if (n < 1) return 0;
+    if (n > TARGET_MAX) n = TARGET_MAX;
+    return n;
+  }
+
+  function sanitizeBundle(v) {
+    const out = {};
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    Object.keys(v).forEach(function(pid) {
+      if (pid === '__proto__' || pid === 'constructor' || pid === 'prototype') return;
+      if (!/^[A-Za-z0-9_-]{1,40}$/.test(pid)) return;
+      const inner = v[pid];
+      if (!inner || typeof inner !== 'object' || Array.isArray(inner)) return;
+      const map = {};
+      Object.keys(inner).forEach(function(oid) {
+        if (oid === '__proto__' || oid === 'constructor' || oid === 'prototype') return;
+        if (!/^[A-Za-z0-9_-]{1,40}$/.test(oid)) return;
+        const q = inner[oid];
+        if (typeof q !== 'number' || !isFinite(q)) return;
+        map[oid] = Math.max(BUNDLE_MIN, Math.min(BUNDLE_MAX, Math.round(q)));
+      });
+      if (Object.keys(map).length) out[pid] = map;
+    });
+    return out;
+  }
+
+  function loadBundle() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:bundle'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    bundleState = sanitizeBundle(parsed);
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(bundleState); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:bundle', JSON.stringify(bundleState)); } catch (e) {} }
+  }
+
+  function saveBundle() {
+    try { localStorage.setItem('lp:bundle', JSON.stringify(bundleState)); } catch (e) {}
+  }
+
+  function bundleMap(pid) {
+    return (bundleState[pid] && typeof bundleState[pid] === 'object' && !Array.isArray(bundleState[pid])) ? bundleState[pid] : {};
+  }
+
+  function toggleBundle(pid, oid) {
+    if (!bundleState[pid] || typeof bundleState[pid] !== 'object') bundleState[pid] = {};
+    if (bundleState[pid][oid]) delete bundleState[pid][oid];
+    else bundleState[pid][oid] = BUNDLE_MIN;
+    if (!Object.keys(bundleState[pid]).length) delete bundleState[pid];
+    saveBundle();
+  }
+
+  function computeBundle(prod, enriched) {
+    const map = bundleMap(prod.id);
+    const items = [];
+    let total = 0, gross = 0, freeSaved = 0, discountSaved = 0, pieces = 0;
+    for (let i = 0; i < enriched.length; i++) {
+      const o = enriched[i].offer;
+      if (!map[o.id]) continue;
+      const qty = Math.max(BUNDLE_MIN, Math.min(BUNDLE_MAX, Math.round(Number(map[o.id]) || 1)));
+      const c = calcOffer(o, qty, prod.island);
+      const baseShip = Math.max(0, Number(o.ship) || 0);
+      let needMore = 0;
+      if (!c.condFreeApplied && c.needForFree > 0 && Number(o.price) > 0) needMore = Math.ceil(c.needForFree / Number(o.price));
+      items.push({ offer: o, qty: qty, calc: c, needMore: needMore });
+      total += c.total;
+      gross += c.itemSubtotal + c.baseShip + c.extraIsland;
+      if (c.condFreeApplied) freeSaved += baseShip;
+      discountSaved += c.discount;
+      pieces += qty;
+    }
+    const savings = Math.max(0, gross - total);
+    return { items: items, total: total, gross: gross, savings: savings, freeSaved: freeSaved, discountSaved: discountSaved, pieces: pieces, count: items.length };
+  }
+
+  function buildBundleText(prod, enriched) {
+    const b = computeBundle(prod, enriched);
+    const lines = ['[최저가 배송비 비교 · 장바구니 묶음 합산] ' + prod.name];
+    for (let i = 0; i < b.items.length; i++) {
+      const it = b.items[i], c = it.calc, o = it.offer;
+      let s = '• ' + (o.mall || '판매처') + ' ' + fmtWon(o.price) + '×' + it.qty + ' = ' + fmtWon(c.itemSubtotal) + '원';
+      if (c.totalShip === 0) s += c.condFreeApplied ? ' · 조건부 무료배송 달성' : ' · 무료배송';
+      else s += ' · 배송비 ' + fmtWon(c.totalShip) + '원' + (it.needMore > 0 ? ' (' + it.needMore + '개 더 담으면 무료배송)' : '');
+      if (c.discount > 0) s += ' · 쿠폰 −' + fmtWon(c.discount) + '원';
+      s += ' → ' + fmtWon(c.total) + '원';
+      lines.push(s);
+    }
+    lines.push('총 결제 예상액 ' + fmtWon(b.total) + '원 (' + b.count + '곳 · ' + b.pieces + '개)' + (b.savings > 0 ? ' · 무료배송·할인으로 ' + fmtWon(b.savings) + '원 절약' : ''));
+    if (prod.island) lines.push('제주·도서산간 배송비 포함');
+    return lines.join('\n');
+  }
+
+  function renderTarget(prod, enriched) {
+    const card = document.getElementById('targetCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const stateEl = document.getElementById('targetState');
+    const lineEl = document.getElementById('targetLine');
+    const clearBtn = document.getElementById('targetClear');
+    if (stateEl) {
+      stateEl.textContent = targetAmount > 0 ? ('목표 ' + fmtWon(targetAmount) + '원') : '미설정';
+      stateEl.classList.toggle('on', targetAmount > 0);
+    }
+    if (clearBtn) clearBtn.disabled = !(targetAmount > 0);
+    if (lineEl) {
+      if (targetAmount > 0) {
+        let hits = 0;
+        for (let i = 0; i < enriched.length; i++) { if (enriched[i].calc.total <= targetAmount) hits++; }
+        const best = enriched[0];
+        const gap = best.calc.total - targetAmount;
+        const bestMall = best.offer.mall || '판매처';
+        lineEl.textContent = '판매처 ' + enriched.length + '곳 중 ' + hits + '곳이 목표가 이하예요 · 1위 ' + bestMall +
+          (gap <= 0 ? (' 목표보다 ' + fmtWon(-gap) + '원 저렴') : ('도 목표보다 ' + fmtWon(gap) + '원 비싸요'));
+        lineEl.classList.add('on');
+      } else {
+        lineEl.textContent = '목표 총액을 입력하면 목표 이하 판매처에 🎯 목표가 달성! 배지, 초과한 곳에는 +N원 초과를 표시해요.';
+        lineEl.classList.remove('on');
+      }
+    }
+  }
+
+  function renderBundle(prod, enriched) {
+    const card = document.getElementById('bundleCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const map = bundleMap(prod.id);
+    let rowsHtml = '';
+    let count = 0;
+    for (let i = 0; i < enriched.length; i++) {
+      const o = enriched[i].offer;
+      const on = !!map[o.id];
+      const qty = on ? Math.max(BUNDLE_MIN, Math.min(BUNDLE_MAX, Math.round(Number(map[o.id]) || 1))) : BUNDLE_MIN;
+      if (on) count++;
+      const mall = escapeHtml(o.mall || '판매처');
+      const oid = escapeHtml(o.id);
+      rowsHtml += '<div class="bn-row" data-bn-row="' + oid + '">' +
+        '<button type="button" class="bn-check" data-bn-toggle="' + oid + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + mall + ' 묶음에 담기">' +
+          '<span class="bn-box" aria-hidden="true">✓</span><span class="bn-name">' + mall + '</span><span class="bn-price">' + fmtWon(o.price) + '원</span></button>' +
+        '<div class="bn-qty">' +
+          '<button type="button" class="bn-step" data-bn-minus="' + oid + '" aria-label="' + mall + ' 수량 1개 줄이기"' + (on && qty > BUNDLE_MIN ? '' : ' disabled') + '>−</button>' +
+          '<span class="bn-qv" data-bn-qv="' + oid + '">' + qty + '개</span>' +
+          '<button type="button" class="bn-step" data-bn-plus="' + oid + '" aria-label="' + mall + ' 수량 1개 늘리기"' + (on && qty < BUNDLE_MAX ? '' : ' disabled') + '>+</button>' +
+        '</div></div>';
+    }
+    const listEl = document.getElementById('bundleList');
+    if (listEl) listEl.innerHTML = rowsHtml;
+    const cntEl = document.getElementById('bundleCount');
+    if (cntEl) cntEl.textContent = count + '곳';
+    const tipEl = document.getElementById('bundleTip');
+    if (tipEl) tipEl.textContent = count > 0
+      ? '체크한 판매처의 수량(1~10개)과 무료배송 조건(정해진 금액 이상 구매 시 배송비 0원)을 자동으로 계산했어요.'
+      : '판매처를 체크하면 수량(1~10개)과 무료배송 조건을 자동으로 계산해 총 결제 예상액을 알려드려요.';
+    const sumEl = document.getElementById('bundleSummary');
+    if (!sumEl) return;
+    if (count === 0) {
+      sumEl.innerHTML = '<p class="bn-empty">아직 담은 판매처가 없어요. 위에서 판매처를 체크해 보세요.</p>';
+      return;
+    }
+    const b = computeBundle(prod, enriched);
+    let lines = '';
+    for (let i = 0; i < b.items.length; i++) {
+      const it = b.items[i], c = it.calc, o = it.offer;
+      let shipTxt;
+      if (c.totalShip === 0) {
+        shipTxt = '<span class="bn-free">' + (c.condFreeApplied ? '조건부 무료배송 달성' : '무료배송') + '</span>';
+      } else if (it.needMore > 0) {
+        shipTxt = '<span class="bn-need">배송비 ' + fmtWon(c.totalShip) + '원 · ' + it.needMore + '개 더 담으면 무료배송</span>';
+      } else {
+        shipTxt = '<span class="bn-need">배송비 ' + fmtWon(c.totalShip) + '원</span>';
+      }
+      lines += '<div class="bn-sum-line"><span class="bn-line-main"><b>' + escapeHtml(o.mall || '판매처') + '</b> ' + fmtWon(o.price) + '×' + it.qty + ' = ' + fmtWon(c.itemSubtotal) + '원' +
+        (c.discount > 0 ? ' · 쿠폰 −' + fmtWon(c.discount) + '원' : '') + '</span>' + shipTxt + '</div>';
+    }
+    const saveTxt = b.savings > 0
+      ? ('무료배송·할인으로 <b>' + fmtWon(b.savings) + '원</b> 절약' + (b.freeSaved > 0 ? ' (배송비 절약 ' + fmtWon(b.freeSaved) + '원)' : ''))
+      : '추가 절약 없음 · 담은 그대로 결제해요';
+    sumEl.innerHTML = lines +
+      '<div class="bn-total"><span class="bn-total-cap">총 결제 예상액 · ' + b.count + '곳 · ' + b.pieces + '개</span>' +
+      '<b class="bn-total-num">' + fmtWon(b.total) + '원</b>' +
+      '<span class="bn-total-sub">' + saveTxt + '</span></div>';
   }
 
   function buildChecklistSummary(prod, enriched) {
@@ -2911,6 +3214,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       document.getElementById('btnClearOffers').classList.add('hidden');
       const ck0 = document.getElementById('checklistCard');
       if (ck0) ck0.classList.add('hidden');
+      renderTarget(null, null);
+      renderBundle(null, null);
       document.getElementById('btnShare').classList.add('hidden');
       document.getElementById('btnSaveShared').classList.add('hidden');
       document.getElementById('btnAddOffer').classList.remove('hidden');
@@ -2960,6 +3265,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       if (summarySubEl) summarySubEl.textContent = summarySubText(prod, enriched);
     }
     renderChecklist(prod, enriched);
+    renderTarget(prod, enriched);
+    renderBundle(prod, enriched);
 
     if (enriched.length === 0) {
       if (isPreview) {
@@ -3032,6 +3339,12 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           '<span class="ship-smart">무료배송 조건 확인 시 최대 ₩' + fmtWon(c.totalShip) + ' 절약 가능</span>';
       }
 
+      let targetHtml = '';
+      if (targetAmount > 0) {
+        if (c.total <= targetAmount) targetHtml = '<span class="target-badge hit">🎯 목표가 달성!</span>';
+        else targetHtml = '<span class="target-badge over">+' + fmtWon(c.total - targetAmount) + '원 초과</span>';
+      }
+
       let diffHtml;
       if (isWinner) {
         diffHtml = '<span class="offer-diff best">가장 저렴</span>';
@@ -3078,7 +3391,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
             '<span class="rank-badge">' + (isWinner ? '최저가' : (idx + 1) + '위') + '</span>' +
             '<span class="mall-name">' + escapeHtml(o.mall || '판매처') + '</span>' +
           '</div>' +
-          '<span class="offer-tags">' + shipChip + '</span>' +
+          '<span class="offer-tags">' + shipChip + targetHtml + '</span>' +
           '<span class="offer-breakdown">' + escapeHtml(buildBreakdown(o, c, prod.qty)) + '</span>' +
           memoHtml +
           vizHtml +
@@ -3100,6 +3413,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         }
         openOfferSheet(o.id);
       });
+      if (targetAmount > 0) btn.setAttribute('data-target-state', c.total <= targetAmount ? 'hit' : 'over');
       offerList.appendChild(btn);
     });
   }
@@ -3501,6 +3815,65 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         const text = buildChecklistSummary(prod, sortedOffers(prod));
         copyText(text).then(function(ok) {
           showToast(ok ? '선택 항목 요약을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+        });
+      });
+    }
+
+    /* 8차(v7): 목표가 입력·해제 · 묶음 합산 체크/수량/복사 */
+    const targetInput = document.getElementById('targetInput');
+    if (targetInput) {
+      const onTargetEdit = function() {
+        const v = parseTargetInput(targetInput.value);
+        if (v === targetAmount) return;
+        targetAmount = v;
+        saveTarget();
+        render();
+      };
+      targetInput.addEventListener('input', onTargetEdit);
+      targetInput.addEventListener('change', onTargetEdit);
+    }
+    const targetClear = document.getElementById('targetClear');
+    if (targetClear) {
+      targetClear.addEventListener('click', function() {
+        targetAmount = 0;
+        if (targetInput) targetInput.value = '';
+        saveTarget();
+        render();
+        showToast('목표가를 해제했어요');
+      });
+    }
+    const bnList = document.getElementById('bundleList');
+    if (bnList) {
+      bnList.addEventListener('click', function(e) {
+        const t = e.target.closest ? e.target.closest('button') : null;
+        if (!t) return;
+        const prod = getViewProduct();
+        if (!prod) return;
+        const pid = prod.id;
+        const toggleId = t.getAttribute('data-bn-toggle');
+        if (toggleId) { toggleBundle(pid, toggleId); render(); return; }
+        const oid = t.getAttribute('data-bn-minus') || t.getAttribute('data-bn-plus');
+        if (!oid) return;
+        const map = bundleMap(pid);
+        if (!map[oid]) return;
+        const cur = Math.max(BUNDLE_MIN, Math.min(BUNDLE_MAX, Math.round(Number(map[oid]) || 1)));
+        const next = t.hasAttribute('data-bn-minus') ? Math.max(BUNDLE_MIN, cur - 1) : Math.min(BUNDLE_MAX, cur + 1);
+        if (next === cur) return;
+        bundleState[pid][oid] = next;
+        saveBundle();
+        render();
+      });
+    }
+    const bnCopy = document.getElementById('btnCopyBundle');
+    if (bnCopy) {
+      bnCopy.addEventListener('click', function() {
+        const prod = getViewProduct();
+        if (!prod) return;
+        const enriched = sortedOffers(prod);
+        const b = computeBundle(prod, enriched);
+        if (!b.count) { showToast('먼저 묶음에 담을 판매처를 체크해 주세요'); return; }
+        copyText(buildBundleText(prod, enriched)).then(function(ok) {
+          showToast(ok ? '묶음 합산 요약을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
         });
       });
     }
@@ -3968,6 +4341,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   loadState();
   loadSavingPref();
   loadCheck();
+  loadTarget();
+  loadBundle();
   bindEvents();
   applySharedFromHash(true);
   render();
