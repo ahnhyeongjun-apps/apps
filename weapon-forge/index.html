@@ -3847,6 +3847,33 @@ var ART_TRIAL = { img: null, alpha: 0 };
   } catch (e) { /* ignore */ }
 })();
 
+/* ============================================================
+   시련 보스 고해상도 스프라이트 (오리지널 · 오프라인 내장)
+   로드 전이거나 실패하면 기존 Canvas 보스가 그대로 그려진다.
+   ============================================================ */
+var ART_TRIAL_BOSS = { img: null, flash: null };
+(function () {
+  try {
+    if (typeof Image === 'undefined') return;
+    var im = new Image();
+    im.onload = function () {
+      ART_TRIAL_BOSS.img = im;
+      try {
+        var c = document.createElement('canvas');
+        c.width = im.naturalWidth || im.width || 1;
+        c.height = im.naturalHeight || im.height || 1;
+        var g2 = c.getContext('2d');
+        g2.drawImage(im, 0, 0);
+        g2.globalCompositeOperation = 'source-in';
+        g2.fillStyle = '#ffffff';
+        g2.fillRect(0, 0, c.width, c.height);
+        ART_TRIAL_BOSS.flash = c;
+      } catch (e2) { ART_TRIAL_BOSS.flash = null; }
+    };
+    im.src = 'art/sprite-trial-boss.png';
+  } catch (e) { /* ignore */ }
+})();
+
 function drawForgeScene(ctx, W, H, t) {
   var w = S.weapon, lv = S.lv[w], tier = tierOf(lv), pal = TIER_PAL[tier];
   var lay = forgeLayout(W, H);
@@ -4311,6 +4338,42 @@ function drawDummy(ctx, W, H, tr) {
   ctx.restore();
 }
 
+/* 고해상도 시련 보스 스프라이트 — 발끝(baseY)을 축으로 그려 흔들림·플래시·페이드를 그대로 받는다 */
+function drawBossArt(ctx, W, H, boss, tr, t) {
+  var A = ART_TRIAL_BOSS;
+  if (!A.img) return false;
+  var S = Math.min(H * 0.56, 260);
+  var breathe = 1 + 0.008 * Math.sin(t * 2.2);
+  ctx.save();
+  /* 보스 색 아우라(호흡) — 뒤에서 은은하게 번짐 */
+  ctx.globalCompositeOperation = 'lighter';
+  var auraP = 0.5 + 0.5 * Math.sin(t * 2.2);
+  var gy = -S * 0.52;
+  ctx.fillStyle = rg(ctx, 0, gy, 0, 0, gy, S * 0.62, [[0, rgba(boss.glow, 0.26 + 0.10 * auraP)], [0.55, rgba(boss.glow, 0.09)], [1, rgba(boss.glow, 0)]]);
+  circle(ctx, 0, gy, S * 0.62); ctx.fill();
+  ctx.restore();
+  /* 본체: 내용 하단(발끝)이 로컬 0(baseY)에 닿도록 배치 */
+  ctx.save();
+  ctx.scale(1, breathe);
+  ctx.drawImage(A.img, -S / 2, -S * 0.97, S, S);
+  ctx.restore();
+  /* 보스 색 코어 맥박 */
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  var coreP = 0.20 + 0.16 * Math.sin(t * 4);
+  var cy2 = -S * 0.607;
+  ctx.fillStyle = rg(ctx, 0, cy2, 0, 0, cy2, S * 0.24, [[0, rgba(boss.glow, coreP)], [1, rgba(boss.glow, 0)]]);
+  circle(ctx, 0, cy2, S * 0.24); ctx.fill();
+  /* 타격 순간 — 흰 실루엣 플래시 */
+  if (FX.trial && FX.trial.hitT >= 0 && A.flash) {
+    var hp = FX.trial.hitT / 0.3;
+    ctx.globalAlpha = Math.max(0, 1 - hp) * 0.55 * (FX.trial.hitCrit ? 1 : 0.75);
+    ctx.drawImage(A.flash, -S / 2, -S * 0.97, S, S);
+  }
+  ctx.restore();
+  return true;
+}
+
 function drawBoss(ctx, W, H, tr) {
   var boss = BOSSES[tr.bossIdx % BOSSES.length];
   var cx = W / 2, baseY = H * 0.80;
@@ -4329,6 +4392,7 @@ function drawBoss(ctx, W, H, tr) {
   ctx.translate(cx, baseY + fall);
   ctx.rotate(wob);
   var t = FX.time;
+  if (drawBossArt(ctx, W, H, boss, tr, t)) { ctx.restore(); return; }
   var breath = Math.sin(t * 2.2) * 3;
   var dark = mixHex(boss.body, '#000000', 0.45);
 

@@ -2383,6 +2383,21 @@ button { font-family: inherit; color: inherit; }
   var woodCache = {};
   var woodCanvas = null;
 
+  // ── 실제 천연 비자나무 원목 텍스처 (오리지널 · 오프라인 내장)
+  //    기본 비자나무 판에만 은은하게 블렌딩되고, 로드 전·실패 시 기존 절차적 결이 그대로 보인다.
+  var WOOD_TEX = { img: null };
+  (function () {
+    try {
+      if (typeof global.Image === 'undefined') return;
+      var im = new global.Image();
+      im.onload = function () {
+        WOOD_TEX.img = im;
+        if (latestCanvas && latestView) { try { draw(latestCanvas, latestView); } catch (e) { /* ignore */ } }
+      };
+      im.src = 'art/board-kaya-tex.jpg';
+    } catch (e) { /* ignore */ }
+  })();
+
   // ── 착수 파문(ripple) 애니메이션 상태
   var ripple = null, rippleRaf = 0, lastSeenMove = -1, latestCanvas = null, latestView = null;
   var RIPPLE_MS = 560;
@@ -2701,6 +2716,15 @@ button { font-family: inherit; color: inherit; }
     var wood = getWood(view.skinBoard || 'kaya', W);
     if (wood) ctx.drawImage(wood, 0, 0, S, S);
     else { ctx.fillStyle = '#d9a35a'; ctx.fillRect(0, 0, S, S); }
+    // 기본 비자나무 판: 실제 천연 원목 나이테 결을 은은하게 블렌딩해 최고급 목재 대국판 질감을 살린다
+    if ((view.skinBoard || 'kaya') === 'kaya' && WOOD_TEX.img) {
+      ctx.save();
+      try { ctx.globalCompositeOperation = 'soft-light'; } catch (e) { /* ignore */ }
+      ctx.globalAlpha = 0.8;
+      var tw = S * 1.25, tx = (S - tw) * 0.5, ty = (S - tw) * 0.36;
+      ctx.drawImage(WOOD_TEX.img, tx, ty, tw, tw);
+      ctx.restore();
+    }
 
     var n = view.size || 9;
     var showCoords = !!view.showCoords;

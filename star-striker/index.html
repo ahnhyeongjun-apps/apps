@@ -901,6 +901,97 @@ function drawSprite(g, name, cx, cy, opts) {
   if (opts && opts.flip) { g.drawImage(flipOf(s), ox, oy, s.w, s.h); return; }
   g.drawImage(s.img, ox, oy, s.w, s.h);
 }
+
+/* ---------------- 고해상도 리마스터 스프라이트 (오리지널 아트 · 오프라인 내장) ----------------
+ * art/sprite-player.png · art/sprite-boss.png 가 로드되면 전투기·보스(철갑 드레드노트)를
+ * 고해상도 일러스트로 그리고, 로드 전·실패 시에는 기존 픽셀 스프라이트가 그대로 나온다. */
+const SPR_ART = {
+  player: { img: null, flash: null },
+  boss: { img: null, flash: null }
+};
+function makeArtFlash(img) {
+  /* 피격 플래시용 흰 실루엣(알파 유지)을 미리 만들어 둔다 */
+  try {
+    const w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
+    if (!w || !h) return null;
+    const c = makeCanvas(w, h);
+    const g2 = c.getContext('2d');
+    g2.drawImage(img, 0, 0);
+    g2.globalCompositeOperation = 'source-in';
+    g2.fillStyle = '#ffffff';
+    g2.fillRect(0, 0, w, h);
+    return c;
+  } catch (e) { return null; }
+}
+(function () {
+  try {
+    if (typeof Image === 'undefined') return;
+    const im = new Image();
+    im.onload = function () { SPR_ART.player.img = im; SPR_ART.player.flash = makeArtFlash(im); };
+    im.src = 'art/sprite-player.png';
+    const bm = new Image();
+    bm.onload = function () { SPR_ART.boss.img = bm; SPR_ART.boss.flash = makeArtFlash(bm); };
+    bm.src = 'art/sprite-boss.png';
+  } catch (e) { /* ignore */ }
+})();
+function drawPlayerArt(g, px, py, tilt) {
+  const img = SPR_ART.player.img;
+  if (!img) return false;
+  const S = 24;   /* 논리 좌표 기준 표시 크기(내용 폭 18.9 · 높이 22.7) */
+  g.save();
+  g.translate(px, py + 0.5);
+  g.rotate(clamp(tilt || 0, -1, 1) * 0.18);
+  g.drawImage(img, -S / 2, -S / 2, S, S);
+  g.restore();
+  return true;
+}
+function drawBossTurretArt(g, tu) {
+  /* 고해상도 보스와 어울리는 금장 포탑 (기존과 같은 위치·같은 판정, 파괴되면 사라짐) */
+  g.save();
+  g.translate(tu.x, tu.y);
+  const grd = g.createRadialGradient(-2.2, -2.8, 0.4, 0, 0, 7);
+  grd.addColorStop(0, '#d5deec');
+  grd.addColorStop(0.42, '#61708f');
+  grd.addColorStop(1, '#151a30');
+  g.fillStyle = grd;
+  g.beginPath(); g.arc(0, 0, 6.4, 0, TAU); g.fill();
+  g.strokeStyle = 'rgba(255,214,130,0.92)'; g.lineWidth = 1.15;
+  g.beginPath(); g.arc(0, 0, 6.4, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(16,12,24,0.8)'; g.lineWidth = 0.8;
+  g.beginPath(); g.arc(0, 0, 5.2, 0, TAU); g.stroke();
+  g.fillStyle = '#2a3352'; g.fillRect(-1.15, 4.8, 2.3, 4.4);
+  g.fillStyle = '#8b9cc0'; g.fillRect(-1.15, 4.8, 0.85, 4.4);
+  g.fillStyle = '#ffe066';
+  g.beginPath(); g.arc(0, -0.5, 1.9, 0, TAU); g.fill();
+  g.fillStyle = '#ff3d5a';
+  g.beginPath(); g.arc(0, -0.5, 1.0, 0, TAU); g.fill();
+  if (tu.hitFlash > 0) {
+    g.globalCompositeOperation = 'lighter';
+    g.globalAlpha = 0.85;
+    g.fillStyle = '#ffffff';
+    g.beginPath(); g.arc(0, 0, 6.4, 0, TAU); g.fill();
+  }
+  g.restore();
+}
+function drawBossArt(g, b) {
+  const A = SPR_ART.boss;
+  if (!A.img) return false;
+  const S = 66;   /* 논리 좌표 기준(내용 62.7 × 34.2) — 히트박스 47×26 위에 자연스럽게 겹침 */
+  const deadFlip = b.dead && Math.floor(b.deathT / 4) % 2 === 0;
+  g.save();
+  g.translate(b.x, b.y);
+  /* 적 보스는 아래(플레이어)를 향해 기수를 내리도록 상하 반전 */
+  g.scale(1, -1);
+  if (b.dead) g.globalAlpha = 0.55 + 0.35 * Math.abs(Math.sin(b.deathT * 0.3));
+  g.drawImage(A.img, -S / 2, -S / 2, S, S);
+  if ((b.hitFlash > 0 || deadFlip) && A.flash) {
+    g.globalCompositeOperation = 'lighter';
+    g.globalAlpha = 0.82;
+    g.drawImage(A.flash, -S / 2, -S / 2, S, S);
+  }
+  g.restore();
+  return true;
+}
 function drawText(g, str, x, y, color, px, font, align, alpha, shadow) {
   str = String(str);
   let fam = '"Press Start 2P", monospace';
@@ -2738,9 +2829,11 @@ function drawPlayer(g) {
   g.fillStyle = 'rgba(127,233,255,0.42)';
   g.fillRect(px - 4, py + 16 + tlen, 1, tlen * 0.7);
   g.fillRect(px + 3, py + 16 + tlen, 1, tlen * 0.7);
-  // ship body
-  const name = p.tilt < -0.3 ? 'playerL' : (p.tilt > 0.3 ? 'playerR' : 'player');
-  drawSprite(g, name, px, py);
+  // ship body — 고해상도 리마스터 스프라이트(미로드 시 기존 픽셀 스프라이트)
+  if (!drawPlayerArt(g, px, py, p.tilt)) {
+    const name = p.tilt < -0.3 ? 'playerL' : (p.tilt > 0.3 ? 'playerR' : 'player');
+    drawSprite(g, name, px, py);
+  }
   // hull glint
   drawGlow(g, '#bff4ff', px, py - 3, 8, 0.22);
   // muzzle flash
@@ -2832,10 +2925,11 @@ function drawBoss(g) {
         const tu = b.turrets[i];
         if (!tu.alive) continue;
         drawGlow(g, '#ffd98a', tu.x, tu.y, 11, 0.32);
-        drawSprite(g, 'b1turret', tu.x, tu.y, { flash: tu.hitFlash > 0 });
+        if (SPR_ART.boss.img) drawBossTurretArt(g, tu);
+        else drawSprite(g, 'b1turret', tu.x, tu.y, { flash: tu.hitFlash > 0 });
       }
     }
-    drawSprite(g, 'boss1', b.x, b.y, { flash: b.hitFlash > 0 });
+    if (!drawBossArt(g, b)) drawSprite(g, 'boss1', b.x, b.y, { flash: b.hitFlash > 0 });
   } else if (b.id === 2) {
     // body trail segments
     for (let k = 3; k >= 1; k--) {
@@ -2944,7 +3038,10 @@ function drawAttract(g) {
   drawGlow(g, '#39e7ff', px, py, 19, 0.24);
   drawSprite(g, fl, px - 3, py + 11);
   drawSprite(g, fl, px + 3, py + 11);
-  drawSprite(g, (Math.sin(attract.t * 0.018) > 0.75) ? 'playerR' : ((Math.sin(attract.t * 0.018) < -0.75) ? 'playerL' : 'player'), px, py);
+  const attractTilt = Math.sin(attract.t * 0.018);
+  if (!drawPlayerArt(g, px, py, attractTilt * 0.8)) {
+    drawSprite(g, (attractTilt > 0.75) ? 'playerR' : ((attractTilt < -0.75) ? 'playerL' : 'player'), px, py);
+  }
   for (let i = 0; i < attract.bullets.length; i++) {
     drawGlow(g, '#39e7ff', attract.bullets[i].x, attract.bullets[i].y, 5, 0.55);
     drawSprite(g, 'pshot', attract.bullets[i].x, attract.bullets[i].y);
