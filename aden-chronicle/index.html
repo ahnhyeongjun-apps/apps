@@ -4975,10 +4975,12 @@ function drawKnight(ctx, sw, lp, p, glowC, gradeC, we, tm, br, wSw, swayW) {
   poly(ctx, [[-2, -52], [-9 - cf * 0.25, -61], [-1, -58], [2, -52]], '#b02a2a');
   ctx.save();
   ctx.translate(11, -28);
-  var angle = -0.75 + swayW * 0.9;
-  if (sw >= 0) angle = -1.95 + sw * 3.05;
-  ctx.rotate(angle);
-  drawSwordShape(ctx, 34, gradeC, glowC, we, tm);
+  if (S.equip.weapon) {           /* 12차: 무기 미장착이면 맨손 */
+    var angle = -0.75 + swayW * 0.9;
+    if (sw >= 0) angle = -1.95 + sw * 3.05;
+    ctx.rotate(angle);
+    drawSwordShape(ctx, 34, gradeC, glowC, we, tm);
+  }
   ctx.restore();
   ctx.restore();
 }
@@ -5017,14 +5019,16 @@ function drawElf(ctx, sw, lp, p, glowC, gradeC, we, tm, br, wSw, swayW) {
   seg(ctx, -6, -39, -8 - cf * 0.1, -32, '#e6cf7a', 2.5);
   ctx.save();
   ctx.translate(10, -26);
-  var angle = -0.15 + swayW * 0.5; if (sw >= 0) angle = -0.9 + sw * 1.0;
-  ctx.rotate(angle);
-  if (glowC) glow(ctx, 4, 0, 26, glowC, 0.38);
-  ctx.beginPath(); ctx.arc(-4, 0, 17, -1.15, 1.15); ctx.strokeStyle = gradeC; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke();
-  var bx1 = -4 + Math.cos(-1.15) * 17, by1 = Math.sin(-1.15) * 17;
-  var bx2 = -4 + Math.cos(1.15) * 17, by2 = Math.sin(1.15) * 17;
-  seg(ctx, bx1, by1, bx2, by2, 'rgba(240,230,210,0.8)', 1.2);
-  if (sw >= 0 && sw < 0.55) seg(ctx, -3, 0, 18, 0, '#e6d6ae', 1.8);
+  if (S.equip.weapon) {           /* 12차: 무기 미장착이면 맨손 */
+    var angle = -0.15 + swayW * 0.5; if (sw >= 0) angle = -0.9 + sw * 1.0;
+    ctx.rotate(angle);
+    if (glowC) glow(ctx, 4, 0, 26, glowC, 0.38);
+    ctx.beginPath(); ctx.arc(-4, 0, 17, -1.15, 1.15); ctx.strokeStyle = gradeC; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.stroke();
+    var bx1 = -4 + Math.cos(-1.15) * 17, by1 = Math.sin(-1.15) * 17;
+    var bx2 = -4 + Math.cos(1.15) * 17, by2 = Math.sin(1.15) * 17;
+    seg(ctx, bx1, by1, bx2, by2, 'rgba(240,230,210,0.8)', 1.2);
+    if (sw >= 0 && sw < 0.55) seg(ctx, -3, 0, 18, 0, '#e6d6ae', 1.8);
+  }
   ctx.restore();
   ctx.restore();
 }
@@ -5056,16 +5060,18 @@ function drawMage(ctx, sw, lp, p, glowC, gradeC, we, tm, br, wSw, swayW) {
   circ(ctx, 2, -42, 1.2, '#2a1a40'); circ(ctx, 5.5, -42, 1.2, '#2a1a40');
   ctx.save();
   ctx.translate(12, -24);
-  var angle = -0.12 + swayW * 0.45; if (sw >= 0) angle = -0.12 - Math.sin(sw * Math.PI) * 0.5;
-  ctx.rotate(angle);
-  seg(ctx, 0, 16, 0, -28, '#7a5a34', 3.5);
-  var orbC = glowC || '#a48bff';
-  var orbP = 0.55 + 0.15 * Math.sin(tm * 5) + 0.05 * Math.sin(tm * 9.3);
-  glow(ctx, 0, -34, 22 + (sw >= 0 ? 8 : 0) + 1.5 * br, orbC, orbP);
-  circ(ctx, 0, -34, 6, orbC, '#ffffff', 1.2);
-  circ(ctx, 0, -34.6, 2.4, 'rgba(255,255,255,0.75)');
-  circ(ctx, 8, -45 + Math.sin(tm * 3) * 2, 1.7, 'rgba(220,200,255,0.75)');
-  circ(ctx, -7, -47 + Math.sin(tm * 2.4 + 1.2) * 2, 1.3, 'rgba(200,180,255,0.6)');
+  if (S.equip.weapon) {           /* 12차: 무기 미장착이면 맨손 */
+    var angle = -0.12 + swayW * 0.45; if (sw >= 0) angle = -0.12 - Math.sin(sw * Math.PI) * 0.5;
+    ctx.rotate(angle);
+    seg(ctx, 0, 16, 0, -28, '#7a5a34', 3.5);
+    var orbC = glowC || '#a48bff';
+    var orbP = 0.55 + 0.15 * Math.sin(tm * 5) + 0.05 * Math.sin(tm * 9.3);
+    glow(ctx, 0, -34, 22 + (sw >= 0 ? 8 : 0) + 1.5 * br, orbC, orbP);
+    circ(ctx, 0, -34, 6, orbC, '#ffffff', 1.2);
+    circ(ctx, 0, -34.6, 2.4, 'rgba(255,255,255,0.75)');
+    circ(ctx, 8, -45 + Math.sin(tm * 3) * 2, 1.7, 'rgba(220,200,255,0.75)');
+    circ(ctx, -7, -47 + Math.sin(tm * 2.4 + 1.2) * 2, 1.3, 'rgba(200,180,255,0.6)');
+  }
   ctx.restore();
   ctx.restore();
 }
@@ -5163,6 +5169,479 @@ function drawTransformAura(ctx, sx, sy, tm) {
     var pj = (tm * 0.9 + j * 0.2) % 1;
     glow(ctx, sx + Math.sin(tm * 2.2 + j * 1.7) * 20, sy - 8 - pj * 94, 6 + 3 * (1 - pj), '#ffe08a', (1 - pj) * 0.8);
   }
+}
+
+/* ============================================================
+   12차: 장착 무기 실시간 외형 오버레이 (drawEquippedWeaponOverlay)
+   S.equip.weapon 에 실제로 장착된 아이템의 모양(검·활·지팡이) ·
+   등급 색감(일반/희귀/영웅/전설/신화) · 강화 오라(+7~+10)를
+   캐릭터 손 옆에 매 프레임 실시간으로 그린다.
+   무기 미장착(null)이면 아무것도 그리지 않는다 → 맨손.
+   ============================================================ */
+var WPN_STYLE = {
+  common: { name: '일반', base: '#d3dae6', mid: '#9aa6b8', light: '#ffffff', dark: '#39424f', aura: '#c7d4e6', core: '#eef4ff', metal: '#c9a45c', wood: '#9a7040' },
+  rare:   { name: '희귀', base: '#67c2ff', mid: '#2f8fe0', light: '#e9f9ff', dark: '#0e3159', aura: '#3fa4ff', core: '#a8e6ff', metal: '#d8c07a', wood: '#5a6f8a' },
+  epic:   { name: '영웅', base: '#c27dff', mid: '#8b48d8', light: '#f5e4ff', dark: '#34135e', aura: '#9d58ff', core: '#e5b8ff', metal: '#d9b46a', wood: '#5c4470' },
+  hero:   { name: '영웅', base: '#c27dff', mid: '#8b48d8', light: '#f5e4ff', dark: '#34135e', aura: '#9d58ff', core: '#e5b8ff', metal: '#d9b46a', wood: '#5c4470' },
+  legend: { name: '전설', base: '#ffbe4d', mid: '#f0862a', light: '#fff5cf', dark: '#612c0c', aura: '#ff8f2a', core: '#ffd76a', metal: '#ffd76a', wood: '#7a4f2a' },
+  mythic: { name: '신화', base: '#ff4d6d', mid: '#d9264a', light: '#fff0d2', dark: '#560a18', aura: '#ff3558', core: '#ffd35a', metal: '#ffe08a', wood: '#6a2030' }
+};
+/* 대검 계열 — 일반 검보다 넓고 긴 칼날 + 날개 가드 */
+var WPN_GREAT_KEYS = { mithril_greatsword: 1, guardian_blade: 1, dragonslayer: 1, abyss_blade: 1, craft_sword_epic: 1, craft_sword_myth: 1 };
+/* 스프라이트 셀(256×256) 픽셀 기준 손(그립) 위치 — 중심 x=128 · y=256 기준 상대값.
+   rot: 검=칼날 방향, 활=기울기, 지팡이=기울기.  L/H/top/bot: 스프라이트 픽셀 단위 크기 */
+var WPN_ANCHOR = {
+  knight: {
+    side:  { x: -31, y: -116, rot: 2.14, L: 132 },
+    front: { x: -33, y: -123, rot: 3.57, L: 100 },
+    back:  { x:  32, y: -123, rot: 2.44, L: 104 }
+  },
+  elf: {
+    side:  { x: 49, y: -129, rot: 0.46, H: 180 },
+    front: { x: 49, y: -139, rot: 0.27, H: 150 },
+    back:  { x: 49, y: -136, rot: 0.50, H: 158 }
+  },
+  mage: {
+    side:  { x: -26, y: -156, rot: -0.14, top: 70, bot: 136 },
+    front: { x: -26, y: -171, rot: -0.17, top: 68, bot: 142 },
+    back:  { x: -46, y: -166, rot: -0.08, top: 62, bot: 138 }
+  }
+};
+
+/* 번개 줄기: (x0,y0)→(x1,y1) 사이를 지그재그로 잇는다 */
+function wpnBolt(ctx, x0, y0, x1, y1, amps, tm, seed, color, lw, alpha) {
+  var n = amps.length;
+  ctx.beginPath();
+  ctx.moveTo(x0, y0);
+  for (var i = 1; i <= n; i++) {
+    var tt = i / n;
+    var px = x0 + (x1 - x0) * tt + (i === n ? 0 : Math.sin(tm * 15 + i * 2.3 + seed * 4.1) * amps[i - 1] * (0.65 + 0.35 * Math.sin(tm * 9 + seed)));
+    var py = y0 + (y1 - y0) * tt;
+    ctx.lineTo(px, py);
+  }
+  ctx.strokeStyle = rgba(color, alpha);
+  ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.stroke();
+}
+
+/* ---------- 검 / 대검 ---------- */
+function drawEquippedSword(ctx, st, ec, e, sw, tm, dir, a, def, key) {
+  var grade = def.grade;
+  var great = !!WPN_GREAT_KEYS[key];
+  var L = a.L * (great ? 1.07 : 1);
+  var bw = great ? 12.4 : 8.6;               /* 칼날 반폭 */
+  var gy = -12;                              /* 가드 중심 y */
+  var gh = great ? 31 : 24;                  /* 가드 반폭 */
+  var tipY = gy - L;
+  var waistY = gy - L * 0.68;
+  var pulse = 0.5 + 0.5 * Math.sin(tm * 5.2);
+
+  /* 회전: 평소엔 스프라이트의 검 방향, 공격 중엔 휘두르기(검: 베기) */
+  var rot = a.rot;
+  if (sw >= 0) {
+    if (dir === 'side') rot = -1.05 + sw * 3.35;
+    else if (dir === 'front') rot = a.rot - 1.25 + sw * 2.55;
+    else rot = a.rot - 1.15 + sw * 2.45;
+  } else {
+    rot += Math.sin(tm * 1.7) * 0.02 + (G.player.moving ? Math.sin(G.player.walk * 12) * 0.03 : 0);
+  }
+  ctx.save();
+  ctx.rotate(rot);
+
+  /* 등급·강화 오라 (칼날 뒤) */
+  if (grade !== 'common' || ec) {
+    var ac = ec || st.aura;
+    glow(ctx, 0, gy - L * 0.45, L * (great ? 0.86 : 0.78), ac, (ec ? 0.32 : 0.18) + 0.1 * pulse);
+  }
+  if (grade === 'legend') glow(ctx, 0, gy - L * 0.5, L * 0.82, '#ff8f2a', ec ? 0.08 : (0.22 + 0.1 * pulse));
+  if (grade === 'mythic') {
+    glow(ctx, 0, gy - L * 0.5, L * 1.04, '#ff3558', 0.28 + 0.12 * pulse);
+    glow(ctx, 0, gy - L * 0.5, L * 0.62, '#ffd35a', 0.2 + 0.08 * pulse);
+  }
+
+  /* 칼날: 십자 가드에서 팁까지 테이퍼진 양날 실루엣 */
+  var bladePts = [[-bw, gy], [-bw * 1.04, gy - L * 0.16], [-bw * 0.78, waistY], [0, tipY], [bw * 0.78, waistY], [bw * 1.04, gy - L * 0.16], [bw, gy]];
+  var bg = ctx.createLinearGradient(-bw, 0, bw, 0);
+  bg.addColorStop(0, st.dark); bg.addColorStop(0.28, st.mid); bg.addColorStop(0.5, st.light); bg.addColorStop(0.72, st.base); bg.addColorStop(1, st.dark);
+  poly(ctx, bladePts, bg, st.dark, 2.2);
+  /* 양쪽 날 엣지 하이라이트 */
+  seg(ctx, -bw + 0.8, gy - 2, -bw * 0.78, waistY, rgba(st.light, 0.88), 1.8);
+  seg(ctx, -bw * 0.78, waistY, 0, tipY, rgba(st.light, 0.95), 1.5);
+  seg(ctx, bw - 0.8, gy - 2, bw * 0.78, waistY, rgba(st.light, 0.66), 1.5);
+  seg(ctx, bw * 0.78, waistY, 0, tipY, rgba(st.light, 0.66), 1.3);
+  /* 칼날 중심 홈(fuller) */
+  if (grade === 'legend' || grade === 'mythic') {
+    glow(ctx, 0, gy - L * 0.45, L * 0.42, st.core, 0.3 + 0.12 * pulse);
+    seg(ctx, 0, gy - 10, 0, gy - L * 0.82, rgba(st.core, 0.92), great ? 4.2 : 3.2);
+    seg(ctx, 0, gy - 10, 0, gy - L * 0.82, rgba('#ffffff', 0.78), 1.4);
+  } else {
+    seg(ctx, 0, gy - 8, 0, gy - L * 0.8, rgba(st.dark, 0.55), great ? 3.8 : 2.8);
+    seg(ctx, 0, gy - 8, 0, gy - L * 0.8, rgba(st.light, 0.5), 1.2);
+  }
+  /* 반짝이는 스펙큘러 하이라이트 — 칼날 위를 흘러간다 */
+  var sp = (tm * 0.55 + 0.13) % 1;
+  var spy = gy - L * (0.12 + 0.74 * sp);
+  var sa = Math.sin(Math.PI * sp);
+  if (sa > 0.06) {
+    glow(ctx, 0, spy, bw * 2.4, '#ffffff', 0.46 * sa);
+    ell(ctx, 0, spy, bw * 0.6, L * 0.075, rgba('#ffffff', 0.9 * sa));
+  }
+  /* 십자 가드 + 금장 코등이 */
+  var gg = ctx.createLinearGradient(0, gy - 8, 0, gy + 8);
+  gg.addColorStop(0, '#fff2c2'); gg.addColorStop(0.45, st.metal); gg.addColorStop(1, '#6b4a1a');
+  fillRR(ctx, -gh, gy - 6, gh * 2, 11, 4, gg, st.dark, 1.8);
+  if (great || grade === 'legend' || grade === 'mythic') {
+    poly(ctx, [[-gh, gy - 4], [-gh - 11, gy - 14], [-gh - 3, gy + 2], [-gh + 5, gy + 5]], st.metal, st.dark, 1.4);
+    poly(ctx, [[gh, gy - 4], [gh + 11, gy - 14], [gh + 3, gy + 2], [gh - 5, gy + 5]], st.metal, st.dark, 1.4);
+  }
+  /* 중앙 보석 */
+  glow(ctx, 0, gy, 14, st.core, 0.55 + 0.2 * pulse);
+  poly(ctx, [[0, gy - 7.5], [5.5, gy], [0, gy + 7.5], [-5.5, gy]], st.core, st.light, 1.4);
+  /* 손잡이 + 금장 폼멜 */
+  fillRR(ctx, -4.6, gy + 4, 9.2, 38, 3.6, '#3b2a1a', '#150e07', 1.6);
+  for (var wi = 0; wi < 6; wi++) seg(ctx, -3.8, gy + 8 + wi * 5.4, 3.8, gy + 10 + wi * 5.4, 'rgba(0,0,0,0.4)', 1.2);
+  circ(ctx, 0, gy + 44, 8, st.metal, st.dark, 1.6);
+  circ(ctx, 0, gy + 44, 3.4, st.core, st.light, 0.8);
+
+  /* +7~+10 강화 오라: 보라(+7) → 주황(+8·9) → 황금(+10) 번개·불티 */
+  if (ec) {
+    var eAmp = e >= 10 ? 1 : (e >= 8 ? 0.82 : 0.64);
+    glow(ctx, 0, gy - L * 0.45, L * 0.7, ec, 0.24 + 0.12 * pulse);
+    for (var j = 0; j < 2; j++) {
+      var amps = [bw * 0.9, bw * 1.35, bw * 1.1, bw * 1.3];
+      wpnBolt(ctx, 0, gy - 4, 0, tipY + 6, amps, tm, j + 1, ec, 3.0, (0.46 + 0.34 * Math.abs(Math.sin(tm * 17 + j * 2.1))) * eAmp);
+      wpnBolt(ctx, 0, gy - 4, 0, tipY + 6, amps, tm, j + 1, '#ffffff', 1.2, (0.28 + 0.24 * Math.abs(Math.sin(tm * 17 + j * 2.1))) * eAmp);
+    }
+    for (j = 0; j < (e >= 10 ? 5 : 3); j++) {
+      var pp = (tm * (0.7 + 0.1 * j) + j * 0.21) % 1;
+      var py2 = gy - 6 - pp * L;
+      var px2 = Math.sin(tm * 2.6 + j * 2.4) * bw * 2.4;
+      glow(ctx, px2, py2, 6.5 - 3 * pp, ec, (1 - pp) * 0.85 * eAmp);
+      circ(ctx, px2, py2, 1.5, rgba('#ffffff', 0.8 * (1 - pp)));
+    }
+    if (e >= 10) {
+      ctx.save();
+      ctx.shadowColor = ec; ctx.shadowBlur = 16;
+      seg(ctx, -bw * 0.55, gy - 8, 0, tipY, rgba(ec, 0.85), 2.4);
+      ctx.restore();
+    }
+  }
+  /* 신화: 붉은 금빛 잔광 입자 */
+  if (grade === 'mythic') {
+    for (j = 0; j < 5; j++) {
+      var mp = (tm * 0.45 + j * 0.2) % 1;
+      var mx = Math.sin(tm * 1.9 + j * 1.7) * (bw * 2.2 + mp * 14);
+      var my = gy - 6 - mp * (L + 24);
+      glow(ctx, mx, my, 7 * (1 - mp * 0.4), j % 2 ? '#ffd35a' : '#ff4d6d', (1 - mp) * 0.7);
+    }
+  }
+  /* 공격 순간 칼날 섬광 */
+  if (sw >= 0) {
+    var ak = Math.sin(Math.PI * clamp(sw, 0, 1));
+    glow(ctx, 0, gy - L * 0.5, L * 0.9, ec || st.core, 0.3 * ak);
+  }
+  ctx.restore();
+}
+
+/* ---------- 활 ---------- */
+function drawEquippedBow(ctx, st, ec, e, sw, tm, dir, a, def) {
+  var grade = def.grade;
+  var H = a.H || 170, H2 = H / 2;
+  var bulge = H * 0.17;
+  var pulse = 0.5 + 0.5 * Math.sin(tm * 5.2);
+  var pull = sw >= 0 ? Math.sin(Math.PI * clamp(sw, 0, 1)) : 0;
+  var rot = a.rot - 0.12 * pull;
+  rot += Math.sin(tm * 1.6) * 0.02 + (G.player.moving ? Math.sin(G.player.walk * 12) * 0.03 : 0);
+  var bDark = st.dark;
+  var bMid = grade === 'common' ? '#6b4826' : st.mid;
+  var bBase = grade === 'common' ? '#9a7040' : st.base;
+  var bLight = grade === 'common' ? '#e2bf8a' : st.light;
+  var tipX = 6;
+
+  ctx.save();
+  ctx.rotate(rot);
+
+  /* 등급 오라 */
+  if (grade !== 'common' || ec) {
+    var ac = ec || st.aura;
+    glow(ctx, bulge * 0.45, 0, H * (grade === 'mythic' ? 0.7 : 0.54), ac, (ec ? 0.28 : 0.16) + 0.08 * pulse);
+  }
+  if (grade === 'mythic') {
+    glow(ctx, bulge * 0.45, 0, H * 0.72, '#ff3558', 0.22 + 0.1 * pulse);
+    glow(ctx, bulge * 0.45, 0, H * 0.44, '#ffd35a', 0.2 + 0.08 * pulse);
+  }
+  if (grade === 'legend') glow(ctx, bulge * 0.45, 0, H * 0.56, '#ff8f2a', ec ? 0.06 : (0.2 + 0.09 * pulse));
+
+  /* 활 몸체: 위·아래 대칭 우아한 리커브 */
+  var sgn, s;
+  for (s = 0; s < 2; s++) {
+    sgn = s === 0 ? -1 : 1;
+    ctx.beginPath();
+    ctx.moveTo(0, 6 * sgn);
+    ctx.bezierCurveTo(bulge * 0.95, H2 * 0.16 * sgn, bulge * 1.28, H2 * 0.44 * sgn, bulge * 0.86, H2 * 0.68 * sgn);
+    ctx.bezierCurveTo(bulge * 0.64, H2 * 0.8 * sgn, bulge * 0.52, H2 * 0.92 * sgn, tipX, H2 * sgn);
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = bDark; ctx.lineWidth = 9.4; ctx.stroke();
+    ctx.strokeStyle = bMid; ctx.lineWidth = 6.2; ctx.stroke();
+    ctx.strokeStyle = bBase; ctx.lineWidth = 3.6; ctx.stroke();
+    ctx.strokeStyle = rgba(bLight, 0.55); ctx.lineWidth = 1.3; ctx.stroke();
+  }
+  /* 등급별 활팔 장식(보석 노드 · 날개) */
+  if (grade === 'epic' || grade === 'legend' || grade === 'mythic') {
+    for (s = 0; s < 2; s++) {
+      sgn = s === 0 ? -1 : 1;
+      glow(ctx, bulge * 1.06, H2 * 0.48 * sgn, 16, st.core, 0.5 + 0.2 * pulse);
+      circ(ctx, bulge * 1.06, H2 * 0.48 * sgn, 4.2, st.core, st.light, 1.2);
+    }
+  }
+  if (grade === 'legend' || grade === 'mythic') {
+    var wc = grade === 'mythic' ? '#ffd35a' : st.core;
+    for (s = 0; s < 2; s++) {
+      sgn = s === 0 ? -1 : 1;
+      glow(ctx, tipX, H2 * sgn, 20, st.aura, 0.5 + 0.2 * pulse);
+      poly(ctx, [[tipX, H2 * sgn], [tipX + 16, H2 * sgn + 18 * sgn], [tipX + 3, H2 * sgn + 3 * sgn]], wc, st.dark, 1.2);
+      poly(ctx, [[tipX, H2 * sgn], [tipX + 24, H2 * sgn + 8 * sgn], [tipX + 4, H2 * sgn - 1 * sgn]], rgba(wc, 0.92), st.dark, 1.2);
+      poly(ctx, [[tipX, H2 * sgn], [tipX + 20, H2 * sgn - 4 * sgn], [tipX + 3, H2 * sgn - 5 * sgn]], rgba(st.base, 0.85), st.dark, 1.2);
+    }
+  }
+
+  /* 시위 — 평소엔 팁끼리 직선, 공격(당기기) 시 V자로 당겨진다 */
+  var nockX = tipX - 16 * pull;
+  var strC = grade === 'common' ? '#e8dcc0' : st.core;
+  if (grade !== 'common' || ec) {
+    seg(ctx, tipX, -H2, nockX, 0, rgba(ec || st.aura, 0.42 + 0.2 * pulse), 4.4);
+    seg(ctx, tipX, H2, nockX, 0, rgba(ec || st.aura, 0.42 + 0.2 * pulse), 4.4);
+  }
+  seg(ctx, tipX, -H2, nockX, 0, rgba(strC, 0.9), 1.7);
+  seg(ctx, tipX, H2, nockX, 0, rgba(strC, 0.9), 1.7);
+
+  /* 화살 — 옆모습은 항상 은은히, 공격 시 밝게 발사 자세 */
+  if (dir === 'side') {
+    var arrowOn = sw >= 0 || grade === 'epic' || grade === 'legend' || grade === 'mythic';
+    if (arrowOn) {
+      var aa = sw >= 0 ? 1 : 0.5;
+      var ax0 = nockX - 3, ax1 = nockX + 46;
+      seg(ctx, ax0, 0, ax1 - 10, 0, rgba(st.core, 0.85 * aa), 2.3);
+      seg(ctx, ax0, 0, ax1 - 10, 0, rgba('#ffffff', 0.62 * aa), 0.9);
+      poly(ctx, [[ax1, 0], [ax1 - 13, -5.4], [ax1 - 10, 0], [ax1 - 13, 5.4]], st.core, st.light, 1.4);
+      glow(ctx, ax1 - 5, 0, 15, ec || st.aura, (0.32 * aa) + 0.14 * pulse);
+      poly(ctx, [[ax0 + 1, 0], [ax0 + 9, -4.6], [ax0 + 12, 0]], rgba(st.base, 0.9));
+      poly(ctx, [[ax0 + 1, 0], [ax0 + 9, 4.6], [ax0 + 12, 0]], rgba(st.base, 0.9));
+    }
+  } else {
+    /* 앞·뒷모습: 손 앞쪽 화살촉 장식이 등급 빛으로 반짝인다 */
+    glow(ctx, 10, 0, 12, ec || st.aura, 0.35 + 0.15 * pulse);
+    poly(ctx, [[10, -4], [18, 0], [10, 4], [7, 0]], st.core, st.light, 1.2);
+  }
+  /* 손잡이 그립 + 금장 */
+  fillRR(ctx, -5.6, -15, 11.2, 30, 4.4, '#3a2a1a', '#150e07', 1.6);
+  fillRR(ctx, -7, -16, 14, 4.4, 2, st.metal, st.dark, 1.2);
+  fillRR(ctx, -7, 11.6, 14, 4.4, 2, st.metal, st.dark, 1.2);
+
+  /* +7~+10 강화 오라 */
+  if (ec) {
+    var eAmp = e >= 10 ? 1 : (e >= 8 ? 0.82 : 0.64);
+    glow(ctx, bulge * 0.5, 0, H * 0.62, ec, 0.2 + 0.12 * pulse);
+    wpnBolt(ctx, bulge * 0.72, -H2 * 0.86, bulge * 0.9, H2 * 0.1, [7, 9, 6], tm, 1, ec, 2.8, (0.46 + 0.32 * Math.abs(Math.sin(tm * 16))) * eAmp);
+    wpnBolt(ctx, bulge * 0.72, -H2 * 0.86, bulge * 0.9, H2 * 0.1, [7, 9, 6], tm, 1, '#ffffff', 1.1, (0.28 + 0.22 * Math.abs(Math.sin(tm * 16))) * eAmp);
+    wpnBolt(ctx, bulge * 0.9, H2 * 0.12, bulge * 0.66, H2 * 0.88, [6, 8, 5], tm, 2, ec, 2.8, (0.46 + 0.32 * Math.abs(Math.sin(tm * 16 + 1.7))) * eAmp);
+    wpnBolt(ctx, bulge * 0.9, H2 * 0.12, bulge * 0.66, H2 * 0.88, [6, 8, 5], tm, 2, '#ffffff', 1.1, (0.28 + 0.22 * Math.abs(Math.sin(tm * 16 + 1.7))) * eAmp);
+    for (var j = 0; j < (e >= 10 ? 5 : 3); j++) {
+      var pp = (tm * (0.66 + 0.1 * j) + j * 0.23) % 1;
+      var py2 = -H2 * 0.9 + pp * H * 0.9;
+      var px2 = bulge * 0.5 + Math.sin(tm * 2.4 + j * 2.2) * bulge * 1.5;
+      glow(ctx, px2, py2, 6.4 - 3 * pp, ec, (1 - pp) * 0.82 * eAmp);
+      circ(ctx, px2, py2, 1.4, rgba('#ffffff', 0.8 * (1 - pp)));
+    }
+  }
+  /* 신화: 붉은 금빛 잔광 입자 */
+  if (grade === 'mythic') {
+    for (j = 0; j < 5; j++) {
+      var mp = (tm * 0.42 + j * 0.2) % 1;
+      var mx = bulge * 0.5 + Math.sin(tm * 1.8 + j * 1.9) * (bulge * 1.3 + mp * 8);
+      var my = -H2 + mp * H * 1.05;
+      glow(ctx, mx, my, 7 * (1 - mp * 0.4), j % 2 ? '#ffd35a' : '#ff4d6d', (1 - mp) * 0.68);
+    }
+  }
+  /* 공격 순간 놓아주는 섬광 */
+  if (sw >= 0) {
+    glow(ctx, nockX + 26, 0, H * 0.32, ec || st.core, 0.34 * pull);
+  }
+  ctx.restore();
+}
+
+/* ---------- 지팡이 / 홀 ---------- */
+function drawEquippedStaff(ctx, st, ec, e, sw, tm, dir, a, def) {
+  var grade = def.grade;
+  var top = a.top || 70, bot = a.bot || 136;
+  var pulse = 0.5 + 0.5 * Math.sin(tm * 5.2);
+  var raise = sw >= 0 ? Math.sin(Math.PI * clamp(sw, 0, 1)) : 0;
+  var rot = a.rot - 0.3 * raise;
+  rot += Math.sin(tm * 1.6) * 0.02 + (G.player.moving ? Math.sin(G.player.walk * 12) * 0.03 : 0);
+  var orbY = -top - 9;
+  var orbR = grade === 'mythic' ? 10.5 : (grade === 'legend' ? 9.5 : 8.4);
+  var shaftC = grade === 'common' ? '#7a5a34' : st.mid;
+  var shaftHi = grade === 'common' ? '#c9a26a' : st.base;
+
+  ctx.save();
+  ctx.rotate(rot);
+
+  /* 등급 오라 (보주 중심) */
+  if (grade !== 'common' || ec) {
+    var ac = ec || st.aura;
+    glow(ctx, 0, orbY, (grade === 'mythic' ? 56 : 40) + 4 * pulse + 10 * raise, ac, (ec ? 0.3 : 0.18) + 0.1 * pulse + 0.12 * raise);
+  }
+  if (grade === 'mythic') {
+    glow(ctx, 0, orbY, 62, '#ff3558', 0.22 + 0.1 * pulse);
+    glow(ctx, 0, orbY, 38, '#ffd35a', 0.22 + 0.08 * pulse);
+  }
+  if (grade === 'legend') glow(ctx, 0, orbY, 46, '#ff8f2a', ec ? 0.06 : (0.22 + 0.1 * pulse));
+
+  /* 자루 */
+  seg(ctx, 0, -top, 0, bot, st.dark, 6.6);
+  seg(ctx, 0, -top, 0, bot, shaftC, 4.4);
+  seg(ctx, -1.1, -top + 6, -1.1, bot - 6, rgba(shaftHi, 0.65), 1.3);
+  /* 금장 밴드 */
+  for (var b = 0; b < 3; b++) {
+    var byy = -top + 12 + b * ((top + bot - 24) * 0.42);
+    fillRR(ctx, -4.6, byy, 9.2, 6.4, 2, st.metal, st.dark, 1.2);
+  }
+  fillRR(ctx, -4.4, bot - 8, 8.8, 10, 3, st.metal, st.dark, 1.4);
+
+  /* 상단 금장 크라운 + 날개 */
+  var gg = ctx.createLinearGradient(0, -top - 26, 0, -top + 4);
+  gg.addColorStop(0, '#fff2c2'); gg.addColorStop(0.45, st.metal); gg.addColorStop(1, '#6b4a1a');
+  poly(ctx, [[-6, -top + 2], [-24, -top - 12], [-28, -top - 30], [-15, -top - 16], [-4, -top - 6]], gg, st.dark, 1.6);
+  poly(ctx, [[6, -top + 2], [24, -top - 12], [28, -top - 30], [15, -top - 16], [4, -top - 6]], gg, st.dark, 1.6);
+  if (grade === 'legend' || grade === 'mythic') {
+    poly(ctx, [[-8, -top - 4], [-32, -top - 18], [-34, -top - 38], [-19, -top - 20]], st.metal, st.dark, 1.4);
+    poly(ctx, [[8, -top - 4], [32, -top - 18], [34, -top - 38], [19, -top - 20]], st.metal, st.dark, 1.4);
+  }
+  fillRR(ctx, -9, -top - 4, 18, 8, 3, gg, st.dark, 1.6);
+
+  /* 등급별 장식: 전설 불꽃 왕관 · 신화 회전 성광 */
+  if (grade === 'legend' || grade === 'mythic') {
+    for (var f = 0; f < 3; f++) {
+      var fx = (f - 1) * 9;
+      var fl = 13 + 5 * Math.abs(Math.sin(tm * 6.5 + f * 1.4));
+      glow(ctx, fx, orbY - 18 - fl * 0.3, 9, st.core, 0.5 + 0.2 * pulse);
+      poly(ctx, [[fx, orbY - 12], [fx + 4, orbY - 16 - fl * 0.4], [fx, orbY - 18 - fl], [fx - 4, orbY - 16 - fl * 0.4]], st.core, rgba(st.metal, 0.9), 1.0);
+    }
+  }
+
+  /* 보석 코어 (보주) */
+  glow(ctx, 0, orbY, orbR * 3.4 + 5 * raise, st.aura, 0.5 + 0.22 * pulse + 0.15 * raise);
+  glow(ctx, 0, orbY, orbR * 1.9, st.core, 0.55 + 0.2 * pulse);
+  circ(ctx, 0, orbY, orbR, st.core, st.light, 1.6);
+  circ(ctx, 0, orbY, orbR * 0.62, rgba(st.light, 0.85));
+  circ(ctx, -orbR * 0.3, orbY - orbR * 0.32, orbR * 0.34, 'rgba(255,255,255,0.92)');
+
+  /* 등급별 공전 룬/보주 (영웅↑) */
+  if (grade === 'epic' || grade === 'legend' || grade === 'mythic') {
+    var orbN = grade === 'mythic' ? 4 : (grade === 'legend' ? 3 : 2);
+    for (var o = 0; o < orbN; o++) {
+      var oa = tm * (grade === 'mythic' ? 2.4 : 1.7) + o * (Math.PI * 2 / orbN);
+      var ox = Math.cos(oa) * (orbR + 9);
+      var oy = orbY + Math.sin(oa) * (orbR + 9) * 0.42;
+      var front = Math.sin(oa) >= 0;
+      var osz = 2.4 + 0.9 * (front ? 1 : 0.2);
+      glow(ctx, ox, oy, 7, st.core, front ? 0.8 : 0.4);
+      poly(ctx, [[ox, oy - osz * 1.6], [ox + osz, oy], [ox, oy + osz * 1.6], [ox - osz, oy]], front ? st.core : rgba(st.mid, 0.85), st.light, 0.8);
+    }
+  }
+  /* 신화: 보주를 두른 회전 성광 링 */
+  if (grade === 'mythic') {
+    ctx.save();
+    ctx.translate(0, orbY); ctx.scale(1, 0.42); ctx.rotate(tm * 1.1);
+    ctx.strokeStyle = 'rgba(255,224,138,0.8)'; ctx.lineWidth = 2.2;
+    ctx.beginPath(); ctx.arc(0, 0, orbR + 12, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* +7~+10 강화 오라: 번개·불티 */
+  if (ec) {
+    var eAmp = e >= 10 ? 1 : (e >= 8 ? 0.82 : 0.64);
+    glow(ctx, 0, orbY, 48 + 6 * pulse, ec, 0.16 + 0.1 * pulse);
+    wpnBolt(ctx, 0, orbY + orbR + 4, 0, bot - 4, [5, 8, 6, 7, 5], tm, 1, ec, 2.8, (0.44 + 0.3 * Math.abs(Math.sin(tm * 15))) * eAmp);
+    wpnBolt(ctx, 0, orbY + orbR + 4, 0, bot - 4, [5, 8, 6, 7, 5], tm, 1, '#ffffff', 1.1, (0.26 + 0.22 * Math.abs(Math.sin(tm * 15))) * eAmp);
+    wpnBolt(ctx, -3, -top + 6, 3, orbY + orbR, [4, 6, 4], tm, 2, ec, 2.6, (0.44 + 0.3 * Math.abs(Math.sin(tm * 15 + 1.3))) * eAmp);
+    wpnBolt(ctx, -3, -top + 6, 3, orbY + orbR, [4, 6, 4], tm, 2, '#ffffff', 1.1, (0.26 + 0.22 * Math.abs(Math.sin(tm * 15 + 1.3))) * eAmp);
+    for (var j = 0; j < (e >= 10 ? 5 : 3); j++) {
+      var pp = (tm * (0.62 + 0.1 * j) + j * 0.26) % 1;
+      var py2 = orbY + 10 - pp * (top * 0.72 + 14);
+      var px2 = Math.sin(tm * 2.5 + j * 2.3) * 12;
+      glow(ctx, px2, py2, 6.4 - 3 * pp, ec, (1 - pp) * 0.8 * eAmp);
+      circ(ctx, px2, py2, 1.4, rgba('#ffffff', 0.8 * (1 - pp)));
+    }
+  }
+  /* 신화: 붉은 금빛 잔광 입자 */
+  if (grade === 'mythic') {
+    for (j = 0; j < 5; j++) {
+      var mp = (tm * 0.42 + j * 0.21) % 1;
+      var mx = Math.sin(tm * 1.8 + j * 1.9) * (18 + mp * 8);
+      var my = orbY - 10 + mp * 46;
+      glow(ctx, mx, my, 7 * (1 - mp * 0.4), j % 2 ? '#ffd35a' : '#ff4d6d', (1 - mp) * 0.68);
+    }
+  }
+  /* 공격(시전) 순간 보주 섬광 */
+  if (sw >= 0) glow(ctx, 0, orbY, orbR * 4.4, ec || st.core, 0.34 * raise);
+  ctx.restore();
+}
+
+/* ---------- 진입점: 장착 무기 오버레이 ---------- */
+function drawEquippedWeaponOverlay(ctx, sx, sy, tm, opt) {
+  var w = S.equip.weapon;
+  if (!w) return;                         /* 맨손 — 아무 오버레이도 그리지 않는다 */
+  var def = ITEMS[w.k];
+  if (!def) return;
+  var cls = S.meta.cls;
+  var table = WPN_ANCHOR[cls];
+  if (!table) return;
+  opt = opt || {};
+  var p = G.player;
+  if (!p) return;
+  var dir = opt.dir || 'side';
+  if (dir !== 'front' && dir !== 'back') dir = 'side';
+  var isDir = dir !== 'side';
+  var flip = isDir ? 1 : (p.facing < 0 ? -1 : 1);
+  var hspr = heroSpriteHeight();
+  var mode = opt.mode || 'static';
+  var k = mode === 'walk' ? (hspr / WALK_CHAR_H) / 256 : (mode === 'dir' ? (hspr / DIR_BASE_ROW) / 256 : hspr / 256);
+  var a = table[dir] || table.side;
+  var lift = 0, tilt = 0;
+  var moving = !!p.moving;
+  if (isDir && moving) {
+    lift = Math.abs(Math.sin(p.walk * 10)) * 1.6;
+  } else if (!(mode === 'walk' && moving)) {
+    lift = Math.sin(tm * 1.9 + 1) * 1.0;
+    tilt = Math.sin(tm * 1.6) * 0.008;
+  }
+  var sw = p.atkAnim > 0 ? 1 - p.atkAnim / 0.26 : -1;
+  var lungeK = p.atkAnim > 0 ? Math.sin(clamp(sw, 0, 1) * Math.PI) : 0;
+  var castWob = p.castT > 0 ? Math.sin(tm * 24) * 0.02 : 0;
+  var lean = isDir ? (lungeK * 0.06 + castWob) : (lungeK * 0.09 + (p.leanCur || 0) + castWob);
+
+  ctx.save();
+  ctx.translate(sx, sy + 2);
+  if (!isDir) ctx.translate(p.facing * lungeK * 12, 0);
+  ctx.translate(0, -lift);
+  if (isDir && moving) {
+    var wk = Math.sin(p.walk * 10);
+    ctx.translate(wk * 1.8, 0);
+    ctx.rotate(wk * 0.034 + Math.sin(p.walk * 20) * 0.008);
+  }
+  ctx.scale(flip, 1);
+  ctx.rotate(tilt + lean);
+  ctx.translate(a.x * k, a.y * k);
+  ctx.scale(k, k);
+  /* 이제 로컬 좌표 = 스프라이트 픽셀 단위(256 셀), 원점 = 손(그립) */
+  var st = WPN_STYLE[def.grade] || WPN_STYLE.common;
+  var ec = w.e >= 7 ? enhTierColor(w.e) : null;
+  var icon = def.icon || 'sword';
+  if (icon === 'bow') drawEquippedBow(ctx, st, ec, w.e, sw, tm, dir, a, def);
+  else if (icon === 'staff') drawEquippedStaff(ctx, st, ec, w.e, sw, tm, dir, a, def);
+  else drawEquippedSword(ctx, st, ec, w.e, sw, tm, dir, a, def, w.k);
+  ctx.restore();
 }
 
 function drawPlayer(ctx, sx, sy, tm) {
@@ -5264,6 +5743,9 @@ function drawPlayer(ctx, sx, sy, tm) {
       });
     }
     ctx.restore();
+    /* 12차: 장착 무기 실시간 외형 오버레이 — 스프라이트 위에 실제 장착 아이템 기준(모양·등급·+7↑ 오라)으로 그린다 */
+    var wpnMode = useDir ? 'dir' : (((p.moving && hasWalk) || (!hasSpr && hasWalk)) ? 'walk' : 'static');
+    drawEquippedWeaponOverlay(ctx, sx, sy, tm, { dir: useDir ? dir : 'side', mode: wpnMode });
     /* 공격 순간 전방 섬광 : 검기·화살·마법 궤적을 또렷하게 */
     if (p.atkAnim > 0.13) {
       var ak = clamp((p.atkAnim - 0.13) / 0.13, 0, 1);
