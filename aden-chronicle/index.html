@@ -90,7 +90,8 @@ body {
 
 var SAVE_KEYS = {
   meta: 'ac:meta', wallet: 'ac:wallet', bag: 'ac:bag', equip: 'ac:equip',
-  zone: 'ac:zone', settings: 'ac:settings', best: 'ac:best'
+  zone: 'ac:zone', settings: 'ac:settings', best: 'ac:best', warehouse: 'ac:warehouse',
+  quest: 'ac:quest'
 };
 var MAX_ENH = 10;          /* 7차: 최고 강화 +10 */
 var MAX_BAG = 30;
@@ -142,7 +143,8 @@ var GRADE = {
   common: { name: '일반', color: '#d9d2c4', sell: 0.30 },
   rare: { name: '희귀', color: '#5aa9ff', sell: 0.35 },
   epic: { name: '영웅', color: '#c77dff', sell: 0.40 },
-  legend: { name: '전설', color: '#ffb347', sell: 0.50 }
+  legend: { name: '전설', color: '#ffb347', sell: 0.50 },
+  mythic: { name: '신화', color: '#ff4d6d', sell: 0.55 }   /* 10차: 제작 전용 최상위 등급 */
 };
 var GRADE_ORDER = ['common', 'rare', 'epic', 'legend'];
 
@@ -152,7 +154,7 @@ var CLASSES = {
     id: 'knight', name: '기사', en: 'KNIGHT', title: '강철의 수호자', accent: '#d8b46a',
     desc: '높은 체력으로 전열을 지키는 근접 전사.\n적을 기절시키는 강력한 일격이 특기입니다.',
     baseHP: 150, baseMP: 40, hpPerLv: 20, mpPerLv: 4,
-    base: { str: 16, dex: 11, con: 14, int: 8 },
+    base: { str: 16, dex: 11, con: 14, int: 8, wis: 10 },
     atkType: 'melee', range: 66, atkSpd: 0.82, moveSpd: 152, critBase: 4,
     weapon: 'iron_sword',
     skills: [
@@ -164,7 +166,7 @@ var CLASSES = {
     id: 'elf', name: '요정', en: 'ELF', title: '바람의 궁수', accent: '#8fe0a8',
     desc: '빠른 이동 속도와 원거리 활 공격을 지닌 사냥꾼.\n화살 세 발을 쏘아내는 연사가 특기입니다.',
     baseHP: 105, baseMP: 70, hpPerLv: 13, mpPerLv: 8,
-    base: { str: 11, dex: 16, con: 12, int: 10 },
+    base: { str: 11, dex: 16, con: 12, int: 10, wis: 12 },
     atkType: 'bow', range: 250, atkSpd: 0.60, moveSpd: 176, critBase: 8,
     weapon: 'hunter_bow',
     skills: [
@@ -176,7 +178,7 @@ var CLASSES = {
     id: 'mage', name: '마법사', en: 'MAGE', title: '룬의 현자', accent: '#a48bff',
     desc: '광역 화염 마법과 회복 주문을 다루는 술사.\n높은 마나로 강력한 주문을 연달아 퍼붓습니다.',
     baseHP: 88, baseMP: 140, hpPerLv: 10, mpPerLv: 15,
-    base: { str: 8, dex: 11, con: 10, int: 18 },
+    base: { str: 8, dex: 11, con: 10, int: 18, wis: 14 },
     atkType: 'magic', range: 225, atkSpd: 0.78, moveSpd: 156, critBase: 4,
     weapon: 'apprentice_staff',
     skills: [
@@ -238,7 +240,24 @@ var ITEMS = {
   ruby_ring:         { name: '루비 반지', slot: 'ring', icon: 'ring', grade: 'rare', atk: 3, lv: 10, price: 2200 },
   sapphire_ring:     { name: '사파이어 반지', slot: 'ring', icon: 'ring', grade: 'rare', int: 2, mp: 30, lv: 10, price: 2200 },
   dragon_ring:       { name: '용의 반지', slot: 'ring', icon: 'ring', grade: 'epic', atk: 8, def: 2, lv: 24, price: 9500 },
-  aden_ring:         { name: '아덴의 반지', slot: 'ring', icon: 'ring', grade: 'legend', atk: 15, def: 3, lv: 36, price: 38000 }
+  aden_ring:         { name: '아덴의 반지', slot: 'ring', icon: 'ring', grade: 'legend', atk: 15, def: 3, lv: 36, price: 38000 },
+  /* --- 10차: 대장간 재료 조합(제작) 전용 — 희귀 · 영웅 · 신화 --- */
+  craft_sword_rare:  { name: '은빛 서약검', slot: 'weapon', icon: 'sword', grade: 'rare', cls: 'knight', atk: 34, lv: 12, price: 5200, craft: true },
+  craft_sword_epic:  { name: '심판의 대검', slot: 'weapon', icon: 'sword', grade: 'epic', cls: 'knight', atk: 58, lv: 24, price: 15000, craft: true },
+  craft_sword_myth:  { name: '아덴의 성검', slot: 'weapon', icon: 'sword', grade: 'mythic', cls: 'knight', atk: 104, lv: 38, price: 120000, craft: true },
+  craft_bow_rare:    { name: '실바의 바람활', slot: 'weapon', icon: 'bow', grade: 'rare', cls: 'elf', atk: 32, lv: 12, price: 5200, craft: true },
+  craft_bow_epic:    { name: '폭풍의 서약궁', slot: 'weapon', icon: 'bow', grade: 'epic', cls: 'elf', atk: 54, lv: 24, price: 15000, craft: true },
+  craft_bow_myth:    { name: '아덴의 천궁', slot: 'weapon', icon: 'bow', grade: 'mythic', cls: 'elf', atk: 100, lv: 38, price: 120000, craft: true },
+  craft_staff_rare:  { name: '별빛 룬스태프', slot: 'weapon', icon: 'staff', grade: 'rare', cls: 'mage', atk: 33, lv: 12, price: 5200, craft: true },
+  craft_staff_epic:  { name: '현자의 심연홀', slot: 'weapon', icon: 'staff', grade: 'epic', cls: 'mage', atk: 55, lv: 24, price: 15000, craft: true },
+  craft_staff_myth:  { name: '아덴의 성휘', slot: 'weapon', icon: 'staff', grade: 'mythic', cls: 'mage', atk: 102, lv: 38, price: 120000, craft: true },
+  craft_armor_rare:  { name: '룬강철 갑옷', slot: 'armor', icon: 'armor', grade: 'rare', def: 18, lv: 14, price: 4800, craft: true },
+  craft_armor_epic:  { name: '성기사의 판금', slot: 'armor', icon: 'armor', grade: 'epic', def: 32, lv: 28, price: 20000, craft: true },
+  craft_armor_myth:  { name: '아덴의 성갑', slot: 'armor', icon: 'armor', grade: 'mythic', def: 48, lv: 40, price: 130000, craft: true },
+  craft_helm_epic:   { name: '룬빛 투구', slot: 'helmet', icon: 'helm', grade: 'epic', def: 11, lv: 26, price: 12000, craft: true },
+  craft_helm_myth:   { name: '심연의 왕관', slot: 'helmet', icon: 'helm', grade: 'mythic', def: 15, lv: 38, price: 60000, craft: true },
+  craft_ring_epic:   { name: '정령의 반지', slot: 'ring', icon: 'ring', grade: 'epic', atk: 9, def: 3, int: 2, mp: 40, lv: 24, price: 11000, craft: true },
+  craft_ring_myth:   { name: '아덴의 성반지', slot: 'ring', icon: 'ring', grade: 'mythic', atk: 18, def: 4, int: 3, mp: 60, lv: 36, price: 55000, craft: true }
 };
 
 var SLOTS = ['weapon', 'armor', 'helmet', 'ring'];
@@ -268,6 +287,111 @@ var SCROLLS = {
   identify:  { name: '확인 주문서(확인)', short: '확인', price: 300, target: 'self', color: '#9fe6c8', mode: 'identify', desc: '장비 상세 능력치와 강화 확률을 확인' },
   bless:     { name: '축복받은 주문서(만능)', short: '축복', price: 9000, target: 'any', color: '#ffe08a', mode: 'bless', desc: '아무 장비에나 +1~+3 대성공 찬스 · +7 시도부터 파괴' }
 };
+
+/* ---------- 9차: 개인창고 · 스탯 5종 · 주문서 지르기(바르기) ---------- */
+var STAT_KEYS = ['str', 'dex', 'con', 'int', 'wis'];
+var STAT_INFO = {
+  str: { name: 'STR 힘', desc: '근접 공격력 증가' },
+  dex: { name: 'DEX 민첩', desc: '원거리 공격력 · 명중 · 회피 · 공격속도' },
+  con: { name: 'CON 체력', desc: '최대 체력 증가 (+6 / 포인트)' },
+  int: { name: 'INT 지능', desc: '마법 공격력 · 최대 마나 증가' },
+  wis: { name: 'WIS 지혜', desc: '최대 마나 · 마나 회복 증가' }
+};
+var STAT_POINTS_PER_LV = 3;     /* 레벨업마다 보너스 스탯 포인트 */
+var STAT_START_POINTS = 6;      /* 새 캐릭터 시작 보급 스탯 포인트 (바로 찍는 재미) */
+var STAT_LEGACY_MIN = 5;        /* 옛 세이브 9차 소급 보급 최소 포인트 */
+var STAT_RESET_KEY = 'statReset';  /* 스탯 초기화 물약 키 (S.bag.potion / 창고 potion) */
+var STAT_RESET_NAME = '스탯 초기화 물약';
+var SLAM_SCROLLS = ['weapon', 'armor', 'blessW', 'blessA', 'curseW', 'curseA'];  /* 지르기 6종 */
+var SLAM_DUR = 1.0;             /* 주문서 지르기 1초 차징 */
+var WAREHOUSE_SCROLL_KINDS = ['weapon', 'armor', 'blessW', 'blessA', 'curseW', 'curseA', 'teleport', 'transform', 'identify'];
+var WAREHOUSE_POTION_KINDS = ['red', 'orange', 'blue', 'courage', 'return', 'statReset'];
+/* 처음 열 때 딱 1회 지급하는 개인창고 기본 보급품 */
+var WAREHOUSE_SUPPLY = {
+  scroll: { weapon: 10, armor: 10, blessW: 3, blessA: 3, curseW: 2, curseA: 2, teleport: 10, transform: 5, identify: 10 },
+  potion: { red: 50, orange: 20, blue: 15, courage: 10, return: 10, statReset: 3 },
+  itemsByClass: {
+    knight: ['fine_longsword', 'steel_longsword'],
+    elf: ['swift_bow', 'elven_bow'],
+    mage: ['oak_staff', 'rune_staff']
+  },
+  armor: ['chain_armor', 'steel_plate'],
+  helmet: ['iron_helm'],
+  ring: ['ruby_ring']
+};
+var MENU_TABS = ['인벤토리', '스탯', '기록', '주문서', '설정', '창고', '제작'];
+var MENU_TAB_BAG = 0, MENU_TAB_STATS = 1, MENU_TAB_RECORD = 2, MENU_TAB_SCROLL = 3, MENU_TAB_SETTING = 4, MENU_TAB_WAREHOUSE = 5, MENU_TAB_CRAFT = 6;
+/* 11차: 아덴 일일 의뢰 탭(8번째) · 자동 물약 임계치 4단계 */
+var MENU_TAB_QUEST = 7;
+var AUTO_POTION_OPTS = [0, 30, 50, 70];
+function normAutoPotion(v) {
+  if (v === 0 || v === '0' || v === 'off' || v === 'OFF' || v === false) return 0;
+  var n = Number(v);
+  if (!isFinite(n)) return 50;
+  if (n <= 0) return 0;
+  if (n < 40) return 30;
+  if (n < 60) return 50;
+  return 70;
+}
+/* 11차: 아덴 일일 의뢰 4종 (매일 초기화 · 완료 후 [보상 받기]) */
+var QUEST_ORDER = ['kill', 'boss', 'enh', 'craft'];
+var QUEST_DEFS = {
+  kill:  { id: 'kill',  icon: 'sword',   title: '평원의 위협',    desc: '몬스터 15마리 처치', need: 15,
+           rewards: { adena: 8000, scroll: { weapon: 1 } }, rewardText: '데이 1장 + 8,000 G' },
+  boss:  { id: 'boss',  icon: 'hammer',  title: '보스 토벌',      desc: '보스 1마리 격파', need: 1,
+           rewards: { adena: 20000, scroll: { blessW: 1 }, mats: { adenToken: 1 } }, rewardText: '축데이 1장 + 아덴의 증표 1개 + 20,000 G' },
+  enh:   { id: 'enh',   icon: 'scroll',  title: '강화의 손길',    desc: '강화(지르기) 3회 시도', need: 3,
+           rewards: { scroll: { armor: 2 }, mats: { iron: 5 } }, rewardText: '젤 2장 + 철괴 5개' },
+  craft: { id: 'craft', icon: 'ingot',   title: '대장장이의 증명', desc: '장비 제작 1회 완료', need: 1,
+           rewards: { adena: 10000, mats: { mithril: 3, magicStone: 2 } }, rewardText: '미스릴 3개 + 마정석 2개 + 10,000 G' }
+};
+
+/* ---------- 10차: 올인원 인벤토리 (재료·기타 탭) + 희귀·영웅·신화 재료 조합(제작) 대장간 ---------- */
+var INV_CATS = ['전체', '물약', '무기', '방어구', '주문서', '재료·기타'];
+var INV_CAT_ALL = 0, INV_CAT_POTION = 1, INV_CAT_WEAPON = 2, INV_CAT_ARMOR = 3, INV_CAT_SCROLL = 4, INV_CAT_MAT = 5;
+var MAT_ORDER = ['iron', 'mithril', 'oriharukon', 'magicStone', 'dragonScale', 'ancientShard', 'spiritCrystal', 'adenToken'];
+var MAT_DEFS = {
+  iron:          { name: '철괴', short: '철괴', icon: 'ingot', color: '#b9c4d4', desc: '제련된 단단한 철덩이', source: '평원·숲 몬스터' },
+  mithril:       { name: '미스릴', short: '미스릴', icon: 'ingot', color: '#7fd8ee', desc: '가볍고 단단한 푸른 금속', source: '숲·묘지 몬스터' },
+  oriharukon:    { name: '오리하루콘', short: '오리하루', icon: 'crystal', color: '#d98cff', desc: '전설의 자줏빛 광석', source: '묘지·둥지 몬스터' },
+  magicStone:    { name: '마정석', short: '마정석', icon: 'orb', color: '#7f9cff', desc: '마력이 깃든 푸른 돌', source: '정령·마법 몬스터' },
+  dragonScale:   { name: '용의 비늘', short: '용비늘', icon: 'scale', color: '#ff8a4a', desc: '불꽃처럼 타오르는 비늘', source: '화룡의 둥지 몬스터' },
+  ancientShard:  { name: '고대 파편', short: '고대파편', icon: 'shard', color: '#e6d08a', desc: '잊힌 제국이 남긴 조각', source: '묘지·탑 몬스터' },
+  spiritCrystal: { name: '정령의 결정', short: '정령결정', icon: 'crystal', color: '#8ff0c0', desc: '정령의 숨결이 맺힌 결정', source: '탑 몬스터·정령' },
+  adenToken:     { name: '아덴의 증표', short: '아덴증표', icon: 'token', color: '#ffd76a', desc: '보스를 격파한 자에게 주는 증표', source: '모든 보스 격파' }
+};
+/* 사냥터별 재료 드랍 가중치 */
+var MAT_DROPS = {
+  plain: [['iron', 62], ['mithril', 22], ['magicStone', 10], ['ancientShard', 6]],
+  forest: [['iron', 34], ['mithril', 38], ['magicStone', 12], ['spiritCrystal', 16]],
+  graveyard: [['mithril', 24], ['oriharukon', 28], ['ancientShard', 24], ['spiritCrystal', 14], ['magicStone', 10]],
+  lair: [['oriharukon', 26], ['dragonScale', 36], ['mithril', 16], ['ancientShard', 14], ['magicStone', 8]],
+  tower: [['oriharukon', 20], ['ancientShard', 22], ['spiritCrystal', 24], ['dragonScale', 16], ['adenToken', 8], ['magicStone', 10]]
+};
+/* 10차 첫 시작(또는 옛 세이브 1회) 맛보기 스타터 재료 — 바로 첫 희귀 조합을 노릴 수 있는 소량 */
+var MAT_STARTER = { iron: 14, mithril: 6, oriharukon: 1, magicStone: 3, dragonScale: 1, ancientShard: 1, spiritCrystal: 2, adenToken: 1 };
+/* 대장간 조합(제작) — 망치 3회 타격 차징 */
+var CRAFT_DUR = 1.6;
+var CRAFT_STRIKES = [0.30, 0.72, 1.14];
+/* 조합 레시피 16종 — 희귀(무기·갑옷) · 영웅(무기·갑옷·투구·반지) · 신화(무기·갑옷·투구·반지) */
+var CRAFT_RECIPES = [
+  { id: 'rare_sword',  result: 'craft_sword_rare', mats: { iron: 12, mithril: 4, magicStone: 2 }, adena: 4000 },
+  { id: 'epic_sword',  result: 'craft_sword_epic', mats: { mithril: 8, oriharukon: 3, magicStone: 3, ancientShard: 1 }, adena: 12000 },
+  { id: 'myth_sword',  result: 'craft_sword_myth', mats: { oriharukon: 8, dragonScale: 5, ancientShard: 5, adenToken: 2 }, adena: 40000 },
+  { id: 'rare_bow',    result: 'craft_bow_rare',   mats: { iron: 10, mithril: 5, spiritCrystal: 1 }, adena: 4000 },
+  { id: 'epic_bow',    result: 'craft_bow_epic',   mats: { mithril: 8, oriharukon: 2, spiritCrystal: 3, ancientShard: 1 }, adena: 12000 },
+  { id: 'myth_bow',    result: 'craft_bow_myth',   mats: { oriharukon: 7, dragonScale: 4, spiritCrystal: 6, adenToken: 2 }, adena: 40000 },
+  { id: 'rare_staff',  result: 'craft_staff_rare', mats: { iron: 8, mithril: 4, magicStone: 3 }, adena: 4000 },
+  { id: 'epic_staff',  result: 'craft_staff_epic', mats: { mithril: 6, oriharukon: 3, magicStone: 4, spiritCrystal: 2 }, adena: 12000 },
+  { id: 'myth_staff',  result: 'craft_staff_myth', mats: { oriharukon: 8, magicStone: 6, spiritCrystal: 5, adenToken: 2 }, adena: 40000 },
+  { id: 'rare_armor',  result: 'craft_armor_rare', mats: { iron: 14, mithril: 4 }, adena: 3500 },
+  { id: 'epic_armor',  result: 'craft_armor_epic', mats: { mithril: 10, oriharukon: 4, dragonScale: 2 }, adena: 11000 },
+  { id: 'myth_armor',  result: 'craft_armor_myth', mats: { oriharukon: 9, dragonScale: 8, ancientShard: 4, adenToken: 3 }, adena: 45000 },
+  { id: 'epic_helm',   result: 'craft_helm_epic',  mats: { mithril: 6, oriharukon: 2, spiritCrystal: 2 }, adena: 8000 },
+  { id: 'myth_helm',   result: 'craft_helm_myth',  mats: { oriharukon: 5, dragonScale: 4, spiritCrystal: 4, adenToken: 2 }, adena: 30000 },
+  { id: 'epic_ring',   result: 'craft_ring_epic',  mats: { oriharukon: 3, magicStone: 4, ancientShard: 2 }, adena: 9000 },
+  { id: 'myth_ring',   result: 'craft_ring_myth',  mats: { oriharukon: 6, ancientShard: 6, magicStone: 5, adenToken: 3 }, adena: 35000 }
+];
 
 /* 상점 진열 */
 var SHOP_WEAPONS = {
@@ -385,11 +509,13 @@ var S = {
   screen: 'title',
   meta: null,
   wallet: { adena: 0 },
-  bag: { potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0 }, scroll: { weapon: 0, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 0, transform: 0, identify: 0 }, items: [] },
+  bag: { potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0, statReset: 0 }, scroll: { weapon: 0, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 0, transform: 0, identify: 0 }, mats: makeEmptyMats(), items: [] },
   equip: { weapon: null, armor: null, helmet: null, ring: null },
   zone: { id: 'town' },
+  warehouse: { inited: false, potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0, statReset: 0 }, scroll: { weapon: 0, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 0, transform: 0, identify: 0 }, mats: makeEmptyMats(), items: [] },
   settings: { muted: false, autoPotion: 50, autoSkill: true },
-  best: { kills: 0, bossKills: 0, maxEnh: 0, maxLevel: 1, bosses: {} }
+  best: { kills: 0, bossKills: 0, maxEnh: 0, maxLevel: 1, bosses: {}, crafted: 0 },
+  quest: null
 };
 
 var G = {
@@ -429,6 +555,105 @@ function fxSlash(x, y, facing, range, color, arc) {
 function fxGround(o) { o.t = 0; FX.gfx.push(o); }
 function fxBanner(title, sub, color) { FX.banner = { title: title, sub: sub || '', color: color || '#ffd76a', t: 0, dur: 2.4 }; }
 function fxClean() { FX.parts = []; FX.floats = []; FX.slashes = []; FX.gfx = []; FX.banner = null; FX.levelUp = 0; FX.flash = 0; FX.shake = 0; FX.hitStop = 0; }
+
+/* ============================================================
+   11차: 리니지 월드 알림 티커 (좌하단 반투명 실시간 로그 · 최대 4줄 · 8초 유지)
+   [전체] 강화 성공/증발 · 신화 제작 · 보스 출현/격파 · 레벨업
+   [드랍] 축데이/축젤 · 희귀 재료   [의뢰] 일일 의뢰 달성/보상   [전투] 자동 물약
+   ============================================================ */
+var TICKER = { items: [], max: 4, life: 8, serial: 0 };
+var TICKER_TAG_COLOR = { '전체': '#8fd0ff', '드랍': '#ffd76a', '의뢰': '#ffb86a', '전투': '#ff8a7a' };
+function tickerPush(tag, text, color) {
+  var it = { id: ++TICKER.serial, tag: String(tag), text: String(text), color: color || '#f2e8d5', t: 0, life: TICKER.life };
+  TICKER.items.push(it);
+  while (TICKER.items.length > TICKER.max) TICKER.items.shift();
+  return it;
+}
+function updateTicker(dt) {
+  if (!TICKER.items.length) return;
+  for (var i = TICKER.items.length - 1; i >= 0; i--) {
+    TICKER.items[i].t += dt;
+    if (TICKER.items[i].t >= TICKER.items[i].life) TICKER.items.splice(i, 1);
+  }
+}
+/* 11차: 아덴 일일 의뢰 — 날짜 키·상태 정규화·진행/보상 */
+function questDayKey() {
+  var d = new Date();
+  var mm = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+}
+function makeQuestState() {
+  return { day: questDayKey(), kill: 0, boss: 0, enh: 0, craft: 0, claimed: {} };
+}
+function normalizeQuest(q) {
+  var st = makeQuestState();
+  if (!q || typeof q !== 'object' || (Object.prototype.toString.call(q) === '[object Array]')) return st;
+  st.day = (typeof q.day === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(q.day)) ? q.day : st.day;
+  st.kill = safeInt(q.kill, 0, 0, 999999);
+  st.boss = safeInt(q.boss, 0, 0, 999999);
+  st.enh = safeInt(q.enh, 0, 0, 999999);
+  st.craft = safeInt(q.craft, 0, 0, 999999);
+  var cl = (q.claimed && typeof q.claimed === 'object' && Object.prototype.toString.call(q.claimed) !== '[object Array]') ? q.claimed : {};
+  for (var i = 0; i < QUEST_ORDER.length; i++) if (cl[QUEST_ORDER[i]] === true) st.claimed[QUEST_ORDER[i]] = true;
+  return st;
+}
+function ensureQuestDay() {
+  if (!S.quest || typeof S.quest !== 'object') S.quest = makeQuestState();
+  var today = questDayKey();
+  if (S.quest.day !== today) { S.quest = makeQuestState(); return true; }
+  return false;
+}
+function questDef(id) { return hasOwnKey(QUEST_DEFS, id) ? QUEST_DEFS[id] : null; }
+function questCount(id) { return (S.quest && typeof S.quest === 'object') ? (S.quest[id] | 0) : 0; }
+function questProgress(id) {
+  var def = questDef(id);
+  if (!def) return { count: 0, need: 0, done: 0, complete: false, claimed: false };
+  var c = questCount(id);
+  return { count: c, need: def.need, done: Math.min(def.need, c), complete: c >= def.need, claimed: !!(S.quest && S.quest.claimed && S.quest.claimed[id]) };
+}
+function questClaimableCount() {
+  ensureQuestDay();
+  var n = 0;
+  for (var i = 0; i < QUEST_ORDER.length; i++) {
+    var p = questProgress(QUEST_ORDER[i]);
+    if (p.complete && !p.claimed) n++;
+  }
+  return n;
+}
+function questDoneCount() {
+  ensureQuestDay();
+  var n = 0;
+  for (var i = 0; i < QUEST_ORDER.length; i++) if (questProgress(QUEST_ORDER[i]).complete) n++;
+  return n;
+}
+function questAdd(kind, n) {
+  if (!S.meta) return;
+  ensureQuestDay();
+  var def = questDef(kind);
+  if (!def) return;
+  var before = S.quest[kind] | 0;
+  S.quest[kind] = before + (n === undefined ? 1 : n);
+  if (before < def.need && S.quest[kind] >= def.need) {
+    tickerPush('의뢰', '일일 의뢰 달성 — ' + def.title + ' (' + def.rewardText + ')', '#ffb86a');
+    toastMsg('일일 의뢰 완료: ' + def.title + ' — 보상 받기!', '#ffd76a');
+  }
+}
+function questClaim(id) {
+  var def = questDef(id);
+  if (!def) return { ok: false, reason: 'unknown' };
+  ensureQuestDay();
+  var p = questProgress(id);
+  if (!p.complete) return { ok: false, reason: 'progress' };
+  if (p.claimed) return { ok: false, reason: 'claimed' };
+  var r = def.rewards || {};
+  if (r.adena) S.wallet.adena += r.adena;
+  if (r.scroll) for (var sk in r.scroll) if (hasOwnKey(SCROLLS, sk)) S.bag.scroll[sk] = (S.bag.scroll[sk] || 0) + r.scroll[sk];
+  if (r.mats) for (var mk in r.mats) if (hasOwnKey(MAT_DEFS, mk)) addMat(mk, r.mats[mk]);
+  S.quest.claimed[id] = true;
+  saveAll();
+  tickerPush('의뢰', '보상 수령 — ' + def.rewardText, '#ffd76a');
+  return { ok: true, id: id, rewardText: def.rewardText };
+}
 
 function updateFx(dt) {
   var i, o;
@@ -493,31 +718,56 @@ function saveAll() {
   saveKey('zone', S.zone);
   saveKey('settings', S.settings);
   saveKey('best', S.best);
+  saveKey('warehouse', S.warehouse || makeEmptyWarehouse());
+  saveKey('quest', S.quest || makeQuestState());
 }
 function loadAll() {
   /* 손상된 저장값 복구: 직업·수치·가방·장비를 하나씩 검사해 기본값으로 되돌린다 */
   var meta = loadKey('meta', null);
   if (!meta || typeof meta !== 'object' || !hasOwnKey(CLASSES, meta.cls) || !CLASSES[meta.cls] || !CLASSES[meta.cls].base) return false;
   var c = CLASSES[meta.cls];
+  var sp0 = hasOwnKey(meta, 'statPoints') ? meta.statPoints : meta.statPts;
   S.meta = {
     cls: meta.cls, name: (typeof meta.name === 'string' && meta.name) ? meta.name : '아덴의 모험가',
     lv: safeInt(meta.lv, 1, 1, 999), xp: safeInt(meta.xp, 0, 0),
-    statPoints: safeInt(meta.statPoints, 0, 0, 9999),
+    statPoints: safeInt(sp0, 0, 0, 9999),
     str: safeInt(meta.str, c.base.str, 1, 9999), dex: safeInt(meta.dex, c.base.dex, 1, 9999),
     con: safeInt(meta.con, c.base.con, 1, 9999), int: safeInt(meta.int, c.base.int, 1, 9999),
+    wis: safeInt(meta.wis, c.base.wis || 10, 1, 9999),
+    allocStats: { str: 0, dex: 0, con: 0, int: 0, wis: 0 },
+    round9: meta.round9 === true,
+    round10: meta.round10 === true,
     hp: safeInt(meta.hp, 1, 1, 999999), mp: safeInt(meta.mp, 1, 1, 999999), created: safeInt(meta.created, Date.now(), 0)
   };
+  /* 9차: 투자한 스탯(allocStats) 복원 — 옛 세이브에는 없으므로 (현재값 - 직업 기본값)으로 계산 */
+  var alSrc = (meta.allocStats && typeof meta.allocStats === 'object') ? meta.allocStats : null;
+  for (var ai = 0; ai < STAT_KEYS.length; ai++) {
+    var ak = STAT_KEYS[ai];
+    var derivedAlloc = Math.max(0, S.meta[ak] - (c.base[ak] || 10));
+    S.meta.allocStats[ak] = alSrc ? safeInt(alSrc[ak], derivedAlloc, 0, 9999) : derivedAlloc;
+  }
+  /* 9차: 옛 세이브 1회 소급 — 바로 찍을 수 있는 스탯 포인트 최소 STAT_LEGACY_MIN 확보 */
+  if (!S.meta.round9) {
+    S.meta.round9 = true;
+    var allocSum0 = 0;
+    for (var aj = 0; aj < STAT_KEYS.length; aj++) allocSum0 += S.meta.allocStats[STAT_KEYS[aj]];
+    if (allocSum0 + S.meta.statPoints < STAT_LEGACY_MIN) S.meta.statPoints = STAT_LEGACY_MIN - allocSum0;
+  }
+  S.meta.statPts = S.meta.statPoints;
   var wal = loadKey('wallet', null);
   S.wallet = { adena: (wal && typeof wal === 'object') ? safeInt(wal.adena, 0, 0) : 0 };
   var bag = loadKey('bag', null);
   if (!bag || typeof bag !== 'object') bag = {};
   S.bag = {
-    potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0 },
+    potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0, statReset: 0 },
     scroll: { weapon: 0, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 0, transform: 0, identify: 0 },
+    mats: makeEmptyMats(),
     items: []
   };
   if (bag.potion && typeof bag.potion === 'object') for (var pk in S.bag.potion) S.bag.potion[pk] = safeInt(bag.potion[pk], 0, 0);
   if (bag.scroll && typeof bag.scroll === 'object') for (var sk in S.bag.scroll) S.bag.scroll[sk] = safeInt(bag.scroll[sk], 0, 0);
+  /* 10차: 제작 재료(mats) — 옛 세이브에는 없으므로 0으로 안전 초기화 */
+  if (bag.mats && typeof bag.mats === 'object') for (var mk in S.bag.mats) S.bag.mats[mk] = safeInt(bag.mats[mk], 0, 0, 9999999);
   if (Array.isArray(bag.items)) {
     for (var bi = 0; bi < bag.items.length; bi++) {
       var bit = bag.items[bi];
@@ -539,15 +789,45 @@ function loadAll() {
   if (!st || typeof st !== 'object') st = {};
   S.settings = {
     muted: !!st.muted,
-    autoPotion: (typeof st.autoPotion === 'number' && isFinite(st.autoPotion)) ? Math.max(20, Math.min(80, Math.round(st.autoPotion))) : 50,
+    autoPotion: normAutoPotion(st.autoPotion),
     autoSkill: st.autoSkill !== false
   };
   var bs = loadKey('best', null);
   if (!bs || typeof bs !== 'object') bs = {};
   S.best = {
     kills: safeInt(bs.kills, 0, 0), bossKills: safeInt(bs.bossKills, 0, 0), maxEnh: safeInt(bs.maxEnh, 0, 0, MAX_ENH), maxLevel: safeInt(bs.maxLevel, 1, 1),
-    bosses: (bs.bosses && typeof bs.bosses === 'object' && !Array.isArray(bs.bosses)) ? bs.bosses : {}
+    bosses: (bs.bosses && typeof bs.bosses === 'object' && !Array.isArray(bs.bosses)) ? bs.bosses : {},
+    crafted: safeInt(bs.crafted, 0, 0)
   };
+  /* 10차: 제작 재료 1회 스타터 지급 — 옛 세이브에도 맛보기 재료를 딱 한 번 준다 */
+  if (!S.meta.round10) {
+    S.meta.round10 = true;
+    grantCraftStarter();
+  }
+  /* 11차: 아덴 일일 의뢰 복원 — 다른 날짜면 새로 초기화 */
+  S.quest = normalizeQuest(loadKey('quest', null));
+  ensureQuestDay();
+  /* 9차: 개인창고 복원 — 없거나 손상된 옛 세이브는 빈 창고로 시작하고, warehouseInit이 false면 기본 보급품을 딱 1회 지급 */
+  var wh = loadKey('warehouse', null);
+  S.warehouse = makeEmptyWarehouse();
+  if (wh && typeof wh === 'object') {
+    if (wh.potion && typeof wh.potion === 'object') for (var wpk in S.warehouse.potion) S.warehouse.potion[wpk] = safeInt(wh.potion[wpk], 0, 0);
+    if (wh.scroll && typeof wh.scroll === 'object') for (var wsk in S.warehouse.scroll) S.warehouse.scroll[wsk] = safeInt(wh.scroll[wsk], 0, 0);
+    if (wh.mats && typeof wh.mats === 'object') for (var wmk in S.warehouse.mats) S.warehouse.mats[wmk] = safeInt(wh.mats[wmk], 0, 0, 9999999);
+    if (Array.isArray(wh.items)) {
+      for (var wi = 0; wi < wh.items.length; wi++) {
+        var wit = wh.items[wi];
+        if (!wit || typeof wit !== 'object' || !hasOwnKey(ITEMS, wit.k)) continue;
+        S.warehouse.items.push({ u: (typeof wit.u === 'string' && wit.u) ? wit.u : nextUid(), k: wit.k, e: safeInt(wit.e, 0, 0, MAX_ENH) });
+        if (S.warehouse.items.length >= WAREHOUSE_MAX_ITEMS) break;
+      }
+    }
+    S.warehouse.inited = wh.inited === true;
+  }
+  if (!S.warehouse.inited) {
+    grantWarehouseSupply(S.meta.cls);
+    saveAll();
+  }
   ensureRuntime();
   refreshStats();
   if (S.meta.hp > G.stats.maxHP) S.meta.hp = G.stats.maxHP;
@@ -561,18 +841,25 @@ function newGame(cls) {
   var c = CLASSES[cls];
   ensureRuntime();
   S.meta = {
-    cls: cls, name: '아덴의 모험가', lv: 1, xp: 0, statPoints: 0,
-    str: c.base.str, dex: c.base.dex, con: c.base.con, int: c.base.int,
+    cls: cls, name: '아덴의 모험가', lv: 1, xp: 0, statPoints: STAT_START_POINTS, statPts: STAT_START_POINTS,
+    str: c.base.str, dex: c.base.dex, con: c.base.con, int: c.base.int, wis: c.base.wis || 10,
+    allocStats: { str: 0, dex: 0, con: 0, int: 0, wis: 0 }, round9: true, round10: true,
     hp: 1, mp: 1, created: Date.now()
   };
   S.wallet = { adena: 300 };
   S.bag = {
-    potion: { red: 5, orange: 1, blue: 3, courage: 0, return: 1 },
-    scroll: { weapon: 1, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 1, transform: 1, identify: 1 }, items: []
+    potion: { red: 5, orange: 1, blue: 3, courage: 0, return: 1, statReset: 0 },
+    scroll: { weapon: 1, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 1, transform: 1, identify: 1 }, mats: makeEmptyMats(), items: []
   };
+  /* 10차: 새 캐릭터 맛보기 제작 재료(1회) + 개인창고 기본 보급품 */
+  grantCraftStarter();
+  /* 9차: 새 캐릭터 개인창고 — 기본 보급품 1회 지급 */
+  S.warehouse = makeEmptyWarehouse();
+  grantWarehouseSupply(cls);
   S.equip = { weapon: { u: nextUid(), k: c.weapon, e: 0 }, armor: null, helmet: null, ring: null };
   S.zone = { id: 'town' };
-  S.best = { kills: 0, bossKills: 0, maxEnh: 0, maxLevel: 1, bosses: {} };
+  S.best = { kills: 0, bossKills: 0, maxEnh: 0, maxLevel: 1, bosses: {}, crafted: 0 };
+  S.quest = makeQuestState();
   if (!S.settings) S.settings = { muted: false, autoPotion: 50, autoSkill: true };
   refreshStats();
   S.meta.hp = G.stats.maxHP; S.meta.mp = G.stats.maxMP;
@@ -586,10 +873,17 @@ function newGame(cls) {
 
 function ensureRuntime() {
   if (!G.player) G.player = { isPlayer: true, x: 550, y: 590, facing: 1, walk: 0, moving: false, atkCd: 0, atkAnim: 0, hurtT: 0, nearNpc: null, castT: 0 };
+  if (G.player.dir === undefined) G.player.dir = 'side';
+  if (G.player.dirX === undefined) G.player.dirX = 0;
+  if (G.player.dirY === undefined) G.player.dirY = 0;
   if (!G.buffs) G.buffs = { courage: 0, rush: 0, transform: 0 };
   if (G.buffs.transform === undefined) G.buffs.transform = 0;
   if (!G.player.trail) G.player.trail = [];
   if (G.player.dustT === undefined) G.player.dustT = 0;
+  if (G.player.walkDist === undefined) G.player.walkDist = 0;
+  if (G.player.walkFrame === undefined) G.player.walkFrame = 3;
+  if (G.player.stepT === undefined) G.player.stepT = 0;
+  if (G.player.leanCur === undefined) G.player.leanCur = 0;
   if (!G.input) G.input = { jx: 0, jy: 0, joyActive: false, attackHeld: false };
   if (!G.amb) G.amb = [];
   if (!G.mons) G.mons = [];
@@ -618,9 +912,10 @@ function computeStats() {
   var ringDef = ring ? (ITEMS[ring.k].def || 0) + ring.e * 0.5 : 0;
   var ringInt = ring ? (ITEMS[ring.k].int || 0) : 0;
   var ringMp = ring ? (ITEMS[ring.k].mp || 0) : 0;
+  var wis = m.wis || 0;
   var intB = m.int + ringInt;
   var maxHP = c.baseHP + (m.lv - 1) * c.hpPerLv + m.con * 6;
-  var maxMP = c.baseMP + (m.lv - 1) * c.mpPerLv + intB * 4 + ringMp;
+  var maxMP = c.baseMP + (m.lv - 1) * c.mpPerLv + intB * 4 + wis * 3 + ringMp;
   var atk;
   if (c.atkType === 'melee') atk = 6 + m.str * 1.6 + m.lv * 1.2 + wAtk;
   else if (c.atkType === 'bow') atk = 6 + m.dex * 1.5 + m.str * 0.6 + m.lv * 1.1 + wAtk;
@@ -637,7 +932,9 @@ function computeStats() {
     maxHP: Math.round(maxHP), maxMP: Math.round(maxMP), atk: Math.round(atk),
     def: Math.round(def * 10) / 10, crit: Math.round(crit * 10) / 10,
     atkInterval: atkInterval, moveSpd: moveSpd, wAtk: Math.round(wAtk),
-    range: c.range, atkType: c.atkType
+    range: c.range, atkType: c.atkType,
+    hit: Math.round((82 + m.dex * 1.2) * 10) / 10, evade: Math.round((4 + m.dex * 0.4) * 10) / 10,
+    mpRegenMul: Math.round((1 + wis * 0.02) * 100) / 100
   };
 }
 function refreshStats() {
@@ -652,18 +949,56 @@ function effAtkInterval() {
 function effMoveSpd() {
   return G.stats.moveSpd * (G.buffs.courage > 0 ? 1.2 : 1) * (G.buffs.rush > 0 ? 1.25 : 1) * (G.buffs.transform > 0 ? 1.25 : 1);
 }
+function setStatPoints(n) {
+  if (!S.meta) return;
+  S.meta.statPoints = Math.max(0, Math.floor(Number(n) || 0));
+  S.meta.statPts = S.meta.statPoints;
+}
+function allocatedStatPoints() {
+  if (!S.meta || !S.meta.allocStats) return 0;
+  var n = 0;
+  for (var i = 0; i < STAT_KEYS.length; i++) n += Math.max(0, S.meta.allocStats[STAT_KEYS[i]] || 0);
+  return n;
+}
 function investStat(k) {
   if (!S.meta || S.meta.statPoints <= 0) return false;
-  if (k !== 'str' && k !== 'dex' && k !== 'con' && k !== 'int') return false;
+  if (STAT_KEYS.indexOf(k) < 0) return false;
   S.meta[k]++;
-  S.meta.statPoints--;
+  if (!S.meta.allocStats) S.meta.allocStats = { str: 0, dex: 0, con: 0, int: 0, wis: 0 };
+  S.meta.allocStats[k] = (S.meta.allocStats[k] || 0) + 1;
+  setStatPoints(S.meta.statPoints - 1);
   refreshStats();
   if (k === 'con') S.meta.hp += 6;
   if (k === 'int') S.meta.mp += 4;
+  if (k === 'wis') S.meta.mp += 3;
   if (S.meta.hp > G.stats.maxHP) S.meta.hp = G.stats.maxHP;
   if (S.meta.mp > G.stats.maxMP) S.meta.mp = G.stats.maxMP;
   saveAll();
   return true;
+}
+/* 9차: 스탯 초기화 물약 — 투자한 포인트를 100% 회수해 재분배 */
+function canResetStats() {
+  return !!(S.meta && (S.bag.potion[STAT_RESET_KEY] || 0) > 0 && allocatedStatPoints() > 0);
+}
+function resetStats() {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  if ((S.bag.potion[STAT_RESET_KEY] || 0) <= 0) return { ok: false, reason: 'nopotion' };
+  var total = allocatedStatPoints();
+  if (total <= 0) return { ok: false, reason: 'noalloc' };
+  var m = S.meta, c = CLASSES[m.cls];
+  for (var i = 0; i < STAT_KEYS.length; i++) {
+    var k = STAT_KEYS[i];
+    m[k] = c.base[k] || 10;
+    if (m.allocStats) m.allocStats[k] = 0;
+  }
+  S.bag.potion[STAT_RESET_KEY]--;
+  setStatPoints(m.statPoints + total);
+  refreshStats();
+  if (m.hp > G.stats.maxHP) m.hp = G.stats.maxHP;
+  if (m.mp > G.stats.maxMP) m.mp = G.stats.maxMP;
+  if (m.hp < 1) m.hp = 1;
+  saveAll();
+  return { ok: true, refunded: total };
 }
 
 /* ============================================================
@@ -856,6 +1191,8 @@ function enhanceItem(uid, scrollKind) {
   if (sc.mode === 'down' && it.e <= 0) return { outcome: 'minenh', before: it.e, after: it.e };
   if ((S.bag.scroll[scrollKind] || 0) <= 0) return { outcome: 'noscroll', before: it.e, after: it.e };
   S.bag.scroll[scrollKind]--;
+  /* 11차: 일일 의뢰 — 강화(지르기) 3회 시도 카운트 */
+  questAdd('enh', 1);
   var before = it.e;
   if (sc.mode === 'down') {
     it.e = Math.max(0, it.e - 1);
@@ -874,6 +1211,8 @@ function enhanceItem(uid, scrollKind) {
     it.e = Math.min(MAX_ENH, it.e + steps);
     if (it.e > S.best.maxEnh) S.best.maxEnh = it.e;
     var gained = it.e - before;
+    /* 11차: 월드 티커 — +7 이상 강화 성공 */
+    if (it.e >= 7) tickerPush('전체', def.name + ' +' + it.e + ' 강화 성공' + (gained > 1 ? ' (축복 대성공)' : '') + '!', '#8fd0ff');
     refreshStats();
     saveAll();
     return { outcome: gained > 1 ? 'great' : 'success', before: before, after: it.e, gained: gained, destroyed: false, scroll: scrollKind, chance: chance, item: it, key: it.k };
@@ -886,6 +1225,8 @@ function enhanceItem(uid, scrollKind) {
   /* +6→+7 시도부터 실패 = 확률 파괴(장비 증발) */
   if (ref.where === 'equip') S.equip[def.slot] = null;
   else S.bag.items.splice(ref.index, 1);
+  /* 11차: 월드 티커 — 강화 실패 증발 */
+  tickerPush('전체', def.name + ' +' + before + ' 강화 실패 — 증발!', '#ff8a6a');
   refreshStats();
   saveAll();
   return { outcome: 'destroy', before: before, after: 0, destroyed: true, scroll: scrollKind, chance: chance, item: it, key: it.k };
@@ -979,6 +1320,312 @@ function useScroll(kind, silent, focusUid) {
 }
 
 /* ============================================================
+   9차: 기란 마을 개인창고 (창고지기 도린) · 자유 입출고
+   ============================================================ */
+var WAREHOUSE_MAX_ITEMS = 80;
+function makeEmptyWarehouse() {
+  return {
+    inited: false,
+    potion: { red: 0, orange: 0, blue: 0, courage: 0, return: 0, statReset: 0 },
+    scroll: { weapon: 0, armor: 0, bless: 0, blessW: 0, blessA: 0, curseW: 0, curseA: 0, teleport: 0, transform: 0, identify: 0 },
+    mats: makeEmptyMats(),
+    items: []
+  };
+}
+function ensureWarehouse() {
+  if (!S.warehouse || typeof S.warehouse !== 'object') S.warehouse = makeEmptyWarehouse();
+  var wh = S.warehouse;
+  if (!wh.potion || typeof wh.potion !== 'object') wh.potion = {};
+  if (!wh.scroll || typeof wh.scroll !== 'object') wh.scroll = {};
+  if (!wh.mats || typeof wh.mats !== 'object') wh.mats = makeEmptyMats();
+  if (!Array.isArray(wh.items)) wh.items = [];
+  for (var i = 0; i < WAREHOUSE_POTION_KINDS.length; i++) {
+    var pk = WAREHOUSE_POTION_KINDS[i];
+    wh.potion[pk] = safeInt(wh.potion[pk], 0, 0);
+  }
+  for (var j = 0; j < WAREHOUSE_SCROLL_KINDS.length; j++) {
+    var sk = WAREHOUSE_SCROLL_KINDS[j];
+    wh.scroll[sk] = safeInt(wh.scroll[sk], 0, 0);
+  }
+  wh.scroll.bless = safeInt(wh.scroll.bless, 0, 0);
+  for (var mi = 0; mi < MAT_ORDER.length; mi++) {
+    var mk = MAT_ORDER[mi];
+    wh.mats[mk] = safeInt(wh.mats[mk], 0, 0, 9999999);
+  }
+  return wh;
+}
+function grantWarehouseSupply(cls) {
+  var wh = ensureWarehouse(), sup = WAREHOUSE_SUPPLY;
+  for (var k in sup.scroll) if (hasOwnKey(sup.scroll, k)) wh.scroll[k] = (wh.scroll[k] || 0) + sup.scroll[k];
+  for (var p in sup.potion) if (hasOwnKey(sup.potion, p)) wh.potion[p] = (wh.potion[p] || 0) + sup.potion[p];
+  var weps = sup.itemsByClass[cls] || sup.itemsByClass.knight;
+  var keys = weps.concat(sup.armor, sup.helmet, sup.ring);
+  for (var i = 0; i < keys.length; i++) {
+    if (ITEMS[keys[i]] && wh.items.length < WAREHOUSE_MAX_ITEMS) wh.items.push({ u: nextUid(), k: keys[i], e: 0 });
+  }
+  wh.inited = true;
+  return wh;
+}
+function whQty(have, qty) {
+  if (qty === 'all' || qty === true) return have;
+  var n = Math.floor(Number(qty) || 1);
+  if (n < 1) n = 1;
+  return Math.min(have, n);
+}
+function whTakePotion(kind, qty) {
+  if (!S.bag || !S.bag.potion) return 0;
+  if (!hasOwnKey(S.bag.potion, kind)) return 0;
+  var wh = ensureWarehouse();
+  var have = wh.potion[kind] || 0;
+  if (have <= 0) return 0;
+  var n = whQty(have, qty);
+  wh.potion[kind] = have - n;
+  S.bag.potion[kind] = (S.bag.potion[kind] || 0) + n;
+  saveAll();
+  return n;
+}
+function whDepositPotion(kind, qty) {
+  if (!S.bag || !S.bag.potion) return 0;
+  if (!hasOwnKey(S.bag.potion, kind)) return 0;
+  var wh = ensureWarehouse();
+  var have = S.bag.potion[kind] || 0;
+  if (have <= 0) return 0;
+  var n = whQty(have, qty);
+  S.bag.potion[kind] = have - n;
+  wh.potion[kind] = (wh.potion[kind] || 0) + n;
+  saveAll();
+  return n;
+}
+function whTakeScroll(kind, qty) {
+  if (!SCROLLS[kind]) return 0;
+  var wh = ensureWarehouse();
+  var have = wh.scroll[kind] || 0;
+  if (have <= 0) return 0;
+  var n = whQty(have, qty);
+  wh.scroll[kind] = have - n;
+  S.bag.scroll[kind] = (S.bag.scroll[kind] || 0) + n;
+  saveAll();
+  return n;
+}
+function whDepositScroll(kind, qty) {
+  if (!SCROLLS[kind]) return 0;
+  var wh = ensureWarehouse();
+  var have = S.bag.scroll[kind] || 0;
+  if (have <= 0) return 0;
+  var n = whQty(have, qty);
+  S.bag.scroll[kind] = have - n;
+  wh.scroll[kind] = (wh.scroll[kind] || 0) + n;
+  saveAll();
+  return n;
+}
+/* 10차: 개인창고 ↔ 가방 제작 재료 입출고 */
+function whTakeMat(kind, qty) {
+  if (!MAT_DEFS[kind]) return 0;
+  var wh = ensureWarehouse();
+  var have = wh.mats[kind] || 0;
+  if (have <= 0) return 0;
+  var n = whQty(have, qty);
+  wh.mats[kind] = have - n;
+  ensureBagMats();
+  S.bag.mats[kind] = (S.bag.mats[kind] || 0) + n;
+  saveAll();
+  return n;
+}
+function whDepositMat(kind, qty) {
+  if (!MAT_DEFS[kind]) return 0;
+  var wh = ensureWarehouse();
+  ensureBagMats();
+  var have = S.bag.mats[kind] || 0;
+  if (have <= 0) return 0;
+  var n = whQty(have, qty);
+  S.bag.mats[kind] = have - n;
+  wh.mats[kind] = (wh.mats[kind] || 0) + n;
+  saveAll();
+  return n;
+}
+
+function whTakeItem(uid) {
+  var wh = ensureWarehouse();
+  if (S.bag.items.length >= MAX_BAG) return 0;
+  for (var i = 0; i < wh.items.length; i++) {
+    if (wh.items[i].u === uid) {
+      var it = wh.items.splice(i, 1)[0];
+      S.bag.items.push(it);
+      saveAll();
+      return 1;
+    }
+  }
+  return 0;
+}
+function whDepositItem(uid) {
+  var wh = ensureWarehouse();
+  if (wh.items.length >= WAREHOUSE_MAX_ITEMS) return 0;
+  for (var i = 0; i < S.bag.items.length; i++) {
+    if (S.bag.items[i].u === uid) {
+      var it = S.bag.items.splice(i, 1)[0];
+      wh.items.push(it);
+      saveAll();
+      return 1;
+    }
+  }
+  return 0;
+}
+
+/* ============================================================
+   10차: 제작 재료 · 조합(제작) 대장간 로직
+   ============================================================ */
+function makeEmptyMats() {
+  var m = {};
+  for (var i = 0; i < MAT_ORDER.length; i++) m[MAT_ORDER[i]] = 0;
+  return m;
+}
+function ensureBagMats() {
+  if (!S.bag || typeof S.bag !== 'object') return null;
+  if (!S.bag.mats || typeof S.bag.mats !== 'object') S.bag.mats = makeEmptyMats();
+  for (var i = 0; i < MAT_ORDER.length; i++) S.bag.mats[MAT_ORDER[i]] = safeInt(S.bag.mats[MAT_ORDER[i]], 0, 0, 9999999);
+  return S.bag.mats;
+}
+function matCount(k) {
+  if (!MAT_DEFS[k] || !S.bag || !S.bag.mats) return 0;
+  return safeInt(S.bag.mats[k], 0, 0, 9999999);
+}
+function addMat(k, n) {
+  if (!MAT_DEFS[k]) return 0;
+  var m = ensureBagMats();
+  if (!m) return 0;
+  n = Math.floor(Number(n) || 0);
+  if (n <= 0) return 0;
+  m[k] = Math.min(9999999, (m[k] || 0) + n);
+  return n;
+}
+function grantCraftStarter() {
+  if (!S.bag) return;
+  var m = ensureBagMats();
+  if (!m) return;
+  for (var i = 0; i < MAT_ORDER.length; i++) {
+    var k = MAT_ORDER[i];
+    if (MAT_STARTER[k]) m[k] = (m[k] || 0) + MAT_STARTER[k];
+  }
+}
+function recipeById(id) {
+  for (var i = 0; i < CRAFT_RECIPES.length; i++) if (CRAFT_RECIPES[i].id === id) return CRAFT_RECIPES[i];
+  return null;
+}
+function recipeMatList(rc) {
+  var out = [];
+  if (!rc) return out;
+  for (var i = 0; i < MAT_ORDER.length; i++) {
+    var k = MAT_ORDER[i];
+    if (rc.mats && rc.mats[k]) {
+      var have = matCount(k);
+      out.push({ key: k, need: rc.mats[k], have: have, ok: have >= rc.mats[k] });
+    }
+  }
+  return out;
+}
+/* 레시피 충족도: 재료·아데나·가방 칸을 각각 보고 부족한 항목을 돌려준다 */
+function craftStatus(rc) {
+  if (!rc || !ITEMS[rc.result]) return { ok: false, reason: 'unknown' };
+  var mats = recipeMatList(rc), matsOk = true;
+  for (var i = 0; i < mats.length; i++) if (!mats[i].ok) matsOk = false;
+  var adenaNeed = rc.adena || 0;
+  var adenaHave = (S.wallet && typeof S.wallet.adena === 'number') ? S.wallet.adena : 0;
+  var adenaOk = adenaHave >= adenaNeed;
+  var bagFull = !S.bag || S.bag.items.length >= MAX_BAG;
+  var reason = bagFull ? 'bagfull' : (!matsOk ? 'mat' : (!adenaOk ? 'adena' : 'ok'));
+  return {
+    ok: matsOk && adenaOk && !bagFull, reason: reason, mats: mats, matsOk: matsOk,
+    adena: { need: adenaNeed, have: adenaHave, ok: adenaOk }, bagFull: bagFull, result: rc.result
+  };
+}
+/* 제작 실행: 재료·아데나 차감 후 완성품을 가방에 즉시 지급. 가방 가득·부족 시 아무것도 차감하지 않는다 */
+function craftItem(id) {
+  var rc = recipeById(id);
+  if (!rc || !ITEMS[rc.result]) return { ok: false, reason: 'unknown', status: null };
+  var st = craftStatus(rc);
+  if (!st.ok) return { ok: false, reason: st.reason, status: st };
+  ensureBagMats();
+  for (var i = 0; i < st.mats.length; i++) S.bag.mats[st.mats[i].key] -= st.mats[i].need;
+  S.wallet.adena -= st.adena.need;
+  var it = addItem(rc.result, 0);
+  if (!it) {
+    for (var j = 0; j < st.mats.length; j++) S.bag.mats[st.mats[j].key] += st.mats[j].need;
+    S.wallet.adena += st.adena.need;
+    return { ok: false, reason: 'bagfull', status: st };
+  }
+  if (S.best) S.best.crafted = (S.best.crafted || 0) + 1;
+  /* 11차: 일일 의뢰 — 장비 제작 1회 완료 카운트 */
+  questAdd('craft', 1);
+  refreshStats();
+  saveAll();
+  return { ok: true, item: it, recipe: rc, status: st };
+}
+function craftList(filter) {
+  var out = [];
+  filter = filter || 0;
+  for (var i = 0; i < CRAFT_RECIPES.length; i++) {
+    var rc = CRAFT_RECIPES[i], def = ITEMS[rc.result];
+    if (!def) continue;
+    if (filter === 1 && def.slot !== 'weapon') continue;
+    if (filter === 2 && def.slot === 'weapon') continue;
+    out.push(rc);
+  }
+  return out;
+}
+
+/* 10차: 올인원 인벤토리 목록 (카테고리 6종) — 그리기 없이도 테스트 가능한 순수 목록 함수 */
+function invScrollSelf(kind) {
+  var s = SCROLLS[kind];
+  return !!(s && (s.mode === 'teleport' || s.mode === 'buff' || s.mode === 'identify'));
+}
+function invRows(cat) {
+  var rows = [], i, it, def, pn, sn, mn;
+  if (cat === undefined || cat === null) cat = 0;
+  if (cat === INV_CAT_ALL || cat === INV_CAT_WEAPON || cat === INV_CAT_ARMOR) {
+    for (i = 0; i < SLOTS.length; i++) {
+      var slot = SLOTS[i];
+      if (cat === INV_CAT_WEAPON && slot !== 'weapon') continue;
+      if (cat === INV_CAT_ARMOR && slot === 'weapon') continue;
+      if (S.equip[slot]) rows.push({ kind: 'equip', slot: slot, it: S.equip[slot], action: 'unequip' });
+    }
+    for (i = 0; i < S.bag.items.length; i++) {
+      it = S.bag.items[i]; def = ITEMS[it.k];
+      if (!def) continue;
+      if (cat === INV_CAT_WEAPON && def.slot !== 'weapon') continue;
+      if (cat === INV_CAT_ARMOR && def.slot === 'weapon') continue;
+      rows.push({ kind: 'item', it: it, slot: def.slot, action: 'equip' });
+    }
+  }
+  if (cat === INV_CAT_ALL || cat === INV_CAT_POTION) {
+    for (i = 0; i < POTION_ORDER.length; i++) {
+      var pk = POTION_ORDER[i];
+      pn = S.bag.potion[pk] || 0;
+      if (cat === INV_CAT_ALL && pn <= 0) continue;
+      rows.push({ kind: 'potion', key: pk, n: pn, action: 'use' });
+    }
+    var srN = S.bag.potion[STAT_RESET_KEY] || 0;
+    if (cat !== INV_CAT_ALL || srN > 0) rows.push({ kind: 'potion', key: STAT_RESET_KEY, n: srN, action: 'reset' });
+  }
+  if (cat === INV_CAT_ALL || cat === INV_CAT_SCROLL) {
+    for (i = 0; i < SCROLL_ORDER.length; i++) {
+      var sk = SCROLL_ORDER[i];
+      sn = S.bag.scroll[sk] || 0;
+      if (cat === INV_CAT_ALL && sn <= 0) continue;
+      rows.push({ kind: 'scroll', key: sk, n: sn, action: invScrollSelf(sk) ? 'use' : 'slam' });
+    }
+  }
+  if (cat === INV_CAT_ALL || cat === INV_CAT_MAT) {
+    for (i = 0; i < MAT_ORDER.length; i++) {
+      var mk = MAT_ORDER[i];
+      mn = matCount(mk);
+      if (cat === INV_CAT_ALL && mn <= 0) continue;
+      rows.push({ kind: 'mat', key: mk, n: mn, action: 'info' });
+    }
+  }
+  return rows;
+}
+
+/* ============================================================
    월드 구성
    ============================================================ */
 function hitsObstacle(x, y, r) {
@@ -1022,7 +1669,8 @@ function buildTown() {
   G.npcs = [
     { id: 'shop', name: '마사', role: '잡화점', x: 255, y: 392, color: '#8fd08a', r: 15 },
     { id: 'forge', name: '카린', role: '대장장이', x: 850, y: 392, color: '#f0a45a', r: 15 },
-    { id: 'teleport', name: '세라', role: '텔레포터', x: 655, y: 730, color: '#8aa8ff', r: 15 }
+    { id: 'teleport', name: '세라', role: '텔레포터', x: 655, y: 730, color: '#8aa8ff', r: 15 },
+    { id: 'warehouse', name: '도린', role: '창고지기', x: 448, y: 674, color: '#e0c070', r: 15 }
   ];
 }
 
@@ -1068,6 +1716,7 @@ function enterZone(id, keepAuto) {
   if (id === 'town') { p.x = 550; p.y = 600; p.facing = 1; }
   else { p.x = z.spawnX; p.y = z.spawnY; p.facing = 1; }
   p.atkCd = 0; p.atkAnim = 0; p.moving = false;
+  p.dir = 'side'; p.dirX = 0; p.dirY = 0;
   fxClean();
   G.amb = []; G.ambT = 0;
   if (id !== 'town') {
@@ -1128,6 +1777,8 @@ function spawnBoss(zoneId, nearPlayer) {
   mo.aggro = true;
   G.killsInZone = 0;
   fxBanner('보스 출현', MONSTERS[z.boss].name, '#ff5c4d');
+  /* 11차: 월드 티커 — 보스 출현 */
+  tickerPush('전체', MONSTERS[z.boss].name + ' 출현!', '#ff8a5a');
   FX.shake = 0.55; FX.shakePow = 7;
   fxGround({ type: 'bossring', x: x, y: y, r: 95, life: 0.85, color: '#ff4040' });
   SFX.play('boss');
@@ -1239,10 +1890,16 @@ function killMonster(m) {
     if (G.boss === m) G.boss = null;
     G.bossT = 75; G.killsInZone = 0;
     fxBanner('보스 격파!', MONSTERS[m.type].name, '#ffd76a');
+    /* 11차: 일일 의뢰(보스 1회) + 월드 티커 */
+    questAdd('boss', 1);
+    tickerPush('전체', MONSTERS[m.type].name + ' 격파!', '#ffd76a');
     FX.flash = 0.6; FX.flashColor = '#ffd9a0';
     FX.shake = 0.45; FX.shakePow = 7;
     fxGround({ type: 'explosion', x: m.x, y: m.y, r: 120, life: 0.7, color: '#ffb04a' });
     SFX.play('bosskill');
+  } else {
+    /* 11차: 일일 의뢰 — 몬스터 처치 카운트 */
+    questAdd('kill', 1);
   }
   rollDrops(m);
   gainXp(m.xp);
@@ -1255,14 +1912,17 @@ function gainXp(n) {
   m.xp += n;
   if (G.player && n > 0) fxFloat(G.player.x, G.player.y - 64, '+' + n + ' XP', '#f5d47a', 12);
   var ups = 0;
-  while (m.xp >= xpNeed(m.lv)) { m.xp -= xpNeed(m.lv); m.lv++; m.statPoints += 3; ups++; }
+  while (m.xp >= xpNeed(m.lv)) { m.xp -= xpNeed(m.lv); m.lv++; m.statPoints += STAT_POINTS_PER_LV; ups++; }
   if (ups > 0) {
+    setStatPoints(m.statPoints);
     refreshStats();
     m.hp = G.stats.maxHP; m.mp = G.stats.maxMP;
     if (m.lv > S.best.maxLevel) S.best.maxLevel = m.lv;
     FX.levelUp = 1.5;
     FX.flash = 0.5; FX.flashColor = '#ffe6a0';
-    fxBanner('LEVEL UP!', 'Lv.' + m.lv + ' 달성 · 스탯 포인트 +' + (ups * 3), '#ffd76a');
+    fxBanner('LEVEL UP!', 'Lv.' + m.lv + ' 달성 · 스탯 포인트 +' + (ups * STAT_POINTS_PER_LV), '#ffd76a');
+    /* 11차: 월드 티커 — 레벨업 */
+    tickerPush('전체', '아덴의 모험가 Lv.' + m.lv + ' 달성!', '#ffe08a');
     if (G.player) fxGround({ type: 'levelup', x: G.player.x, y: G.player.y, r: 60, life: 1.0, color: '#ffd76a' });
     SFX.play('levelup');
   }
@@ -1324,6 +1984,20 @@ function rollDrops(m) {
     var key = rollEquipKey(z);
     if (key) spawnDrop(x + rnd(-22, 22), y + rnd(-14, 14), 'equip', key, 1);
   }
+  /* 10차: 제작 재료 드랍 — 일반 몬스터 18~26%, 보스는 재료 2~4종 + 아덴의 증표 확정 */
+  var mtab = MAT_DROPS[G.zoneId];
+  if (mtab) {
+    if (m.boss) {
+      var nMat = 2 + (RNG.next() < 0.55 ? 1 : 0) + (tier >= 3 ? 1 : 0);
+      for (var mi = 0; mi < nMat; mi++) spawnDrop(x + rnd(-26, 26), y + rnd(-18, 18), 'mat', rollWeighted(mtab), 1);
+      spawnDrop(x + rnd(-22, 22), y + rnd(-14, 14), 'mat', 'adenToken', 1);
+      if (RNG.next() < 0.5) spawnDrop(x + rnd(-22, 22), y + rnd(-14, 14), 'mat', 'adenToken', 1);
+    } else if (RNG.next() < 0.16 + tier * 0.02) {
+      var mk = rollWeighted(mtab);
+      var mAmt = (mk === 'iron' || mk === 'mithril' || mk === 'ancientShard') ? rndInt(1, 2) : 1;
+      spawnDrop(x + rnd(-18, 18), y + rnd(-12, 12), 'mat', mk, mAmt);
+    }
+  }
 }
 
 function pickupDrop(d) {
@@ -1340,6 +2014,17 @@ function pickupDrop(d) {
     S.bag.scroll[d.key] = (S.bag.scroll[d.key] || 0) + d.amount;
     msg = SCROLLS[d.key].name + ' 획득'; col = SCROLLS[d.key].color;
     fxFloat(G.player.x + rnd(-6, 6), G.player.y - 58, SCROLLS[d.key].short + ' 획득', col, 13, true);
+    /* 11차: 월드 티커 — 축데이/축젤 획득 */
+    if (d.key === 'blessW' || d.key === 'blessA') tickerPush('드랍', SCROLLS[d.key].short + ' 획득!' + (d.amount > 1 ? ' ×' + d.amount : ''), '#ffd76a');
+    SFX.play('pickup');
+  } else if (d.type === 'mat') {
+    var md = MAT_DEFS[d.key];
+    if (!md) return false;
+    addMat(d.key, d.amount);
+    msg = md.name + ' ×' + d.amount + ' 획득'; col = md.color;
+    fxFloat(G.player.x + rnd(-6, 6), G.player.y - 58, md.name + ' 획득', col, 12.5, true);
+    /* 11차: 월드 티커 — 희귀 재료(용의 비늘·아덴의 증표 등) 획득 */
+    if (d.key === 'dragonScale' || d.key === 'adenToken' || d.key === 'oriharukon' || d.key === 'spiritCrystal') tickerPush('드랍', md.name + ' ×' + d.amount + ' 획득', md.color);
     SFX.play('pickup');
   } else if (d.type === 'equip') {
     if (S.bag.items.length >= MAX_BAG) { toastMsg('가방이 가득 찼습니다', '#ff8a6a'); return false; }
@@ -1538,18 +2223,35 @@ function explodeFireball(pr) {
   }
 }
 
+/* ---------- 11차: HP 자동 물약 (OFF / 30% / 50% / 70% — 전투 중 쿨타임 지켜 자동 복용) ---------- */
+function autoPotionTick() {
+  var m = S.meta, st = G.stats;
+  if (!m || !st || m.hp <= 0) return false;
+  var z = ZONES[G.zoneId];
+  if (!z || z.safe) return false;
+  var th = normAutoPotion(S.settings ? S.settings.autoPotion : 50);
+  if (th <= 0) return false;
+  if ((G.potCd || 0) > 0) return false;
+  var hpPct = m.hp / st.maxHP * 100;
+  if (hpPct > th) return false;
+  var kind = null;
+  if ((S.bag.potion.orange || 0) > 0 && st.maxHP - m.hp > 70) kind = 'orange';
+  else if ((S.bag.potion.red || 0) > 0) kind = 'red';
+  if (!kind) return false;
+  if (!usePotion(kind, true)) return false;
+  G.potCd = 0.7;
+  tickerPush('전투', '자동 물약 · ' + POTIONS[kind].name + ' 사용 (HP ' + Math.max(1, Math.round(hpPct)) + '%)', '#ff9a8a');
+  return true;
+}
+
 /* ---------- 자동사냥 AI ---------- */
 function autoThink(dt) {
   var p = G.player, st = G.stats, m = S.meta, c = CLASSES[m.cls];
   var out = { x: 0, y: 0 };
   if (S.zone.id === 'town') { G.auto = false; return out; }
-  /* 물약 자동 사용 */
+  /* 물약 자동 사용 — 11차: HP는 autoPotionTick(수동 전투에서도 동작)과 같은 경로, MP는 파랑 물약 */
   if (G.potCd <= 0) {
-    var hpPct = m.hp / st.maxHP * 100;
-    if (hpPct < S.settings.autoPotion) {
-      if (S.bag.potion.orange > 0 && st.maxHP - m.hp > 70) { usePotion('orange', true); G.potCd = 0.7; }
-      else if (S.bag.potion.red > 0) { usePotion('red', true); G.potCd = 0.7; }
-    }
+    autoPotionTick();
     if (m.mp / st.maxMP * 100 < 22 && S.bag.potion.blue > 0) { usePotion('blue', true); G.potCd = 0.7; }
   }
   if (p.skillCd === undefined) p.skillCd = [0, 0];
@@ -1659,21 +2361,48 @@ function updatePlayer(dt) {
     mx = G.input.jx; my = G.input.jy;
   }
   var len = Math.sqrt(mx * mx + my * my);
+  p.stepT = Math.max(0, (p.stepT || 0) - dt);
+  p.leanCur = p.leanCur || 0;
   if (len > 0.06) {
     var mag = Math.min(1, len);
     var nx = mx / len, ny = my / len;
+    var ox = p.x, oy = p.y;
     moveEntity(p, nx * effMoveSpd() * mag * dt, ny * effMoveSpd() * mag * dt, 13);
     p.moving = true; p.walk += dt;
     if (Math.abs(nx) > 0.1) p.facing = nx > 0 ? 1 : -1;
+    /* 11차: 4방향 보행 — 상하 이동이 좌우보다 뚜렷하게 크면 뒷모습(위)/앞모습(아래)으로 전환 */
+    p.dirX = nx; p.dirY = ny;
+    if (Math.abs(ny) > Math.abs(nx) * 1.15) p.dir = ny < 0 ? 'back' : 'front';
+    else p.dir = 'side';
+    /* 8차: 실제 이동한 거리만큼 보폭(walkDist)을 누적해 걷기 4프레임을 전환 — 벽에 막혀 못 가면 헛발질하지 않는다 */
+    var moved = Math.sqrt((p.x - ox) * (p.x - ox) + (p.y - oy) * (p.y - oy));
+    p.walkDist = (p.walkDist || 0) + moved;
+    var wf = walkFrameOf(p.walkDist);
+    if (wf !== p.walkFrame) {
+      /* 접지(Contact) 프레임 0·2에서 발이 땅에 닿는 순간 → 은은한 흙먼지 퍼프 + 접지 그림자 타이머 */
+      if (wf === 0 || wf === 2) {
+        p.stepT = WALK_FRAME_DT;
+        var dc = WALK_DUST_COLOR[(ZONES[G.zoneId] && ZONES[G.zoneId].theme) || 'town'] || '#c9b58e';
+        fxPart({ x: p.x + p.facing * rnd(8, 13), y: p.y + rnd(0, 2), vx: -p.facing * rnd(8, 20), vy: rnd(-22, -12), life: rnd(0.24, 0.38), max: 0.38, size: rnd(2.2, 3.2), color: dc, grav: -5, type: 'dust', ak: 0.42 });
+        fxPart({ x: p.x - p.facing * rnd(8, 15), y: p.y + rnd(0, 2), vx: -p.facing * rnd(16, 34), vy: rnd(-24, -12), life: rnd(0.28, 0.46), max: 0.46, size: rnd(2.0, 3.0), color: dc, grav: -5, type: 'dust', ak: 0.38 });
+        fxPart({ x: p.x - p.facing * rnd(2, 9), y: p.y + rnd(1, 3), vx: -p.facing * rnd(10, 26), vy: rnd(-18, -9), life: rnd(0.30, 0.44), max: 0.44, size: rnd(1.6, 2.4), color: dc, grav: -5, type: 'dust', ak: 0.30 });
+      }
+      p.walkFrame = wf;
+    }
+    /* 전진 관성: 이동 중 아주 절제된 전방 기울기(약 2.9°)로 수렴 */
+    p.leanCur += (0.05 - p.leanCur) * Math.min(1, dt * 9);
   } else {
     p.moving = false;
+    p.walkDist = 0; p.walkFrame = 3;
+    /* 멈추면 기울기가 부드럽게 0°로 복귀 */
+    p.leanCur += (0 - p.leanCur) * Math.min(1, dt * 9);
   }
   /* 7차: 변신 잔상 트레일 + 걸을 때 발밑 흙먼지 파티클 */
   if (G.buffs.transform > 0) {
     p.trailT = (p.trailT || 0) + dt;
     if (p.trailT >= 0.07) {
       p.trailT = 0;
-      p.trail.push({ x: p.x, y: p.y, facing: p.facing, walk: p.walk, t: 0 });
+      p.trail.push({ x: p.x, y: p.y, facing: p.facing, walk: p.walk, wd: p.walkDist || 0, t: 0, dir: p.dir || 'side' });
       if (p.trail.length > 8) p.trail.shift();
     }
     for (var ti = p.trail.length - 1; ti >= 0; ti--) {
@@ -1683,18 +2412,23 @@ function updatePlayer(dt) {
   } else if (p.trail && p.trail.length) {
     p.trail.length = 0;
   }
-  if (p.moving) {
+  /* 8차: 흙먼지는 접지 프레임 전환 때 위에서 스폰한다. 걷기 시트가 없을 때만 기존 주기 먼지를 폴백으로 유지 */
+  var wspr = ART_WALK[m.cls];
+  var hasWalkSpr = !!(wspr && (wspr.naturalWidth || wspr.width));
+  if (p.moving && !hasWalkSpr) {
     p.dustT = (p.dustT || 0) + dt;
     if (p.dustT >= 0.15) {
       p.dustT = 0;
       fxPart({ x: p.x - p.facing * 9 + rnd(-5, 5), y: p.y + rnd(-2, 2), vx: -p.facing * rnd(10, 30), vy: rnd(-20, -6), life: rnd(0.3, 0.52), max: 0.52, size: rnd(3.2, 5.6), color: '#c9b58e', grav: -8, type: 'dust' });
     }
-  } else {
+  } else if (!p.moving) {
     p.dustT = 0.15;
   }
   if (G.input.attackHeld && !G.auto) {
     if (p.atkCd <= 0) doAttack();
   }
+  /* 11차: HP 자동 물약 — 수동 전투에서도 설정 임계치 이하로 떨어지면 자동 복용 */
+  autoPotionTick();
   /* 마을 NPC 근접 */
   p.nearNpc = null;
   if (G.zoneId === 'town') {
@@ -1718,12 +2452,13 @@ function updateBuffs(dt) {
 
 function updateRegen(dt) {
   var m = S.meta, st = G.stats;
+  var mpr = st.mpRegenMul || 1;
   if (ZONES[G.zoneId].safe) {
     m.hp = Math.min(st.maxHP, m.hp + st.maxHP * 0.09 * dt);
-    m.mp = Math.min(st.maxMP, m.mp + st.maxMP * 0.12 * dt);
+    m.mp = Math.min(st.maxMP, m.mp + st.maxMP * 0.12 * mpr * dt);
   } else {
     if (m.hp > 0) m.hp = Math.min(st.maxHP, m.hp + st.maxHP * 0.004 * dt);
-    m.mp = Math.min(st.maxMP, m.mp + st.maxMP * 0.007 * dt);
+    m.mp = Math.min(st.maxMP, m.mp + st.maxMP * 0.007 * mpr * dt);
   }
 }
 
@@ -2112,6 +2847,81 @@ var SFX = (function () {
         o2.connect(g2); g2.connect(master);
         o2.start(t0); o2.stop(t0 + dur + 0.05);
       } catch (e) {}
+    },
+    /* 9차: 주문서 지르기 손맛 사운드 */
+    slamCharge: function (dur) {
+      dur = dur || 1.0;
+      try {
+        if (!ac) return;
+        var t0 = now();
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(110, t0);
+        o.frequency.exponentialRampToValueAtTime(880, t0 + dur);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.11, t0 + dur * 0.92);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.03);
+        o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + dur + 0.06);
+        var o2 = ac.createOscillator(), g2 = ac.createGain();
+        o2.type = 'sine';
+        o2.frequency.setValueAtTime(220, t0);
+        o2.frequency.exponentialRampToValueAtTime(1760, t0 + dur);
+        g2.gain.setValueAtTime(0.0001, t0);
+        g2.gain.exponentialRampToValueAtTime(0.08, t0 + dur * 0.94);
+        g2.gain.exponentialRampToValueAtTime(0.0001, t0 + dur + 0.03);
+        o2.connect(g2); g2.connect(master); o2.start(t0); o2.stop(t0 + dur + 0.06);
+        for (var i = 0; i < 8; i++) tone(520 + i * 90, 0.09, 'triangle', 0.05, null, dur * (0.18 + i * 0.097));
+        noise(dur, 0.05, 700, 0, 'bandpass', 5200);
+      } catch (e) {}
+    },
+    slamSuccess: function () {
+      tone(659, 0.12, 'triangle', 0.17); tone(880, 0.12, 'triangle', 0.17, null, 0.07); tone(1319, 0.28, 'triangle', 0.18, null, 0.14); tone(1760, 0.45, 'sine', 0.12, null, 0.22);
+      noise(0.18, 0.16, 2600, 0, 'highpass'); tone(92, 0.22, 'sine', 0.2, 48);
+    },
+    slamGreat: function () {
+      var seq = [523, 659, 784, 1047, 1319, 1568, 2093];
+      for (var i = 0; i < seq.length; i++) tone(seq[i], 0.22, 'triangle', 0.17, null, i * 0.055);
+      tone(2637, 0.6, 'sine', 0.1, null, 0.42); tone(784, 0.5, 'square', 0.05, null, 0.12);
+      noise(0.55, 0.1, 8500, 0.08, 'highpass'); tone(110, 0.3, 'sine', 0.18, 60);
+    },
+    slamCurse: function () {
+      tone(330, 0.45, 'sawtooth', 0.12, 110); tone(165, 0.5, 'sine', 0.14, 70, 0.04); noise(0.5, 0.1, 500, 0, 'lowpass', 140);
+    },
+    slamDestroy: function () {
+      noise(0.55, 0.34, 5200, 0, 'highpass'); noise(0.75, 0.4, 1100, 0.03, 'lowpass', 60);
+      tone(520, 0.4, 'sawtooth', 0.2, 50); tone(70, 0.6, 'sine', 0.28, 28, 0.05); tone(360, 0.26, 'square', 0.12, 80, 0.1);
+      for (var i = 0; i < 5; i++) noise(0.07, 0.12, 4200 + i * 600, 0.06 + i * 0.05, 'highpass');
+    },
+    /* 10차: 대장간 제작 — 망치 3회 타격(깡! 깡! 깡!) + 용광로 불꽃 상승음 */
+    craftCharge: function () {
+      try {
+        if (!ac) return;
+        var t0 = now();
+        for (var i = 0; i < CRAFT_STRIKES.length; i++) {
+          var at = CRAFT_STRIKES[i];
+          noise(0.05, 0.26, 4600, at, 'highpass');
+          tone(1240 + i * 70, 0.2, 'triangle', 0.22, 780, at);
+          tone(310 - i * 14, 0.14, 'square', 0.1, 190, at);
+          noise(0.2, 0.18, 300, at + 0.012, 'lowpass');
+        }
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = 'sawtooth';
+        o.frequency.setValueAtTime(110, t0);
+        o.frequency.exponentialRampToValueAtTime(560, t0 + CRAFT_DUR);
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.exponentialRampToValueAtTime(0.07, t0 + CRAFT_DUR * 0.8);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + CRAFT_DUR + 0.03);
+        o.connect(g); g.connect(master); o.start(t0); o.stop(t0 + CRAFT_DUR + 0.06);
+        noise(CRAFT_DUR, 0.05, 500, 0, 'bandpass', 3200);
+      } catch (e) {}
+    },
+    craftSuccess: function () {
+      var seq = [523, 659, 784, 1047, 1319, 1568, 2093];
+      for (var i = 0; i < seq.length; i++) tone(seq[i], 0.26, 'triangle', 0.17, null, i * 0.07);
+      tone(2637, 0.7, 'sine', 0.1, null, 0.5);
+      noise(0.6, 0.1, 9000, 0.05, 'highpass');
+      tone(98, 0.5, 'sine', 0.24, 52);
+      noise(0.22, 0.2, 2600, 0, 'highpass');
     }
   };
 
@@ -2131,7 +2941,9 @@ var SFX = (function () {
         if (sounds[name]) sounds[name](arg);
       } catch (e) {}
     },
-    charge: function (dur) { if (muted()) return; if (!ensure()) return; try { sounds.charge(dur); } catch (e) {} }
+    charge: function (dur) { if (muted()) return; if (!ensure()) return; try { sounds.charge(dur); } catch (e) {} },
+    slamCharge: function (dur) { if (muted()) return; if (!ensure()) return; try { sounds.slamCharge(dur); } catch (e) {} },
+    craftCharge: function (dur) { if (muted()) return; if (!ensure()) return; try { sounds.craftCharge(dur); } catch (e) {} }
   };
 })();
 
@@ -2353,7 +3165,9 @@ function panelTitle(ctx, x, y, w, title, sub) {
    버튼 그리기
    ============================================================ */
 function drawButtons(ctx) {
-  for (var i = 0; i < UI.btns.length; i++) {
+  /* 9차: 오버레이가 열려 있으면 그 아래 HUD 버튼(상단 메뉴·음소거 등)은 그리지 않는다 */
+  var dbStart = (UI.overlay && UI.hudBtnCount) ? UI.hudBtnCount : 0;
+  for (var i = dbStart; i < UI.btns.length; i++) {
     var b = UI.btns[i];
     if (b.silent) continue;
     drawBtn(ctx, b);
@@ -2490,6 +3304,35 @@ function drawItemIcon(ctx, icon, cx, cy, s, color, glowColor) {
     glow(ctx, 0, 0, s * 0.42, '#6fe08a', 0.6);
     fillRR(ctx, -s * 0.1, -s * 0.32, s * 0.2, s * 0.64, 3, '#8ff0a6');
     fillRR(ctx, -s * 0.32, -s * 0.1, s * 0.64, s * 0.2, 3, '#8ff0a6');
+  } else if (icon === 'ingot') {
+    /* 10차 제작 재료: 금속 주괴 */
+    poly(ctx, [[-s * 0.38, s * 0.2], [-s * 0.26, -s * 0.18], [s * 0.26, -s * 0.18], [s * 0.38, s * 0.2]], color, 'rgba(0,0,0,0.5)', 1.2);
+    poly(ctx, [[-s * 0.26, -s * 0.18], [s * 0.26, -s * 0.18], [s * 0.17, -s * 0.36], [-s * 0.17, -s * 0.36]], 'rgba(255,255,255,0.42)');
+    seg(ctx, -s * 0.24, s * 0.02, s * 0.24, s * 0.02, 'rgba(255,255,255,0.3)', 1.3);
+  } else if (icon === 'crystal') {
+    poly(ctx, [[0, -s * 0.44], [s * 0.26, -s * 0.08], [s * 0.15, s * 0.38], [-s * 0.15, s * 0.38], [-s * 0.26, -s * 0.08]], color, 'rgba(255,255,255,0.85)', 1.1);
+    seg(ctx, 0, -s * 0.44, 0, s * 0.38, 'rgba(255,255,255,0.5)', 1.1);
+    seg(ctx, -s * 0.26, -s * 0.08, s * 0.26, -s * 0.08, 'rgba(255,255,255,0.4)', 1);
+  } else if (icon === 'orb') {
+    circ(ctx, 0, s * 0.02, s * 0.3, color, 'rgba(255,255,255,0.85)', 1.2);
+    circ(ctx, -s * 0.1, -s * 0.1, s * 0.09, 'rgba(255,255,255,0.62)');
+  } else if (icon === 'scale') {
+    ctx.beginPath(); ctx.moveTo(0, -s * 0.42); ctx.quadraticCurveTo(s * 0.36, -s * 0.04, s * 0.17, s * 0.32); ctx.quadraticCurveTo(0, s * 0.46, -s * 0.17, s * 0.32); ctx.quadraticCurveTo(-s * 0.36, -s * 0.04, 0, -s * 0.42); ctx.closePath();
+    ctx.fillStyle = color; ctx.fill(); ctx.strokeStyle = 'rgba(255,235,205,0.85)'; ctx.lineWidth = 1.1; ctx.stroke();
+    seg(ctx, 0, -s * 0.26, 0, s * 0.32, 'rgba(90,24,0,0.35)', 1.2);
+    seg(ctx, -s * 0.12, -s * 0.02, s * 0.12, -s * 0.02, 'rgba(90,24,0,0.28)', 1);
+  } else if (icon === 'shard') {
+    poly(ctx, [[-s * 0.12, -s * 0.42], [s * 0.3, -s * 0.12], [s * 0.16, s * 0.4], [-s * 0.28, s * 0.14]], color, 'rgba(0,0,0,0.45)', 1.1);
+    seg(ctx, -s * 0.12, -s * 0.42, s * 0.16, s * 0.4, 'rgba(255,255,255,0.45)', 1.1);
+  } else if (icon === 'token') {
+    circ(ctx, 0, 0, s * 0.33, color, '#7a5a10', 1.5);
+    circ(ctx, 0, 0, s * 0.21, null, 'rgba(90,60,10,0.55)', 1.2);
+    seg(ctx, 0, -s * 0.17, 0, s * 0.17, '#7a5a10', 2);
+    seg(ctx, -s * 0.12, 0, s * 0.12, 0, '#7a5a10', 2);
+  } else if (icon === 'hammer') {
+    /* 10차: 대장간 망치 (제작 UI용) */
+    seg(ctx, 0, s * 0.42, 0, -s * 0.14, '#8a6534', Math.max(2, s * 0.12), 'round');
+    fillRR(ctx, -s * 0.28, -s * 0.44, s * 0.56, s * 0.26, 3, color || '#b9c4d4', 'rgba(0,0,0,0.45)', 1.1);
   }
   ctx.restore();
 }
@@ -2803,6 +3646,15 @@ var ART_CLASS = { knight: null, elf: null, mage: null };
    로드 전·실패 시에는 기존 벡터 캐릭터가 그대로 그려진다.
    ============================================================ */
 var ART_SPRITE = { knight: null, elf: null, mage: null };
+/* 8차: 걷기 4프레임 시트(2×2 · 512×512 RGBA) — 정지 스프라이트와 같은 캐릭터의 걷기 사이클 */
+var ART_WALK = { knight: null, elf: null, mage: null };
+/* 11차: 4방향 보강 — 뒤모습(위로 걷기) · 앞모습(아래로 걷기) 256×256 RGBA (발바닥 y=240 정규화) */
+var ART_DIR = {
+  knight: { back: null, front: null },
+  elf: { back: null, front: null },
+  mage: { back: null, front: null }
+};
+var DIR_BASE_ROW = 240 / 256;   /* 11차 스프라이트 발바닥 기준선(행 240) 비율 */
 (function () {
   try {
     if (typeof Image === 'undefined') return;
@@ -2814,6 +3666,37 @@ var ART_SPRITE = { knight: null, elf: null, mage: null };
         im.onload = function () { ART_SPRITE[key] = im; };
         im.src = src;
       })(k, map[k]);
+    }
+  } catch (e) { /* ignore */ }
+  try {
+    if (typeof Image === 'undefined') return;
+    var wmap = { knight: 'art/sprite-knight-walk.png', elf: 'art/sprite-elf-walk.png', mage: 'art/sprite-mage-walk.png' };
+    for (var wk in wmap) {
+      if (!Object.prototype.hasOwnProperty.call(wmap, wk)) continue;
+      (function (key, src) {
+        var im = new Image();
+        im.onload = function () { ART_WALK[key] = im; };
+        im.src = src;
+      })(wk, wmap[wk]);
+    }
+  } catch (e) { /* ignore */ }
+  try {
+    if (typeof Image === 'undefined') return;
+    var dmap = {
+      knight: { back: 'art/sprite-knight-back.png', front: 'art/sprite-knight-front.png' },
+      elf: { back: 'art/sprite-elf-back.png', front: 'art/sprite-elf-front.png' },
+      mage: { back: 'art/sprite-mage-back.png', front: 'art/sprite-mage-front.png' }
+    };
+    for (var dk in dmap) {
+      if (!Object.prototype.hasOwnProperty.call(dmap, dk)) continue;
+      for (var dir in dmap[dk]) {
+        if (!Object.prototype.hasOwnProperty.call(dmap[dk], dir)) continue;
+        (function (key, dr, src) {
+          var im = new Image();
+          im.onload = function () { ART_DIR[key][dr] = im; };
+          im.src = src;
+        })(dk, dir, dmap[dk][dir]);
+      }
     }
   } catch (e) { /* ignore */ }
 })();
@@ -3974,22 +4857,23 @@ function drawNpc(ctx, n, sx, sy, tm) {
   ell(ctx, sx, sy + 2, 13, 5, 'rgba(0,0,0,0.42)');
   if (near) { ell(ctx, sx, sy + 1, 22, 9, null, 'rgba(255,225,150,0.75)', 2); glow(ctx, sx, sy - 24, 44, '#ffd76a', 0.16); floorLight(ctx, sx, sy + 2, 46, 18, '#ffd76a', 0.2); }
   /* 따스한 림 라이트 */
-  glow(ctx, sx, sy - 26, 34, n.id === 'forge' ? '#ff9a4a' : (n.id === 'teleport' ? '#9ab4ff' : '#ffe2a0'), 0.12);
+  glow(ctx, sx, sy - 26, 34, n.id === 'forge' ? '#ff9a4a' : (n.id === 'teleport' ? '#9ab4ff' : (n.id === 'warehouse' ? '#ffd76a' : '#ffe2a0')), 0.12);
   var bob = Math.sin(tm * 2 + n.x) * 1.2;
   ctx.save(); ctx.translate(sx, sy + bob);
   /* 로브 */
   ctx.beginPath(); ctx.moveTo(-8, -30); ctx.quadraticCurveTo(-12, -12, -12, 0); ctx.lineTo(12, 0); ctx.quadraticCurveTo(12, -12, 8, -30); ctx.closePath();
-  ctx.fillStyle = n.id === 'shop' ? '#3c6a44' : (n.id === 'forge' ? '#6a3c22' : '#2f3f7a'); ctx.fill();
+  ctx.fillStyle = n.id === 'shop' ? '#3c6a44' : (n.id === 'forge' ? '#6a3c22' : (n.id === 'warehouse' ? '#6a5326' : '#2f3f7a')); ctx.fill();
   ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 1.2; ctx.stroke();
   /* 앞치마 */
   fillRR(ctx, -6, -20, 12, 18, 2, n.color, 'rgba(0,0,0,0.3)', 1);
   /* 머리 */
   circ(ctx, 0, -38, 7.5, '#e8c9a8', '#6a4a30', 1.1);
   ctx.beginPath(); ctx.arc(0, -40, 8, Math.PI * 1.02, Math.PI * 1.98); ctx.lineTo(7, -37); ctx.lineTo(-7, -37); ctx.closePath();
-  ctx.fillStyle = n.id === 'shop' ? '#6a4a2a' : (n.id === 'forge' ? '#2a2018' : '#dfe4ff'); ctx.fill();
+  ctx.fillStyle = n.id === 'shop' ? '#6a4a2a' : (n.id === 'forge' ? '#2a2018' : (n.id === 'warehouse' ? '#3a2c1c' : '#dfe4ff')); ctx.fill();
   circ(ctx, -2.5, -37, 1.1, '#2a2018'); circ(ctx, 2.5, -37, 1.1, '#2a2018');
   if (n.id === 'forge') { seg(ctx, 11, -24, 11, -44, '#8a6534', 3); fillRR(ctx, 6, -50, 12, 8, 2, '#9aa0a8', '#333', 1); }
   if (n.id === 'teleport') { glow(ctx, 12, -28, 14, '#8aa8ff', 0.7); circ(ctx, 12, -28, 4, '#cfe0ff'); }
+  if (n.id === 'warehouse') { fillRR(ctx, 10, -16, 13, 10, 2, '#b98a44', '#3a2410', 1.1); seg(ctx, 10, -11, 23, -11, '#3a2410', 1); circ(ctx, 16.5, -11, 1.4, '#ffe6a0'); glow(ctx, 16, -1, 10, '#ffd76a', 0.25); }
   ctx.restore();
   /* 이름표 */
   var label = n.name + ' · ' + n.role;
@@ -4024,6 +4908,10 @@ function paintDrops(ctx) {
       var sc = SCROLLS[d.key].color;
       glow(ctx, sx, yy, 18, sc, 0.45);
       drawItemIcon(ctx, 'scroll', sx, yy, 17, sc);
+    } else if (d.type === 'mat') {
+      var mdd = MAT_DEFS[d.key] || { color: '#c9b46a', icon: 'ingot' };
+      glow(ctx, sx, yy, 17, mdd.color, 0.46);
+      drawItemIcon(ctx, mdd.icon, sx, yy, 17, mdd.color);
     } else if (d.type === 'equip') {
       var def = ITEMS[d.key], gc = GRADE[def.grade].color;
       if (def.grade !== 'common') {
@@ -4183,23 +5071,69 @@ function drawMage(ctx, sw, lp, p, glowC, gradeC, we, tm, br, wSw, swayW) {
 }
 
 /* ---------- 7차: 고해상도 캐릭터 스프라이트 렌더링 ---------- */
+/* ---------- 8차: 실제 4프레임 걷기 스프라이트(2×2 시트 · 칸당 256×256) ----------
+   프레임 0 왼발 접지 → 1 하중 이동 → 2 오른발 접지 → 3 하중 이동.
+   시트는 발바닥 최하단을 셀 y=240, 몸통 중심을 x=128로 정규화해 두었다. */
+var WALK_FRAME_DIST = 15;       /* 걷기 프레임 1장이 진행하는 이동 거리(px) — 4프레임 한 사이클 60px */
+var WALK_FRAME_N = 4;
+var WALK_FRAME_DT = 0.14;       /* 접지 순간의 접지 그림자 수축·선명화 지속 시간(초) */
+var WALK_CHAR_H = 236 / 256;    /* 셀(256) 안에서 가장 큰 프레임(패싱)의 캐릭터 높이 비율 */
+var WALK_BASE_ROW = 241 / 256;  /* 셀 안 발바닥 접지선(행 240의 하단) 비율 */
+var WALK_DUST_COLOR = { town: '#b9ad8e', plain: '#a8b584', forest: '#86a79a', graveyard: '#a79dc2', lair: '#b8876a', tower: '#9c98c8' };
 function heroSpriteHeight() { return 96 * clamp(V.W / 390, 0.86, 1.08); }
+function walkFrameOf(dist) {
+  var f = Math.floor((dist || 0) / WALK_FRAME_DIST) % WALK_FRAME_N;
+  return f < 0 ? f + WALK_FRAME_N : f;
+}
 function drawHeroSprite(ctx, img, x, y, facing, walk, moving, tm, opt) {
   opt = opt || {};
   var iw = img.naturalWidth || img.width || 256, ih = img.naturalHeight || img.height || 256;
-  var dh = opt.h || heroSpriteHeight(), dw = dh * iw / ih;
-  var bob = moving ? Math.abs(Math.sin(walk * 10)) * 3.4 : Math.sin(tm * 1.9 + 1) * 1.1;
-  var tilt = (moving ? Math.sin(walk * 10) * 0.05 : Math.sin(tm * 1.6) * 0.008) + (opt.lean || 0);
+  var dh = opt.h || heroSpriteHeight();
+  var walkImg = opt.walkImg || null;
+  var wiw = walkImg ? (walkImg.naturalWidth || walkImg.width || 0) : 0;
+  var wih = walkImg ? (walkImg.naturalHeight || walkImg.height || 0) : 0;
+  var useWalk = !!((moving || opt.standFrame) && walkImg && wiw >= 2 && wih >= 2);
+  var frame = 0, lift = 0, tilt = 0;
+  if (useWalk) {
+    /* 실제 걷기 사이클: 보폭 거리(walkDist)에 비례해 0→1→2→3 프레임 전환, 상하 바운스 없음 */
+    frame = (opt.frame === undefined) ? walkFrameOf(opt.walkDist) : opt.frame;
+    frame = ((frame % WALK_FRAME_N) + WALK_FRAME_N) % WALK_FRAME_N;
+  } else if (moving) {
+    /* 걷기 시트 미로드 시: 기존 정지 스프라이트로 완만한 폴백(과도한 바운스 제거) */
+    lift = Math.abs(Math.sin(walk * 10)) * 1.6;
+  } else {
+    /* 정지: 선명한 정지 스프라이트 + 미세 호흡 */
+    lift = Math.sin(tm * 1.9 + 1) * 1.0;
+    tilt = Math.sin(tm * 1.6) * 0.008;
+  }
   ctx.save();
   ctx.globalAlpha = (opt.alpha === undefined ? 1 : opt.alpha);
   ctx.translate(x, y + 2);
   if (opt.lunge) ctx.translate(opt.lunge, 0);
-  ctx.translate(0, -bob);
-  ctx.rotate(tilt);
+  ctx.translate(0, -lift);
+  /* 11차: 뒷모습·앞모습 이동 — 좌우 발걸음 교차 시소 + 미세 호흡 */
+  if (opt.dir && moving && !useWalk) {
+    var swk = Math.sin(walk * 10);
+    ctx.translate(swk * 1.8, 0);
+    ctx.rotate(swk * 0.034 + Math.sin(walk * 20) * 0.008);
+  }
   ctx.scale(facing, 1);
+  ctx.rotate(tilt + (opt.lean || 0));
   if (opt.golden) { ctx.shadowColor = '#ffd76a'; ctx.shadowBlur = 14; }
   if (opt.silhouette) ctx.globalCompositeOperation = 'lighter';
-  ctx.drawImage(img, -dw / 2, -dh, dw, dh);
+  if (useWalk) {
+    var col = frame % 2, row = Math.floor(frame / 2);
+    var cw = wiw / 2, ch = wih / 2;
+    var dhW = dh / WALK_CHAR_H, dwW = dhW * cw / ch;
+    ctx.drawImage(walkImg, col * cw, row * ch, cw, ch, -dwW / 2, -WALK_BASE_ROW * dhW, dwW, dhW);
+  } else if (opt.baseRow) {
+    /* 11차: 발바닥 기준선(y=240) 정규화 스프라이트 — 기본 스프라이트와 같은 캐릭터 높이로 그린다 */
+    var br = opt.baseRow, dhB = dh / br, dwB = dhB * iw / ih;
+    ctx.drawImage(img, -dwB / 2, -br * dhB, dwB, dhB);
+  } else {
+    var dw = dh * iw / ih;
+    ctx.drawImage(img, -dw / 2, -dh, dw, dh);
+  }
   ctx.restore();
 }
 function drawTransformAura(ctx, sx, sy, tm) {
@@ -4238,14 +5172,24 @@ function drawPlayer(ctx, sx, sy, tm) {
   var ae = Math.max(S.equip.armor ? S.equip.armor.e : 0, S.equip.helmet ? S.equip.helmet.e : 0);
   var tf = G.buffs.transform > 0;
   var spr = ART_SPRITE[m.cls];
+  var walkSpr = ART_WALK[m.cls];
   var hasSpr = !!(spr && (spr.naturalWidth || spr.width));
+  var hasWalk = !!(walkSpr && (walkSpr.naturalWidth || walkSpr.width));
+  /* 11차: 4방향 — 상하 이동이면 뒷모습(back)/앞모습(front) 스프라이트, 미로드 시 기존 걷기 시트 폴백 */
+  var dir = p.dir || 'side';
+  var dirSet = ART_DIR[m.cls] || null;
+  var dirImg = (dir === 'back' || dir === 'front') ? (dirSet ? dirSet[dir] : null) : null;
+  var hasDir = !!(dirImg && (dirImg.naturalWidth || dirImg.width));
+  var useDir = hasDir;
+  /* 8차: 발 디딤(접지 프레임 0·2) 순간 접지 그림자가 살짝 수축하며 선명해진다 */
+  var contactK = (p.moving && (hasWalk || hasDir)) ? clamp((p.stepT || 0) / WALK_FRAME_DT, 0, 1) : 0;
   /* 다층 접지 그림자 */
-  contactShadow(ctx, sx + 3, sy + 3, hasSpr ? 32 : 30, hasSpr ? 12 : 11, 0.55);
+  contactShadow(ctx, sx + 3, sy + 3, (hasSpr ? 32 : 30) - 2.4 * contactK, (hasSpr ? 12 : 11) - 1.7 * contactK, 0.55 + 0.09 * contactK);
   /* 호흡(br) · 걸음 위상(wSw) · 무기 흔들림(swayW) */
   var br = Math.sin(tm * 1.9 + 0.4);
   var wSw = p.moving ? Math.sin(p.walk * 12) : Math.sin(tm * 1.6) * 0.35;
   var swayW = p.moving ? wSw * 0.085 : Math.sin(tm * 1.7) * 0.03;
-  ell(ctx, sx, sy + 2, 16 + br * 0.5, 6, 'rgba(0,0,0,0.45)');
+  ell(ctx, sx, sy + 2, 16 + br * 0.5 - 1.4 * contactK, 6 - 0.5 * contactK, 'rgba(0,0,0,' + (0.45 + 0.10 * contactK).toFixed(3) + ')');
 
   /* +7 이상 무기·갑옷 광휘 오라 : 바닥 광원 + 회전 룬링 + 상승 광점 */
   var highC = (glowC && we >= 7) ? glowC : ((armorC && ae >= 7) ? armorC : null);
@@ -4278,24 +5222,47 @@ function drawPlayer(ctx, sx, sy, tm) {
   var sw = p.atkAnim > 0 ? 1 - p.atkAnim / 0.26 : -1;
   var lp = p.moving ? Math.sin(p.walk * 12) : 0;
 
-  if (hasSpr) {
+  if (hasSpr || hasWalk || hasDir) {
     /* 변신 잔상 : 최근 이동 궤적을 황금 실루엣으로 남긴다 */
     if (tf && p.trail && p.trail.length) {
       for (var ti = 0; ti < p.trail.length; ti++) {
         var tr = p.trail[ti];
         var ta = (1 - (tr.t || 0) / 0.34) * 0.3;
         if (ta <= 0.02) continue;
-        drawHeroSprite(ctx, spr, tr.x - V.camX, tr.y - V.camY, tr.facing, tr.walk, true, tm, { alpha: ta, silhouette: true });
+        var trDirImg = (tr.dir === 'back' || tr.dir === 'front') && dirSet ? dirSet[tr.dir] : null;
+        var trHasDir = !!(trDirImg && (trDirImg.naturalWidth || trDirImg.width));
+        if (trHasDir) {
+          drawHeroSprite(ctx, trDirImg, tr.x - V.camX, tr.y - V.camY, 1, tr.walk, true, tm, {
+            alpha: ta, silhouette: true, dir: tr.dir, baseRow: DIR_BASE_ROW
+          });
+        } else {
+          drawHeroSprite(ctx, spr || walkSpr, tr.x - V.camX, tr.y - V.camY, tr.facing, tr.walk, true, tm, {
+            alpha: ta, silhouette: true, walkImg: hasWalk ? walkSpr : null,
+            walkDist: tr.wd || 0, frame: walkFrameOf(tr.wd || 0)
+          });
+        }
       }
     }
     var lungeK = p.atkAnim > 0 ? Math.sin(clamp(1 - p.atkAnim / 0.26, 0, 1) * Math.PI) : 0;
     ctx.save();
     if (p.hurtT > 0) ctx.globalAlpha = 0.72 + 0.28 * Math.abs(Math.sin(tm * 50));
-    drawHeroSprite(ctx, spr, sx, sy, p.facing, p.walk, p.moving, tm, {
-      golden: tf,
-      lunge: p.facing * lungeK * 12,
-      lean: p.facing * lungeK * 0.09 + (p.castT > 0 ? Math.sin(tm * 24) * 0.02 : 0)
-    });
+    if (useDir) {
+      drawHeroSprite(ctx, dirImg, sx, sy, 1, p.walk, p.moving, tm, {
+        golden: tf,
+        dir: dir,
+        baseRow: DIR_BASE_ROW,
+        lean: lungeK * 0.06 + (p.castT > 0 ? Math.sin(tm * 24) * 0.02 : 0)
+      });
+    } else {
+      drawHeroSprite(ctx, hasSpr ? spr : walkSpr, sx, sy, p.facing, p.walk, p.moving, tm, {
+        golden: tf,
+        walkImg: hasWalk ? walkSpr : null,
+        standFrame: !hasSpr && hasWalk,
+        walkDist: p.walkDist || 0,
+        lunge: p.facing * lungeK * 12,
+        lean: lungeK * 0.09 + (p.leanCur || 0) + (p.castT > 0 ? Math.sin(tm * 24) * 0.02 : 0)
+      });
+    }
     ctx.restore();
     /* 공격 순간 전방 섬광 : 검기·화살·마법 궤적을 또렷하게 */
     if (p.atkAnim > 0.13) {
@@ -4971,7 +5938,7 @@ function paintParts(ctx) {
       seg(ctx, sx, sy, sx - p.vx / spd * sl, sy - p.vy / spd * sl, rgba(p.color, a), p.size * 0.9 + 0.6, 'round');
       glow(ctx, sx, sy, p.size * 3.4, p.color, a * 0.7);
     } else if (p.type === 'dust') {
-      ell(ctx, sx, sy, p.size * (1 + k * 0.9), p.size * (0.6 + k * 0.4), rgba(p.color, a * 0.46));
+      ell(ctx, sx, sy, p.size * (1 + k * 0.9), p.size * (0.6 + k * 0.4), rgba(p.color, a * 0.46 * (p.ak === undefined ? 1 : p.ak)));
     } else {
       glow(ctx, sx, sy, p.size * 2.6, p.color, a * 0.4);
       circ(ctx, sx, sy, p.size * (1 - k * 0.5), rgba(p.color, a));
@@ -5211,6 +6178,35 @@ function skillBtn(i) {
 }
 function autoBtn() { var qy = V.H - V.pad - 60; return { x: 26, y: qy - 196, w: 98, h: 44 }; }
 
+/* ---------- 11차: 리니지 월드 알림 티커 렌더 (좌하단 반투명 · 최대 4줄 · 8초 후 페이드아웃) ---------- */
+function paintTicker(ctx) {
+  var list = TICKER.items, n = list.length;
+  if (!n) return;
+  var W = V.W;
+  var lh = 17, fs = 9.2, fsTag = 9.0;
+  var maxW = Math.min(W - 16, Math.max(200, Math.round(W * (W >= 360 ? 0.72 : 0.68))));
+  var x = 8;
+  var buffN = (G.buffs.courage > 0 ? 1 : 0) + (G.buffs.rush > 0 ? 1 : 0) + (G.buffs.transform > 0 ? 1 : 0);
+  var bottom = autoBtn().y - 24 - buffN * 23;
+  if (bottom - n * lh < V.top + 104) bottom = V.top + 104 + n * lh;
+  for (var i = 0; i < n; i++) {
+    var it = list[i];
+    var rowY = bottom - (n - i) * lh;
+    var a = it.t < 0.35 ? it.t / 0.35 : (it.t > it.life - 1.6 ? Math.max(0, (it.life - it.t) / 1.6) : 1);
+    if (a <= 0.01) continue;
+    var tag = '[' + it.tag + ']';
+    var tagC = TICKER_TAG_COLOR[it.tag] || '#d9cfbd';
+    var tagW = textW(tag, fsTag) + 5;
+    var textMax = maxW - 14 - tagW;
+    var tw = Math.min(textMax, textW(it.text, fs));
+    var bw = Math.min(maxW, tagW + tw + 14);
+    fillRR(ctx, x, rowY, bw, lh - 2, 5, rgba('#0a0812', 0.52 * a));
+    fillRR(ctx, x, rowY, 2.2, lh - 2, 1.1, rgba(tagC, 0.85 * a));
+    txt(ctx, tag, x + 6, rowY + (lh - 2) / 2 + 0.6, fsTag, tagC, { weight: 800, alpha: a });
+    txtClip(ctx, it.text, x + 6 + tagW, rowY + (lh - 2) / 2 + 0.6, fs, it.color, Math.max(24, textMax), { weight: 600, alpha: a });
+  }
+}
+
 function hudSquareBtn(ctx, id, x, y, size, glyph, onTap) {
   var pressed = UI.isPressed(id);
   bevelBox(ctx, x, y, size, size, 11, pressed ? { top: '#4c3d68', mid: '#2e2440', bot: '#150f20', lw: 1.8, ga: 0.95 } : { top: '#392f50', mid: '#231a35', bot: '#110c1a', ga: 0.7 });
@@ -5323,6 +6319,16 @@ function paintHud(ctx) {
   circ(ctx, plx, ply, 3, '#fff2c0', '#000000', 1);
   circ(ctx, plx, ply, 5.5, null, 'rgba(255,230,160,0.55)', 1);
 
+  /* 11차: 아덴 일일 의뢰 칩 — 미니맵 아래, 마을에서도 바로 확인/진행 */
+  var qCl = questClaimableCount(), qDone = questDoneCount();
+  var qX = mmX, qY = mmY + mmW + 5, qW = mmW, qH = 26;
+  var qLab = qCl > 0 ? ('의뢰 보상 ' + qCl) : ('의뢰 ' + qDone + '/4');
+  fillRR(ctx, qX, qY, qW, qH, 8, qCl > 0 ? 'rgba(80,56,18,0.92)' : 'rgba(18,13,28,0.82)');
+  if (qCl > 0) { glow(ctx, qX + qW / 2, qY + qH / 2, 26, '#ffcf6a', 0.32); goldStroke(ctx, qX, qY, qW, qH, 8, 1.4, 0.95); }
+  else goldStroke(ctx, qX, qY, qW, qH, 8, 1, 0.45);
+  txt(ctx, qLab, qX + qW / 2, qY + qH / 2 + 0.6, qCl > 0 ? 9.6 : 9.4, qCl > 0 ? '#ffe6b0' : '#d6c9b0', { align: 'center', weight: 800 });
+  UI.addBtn('hud:quest', qX, qY, qW, qH, function () { UI.openQuest(); }, { silent: true });
+
   /* 보스 HP 바 : 금속 프레임 + 광택 */
   var bossAlive = G.boss && !G.boss.dead;
   if (bossAlive) {
@@ -5391,6 +6397,22 @@ function paintHud(ctx) {
     ctx.restore();
     (function (kk) { UI.addBtn('q:' + kk, sx, sy, qr.w, qr.h, function () { UI.usePotion(kk); }, { silent: true }); })(kind);
   }
+
+  /* 11차: HP 자동 물약 임계치 퀵버튼 — 퀵바 왼쪽 위(조이스틱 터치 영역과 안 겹치는 자리), 탭할 때마다 OFF→30→50→70 순환 */
+  var apTh = normAutoPotion(S.settings.autoPotion);
+  var apOn = apTh > 0;
+  var apLab = apOn ? ('자동물약 ' + apTh + '%') : '자동물약 OFF';
+  var apX = 10, apY = qr.y - 21, apW = Math.max(78, textW(apLab, 9.2) + 20), apH = 18;
+  var apPress = UI.isPressed('hud:autopot');
+  fillRR(ctx, apX, apY, apW, apH, 9, apPress ? 'rgba(70,54,30,0.92)' : 'rgba(18,13,28,0.8)');
+  goldStroke(ctx, apX, apY, apW, apH, 9, 1, apOn ? 0.78 : 0.35);
+  circ(ctx, apX + 9, apY + apH / 2, 3.2, apOn ? '#ff7a6a' : '#5a5148');
+  if (apOn) glow(ctx, apX + 9, apY + apH / 2, 8, '#ff7a6a', 0.45);
+  txt(ctx, apLab, apX + 16, apY + apH / 2 + 0.6, 9.2, apOn ? '#ffe0b8' : '#9d907f', { weight: 700 });
+  UI.addBtn('hud:autopot', apX, apY, apW, apH, function () { UI.cycleAutoPotion(); }, { silent: true });
+
+  /* 11차: 월드 알림 티커 (좌하단 반투명 · AUTO/버프 바로 위) */
+  paintTicker(ctx, qr);
 
   if (UI.overlay) return;
 
@@ -5589,6 +6611,8 @@ function paintOverlay(ctx) {
   else if (t === 'teleport') paintTeleport(ctx);
   else if (t === 'menu') paintMenu(ctx);
   else if (t === 'enhance') paintEnhance(ctx);
+  else if (t === 'slam') paintSlam(ctx);
+  else if (t === 'craft') paintCraft(ctx);
   else if (t === 'dead') paintDead(ctx);
 }
 
@@ -5702,8 +6726,8 @@ function forgeItemRow(ctx, x, y, w, h, key, idSuffix) {
   txt(ctx, itemStatLine(it) + (def.cls ? '' : ''), x + 66, y + 42, 10.5, COL.muted, {});
   if (def.grade !== 'common') txt(ctx, GRADE[def.grade].name, x + 66 + textW(def.name, 13.5) + 8, y + 23, 9.5, gc, { weight: 700 });
   var afford = S.wallet.adena >= def.price;
-  txt(ctx, fmt(def.price) + ' G', x + w - 14, y + 22, 12, afford ? '#ffd76a' : '#ff7a6a', { align: 'right', weight: 700 });
-  UI.addBtn('forge:buy:' + idSuffix + ':' + key, x + w - 14 - 68, y + h - 48, 68, 40, function () { UI.buyEquip(key); }, { kind: 'gold', label: '구입', fs: 13, r: 10, disabled: !afford });
+  txt(ctx, fmt(def.price) + ' G', x + w - 14, y + 19, 11.5, afford ? '#ffd76a' : '#ff7a6a', { align: 'right', weight: 700 });
+  UI.addBtn('forge:buy:' + idSuffix + ':' + key, x + w - 14 - 68, y + h - 42, 68, 36, function () { UI.buyEquip(key); }, { kind: 'gold', label: '구입', fs: 12.5, r: 10, disabled: !afford });
 }
 
 function paintForge(ctx) {
@@ -5714,29 +6738,33 @@ function paintForge(ctx) {
   panelBox(ctx, px, py, pw, ph);
   panelTitle(ctx, px, py, pw, '대장간', '카린 · 장비와 마법 주문서');
   txt(ctx, fmt(S.wallet.adena) + ' G', px + pw - 22, py + 34, 13.5, '#ffd76a', { align: 'right', weight: 800 });
-  var tabs = ['무기', '방어구', '주문서', '강화'];
-  var tw = (pw - 24 - 3 * 6) / 4, tx0 = px + 12, ty = py + 74;
-  for (i = 0; i < 4; i++) {
+  var tabs = ['무기', '방어구', '주문서', '강화', '제작/조합'];
+  var tw = (pw - 24 - 4 * 5) / 5, tx0 = px + 12, ty = py + 74;
+  /* 10차: 탭 이름이 5개로 늘어나 폭에 맞춰 글자 크기를 줄인다 ('제작/조합' 기준) */
+  var tabFs = Math.min(13, (tw - 6) / 4.46);
+  if (tabFs < 8.6) tabFs = 8.6;
+  for (i = 0; i < 5; i++) {
     (function (ii) {
-      UI.addBtn('forge:tab:' + ii, tx0 + ii * (tw + 6), ty, tw, 42, function () { UI.forgeTab(ii); }, { kind: (ii === ov.tab && ii < 3) ? 'tabOn' : 'tab', label: tabs[ii], fs: 13.5, r: 10 });
+      UI.addBtn('forge:tab:' + ii, tx0 + ii * (tw + 5), ty, tw, 42, function () { UI.forgeTab(ii); }, { kind: (ii === ov.tab && ii < 3) ? 'tabOn' : 'tab', label: tabs[ii], fs: tabFs, r: 10 });
     })(i);
   }
   var cy = py + 128;
-  if (ov.tab === 0) {
-    var list = SHOP_WEAPONS[S.meta.cls];
-    for (i = 0; i < list.length; i++) forgeItemRow(ctx, px + 12, cy + i * 78, pw - 24, 74, list[i], 'w');
-  } else if (ov.tab === 1) {
-    var all = SHOP_ARMORS.concat(SHOP_HELMETS, SHOP_RINGS);
-    var per = 5, pages = Math.ceil(all.length / per);
-    ov._pages = pages;
-    if (ov.page >= pages) ov.page = pages - 1;
+  /* 10차: 좁은 화면에서 마지막 줄이 닫기 버튼에 가리지 않도록 보이는 행 수를 자동 계산 */
+  var fAvail = (py + ph - 118) - cy;
+  var fPer = Math.max(1, Math.floor((fAvail + 4) / 78));
+  if (fPer > 6) fPer = 6;
+  if (ov.tab === 0 || ov.tab === 1) {
+    var flist = ov.tab === 0 ? SHOP_WEAPONS[S.meta.cls] : SHOP_ARMORS.concat(SHOP_HELMETS, SHOP_RINGS);
+    var fp = Math.max(1, Math.ceil(flist.length / fPer));
+    ov._pages = fp;
+    if (ov.page >= fp) ov.page = fp - 1;
     if (ov.page < 0) ov.page = 0;
-    for (i = 0; i < per; i++) {
-      var idx = ov.page * per + i;
-      if (idx >= all.length) break;
-      forgeItemRow(ctx, px + 12, cy + i * 78, pw - 24, 74, all[idx], 'a');
+    for (i = 0; i < fPer; i++) {
+      var fidx = ov.page * fPer + i;
+      if (fidx >= flist.length) break;
+      forgeItemRow(ctx, px + 12, cy + i * 78, pw - 24, 74, flist[fidx], ov.tab === 0 ? 'w' : 'a');
     }
-    pager(ctx, px + 12, py + ph - 120, pw - 24, ov.page, pages);
+    if (fp > 1) pager(ctx, px + 12, py + ph - 112, pw - 24, ov.page, fp);
   } else if (ov.tab === 2) {
     /* 7차: 주문서 풀 라인업 진열 (페이지) */
     scrollShopPanel(ctx, px, pw, py, ph, cy, ov, 'forge:buyscroll');
@@ -5781,105 +6809,96 @@ function paintMenu(ctx) {
   var ov = UI.overlay, m = S.meta, st = G.stats;
   var px = 12, pw = W - 24, py = V.top + 22, ph = H - py - V.pad - 16;
   panelBox(ctx, px, py, pw, ph);
-  panelTitle(ctx, px, py, pw, '모험 메뉴', null);
-  var tabs = ['가방', '스탯', '기록', '주문서', '설정'];
-  var tw = (pw - 24 - 4 * 4) / 5, tx0 = px + 12, ty = py + 50;
-  for (i = 0; i < 5; i++) {
-    (function (ii) {
-      UI.addBtn('menu:tab:' + ii, tx0 + ii * (tw + 4), ty, tw, 42, function () { UI.menuTab(ii); }, { kind: (ii === ov.tab) ? 'tabOn' : 'tab', label: tabs[ii], fs: 12.5, r: 10 });
-    })(i);
+  var titles = ['인벤토리', '스탯 분배', '모험 기록', '주문서', '설정', '개인창고', '제작 대장간', '아덴 일일 의뢰'];
+  panelTitle(ctx, px, py, pw, titles[ov.tab] || '모험 메뉴', null);
+  /* 10차: 2줄 탭바 — 윗줄 주요 4탭(인벤토리·스탯·제작·창고) + 아랫줄 보조 4탭(주문서·의뢰·기록·설정) — 11차: 의뢰 탭 추가(menu:tab:7) · 기존 0~6 호환 유지 */
+  var prim = [[MENU_TAB_BAG, '인벤토리'], [MENU_TAB_STATS, '스탯'], [MENU_TAB_CRAFT, '제작'], [MENU_TAB_WAREHOUSE, '창고']];
+  var qClm = questClaimableCount();
+  var sec = [[MENU_TAB_SCROLL, '주문서'], [MENU_TAB_QUEST, qClm > 0 ? ('의뢰 ' + qClm) : '의뢰'], [MENU_TAB_RECORD, '기록'], [MENU_TAB_SETTING, '설정']];
+  var twA = (pw - 24 - 3 * 5) / 4, tyA = py + 56, thA = 36;
+  for (i = 0; i < prim.length; i++) {
+    (function (ti, lb) {
+      UI.addBtn('menu:tab:' + ti, px + 12 + i * (twA + 5), tyA, twA, thA, function () { UI.menuTab(ti); }, { kind: (ov.tab === ti) ? 'tabOn' : 'tab', label: lb, fs: 12.8, r: 9 });
+    })(prim[i][0], prim[i][1]);
   }
-  var cy = py + 104;
+  var twB = (pw - 24 - 3 * 5) / 4, tyB = py + 96, thB = 26;
+  for (i = 0; i < sec.length; i++) {
+    (function (ti, lb) {
+      UI.addBtn('menu:tab:' + ti, px + 12 + i * (twB + 5), tyB, twB, thB, function () { UI.menuTab(ti); }, { kind: (ov.tab === ti) ? 'tabOn' : 'tab', label: lb, fs: 11, r: 8 });
+    })(sec[i][0], sec[i][1]);
+  }
+  var cy = py + 128;
 
-  if (ov.tab === 0) {
-    /* 장착 슬롯 4개 */
-    var sw = (pw - 24 - 3 * 6) / 4;
-    for (i = 0; i < SLOTS.length; i++) {
-      var slot = SLOTS[i], it = S.equip[slot];
-      var sx = px + 12 + i * (sw + 6), sy = cy;
-      var gc = it ? GRADE[ITEMS[it.k].grade].color : 'rgba(120,108,90,0.5)';
-      fillRR(ctx, sx, sy, sw, 98, 10, 'rgba(255,255,255,0.035)', gc, it ? 1.5 : 1);
-      txt(ctx, SLOT_NAMES[slot], sx + sw / 2, sy + 13, 9.5, COL.muted, { align: 'center', weight: 700 });
-      if (it) {
-        glow(ctx, sx + sw / 2, sy + 44, 24, gc, 0.25);
-        drawItemIcon(ctx, ITEMS[it.k].icon, sx + sw / 2, sy + 44, 28, gc, enhGlowColor(it.e));
-        txt(ctx, itemName(it), sx + sw / 2, sy + 77, 9.2, gc, { align: 'center', weight: 700 });
-        (function (sl) { UI.addBtn('menu:slot:' + sl, sx, sy, sw, 98, function () { UI.unequip(sl); }, { silent: true }); })(slot);
-      } else {
-        circ(ctx, sx + sw / 2, sy + 44, 15, null, 'rgba(120,108,90,0.35)', 1.4);
-        txt(ctx, '비어 있음', sx + sw / 2, sy + 78, 9, COL.dim, { align: 'center' });
-      }
-    }
-    /* 전투력 요약 */
-    var sy2 = cy + 106;
-    txt(ctx, '공격력 ' + st.atk + '  ·  방어력 ' + st.def + '  ·  치명타 ' + st.crit + '%', px + 16, sy2, 11, COL.text, { weight: 700 });
-    txt(ctx, '공격 간격 ' + st.atkInterval.toFixed(2) + '초  ·  이동 속도 ' + Math.round(st.moveSpd), px + 16, sy2 + 18, 10.5, COL.muted, {});
-    txt(ctx, '주문서  데이 ×' + S.bag.scroll.weapon + ' · 젤 ×' + S.bag.scroll.armor + ' · 축데이 ×' + S.bag.scroll.blessW + ' · 순줌 ×' + S.bag.scroll.teleport, px + 16, sy2 + 36, 10.5, '#d9b46a', { weight: 600 });
-    /* 가방 목록 */
-    txt(ctx, '가방 ' + S.bag.items.length + ' / ' + MAX_BAG, px + 16, sy2 + 62, 12, COL.goldHi, { weight: 800 });
-    var per = 4, pages = Math.max(1, Math.ceil(S.bag.items.length / per));
-    ov._pages = pages;
-    if (ov.page >= pages) ov.page = pages - 1;
-    if (ov.page < 0) ov.page = 0;
-    var listY = sy2 + 74, rowH = 66;
-    if (!S.bag.items.length) {
-      txt(ctx, '가방이 비어 있습니다. 몬스터를 처치해 장비를 얻어 보세요.', px + pw / 2, listY + 46, 11, COL.dim, { align: 'center' });
-    }
-    for (i = 0; i < per; i++) {
-      var idx = ov.page * per + i;
-      if (idx >= S.bag.items.length) break;
-      var it2 = S.bag.items[idx], def = ITEMS[it2.k], g2 = GRADE[def.grade].color;
-      var ry = listY + i * (rowH + 4);
-      fillRR(ctx, px + 12, ry, pw - 24, rowH, 9, 'rgba(255,255,255,0.035)', rgba(g2, 0.25), 1);
-      drawItemIcon(ctx, def.icon, px + 36, ry + rowH / 2, 26, g2, enhGlowColor(it2.e));
-      txt(ctx, itemName(it2), px + 60, ry + 19, 12.5, g2, { weight: 700 });
-      txt(ctx, itemStatLine(it2), px + 60, ry + 37, 9.8, COL.muted, {});
-      txt(ctx, GRADE[def.grade].name, px + 60, ry + 52, 9, g2, { weight: 600 });
-      var canEq = S.meta.lv >= def.lv && (!def.cls || def.cls === S.meta.cls);
-      (function (uid) {
-        UI.addBtn('menu:equip:' + uid, px + pw - 16 - 128, ry + rowH - 46, 60, 42, function () { UI.equipItem(uid); }, { kind: 'gold', label: '장착', fs: 12.5, r: 9, disabled: !canEq });
-        UI.addBtn('menu:sell:' + uid, px + pw - 16 - 64, ry + rowH - 46, 64, 42, function () { UI.sellItem(uid); }, { kind: 'dark', label: fmt(itemSellPrice(it2)) + 'G', fs: 12, r: 9 });
-      })(it2.u);
-    }
-    pager(ctx, px + 12, py + ph - 120, pw - 24, ov.page, pages);
-  } else if (ov.tab === 1) {
+  if (ov.tab === MENU_TAB_BAG) {
+    /* 10차: 올인원 리니지 인벤토리 — 상단 스탯 5종 분배 + 하단 6탭 전체 아이템 */
+    paintInventoryTab(ctx, px, pw, py, ph, cy, ov);
+  } else if (ov.tab === MENU_TAB_STATS) {
     var c = CLASSES[m.cls], acc = c.accent;
-    glow(ctx, px + 56, cy + 40, 44, acc, 0.25);
-    circ(ctx, px + 56, cy + 40, 32, 'rgba(10,8,16,0.85)', acc, 2);
-    drawItemIcon(ctx, m.cls === 'knight' ? 'sword' : (m.cls === 'elf' ? 'bow' : 'staff'), px + 56, cy + 40, 36, acc);
-    txt(ctx, c.name + ' · ' + c.title, px + 100, cy + 26, 16, COL.text, { weight: 800, serif: true });
-    txt(ctx, 'Lv.' + m.lv + '  ·  XP ' + Math.floor(clamp(m.xp / xpNeed(m.lv), 0, 1) * 100) + '%', px + 100, cy + 48, 11.5, COL.muted, { weight: 600 });
-    fillRR(ctx, px + 100, cy + 60, 150, 26, 13, m.statPoints > 0 ? 'rgba(90,64,20,0.9)' : 'rgba(30,24,40,0.9)', m.statPoints > 0 ? '#ffd88a' : 'rgba(120,108,90,0.4)', 1);
-    txt(ctx, '남은 스탯 포인트 ' + m.statPoints, px + 175, cy + 73.5, 11.5, m.statPoints > 0 ? '#ffe6b0' : COL.dim, { align: 'center', weight: 800 });
-    var stats = [
-      { k: 'str', n: 'STR 힘', d: '근접 공격력 증가' },
-      { k: 'dex', n: 'DEX 민첩', d: '원거리 공격력 · 공격속도 · 치명타' },
-      { k: 'con', n: 'CON 체력', d: '최대 체력 증가 (+6 / 포인트)' },
-      { k: 'int', n: 'INT 지능', d: '마법 공격력 · 최대 마나 증가' }
-    ];
-    for (i = 0; i < 4; i++) {
-      var rw = stats[i], ry2 = cy + 104 + i * 58;
-      fillRR(ctx, px + 12, ry2, pw - 24, 54, 9, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
-      txt(ctx, rw.n, px + 24, ry2 + 19, 13, COL.text, { weight: 700 });
-      txt(ctx, rw.d, px + 24, ry2 + 37, 9.8, COL.muted, {});
-      txt(ctx, String(m[rw.k]), px + pw - 88, ry2 + 27, 17, COL.goldHi, { align: 'right', weight: 800 });
-      (function (kk) {
-        UI.addBtn('menu:stat:' + kk, px + pw - 72, ry2 + 5, 52, 44, function () { UI.investStat(kk); }, { kind: m.statPoints > 0 ? 'gold' : 'dark', label: '+', fs: 22, r: 10, disabled: m.statPoints <= 0 });
-      })(rw.k);
+    var statsTop = cy, statsBottom = py + ph - 68;
+    var availH = statsBottom - statsTop;
+    var bone = availH >= 560 ? 0 : (availH >= 400 ? 1 : 2);
+    var headH = [78, 56, 46][bone];
+    var rowGap = [5, 3, 2][bone];
+    var resetH = [42, 34, 28][bone];
+    var derivedRows = [4, 3, 2][bone];
+    var derivedRH = [24, 20, 18][bone];
+    var derivedH = derivedRows * derivedRH + [14, 10, 8][bone];
+    var rowTop = statsTop + headH + (bone === 0 ? 8 : 4);
+    var rowAvail = statsBottom - rowTop - resetH - 6 - derivedH - 4;
+    var rowH = clamp(Math.floor(rowAvail / 5) - rowGap, 28, 52);
+    /* 헤더: 직업 앰블람 + 레벨 + 남은 스탯 포인트 */
+    var avR = bone === 0 ? 32 : (bone === 1 ? 23 : 20);
+    var avX = px + (bone === 0 ? 56 : 40), avY = statsTop + headH / 2;
+    glow(ctx, avX, avY, avR * 1.4, acc, 0.25);
+    circ(ctx, avX, avY, avR, 'rgba(10,8,16,0.85)', acc, 2);
+    drawItemIcon(ctx, m.cls === 'knight' ? 'sword' : (m.cls === 'elf' ? 'bow' : 'staff'), avX, avY, avR * 1.12, acc);
+    var stx = px + (bone === 0 ? 100 : 76);
+    if (bone === 0) {
+      txtClip(ctx, c.name + ' · ' + c.title, stx, statsTop + 22, 15.5, COL.text, px + pw - 16 - stx, { weight: 800, serif: true });
+      txt(ctx, 'Lv.' + m.lv + '  ·  XP ' + Math.floor(clamp(m.xp / xpNeed(m.lv), 0, 1) * 100) + '%', stx, statsTop + 47, 11, COL.muted, { weight: 600 });
+      fillRR(ctx, px + pw - 150, statsTop + 34, 134, 28, 14, m.statPoints > 0 ? 'rgba(90,64,20,0.9)' : 'rgba(30,24,40,0.9)', m.statPoints > 0 ? '#ffd88a' : 'rgba(120,108,90,0.4)', 1);
+      txt(ctx, '남은 스탯 포인트 ' + m.statPoints, px + pw - 83, statsTop + 48.5, 11.5, m.statPoints > 0 ? '#ffe6b0' : COL.dim, { align: 'center', weight: 800 });
+    } else {
+      txt(ctx, c.name + ' · Lv.' + m.lv, stx, statsTop + 13, 13.5, COL.text, { weight: 800, serif: true });
+      var bwid = px + pw - 12 - stx;
+      fillRR(ctx, stx, statsTop + 23, bwid, 23, 11.5, m.statPoints > 0 ? 'rgba(90,64,20,0.9)' : 'rgba(30,24,40,0.9)', m.statPoints > 0 ? '#ffd88a' : 'rgba(120,108,90,0.4)', 1);
+      txt(ctx, '남은 스탯 포인트 ' + m.statPoints, stx + bwid / 2, statsTop + 35, 11, m.statPoints > 0 ? '#ffe6b0' : COL.dim, { align: 'center', weight: 800 });
     }
-    var dy = cy + 348;
-    fillRR(ctx, px + 12, dy, pw - 24, 128, 10, 'rgba(0,0,0,0.3)', 'rgba(201,164,92,0.22)', 1);
+    /* 5대 스탯 행 (STR · DEX · CON · INT · WIS) */
+    for (i = 0; i < STAT_KEYS.length; i++) {
+      var sk = STAT_KEYS[i], si = STAT_INFO[sk], sry = rowTop + i * (rowH + rowGap);
+      fillRR(ctx, px + 12, sry, pw - 24, rowH, 9, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
+      txt(ctx, si.name, px + 24, sry + rowH / 2 - (bone === 0 ? 8 : 6), bone === 0 ? 13 : 11.5, COL.text, { weight: 700 });
+      txtClip(ctx, si.desc, px + 24, sry + rowH / 2 + (bone === 0 ? 11 : 9), bone === 0 ? 9.8 : 8.4, COL.muted, pw - 108);
+      txt(ctx, String(m[sk]), px + pw - 74, sry + rowH / 2, bone === 0 ? 17 : 15, COL.goldHi, { align: 'right', weight: 800 });
+      (function (kk) {
+        UI.addBtn('menu:stat:' + kk, px + pw - 64, sry + 3, 52, rowH - 6, function () { UI.investStat(kk); }, { kind: m.statPoints > 0 ? 'gold' : 'dark', label: '+', fs: bone === 2 ? 18 : 22, r: 9, disabled: m.statPoints <= 0 });
+      })(sk);
+    }
+    /* 스탯 초기화 물약 */
+    var resetY = rowTop + 5 * (rowH + rowGap) + 3;
+    var potN = S.bag.potion[STAT_RESET_KEY] || 0;
+    var allocN = allocatedStatPoints();
+    var canR = potN > 0 && allocN > 0;
+    var rLabel = (bone === 2 ? '스탯 초기화 ×' + potN : '스탯 초기화 물약 사용 ×' + potN) + (allocN > 0 ? '  (회수 ' + allocN + 'P)' : '  (투자 0)');
+    UI.addBtn('menu:statreset', px + 12, resetY, pw - 24, resetH, function () { UI.resetStats(); }, { kind: canR ? 'gold' : 'dark', label: rLabel, fs: bone === 2 ? 10.8 : 12.5, r: 10, disabled: !canR });
+    /* 파생 능력치 */
+    var dyy0 = resetY + resetH + 4;
+    fillRR(ctx, px + 12, dyy0, pw - 24, derivedH, 10, 'rgba(0,0,0,0.3)', 'rgba(201,164,92,0.22)', 1);
     var derived = [
       ['최대 체력', st.maxHP], ['최대 마나', st.maxMP], ['공격력', st.atk], ['방어력', st.def],
-      ['치명타', st.crit + '%'], ['공격 간격', st.atkInterval.toFixed(2) + '초'], ['이동 속도', Math.round(st.moveSpd)], ['무기 공격력', st.wAtk]
+      ['치명타', st.crit + '%'], ['명중', Math.round(st.hit || 0)], ['회피', Math.round(st.evade || 0)], ['마나 회복', '×' + (st.mpRegenMul || 1).toFixed(2)]
     ];
-    for (i = 0; i < derived.length; i++) {
+    var dCount = [8, 6, 4][bone];
+    var dFS = bone === 0 ? 10.5 : (bone === 1 ? 10 : 9.2);
+    var dVFS = bone === 0 ? 12 : (bone === 1 ? 11.5 : 10.5);
+    for (i = 0; i < dCount; i++) {
       var col2 = i % 2, row2 = Math.floor(i / 2);
-      var dx = px + 26 + col2 * ((pw - 52) / 2), dyy = dy + 22 + row2 * 28;
-      txt(ctx, derived[i][0], dx, dyy, 10.5, COL.muted, {});
-      txt(ctx, String(derived[i][1]), dx + (pw - 52) / 2 - 16, dyy, 12, COL.goldHi, { align: 'right', weight: 700 });
+      var dx = px + 26 + col2 * ((pw - 52) / 2), dyy = dyy0 + (bone === 0 ? 19 : (bone === 1 ? 14 : 12)) + row2 * derivedRH;
+      txt(ctx, derived[i][0], dx, dyy, dFS, COL.muted, {});
+      txt(ctx, String(derived[i][1]), dx + (pw - 52) / 2 - 16, dyy, dVFS, COL.goldHi, { align: 'right', weight: 700 });
     }
-  } else if (ov.tab === 2) {
+  } else if (ov.tab === MENU_TAB_RECORD) {
     var recs = [
       ['총 처치한 몬스터', fmt(S.best.kills) + '마리'],
       ['처치한 보스', fmt(S.best.bossKills) + '마리'],
@@ -5888,90 +6907,603 @@ function paintMenu(ctx) {
       ['보유 아데나', fmt(S.wallet.adena) + ' G'],
       ['누적 장비', S.bag.items.length + '개 보유']
     ];
+    /* 10차: 탭 바가 2줄이 되면서 공간이 줄어든 만큼 화면 높이에 맞게 행 간격을 조절한다 */
+    var recAvail = (py + ph - 64) - cy;
+    var rbone = recAvail >= 520 ? 0 : (recAvail >= 350 ? 1 : 2);
+    var rStep = [54, 42, 33][rbone], rRow = rStep - [6, 5, 4][rbone];
+    var rFs = [12.5, 11.6, 10.2][rbone], rVFs = [14, 13, 11.4][rbone];
     for (i = 0; i < recs.length; i++) {
-      var ry3 = cy + i * 54;
-      fillRR(ctx, px + 12, ry3, pw - 24, 48, 9, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
-      txt(ctx, recs[i][0], px + 24, ry3 + 24, 12.5, COL.muted, { weight: 600 });
-      txt(ctx, recs[i][1], px + pw - 24, ry3 + 24, 14, COL.goldHi, { align: 'right', weight: 800 });
+      var ry3 = cy + i * rStep;
+      fillRR(ctx, px + 12, ry3, pw - 24, rRow, 9, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
+      txt(ctx, recs[i][0], px + 24, ry3 + rRow / 2, rFs, COL.muted, { weight: 600 });
+      txt(ctx, recs[i][1], px + pw - 24, ry3 + rRow / 2, rVFs, COL.goldHi, { align: 'right', weight: 800 });
     }
-    var by = cy + recs.length * 54 + 12;
-    txt(ctx, '지역별 보스 격파', px + 18, by + 8, 12, COL.goldHi, { weight: 800 });
+    var by = cy + recs.length * rStep + [12, 8, 4][rbone];
+    txt(ctx, '지역별 보스 격파', px + 18, by + 8, rFs, COL.goldHi, { weight: 800 });
+    var bStep = [30, 22, 19][rbone];
     for (i = 1; i < ZONE_ORDER.length; i++) {
       var zid = ZONE_ORDER[i], zz = ZONES[zid];
-      var byy = by + 28 + (i - 1) * 30;
-      txt(ctx, zz.name + ' — ' + MONSTERS[zz.boss].name, px + 24, byy + 10, 11, COL.text, {});
-      txt(ctx, (S.best.bosses[zid] || 0) + '회', px + pw - 24, byy + 10, 11.5, (S.best.bosses[zid] || 0) > 0 ? '#ffd76a' : COL.dim, { align: 'right', weight: 700 });
+      var byy = by + [28, 16, 14][rbone] + (i - 1) * bStep;
+      txt(ctx, zz.name + ' — ' + MONSTERS[zz.boss].name, px + 24, byy + bStep / 2, [11, 10.4, 9.6][rbone], COL.text, {});
+      txt(ctx, (S.best.bosses[zid] || 0) + '회', px + pw - 24, byy + bStep / 2, [11.5, 10.8, 10][rbone], (S.best.bosses[zid] || 0) > 0 ? '#ffd76a' : COL.dim, { align: 'right', weight: 700 });
     }
-  } else if (ov.tab === 3) {
-    /* 7차: 주문서 가방 — 보유 주문서 전체 목록 + 순줌/변줌/확인 사용 */
-    var listS = SCROLL_ORDER, gapS = 5, topS = cy + 4;
-    var pagerS = py + ph - 112;
-    var availS = pagerS - 8 - topS;
-    var perS = 3, rowHS = Math.floor((availS - gapS * 2) / 3);
-    for (var ppS = 5; ppS >= 3; ppS--) { var rhS = Math.floor((availS - gapS * (ppS - 1)) / ppS); if (rhS >= 74) { perS = ppS; rowHS = rhS; break; } }
-    if (rowHS > 100) rowHS = 100;
-    var pagesS = Math.max(1, Math.ceil(listS.length / perS));
-    ov._pages = pagesS;
-    if (ov.page >= pagesS) ov.page = pagesS - 1;
-    if (ov.page < 0) ov.page = 0;
-    for (i = 0; i < perS; i++) {
-      var idxS = ov.page * perS + i;
-      if (idxS >= listS.length) break;
-      var kindS = listS[idxS], sS = SCROLLS[kindS], cntS = S.bag.scroll[kindS] || 0;
-      var ryS = topS + i * (rowHS + gapS), rxS = px + 12, rwS = pw - 24;
-      var selfUse = (sS.mode === 'teleport' || sS.mode === 'buff' || sS.mode === 'identify');
-      fillRR(ctx, rxS, ryS, rwS, rowHS, 10, 'rgba(255,255,255,0.035)', rgba(sS.color, cntS > 0 ? 0.42 : 0.14), 1);
-      glow(ctx, rxS + 32, ryS + rowHS / 2, 22, sS.color, cntS > 0 ? 0.24 : 0.05);
-      ctx.save(); if (cntS <= 0) ctx.globalAlpha = 0.45;
-      drawItemIcon(ctx, 'scroll', rxS + 32, ryS + rowHS / 2, 26, sS.color);
-      ctx.restore();
-      txt(ctx, sS.short, rxS + 58, ryS + rowHS / 2 - 15, 14, cntS > 0 ? sS.color : COL.dim, { weight: 800 });
-      txt(ctx, '×' + cntS, rxS + 58 + textW(sS.short, 14) + 7, ryS + rowHS / 2 - 14, 11.5, cntS > 0 ? '#ffe6b0' : COL.dim, { weight: 700 });
-      txtClip(ctx, sS.name, rxS + 58, ryS + rowHS / 2 + 1, 9.4, COL.muted, rwS - 58 - (selfUse ? 76 : 66));
-      txtClip(ctx, sS.desc, rxS + 58, ryS + rowHS / 2 + 15, 9.1, COL.dim, rwS - 58 - (selfUse ? 76 : 12));
-      if (selfUse) {
-        var canUse = cntS > 0 && (kindS !== 'teleport' || !ZONES[G.zoneId].safe);
-        (function (kk) { UI.addBtn('menu:usescroll:' + kk, rxS + rwS - 10 - 60, ryS + rowHS / 2 - 19, 60, 38, function () { UI.useScroll(kk); }, { kind: 'gold', label: '사용', fs: 12.5, r: 9, disabled: !canUse }); })(kindS);
-      } else {
-        txt(ctx, '강화 화면', rxS + rwS - 12, ryS + rowHS / 2, 9.4, COL.dim, { align: 'right', weight: 600 });
-      }
-    }
-    pager(ctx, px + 12, pagerS, pw - 24, ov.page, pagesS);
-  } else if (ov.tab === 4) {
-    var rows = [];
-    rows.push({ label: '효과음 · 음악', desc: 'Web Audio로 합성한 오프라인 사운드', y: 0 });
-    /* 직접 그리기 */
+  } else if (ov.tab === MENU_TAB_SCROLL) {
+    /* 9차: 주문서 탭 — 보유 목록 + [지르기] 대상 선택 */
+    paintScrollTab(ctx, px, pw, py, ph, cy, ov);
+  } else if (ov.tab === MENU_TAB_SETTING) {
+    /* 10차: 화면 높이에 맞춰 설정 카드 높이·간격을 줄여 320×568에서도 잘리지 않게 */
+    var sAvail = (py + ph - 64) - cy;
+    var sb = sAvail >= 470 ? 0 : (sAvail >= 360 ? 1 : 2);
+    var sH1 = [68, 56, 48][sb], sH2 = [108, 86, 74][sb], sGap = [8, 6, 5][sb];
+    var sBtnH = [44, 40, 34][sb], sFs = [13.5, 12.4, 11.4][sb], sDs = [10, 9.4, 8.8][sb];
+    var sT1 = [24, 19, 15][sb], sT2 = [46, 38, 30][sb];
+    var sTX = px + 24, sBMW = 84;
+    /* --- 효과음 --- */
     var sy3 = cy;
-    fillRR(ctx, px + 12, sy3, pw - 24, 68, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
-    txt(ctx, '효과음', px + 24, sy3 + 24, 13.5, COL.text, { weight: 700 });
-    txt(ctx, 'Web Audio로 합성한 오프라인 사운드', px + 24, sy3 + 46, 10, COL.muted, {});
-    UI.addBtn('menu:mute', px + pw - 108, sy3 + 12, 84, 44, function () { UI.toggleMute(); }, { kind: S.settings.muted ? 'dark' : 'green', label: S.settings.muted ? '꺼짐' : '켜짐', fs: 13, r: 10 });
+    fillRR(ctx, px + 12, sy3, pw - 24, sH1, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
+    txt(ctx, '효과음', sTX, sy3 + sT1, sFs, COL.text, { weight: 700 });
+    if (sb === 0) txtClip(ctx, 'Web Audio로 합성한 오프라인 사운드', sTX, sy3 + sT2, sDs, COL.muted, pw - 150);
+    UI.addBtn('menu:mute', px + pw - 108, sy3 + (sH1 - sBtnH) / 2, sBMW, sBtnH, function () { UI.toggleMute(); }, { kind: S.settings.muted ? 'dark' : 'green', label: S.settings.muted ? '꺼짐' : '켜짐', fs: 13, r: 10 });
 
-    var sy4 = sy3 + 76;
-    fillRR(ctx, px + 12, sy4, pw - 24, 108, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
-    txt(ctx, '자동 물약 임계치', px + 24, sy4 + 24, 13.5, COL.text, { weight: 700 });
-    txtWrap(ctx, '자동사냥 중 체력이 이 비율 아래로 떨어지면 물약을 자동으로 사용합니다.', px + 24, sy4 + 48, 10, COL.muted, pw - 200, 14);
-    UI.addBtn('menu:pot:-', px + pw - 172, sy4 + 18, 48, 44, function () { UI.adjPotion(-10); }, { kind: 'dark', label: '−', fs: 20, r: 10 });
-    txt(ctx, S.settings.autoPotion + '%', px + pw - 112, sy4 + 41, 16, COL.goldHi, { align: 'center', weight: 800 });
-    UI.addBtn('menu:pot:+', px + pw - 76, sy4 + 18, 48, 44, function () { UI.adjPotion(10); }, { kind: 'dark', label: '+', fs: 20, r: 10 });
+    /* --- 자동 물약 임계치 (11차: OFF / 30% / 50% / 70% 4단계 칩) --- */
+    var sy4 = sy3 + sH1 + sGap;
+    fillRR(ctx, px + 12, sy4, pw - 24, sH2, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
+    var sPotLabY = sb === 0 ? sy4 + 20 : (sb === 1 ? sy4 + 15 : sy4 + 13);
+    txt(ctx, '자동 물약 임계치', sTX, sPotLabY, sFs, COL.text, { weight: 700 });
+    if (sb === 0) txtClip(ctx, '전투 중 체력이 이 비율 이하가 되면 자동으로 물약을 마십니다', sTX, sy4 + 40, sDs, COL.muted, pw - 44);
+    var sPotCur = normAutoPotion(S.settings.autoPotion);
+    var sChipY = sb === 0 ? sy4 + 62 : (sb === 1 ? sy4 + 42 : sy4 + 30);
+    var sChipH = sb === 0 ? 34 : 32;
+    var sChipX0 = px + 18, sChipW = (pw - 36 - 12) / 4;
+    var sPotLabs = ['OFF', '30%', '50%', '70%'];
+    for (i = 0; i < 4; i++) {
+      (function (v, lb) {
+        var onP = sPotCur === v;
+        UI.addBtn('menu:pot:' + v, sChipX0 + i * (sChipW + 4), sChipY, sChipW, sChipH, function () { UI.setAutoPotion(v); }, { kind: onP ? 'gold' : 'dark', label: lb, fs: sb === 2 ? 11.2 : 12.4, r: 9 });
+      })(AUTO_POTION_OPTS[i], sPotLabs[i]);
+    }
 
-    var sy5 = sy4 + 116;
-    fillRR(ctx, px + 12, sy5, pw - 24, 68, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
-    txt(ctx, '자동 스킬', px + 24, sy5 + 24, 13.5, COL.text, { weight: 700 });
-    txt(ctx, '자동사냥 중 쿨타임마다 스킬을 사용합니다', px + 24, sy5 + 46, 10, COL.muted, {});
-    UI.addBtn('menu:autoskill', px + pw - 108, sy5 + 12, 84, 44, function () { UI.toggleAutoSkill(); }, { kind: S.settings.autoSkill ? 'green' : 'dark', label: S.settings.autoSkill ? '켜짐' : '꺼짐', fs: 13, r: 10 });
+    /* --- 자동 스킬 --- */
+    var sy5 = sy4 + sH2 + sGap;
+    fillRR(ctx, px + 12, sy5, pw - 24, sH1, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
+    txt(ctx, '자동 스킬', sTX, sy5 + sT1, sFs, COL.text, { weight: 700 });
+    if (sb === 0) txtClip(ctx, '자동사냥 중 쿨타임마다 스킬을 사용합니다', sTX, sy5 + sT2, sDs, COL.muted, pw - 150);
+    UI.addBtn('menu:autoskill', px + pw - 108, sy5 + (sH1 - sBtnH) / 2, sBMW, sBtnH, function () { UI.toggleAutoSkill(); }, { kind: S.settings.autoSkill ? 'green' : 'dark', label: S.settings.autoSkill ? '켜짐' : '꺼짐', fs: 13, r: 10 });
 
-    txtWrap(ctx, '모든 기록은 바뀔 때마다 이 기기의 저장소에 자동 저장됩니다.\n처음부터 다시 시작하려면 타이틀 화면에서 [새 캐릭터 시작]을 선택하세요.', px + 20, sy5 + 96, 10.5, COL.dim, pw - 40, 16);
+    /* --- 저장 안내 --- */
+    var noteY = sy5 + sH1 + sGap;
+    var noteTxt = sb === 0 ? '모든 기록은 바뀔 때마다 이 기기의 저장소에 자동 저장됩니다.\n처음부터 다시 시작하려면 타이틀 화면에서 [새 캐릭터 시작]을 선택하세요.' : '기록은 자동 저장됩니다. 처음부터 시작하려면 타이틀의 [새 캐릭터 시작]을 선택하세요.';
+    txtWrap(ctx, noteTxt, px + 20, noteY + 8, [10.5, 9.2, 8.8][sb], COL.dim, pw - 40, [16, 12.5, 11.5][sb]);
 
-    /* 스토어 상품 · 약관 · 구매 복원 (부분유료) */
-    var sy6 = sy5 + 146;
-    fillRR(ctx, px + 12, sy6, pw - 24, 68, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
-    txt(ctx, '상점 · 약관 · 구매 복원', px + 24, sy6 + 24, 13.5, COL.text, { weight: 700 });
-    txt(ctx, '스토어 상품, 개인정보처리방침, 이용약관, 고객지원', px + 24, sy6 + 46, 10, COL.muted, {});
-    UI.addBtn('menu:store', px + pw - 108, sy6 + 12, 84, 44, function () { UI.openStoreShell(); }, { kind: 'gold', label: '열기', fs: 13, r: 10 });
+    /* --- 스토어 상품 · 약관 · 구매 복원 (부분유료) --- */
+    var sy6 = noteY + [50, 36, 30][sb] + sGap;
+    fillRR(ctx, px + 12, sy6, pw - 24, sH1, 10, 'rgba(255,255,255,0.035)', 'rgba(201,164,92,0.2)', 1);
+    txt(ctx, '상점 · 약관 · 구매 복원', sTX, sy6 + sT1, sFs, COL.text, { weight: 700 });
+    if (sb === 0) txtClip(ctx, '스토어 상품, 개인정보처리방침, 이용약관, 고객지원', sTX, sy6 + sT2, sDs, COL.muted, pw - 150);
+    UI.addBtn('menu:store', px + pw - 108, sy6 + (sH1 - sBtnH) / 2, sBMW, sBtnH, function () { UI.openStoreShell(); }, { kind: 'gold', label: '열기', fs: 13, r: 10 });
+  } else if (ov.tab === MENU_TAB_WAREHOUSE) {
+    paintWarehouseTab(ctx, px, pw, py, ph, cy, ov);
+  } else if (ov.tab === MENU_TAB_QUEST) {
+    /* 11차: 아덴 일일 의뢰 — 진행 카운트·[보상 받기] */
+    paintQuestTab(ctx, px, pw, py, ph, cy, ov);
+  } else if (ov.tab === MENU_TAB_CRAFT) {
+    /* 10차: 제작 대장간 — 희귀·영웅·신화 재료 조합 */
+    paintCraftTab(ctx, px, pw, py, ph, cy, ov);
   }
 
   UI.addBtn('ov:close', (W - 150) / 2, py + ph - 60, 150, 46, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
+}
+
+/* ---------- 11차: 아덴 일일 의뢰 탭 (4종 — 진행 바·[보상 받기]·완료 배지) ---------- */
+function paintQuestTab(ctx, px, pw, py, ph, cy, ov) {
+  ensureQuestDay();
+  var i;
+  var avail = (py + ph - 64) - cy;
+  var bone = avail >= 500 ? 0 : (avail >= 380 ? 1 : 2);
+  var headH = [34, 28, 24][bone];
+  var gap = [6, 5, 4][bone];
+  var cardH = Math.floor((avail - headH - 6 - gap * 3) / 4);
+  if (cardH > 104) cardH = 104;
+  if (cardH < 44) cardH = 44;
+  var claimN = questClaimableCount(), doneN = questDoneCount();
+  fillRR(ctx, px + 12, cy, pw - 24, headH, 9, claimN > 0 ? 'rgba(84,58,18,0.85)' : 'rgba(255,255,255,0.04)', claimN > 0 ? 'rgba(255,216,138,0.85)' : 'rgba(201,164,92,0.22)', 1);
+  txt(ctx, '오늘의 의뢰 ' + doneN + ' / 4 완료', px + 24, cy + headH / 2 + 0.5, bone === 2 ? 10.6 : 12, claimN > 0 ? '#ffe6b0' : COL.goldHi, { weight: 800 });
+  txt(ctx, claimN > 0 ? ('보상 받을 의뢰 ' + claimN + '개!') : '자정마다 새로 갱신', px + pw - 24, cy + headH / 2 + 0.5, bone === 2 ? 9.4 : 10.4, claimN > 0 ? '#ffe6b0' : COL.muted, { align: 'right', weight: claimN > 0 ? 800 : 600 });
+  var y0 = cy + headH + 6;
+  for (i = 0; i < QUEST_ORDER.length; i++) {
+    var id = QUEST_ORDER[i], def = QUEST_DEFS[id], p = questProgress(id);
+    var y = y0 + i * (cardH + gap);
+    var cardX = px + 12, cardW = pw - 24;
+    var done = p.complete, claimed = p.claimed;
+    fillRR(ctx, cardX, y, cardW, cardH, 10, claimed ? 'rgba(24,22,20,0.72)' : (done ? 'rgba(64,46,16,0.62)' : 'rgba(255,255,255,0.04)'), done && !claimed ? 'rgba(255,216,138,0.9)' : 'rgba(201,164,92,0.22)', done && !claimed ? 1.5 : 1);
+    if (done && !claimed) glow(ctx, cardX + cardW - 46, y + cardH / 2, 34, '#ffcf6a', 0.22);
+    /* ① 번호·아이콘 */
+    var icoR = [15, 13, 11][bone];
+    var icoX = cardX + 10 + icoR, icoY = y + cardH / 2;
+    circ(ctx, icoX, icoY, icoR, 'rgba(10,8,16,0.85)', claimed ? 'rgba(120,108,90,0.5)' : (done ? '#ffd88a' : 'rgba(201,164,92,0.55)'), 1.5);
+    drawItemIcon(ctx, def.icon, icoX, icoY, icoR * 1.12, claimed ? '#8a8072' : (done ? '#ffe6b0' : '#d9b46a'));
+    /* ② 보상 버튼 영역 */
+    var bW = [86, 80, 64][bone], bH = [34, 30, 26][bone];
+    var bX = cardX + cardW - 10 - bW, bY = y + (cardH - bH) / 2;
+    var tx = icoX + icoR + 8;
+    var twMax = bX - 8 - tx;
+    if (twMax < 40) twMax = 40;
+    var tFs = [12.6, 11.6, 10.4][bone];
+    var rFs = [8.8, 8.4, 7.2][bone];
+    var line1 = y + cardH * 0.27, line2 = y + cardH * 0.52, line3 = y + cardH * 0.78;
+    txtClip(ctx, def.title, tx, line1, tFs, claimed ? '#8a8072' : COL.text, twMax - 40, { weight: 800 });
+    txt(ctx, p.done + ' / ' + p.need, tx + twMax, line1, tFs - 0.6, claimed ? '#8a8072' : (done ? '#ffd76a' : COL.goldHi), { align: 'right', weight: 800 });
+    /* ③ 진행 바 */
+    var barW = twMax, barH = [5, 4, 3][bone];
+    var barY = line2 - barH / 2 - 1;
+    fillRR(ctx, tx, barY, barW, barH, barH / 2, 'rgba(0,0,0,0.5)');
+    var pr = clamp(p.done / p.need, 0, 1);
+    if (pr > 0) fillRR(ctx, tx, barY, Math.max(barH, barW * pr), barH, barH / 2, claimed ? '#7a6a4a' : (done ? '#ffd76a' : '#c9962e'));
+    /* ④ 보상 내용 */
+    txtClip(ctx, (bone === 0 ? '보상: ' : '') + def.rewardText, tx, line3, rFs, claimed ? '#7a7060' : '#f2d38c', twMax, { weight: 600 });
+    /* ⑤ 버튼/배지 */
+    if (done && !claimed) {
+      (function (qid) {
+        UI.addBtn('quest:claim:' + qid, bX, bY, bW, bH, function () { UI.claimQuest(qid); }, { kind: 'gold', label: '보상 받기', fs: [11.4, 10.6, 9.4][bone], r: 9 });
+      })(id);
+    } else if (claimed) {
+      fillRR(ctx, bX, bY, bW, bH, 9, 'rgba(18,16,14,0.8)', 'rgba(120,108,90,0.45)', 1);
+      txt(ctx, '완료', bX + bW / 2, bY + bH / 2 + 0.5, [10.8, 10, 9][bone], '#9d907f', { align: 'center', weight: 800 });
+      UI.addBtn('quest:done:' + id, bX, bY, bW, bH, null, { silent: true, disabled: true });
+    } else {
+      fillRR(ctx, bX, bY, bW, bH, 9, 'rgba(18,16,14,0.8)', 'rgba(201,164,92,0.25)', 1);
+      txt(ctx, '진행 중', bX + bW / 2, bY + bH / 2 + 0.5, [10.4, 9.8, 8.8][bone], COL.dim, { align: 'center', weight: 700 });
+    }
+  }
+}
+
+/* ---------- 10차: 올인원 리니지 인벤토리 탭 (상단 스탯 분배 + 하단 카테고리 6탭) ---------- */
+function paintInventoryTab(ctx, px, pw, py, ph, cy, ov) {
+  var m = S.meta, st = G.stats, i;
+  var acc = CLASSES[m.cls].accent;
+  var availH = (py + ph - 64) - cy;
+  var bone = availH >= 520 ? 0 : (availH >= 340 ? 1 : 2);
+  if (ov.invCat === undefined || ov.invCat === null) ov.invCat = INV_CAT_ALL;
+  var cat = ov.invCat;
+  if (cat < 0 || cat >= INV_CATS.length) cat = ov.invCat = INV_CAT_ALL;
+
+  /* ===== 상단 1: 캐릭터 요약 (Lv·직업·ATK/DEF/HP/MP·남은 포인트 NP) ===== */
+  var sumH = [46, 40, 30][bone];
+  var sy0 = cy;
+  fillRR(ctx, px + 12, sy0, pw - 24, sumH, 10, 'rgba(255,255,255,0.045)', 'rgba(201,164,92,0.26)', 1);
+  var avR = [16, 14, 11][bone];
+  var avX = px + 12 + avR + 6, avY = sy0 + sumH / 2;
+  glow(ctx, avX, avY, avR * 1.45, acc, 0.25);
+  circ(ctx, avX, avY, avR, 'rgba(10,8,16,0.85)', acc, 1.7);
+  drawItemIcon(ctx, m.cls === 'knight' ? 'sword' : (m.cls === 'elf' ? 'bow' : 'staff'), avX, avY, avR * 1.1, acc);
+  var npFs = [11.5, 11, 9.6][bone];
+  var npTxt = 'NP ' + m.statPoints;
+  var npW = textW(npTxt, npFs) + [18, 16, 14][bone];
+  var npH = [22, 20, 17][bone];
+  var npX = px + pw - 12 - 6 - npW;
+  fillRR(ctx, npX, sy0 + (sumH - npH) / 2, npW, npH, npH / 2, m.statPoints > 0 ? 'rgba(96,66,18,0.95)' : 'rgba(30,24,40,0.9)', m.statPoints > 0 ? '#ffd88a' : 'rgba(120,108,90,0.4)', 1);
+  if (m.statPoints > 0) glow(ctx, npX + npW / 2, sy0 + sumH / 2, npW * 0.6, '#ffb04a', 0.18);
+  txt(ctx, npTxt, npX + npW / 2, sy0 + sumH / 2 + 0.5, npFs, m.statPoints > 0 ? '#ffe6b0' : COL.dim, { align: 'center', weight: 800 });
+  var tx0 = avX + avR + 7;
+  var txtMax = npX - 6 - tx0;
+  if (bone === 0) {
+    txtClip(ctx, 'Lv.' + m.lv + ' ' + CLASSES[m.cls].name + ' · ' + m.name, tx0, sy0 + 14, 12.5, COL.text, txtMax, { weight: 800 });
+    txtClip(ctx, 'ATK ' + st.atk + ' · DEF ' + st.def + ' · HP ' + Math.ceil(m.hp) + '/' + st.maxHP + ' · MP ' + Math.floor(m.mp) + '/' + st.maxMP, tx0, sy0 + 33, 9.9, COL.muted, txtMax, { weight: 600 });
+  } else if (bone === 1) {
+    txtClip(ctx, 'Lv.' + m.lv + ' ' + CLASSES[m.cls].name + ' · ' + m.name, tx0, sy0 + 13, 11.8, COL.text, txtMax, { weight: 800 });
+    txtClip(ctx, 'ATK ' + st.atk + ' · DEF ' + st.def + ' · HP ' + st.maxHP + ' · MP ' + st.maxMP, tx0, sy0 + 29, 9.3, COL.muted, txtMax, { weight: 600 });
+  } else {
+    txtClip(ctx, 'Lv.' + m.lv + ' ' + CLASSES[m.cls].name + '  ATK ' + st.atk + '  DEF ' + Math.round(st.def) + '  HP ' + st.maxHP + '  MP ' + st.maxMP, tx0, sy0 + sumH / 2 + 0.5, 8.6, COL.text, txtMax, { weight: 700 });
+  }
+
+  /* ===== 상단 2: STR·DEX·CON·INT·WIS 5칸 미니 [+] 스탯 분배 바 ===== */
+  var cellH = [56, 48, 44][bone];
+  var cellY = sy0 + sumH + [4, 3, 3][bone];
+  var gapC = [4, 4, 3][bone];
+  var cellW = (pw - 24 - gapC * 4) / 5;
+  var lblY = [10, 9.5, 7.2][bone], valY = [21.5, 19.5, 16.8][bone], valFs = [15.5, 13.5, 11][bone];
+  var plusH = [22, 19, 15][bone], plusFs = [15, 13, 12][bone];
+  for (i = 0; i < STAT_KEYS.length; i++) {
+    var sk2 = STAT_KEYS[i], cx0 = px + 12 + i * (cellW + gapC);
+    fillRR(ctx, cx0, cellY, cellW, cellH, 8, 'rgba(255,255,255,0.035)', m.statPoints > 0 ? 'rgba(201,164,92,0.34)' : 'rgba(201,164,92,0.18)', 1);
+    txt(ctx, sk2.toUpperCase(), cx0 + cellW / 2, cellY + lblY, [8.8, 8.4, 7.4][bone], COL.gold, { align: 'center', weight: 800 });
+    txt(ctx, String(m[sk2]), cx0 + cellW / 2, cellY + valY, valFs, COL.goldHi, { align: 'center', weight: 800 });
+    (function (kk) {
+      UI.addBtn('inv:stat:' + kk, cx0 + 3, cellY + cellH - plusH - 3, cellW - 6, plusH, function () { UI.investStat(kk); }, { kind: m.statPoints > 0 ? 'gold' : 'dark', label: '+', fs: plusFs, r: 6, disabled: m.statPoints <= 0 });
+    })(sk2);
+  }
+  /* 스탯 초기화 물약 버튼 */
+  var resetY = cellY + cellH + [4, 3, 3][bone];
+  var resetH = [28, 24, 20][bone];
+  var potN = S.bag.potion[STAT_RESET_KEY] || 0, allocN = allocatedStatPoints();
+  var canR = potN > 0 && allocN > 0;
+  var rLabel = '스탯 초기화 물약 ×' + potN + (allocN > 0 ? '  (회수 ' + allocN + 'P)' : '  (투자 0)');
+  UI.addBtn('inv:reset', px + 12, resetY, pw - 24, resetH, function () { UI.resetStats(); }, { kind: canR ? 'gold' : 'dark', label: rLabel, fs: [11.5, 10.6, 9.6][bone], r: 8, disabled: !canR });
+
+  /* ===== 하단: 카테고리 탭 6종 [전체][물약][무기][방어구][주문서][재료·기타] ===== */
+  var catY = resetY + resetH + [6, 5, 4][bone];
+  var catH = [34, 32, 28][bone];
+  var tw6 = (pw - 24 - 5 * 3) / 6;
+  var wide = tw6 >= (4.46 * 9.4 + 4);
+  var catLabels = ['전체', '물약', '무기', '방어구', '주문서', wide ? '재료·기타' : '재료'];
+  var catFs = Math.min(11.2, (tw6 - 4) / (wide ? 4.46 : 3));
+  for (i = 0; i < catLabels.length; i++) {
+    (function (ii) {
+      UI.addBtn('inv:cat:' + ii, px + 12 + ii * (tw6 + 3), catY, tw6, catH, function () { UI.invCat(ii); }, { kind: cat === ii ? 'tabOn' : 'tab', label: catLabels[ii], fs: catFs, r: 8 });
+    })(i);
+  }
+
+  /* ===== 아이템 목록 ===== */
+  var listY = catY + catH + [6, 5, 4][bone];
+  var pagerY = py + ph - 112;
+  var avail = pagerY - 6 - listY;
+  var rows = invRows(cat);
+  var gap = 4;
+  var per = Math.max(1, Math.floor((avail + gap) / (52 + gap)));
+  if (per > 5) per = 5;
+  var rowH = Math.min(94, Math.floor((avail - gap * (per - 1)) / per));
+  var pages = Math.max(1, Math.ceil(rows.length / per));
+  ov._pages = pages;
+  if (ov.page >= pages) ov.page = pages - 1;
+  if (ov.page < 0) ov.page = 0;
+  if (!rows.length) {
+    txt(ctx, '이 칸에 표시할 아이템이 없습니다', px + pw / 2, listY + Math.min(avail / 2, 46), 11, COL.dim, { align: 'center' });
+  }
+  for (i = 0; i < per; i++) {
+    var ridx = ov.page * per + i;
+    if (ridx >= rows.length) break;
+    var rw = rows[ridx], ry = listY + i * (rowH + gap), rx = px + 12, rww = pw - 24;
+    var compact = rowH < 62;
+    var icx = rx + (compact ? 20 : 24), icy = ry + rowH / 2, ics = compact ? 20 : 24;
+    if (rw.kind === 'equip' || rw.kind === 'item') {
+      var it = rw.it, def = ITEMS[it.k], gc = GRADE[def.grade].color, equ = rw.kind === 'equip';
+      fillRR(ctx, rx, ry, rww, rowH, 9, equ ? 'rgba(96,72,28,0.24)' : 'rgba(255,255,255,0.035)', rgba(gc, equ ? 0.62 : 0.3), equ ? 1.4 : 1.1);
+      glow(ctx, icx, icy, 19, gc, 0.22);
+      drawItemIcon(ctx, def.icon, icx, icy, ics, gc, enhGlowColor(it.e));
+      var bw = V.W >= 360 ? 56 : 44, bh = Math.min(34, rowH - 14), bgp = 4;
+      var totalB = equ ? bw : (bw + bgp + bw);
+      var bx0 = rx + rww - 8 - totalB;
+      var txL = icx + ics / 2 + 6;
+      var tMax = bx0 - 6 - txL;
+      txtClip(ctx, itemName(it), txL, ry + rowH * 0.33, compact ? 11 : 12.4, gc, tMax, { weight: 700 });
+      var sub = (equ ? '장착 중 · ' : SLOT_NAMES[def.slot] + ' · ') + itemStatLine(it);
+      txtClip(ctx, sub, txL, ry + rowH * 0.68, compact ? 8.3 : 9.2, equ ? '#ffd88a' : COL.muted, tMax);
+      if (equ) {
+        (function (sl) { UI.addBtn('inv:unequip:' + sl, bx0, ry + (rowH - bh) / 2, bw, bh, function () { UI.unequip(sl); }, { kind: 'dark', label: '해제', fs: 11.2, r: 8 }); })(rw.slot);
+      } else {
+        var canEq = S.meta.lv >= def.lv && (!def.cls || def.cls === S.meta.cls);
+        (function (uid) {
+          UI.addBtn('inv:equip:' + uid, bx0, ry + (rowH - bh) / 2, bw, bh, function () { UI.equipItem(uid); }, { kind: 'gold', label: '장착', fs: 11.2, r: 8, disabled: !canEq });
+          UI.addBtn('inv:sell:' + uid, bx0 + bw + bgp, ry + (rowH - bh) / 2, bw, bh, function () { UI.sellItem(uid); }, { kind: 'dark', label: fmt(itemSellPrice(it)) + 'G', fs: 9.4, r: 8 });
+        })(it.u);
+      }
+    } else if (rw.kind === 'potion') {
+      var pk = rw.key, pn = rw.n, isReset = pk === STAT_RESET_KEY;
+      var pc = isReset ? '#b58cff' : POTIONS[pk].color;
+      var pname = isReset ? STAT_RESET_NAME : POTIONS[pk].name;
+      fillRR(ctx, rx, ry, rww, rowH, 9, 'rgba(255,255,255,0.035)', rgba(pc, pn > 0 ? 0.36 : 0.13), 1.1);
+      glow(ctx, icx, icy, 19, pc, pn > 0 ? 0.24 : 0.05);
+      ctx.save(); if (pn <= 0) ctx.globalAlpha = 0.45;
+      drawItemIcon(ctx, isReset ? 'token' : 'potion', icx, icy, ics, pc);
+      ctx.restore();
+      var pbw = V.W >= 360 ? 56 : 46, pbh = Math.min(34, rowH - 14);
+      var pbx = rx + rww - 8 - pbw, ptx = icx + ics / 2 + 6, ptMax = pbx - 6 - ptx;
+      txtClip(ctx, pname + '  ×' + pn, ptx, ry + rowH * 0.33, compact ? 11 : 12.2, pn > 0 ? pc : COL.dim, ptMax, { weight: 800 });
+      txtClip(ctx, isReset ? '투자한 스탯 포인트를 100% 회수' : POTIONS[pk].desc, ptx, ry + rowH * 0.68, compact ? 8.3 : 8.9, COL.muted, ptMax);
+      var pDis = pn <= 0 || (isReset ? !canResetStats() : (pk === 'return' && S.zone.id === 'town'));
+      (function (kk, isR) {
+        UI.addBtn('inv:use:' + kk, pbx, ry + (rowH - pbh) / 2, pbw, pbh, function () { if (isR) UI.resetStats(); else UI.usePotion(kk); }, { kind: pDis ? 'dark' : 'gold', label: '사용', fs: 11.2, r: 8, disabled: pDis });
+      })(pk, isReset);
+    } else if (rw.kind === 'scroll') {
+      var skk = rw.key, sn = rw.n, sd = SCROLLS[skk], self = rw.action === 'use';
+      fillRR(ctx, rx, ry, rww, rowH, 9, 'rgba(255,255,255,0.035)', rgba(sd.color, sn > 0 ? 0.36 : 0.13), 1.1);
+      glow(ctx, icx, icy, 19, sd.color, sn > 0 ? 0.24 : 0.05);
+      ctx.save(); if (sn <= 0) ctx.globalAlpha = 0.45;
+      drawItemIcon(ctx, 'scroll', icx, icy, ics, sd.color);
+      ctx.restore();
+      var sbw = V.W >= 360 ? 58 : 48, sbh = Math.min(34, rowH - 14);
+      var sbx = rx + rww - 8 - sbw, stx = icx + ics / 2 + 6, stMax = sbx - 6 - stx;
+      txtClip(ctx, sd.short + '  ×' + sn, stx, ry + rowH * 0.33, compact ? 11 : 12.2, sn > 0 ? sd.color : COL.dim, stMax, { weight: 800 });
+      txtClip(ctx, sd.name + ' · ' + sd.desc, stx, ry + rowH * 0.68, compact ? 8.1 : 8.7, COL.muted, stMax);
+      var sDis = sn <= 0 || (skk === 'teleport' && ZONES[G.zoneId].safe);
+      (function (kk, isSelf) {
+        UI.addBtn('inv:' + (isSelf ? 'usescroll:' : 'slam:') + kk, sbx, ry + (rowH - sbh) / 2, sbw, sbh, function () { if (isSelf) UI.useScroll(kk); else UI.invSlam(kk); }, { kind: sDis ? 'dark' : 'gold', label: isSelf ? '사용' : '지르기', fs: 11, r: 8, disabled: sDis });
+      })(skk, self);
+    } else if (rw.kind === 'mat') {
+      var mk2 = rw.key, md = MAT_DEFS[mk2], mn = rw.n;
+      fillRR(ctx, rx, ry, rww, rowH, 9, 'rgba(255,255,255,0.035)', rgba(md.color, mn > 0 ? 0.36 : 0.14), 1.1);
+      glow(ctx, icx, icy, 19, md.color, mn > 0 ? 0.24 : 0.05);
+      ctx.save(); if (mn <= 0) ctx.globalAlpha = 0.45;
+      drawItemIcon(ctx, md.icon, icx, icy, ics, md.color);
+      ctx.restore();
+      var cntTxt = '×' + mn, cntFs = compact ? 12 : 13.5;
+      var cntW = Math.max(textW(cntTxt, cntFs) + 4, V.W >= 360 ? 40 : 32);
+      txt(ctx, cntTxt, rx + rww - 10, ry + rowH * 0.33, cntFs, mn > 0 ? md.color : COL.dim, { align: 'right', weight: 800 });
+      txtClip(ctx, md.name, icx + ics / 2 + 6, ry + rowH * 0.33, compact ? 11 : 12.2, mn > 0 ? COL.text : COL.dim, rww - (icx - rx) - ics / 2 - 6 - cntW - 14, { weight: 800 });
+      txtClip(ctx, '드랍처: ' + md.source, icx + ics / 2 + 6, ry + rowH * 0.68, compact ? 8.3 : 8.9, COL.muted, rww - (icx - rx) - ics / 2 - 6 - 12);
+    }
+  }
+  pager(ctx, px + 12, pagerY, pw - 24, ov.page, pages);
+}
+
+/* ---------- 10차: 제작 대장간 탭 (희귀·영웅·신화 재료 조합 레시피) ---------- */
+function paintCraftTab(ctx, px, pw, py, ph, cy, ov) {
+  var i;
+  if (ov.craftFilter === undefined || ov.craftFilter === null) ov.craftFilter = 0;
+  var filt = ov.craftFilter;
+  var fLabels = ['전체', '무기', '방어구'];
+  var fw = (pw - 24 - 2 * 5) / 3, fy = cy, fh = 30;
+  for (i = 0; i < 3; i++) {
+    (function (ii) {
+      UI.addBtn('craft:filter:' + ii, px + 12 + ii * (fw + 5), fy, fw, fh, function () { UI.craftFilter(ii); }, { kind: filt === ii ? 'tabOn' : 'tab', label: fLabels[ii], fs: 11.4, r: 8 });
+    })(i);
+  }
+  var list = craftList(filt);
+  var readyN = 0;
+  for (i = 0; i < list.length; i++) if (craftStatus(list[i]).ok) readyN++;
+  var infoY = fy + fh + 11;
+  var infoTxt = '보유 ' + fmt(S.wallet.adena) + ' G  ·  지금 제작 가능 ' + readyN + '종' + (V.W >= 360 ? '  ·  재료는 몬스터·보스 드랍' : '');
+  txtClip(ctx, infoTxt, px + 16, infoY, 9.2, readyN > 0 ? '#ffe6b0' : COL.muted, pw - 32, { weight: 700 });
+  var listY = infoY + 10;
+  var pagerY = py + ph - 112;
+  var avail = pagerY - 6 - listY;
+  var gap = 5;
+  var per = Math.max(1, Math.floor((avail + gap) / (88 + gap)));
+  if (per > 5) per = 5;
+  var rowH = Math.min(112, Math.floor((avail - gap * (per - 1)) / per));
+  var pages = Math.max(1, Math.ceil(list.length / per));
+  ov._pages = pages;
+  if (ov.page >= pages) ov.page = pages - 1;
+  if (ov.page < 0) ov.page = 0;
+  for (i = 0; i < per; i++) {
+    var idx = ov.page * per + i;
+    if (idx >= list.length) break;
+    var rc = list[idx], def = ITEMS[rc.result], gc = GRADE[def.grade].color;
+    var stt = craftStatus(rc);
+    var ry = listY + i * (rowH + gap), rx = px + 12, rww = pw - 24;
+    fillRR(ctx, rx, ry, rww, rowH, 11, 'rgba(255,255,255,0.038)', rgba(gc, stt.ok ? 0.72 : 0.3), stt.ok ? 1.6 : 1.1);
+    if (stt.ok) glow(ctx, rx + rww / 2, ry + rowH / 2, rww * 0.45, gc, 0.07);
+    var icx = rx + 26, icy = ry + 27;
+    glow(ctx, icx, icy, 22, gc, 0.32);
+    circ(ctx, icx, icy, 19, 'rgba(10,8,16,0.82)', rgba(gc, 0.7), 1.4);
+    drawItemIcon(ctx, def.icon, icx, icy, 23, gc);
+    var bw = V.W >= 360 ? 82 : 68, bh = 36;
+    var bx = rx + rww - 8 - bw;
+    var nameMax = bx - 6 - (rx + 52);
+    txtClip(ctx, def.name, rx + 52, ry + 17, 13, gc, nameMax, { weight: 800 });
+    var gTxt = GRADE[def.grade].name, gw = textW(gTxt, 8.6) + 12;
+    fillRR(ctx, rx + 52, ry + 27, gw, 15, 7.5, rgba(gc, 0.2), rgba(gc, 0.75), 1);
+    txt(ctx, gTxt, rx + 52 + gw / 2, ry + 34.8, 8.6, gc, { align: 'center', weight: 800 });
+    txtClip(ctx, itemStatLine({ k: rc.result, e: 0 }), rx + 52 + gw + 6, ry + 35, 9.3, COL.muted, nameMax - gw - 6, { weight: 600 });
+    var btnLabel = stt.bagFull ? '가방 가득' : '제작하기';
+    (function (id) {
+      UI.addBtn('craft:make:' + id, bx, ry + 12, bw, bh, function () { UI.startCraft(id); }, { kind: stt.ok ? 'gold' : 'dark', label: btnLabel, fs: stt.bagFull ? 9.6 : 11.2, r: 9, disabled: !stt.ok });
+    })(rc.id);
+    /* 필요 재료별 정확한 개수 (보유/필요) — 부족하면 붉게 */
+    var mfs = V.W >= 360 ? 9.4 : 8.9;
+    var mx = rx + 12, my = ry + 55, mline = 0, maxX = rx + rww - 10;
+    for (var mi = 0; mi < stt.mats.length; mi++) {
+      var mm = stt.mats[mi], md = MAT_DEFS[mm.key];
+      var mTxt = md.short + ' ' + mm.have + '/' + mm.need;
+      var mW = textW(mTxt, mfs);
+      if (mx + 10 + mW > maxX && mx > rx + 12) { mx = rx + 12; my += 13; mline++; if (mline > 1) break; }
+      circ(ctx, mx + 3.4, my, 2.6, mm.ok ? '#7fe0a0' : '#ff6a5a');
+      txt(ctx, mTxt, mx + 10, my, mfs, mm.ok ? '#c8ecd0' : '#ff8a7a', { weight: mm.ok ? 600 : 800 });
+      mx += 10 + mW + 11;
+    }
+    /* 필요한 아데나 */
+    var ay = ry + rowH - 12;
+    var adTxt2 = '아데나 ' + fmt(stt.adena.need) + ' G';
+    txt(ctx, adTxt2, rx + 12, ay, 9.6, stt.adena.ok ? '#ffd76a' : '#ff7a6a', { weight: 800 });
+    txt(ctx, '· 보유 ' + fmt(stt.adena.have) + ' G', rx + 12 + textW(adTxt2, 9.6) + 8, ay, 9.1, COL.muted, { weight: 600 });
+  }
+  pager(ctx, px + 12, pagerY, pw - 24, ov.page, pages);
+}
+
+/* ---------- 9차: 주문서 탭 (보유 목록 + 지르기 대상 선택) ---------- */
+function paintScrollBag(ctx, px, pw, py, ph, cy, ov) {
+  var i;
+  var listS = SCROLL_ORDER, gapS = 5, topS = cy + 4;
+  var pagerS = py + ph - 112;
+  var availS = pagerS - 8 - topS;
+  var perS = 3, rowHS = Math.floor((availS - gapS * 2) / 3);
+  for (var ppS = 5; ppS >= 3; ppS--) { var rhS = Math.floor((availS - gapS * (ppS - 1)) / ppS); if (rhS >= 74) { perS = ppS; rowHS = rhS; break; } }
+  if (rowHS > 100) rowHS = 100;
+  var pagesS = Math.max(1, Math.ceil(listS.length / perS));
+  ov._pages = pagesS;
+  if (ov.page >= pagesS) ov.page = pagesS - 1;
+  if (ov.page < 0) ov.page = 0;
+  for (i = 0; i < perS; i++) {
+    var idxS = ov.page * perS + i;
+    if (idxS >= listS.length) break;
+    var kindS = listS[idxS], sS = SCROLLS[kindS], cntS = S.bag.scroll[kindS] || 0;
+    var ryS = topS + i * (rowHS + gapS), rxS = px + 12, rwS = pw - 24;
+    var selfUse = (sS.mode === 'teleport' || sS.mode === 'buff' || sS.mode === 'identify');
+    fillRR(ctx, rxS, ryS, rwS, rowHS, 10, 'rgba(255,255,255,0.035)', rgba(sS.color, cntS > 0 ? 0.42 : 0.14), 1);
+    glow(ctx, rxS + 32, ryS + rowHS / 2, 22, sS.color, cntS > 0 ? 0.24 : 0.05);
+    ctx.save(); if (cntS <= 0) ctx.globalAlpha = 0.45;
+    drawItemIcon(ctx, 'scroll', rxS + 32, ryS + rowHS / 2, 26, sS.color);
+    ctx.restore();
+    txt(ctx, sS.short, rxS + 58, ryS + rowHS / 2 - 15, 14, cntS > 0 ? sS.color : COL.dim, { weight: 800 });
+    txt(ctx, '×' + cntS, rxS + 58 + textW(sS.short, 14) + 7, ryS + rowHS / 2 - 14, 11.5, cntS > 0 ? '#ffe6b0' : COL.dim, { weight: 700 });
+    txtClip(ctx, sS.name, rxS + 58, ryS + rowHS / 2 + 1, 9.4, COL.muted, rwS - 58 - 78);
+    txtClip(ctx, sS.desc, rxS + 58, ryS + rowHS / 2 + 15, 9.1, COL.dim, rwS - 58 - 78);
+    if (selfUse) {
+      var canUse = cntS > 0 && (kindS !== 'teleport' || !ZONES[G.zoneId].safe);
+      (function (kk) { UI.addBtn('menu:usescroll:' + kk, rxS + rwS - 10 - 62, ryS + rowHS / 2 - 19, 62, 38, function () { UI.useScroll(kk); }, { kind: 'gold', label: '사용', fs: 12.5, r: 9, disabled: !canUse }); })(kindS);
+    } else {
+      (function (kk) { UI.addBtn('menu:slam:' + kk, rxS + rwS - 10 - 62, ryS + rowHS / 2 - 20, 62, 40, function () { UI.openSlamPicker(kk); }, { kind: cntS > 0 ? 'gold' : 'dark', label: '지르기', fs: 12.5, r: 9, disabled: cntS <= 0 }); })(kindS);
+    }
+  }
+  pager(ctx, px + 12, pagerS, pw - 24, ov.page, pagesS);
+}
+
+function paintSlamTargets(ctx, px, pw, py, ph, cy, ov) {
+  var i, pick = ov.pick, sc = SCROLLS[pick];
+  var cnt = S.bag.scroll[pick] || 0;
+  if (cnt <= 0) { ov.pick = null; return; }
+  UI.addBtn('menu:slam:back', px + 12, cy, 78, 36, function () { UI.closeSlamPicker(); }, { kind: 'dark', label: '‹ 주문서', fs: 11.5, r: 10 });
+  txtClip(ctx, sc.short + ' ×' + cnt + '  →  빛나는 장비를 탭!', px + 98, cy + 18, 12.5, sc.color, pw - 98 - 12, { weight: 800 });
+  txt(ctx, '주문서가 장비로 빨려 들어가며 1초 뒤 강화 결과가 터집니다', px + 14, cy + 52, 9.4, COL.muted, {});
+  var pagerY = py + ph - 112;
+  var listY = cy + 66;
+  var avail = pagerY - 6 - listY;
+  var list = allEquipment().filter(function (r) { return scrollFitsSlot(pick, ITEMS[r.it.k].slot); });
+  var gap = 5, per = 2, rowH = Math.floor((avail - gap) / 2);
+  for (var pp = 6; pp >= 2; pp--) {
+    var rh = Math.floor((avail - gap * (pp - 1)) / pp);
+    if (rh >= 62) { per = pp; rowH = rh; break; }
+  }
+  if (rowH > 82) rowH = 82;
+  var pages = Math.max(1, Math.ceil(list.length / per));
+  ov._pages = pages;
+  if (ov.page >= pages) ov.page = pages - 1;
+  if (ov.page < 0) ov.page = 0;
+  if (!list.length) txt(ctx, '이 주문서를 바를 장비가 없습니다', px + pw / 2, listY + 60, 12, COL.dim, { align: 'center' });
+  for (i = 0; i < per; i++) {
+    var idx = ov.page * per + i;
+    if (idx >= list.length) break;
+    var rf = list[idx], it = rf.it, def = ITEMS[it.k], gc = GRADE[def.grade].color;
+    var ry = listY + i * (rowH + gap);
+    var pulse = 0.55 + 0.35 * Math.sin(G.time * 5 + i * 0.8);
+    fillRR(ctx, px + 12, ry, pw - 24, rowH, 11, rgba(sc.color, 0.09), rgba(sc.color, pulse), 1.8);
+    glow(ctx, px + 44, ry + rowH / 2, 30, sc.color, 0.34);
+    circ(ctx, px + 44, ry + rowH / 2, 23, 'rgba(10,8,16,0.82)', rgba(sc.color, 0.75), 1.4);
+    drawItemIcon(ctx, def.icon, px + 44, ry + rowH / 2, 27, gc, enhGlowColor(it.e));
+    txtClip(ctx, itemName(it), px + 78, ry + rowH / 2 - 11, 13.5, gc, pw - 24 - 66 - 100, { weight: 700 });
+    txtClip(ctx, SLOT_NAMES[def.slot] + (rf.where === 'equip' ? ' · 장착 중' : ' · 가방') + ' · ' + itemStatLine(it), px + 78, ry + rowH / 2 + 9, 9.3, COL.muted, pw - 24 - 66 - 92);
+    var ch = enhanceChance(it);
+    txt(ctx, '지르기 ›', px + pw - 18, ry + rowH / 2 - 9, 12.5, sc.color, { align: 'right', weight: 800 });
+    if (it.e >= MAX_ENH) txt(ctx, '최대 +' + MAX_ENH, px + pw - 18, ry + rowH / 2 + 9, 9.6, '#ffd76a', { align: 'right', weight: 700 });
+    else if (ch >= 1) txt(ctx, '안전 100%', px + pw - 18, ry + rowH / 2 + 9, 9.6, '#8fe0a8', { align: 'right', weight: 700 });
+    else txt(ctx, '성공 ' + Math.round(ch * 100) + '% · 파괴 ' + Math.round((1 - ch) * 100) + '%', px + pw - 18, ry + rowH / 2 + 9, 9.2, '#ff8a7a', { align: 'right', weight: 700 });
+    (function (uid) { UI.addBtn('menu:slamtarget:' + uid, px + 12, ry, pw - 24, rowH, function () { UI.startSlam(uid, pick, { kind: 'menu' }); }, { silent: true }); })(it.u);
+  }
+  pager(ctx, px + 12, pagerY, pw - 24, ov.page, pages);
+}
+
+function paintScrollTab(ctx, px, pw, py, ph, cy, ov) {
+  if (ov.pick && SCROLLS[ov.pick]) paintSlamTargets(ctx, px, pw, py, ph, cy, ov);
+  else paintScrollBag(ctx, px, pw, py, ph, cy, ov);
+}
+
+/* ---------- 9차: 개인창고 탭 (창고지기 도린) ---------- */
+function paintWarehouseTab(ctx, px, pw, py, ph, cy, ov) {
+  var i;
+  var wh = ensureWarehouse();
+  if (ov.whDir === undefined) ov.whDir = 0;
+  if (ov.whCat === undefined) ov.whCat = 0;
+  var dir = ov.whDir, cat = ov.whCat;
+  /* 상단: [창고에서 꺼내기] / [가방에서 맡기기] 2탭 */
+  var dtw = (pw - 24 - 6) / 2, dx0 = px + 12, dy0 = cy;
+  var dlabels = ['창고에서 꺼내기', '가방에서 맡기기'];
+  for (i = 0; i < 2; i++) {
+    (function (ii) {
+      UI.addBtn('wh:dir:' + ii, dx0 + ii * (dtw + 6), dy0, dtw, 38, function () { UI.whDir(ii); }, { kind: dir === ii ? 'tabOn' : 'tab', label: dlabels[ii], fs: 12.5, r: 10 });
+    })(i);
+  }
+  /* 카테고리 칩: 주문서 · 물약 · 장비 · 재료 (10차) */
+  var cats = ['주문서', '물약', '장비', '재료'];
+  var ctw = (pw - 24 - 3 * 4) / 4, cy0 = cy + 44;
+  for (i = 0; i < 4; i++) {
+    (function (ii) {
+      UI.addBtn('wh:cat:' + ii, px + 12 + ii * (ctw + 4), cy0, ctw, 32, function () { UI.whCat(ii); }, { kind: cat === ii ? 'tabOn' : 'tab', label: cats[ii], fs: 11.6, r: 9 });
+    })(i);
+  }
+  var scTot = 0, poTot = 0, matTot = 0;
+  for (i = 0; i < WAREHOUSE_SCROLL_KINDS.length; i++) scTot += wh.scroll[WAREHOUSE_SCROLL_KINDS[i]] || 0;
+  for (i = 0; i < WAREHOUSE_POTION_KINDS.length; i++) poTot += wh.potion[WAREHOUSE_POTION_KINDS[i]] || 0;
+  for (i = 0; i < MAT_ORDER.length; i++) matTot += wh.mats[MAT_ORDER[i]] || 0;
+  txtClip(ctx, '창고  주문서 ' + scTot + ' · 물약 ' + poTot + ' · 장비 ' + wh.items.length + ' · 재료 ' + matTot, px + pw / 2, cy + 92, 9.4, COL.dim, pw - 28, { align: 'center', weight: 600 });
+
+  var listY = cy + 104;
+  var pagerY = py + ph - 112;
+  var avail = pagerY - 6 - listY;
+  var gap = 5;
+
+  var rows = [];
+  if (cat === 0) {
+    for (i = 0; i < SCROLL_ORDER.length; i++) {
+      var k = SCROLL_ORDER[i];
+      if (k === 'bless' && (S.bag.scroll.bless || 0) <= 0 && (wh.scroll.bless || 0) <= 0) continue;
+      rows.push({ kind: 'scroll', key: k });
+    }
+  } else if (cat === 1) {
+    for (i = 0; i < WAREHOUSE_POTION_KINDS.length; i++) rows.push({ kind: 'potion', key: WAREHOUSE_POTION_KINDS[i] });
+  } else if (cat === 3) {
+    for (i = 0; i < MAT_ORDER.length; i++) rows.push({ kind: 'mat', key: MAT_ORDER[i] });
+  } else {
+    var src = dir === 0 ? wh.items : S.bag.items;
+    for (i = 0; i < src.length; i++) rows.push({ kind: 'item', it: src[i] });
+  }
+  var per = 2, rowH = Math.floor((avail - gap) / 2);
+  for (var pp = 6; pp >= 2; pp--) {
+    var rh = Math.floor((avail - gap * (pp - 1)) / pp);
+    if (rh >= 52) { per = pp; rowH = rh; break; }
+  }
+  if (rowH > 78) rowH = 78;
+  var pages = Math.max(1, Math.ceil(rows.length / per));
+  ov._pages = pages;
+  if (ov.page >= pages) ov.page = pages - 1;
+  if (ov.page < 0) ov.page = 0;
+  if (!rows.length) {
+    var emptyMsg = cat === 2 ? (dir === 0 ? '창고에 맡긴 장비가 없습니다' : '가방에 맡길 장비가 없습니다') : '물품이 없습니다';
+    txt(ctx, emptyMsg, px + pw / 2, listY + 60, 12, COL.dim, { align: 'center' });
+  }
+  for (i = 0; i < per; i++) {
+    var ridx = ov.page * per + i;
+    if (ridx >= rows.length) break;
+    var rw = rows[ridx], ry = listY + i * (rowH + gap), rx = px + 12, rww = pw - 24;
+    if (rw.kind === 'item') {
+      /* 장비: 한 탭으로 입출고 */
+      var it = rw.it, def = ITEMS[it.k], gc = GRADE[def.grade].color;
+      fillRR(ctx, rx, ry, rww, rowH, 10, 'rgba(255,255,255,0.035)', rgba(gc, 0.3), 1.2);
+      glow(ctx, rx + 30, ry + rowH / 2, 24, gc, 0.22);
+      circ(ctx, rx + 30, ry + rowH / 2, 21, 'rgba(10,8,16,0.8)', rgba(gc, 0.5), 1.2);
+      drawItemIcon(ctx, def.icon, rx + 30, ry + rowH / 2, 25, gc, enhGlowColor(it.e));
+      txtClip(ctx, itemName(it), rx + 58, ry + rowH / 2 - 9, 12.5, gc, rww - 58 - 86, { weight: 700 });
+      txtClip(ctx, (SLOT_NAMES[def.slot] || '') + ' · ' + itemStatLine(it), rx + 58, ry + rowH / 2 + 10, 9.2, COL.muted, rww - 58 - 86);
+      var canMove = dir === 0 ? (S.bag.items.length < MAX_BAG) : (wh.items.length < WAREHOUSE_MAX_ITEMS);
+      var blabel = dir === 0 ? '꺼내기' : '맡기기';
+      (function (uid) {
+        UI.addBtn('wh:item:' + uid, rx + rww - 10 - 70, ry + (rowH - 40) / 2, 70, 40, function () { UI.whItem(uid); }, { kind: canMove ? 'gold' : 'dark', label: blabel, fs: 12, r: 9, disabled: !canMove });
+      })(it.u);
+    } else {
+      /* 주문서 · 물약: +1 / +5 / 전체 */
+      var isScr = rw.kind === 'scroll', isMat = rw.kind === 'mat';
+      var kk = rw.key;
+      var defS = isScr ? SCROLLS[kk] : null;
+      var mdW = isMat ? MAT_DEFS[kk] : null;
+      var col = isScr ? defS.color : (isMat ? mdW.color : (kk === STAT_RESET_KEY ? '#b58cff' : POTIONS[kk].color));
+      var title = isScr ? defS.short : (isMat ? mdW.name : (kk === STAT_RESET_KEY ? '스탯 초기화' : POTIONS[kk].name));
+      var inBag = isScr ? (S.bag.scroll[kk] || 0) : (isMat ? matCount(kk) : (S.bag.potion[kk] || 0));
+      var inWh = isScr ? (wh.scroll[kk] || 0) : (isMat ? (wh.mats[kk] || 0) : (wh.potion[kk] || 0));
+      var haveN = dir === 0 ? inWh : inBag;
+      fillRR(ctx, rx, ry, rww, rowH, 10, 'rgba(255,255,255,0.035)', rgba(col, haveN > 0 ? 0.38 : 0.14), 1.1);
+      glow(ctx, rx + 30, ry + rowH / 2, 22, col, haveN > 0 ? 0.24 : 0.05);
+      ctx.save(); if (haveN <= 0) ctx.globalAlpha = 0.5;
+      drawItemIcon(ctx, isScr ? 'scroll' : (isMat ? mdW.icon : 'potion'), rx + 30, ry + rowH / 2, 25, col);
+      ctx.restore();
+      var btnW = V.W >= 360 ? 42 : 36, btnW3 = V.W >= 360 ? 48 : 38;
+      var btnsW = btnW * 2 + btnW3 + 8;
+      var textMax = rww - 52 - btnsW - 22;
+      txtClip(ctx, title, rx + 52, ry + rowH / 2 - 9, 12, haveN > 0 ? col : COL.dim, textMax, { weight: 800 });
+      txtClip(ctx, '창고 ' + inWh + ' · 가방 ' + inBag, rx + 52, ry + rowH / 2 + 10, 9, COL.muted, textMax, { weight: 600 });
+      var bx0 = rx + rww - 10 - btnsW, byy = ry + (rowH - 36) / 2;
+      var disabledAll = haveN <= 0;
+      (function (kind, kk2, dis, dirNow) {
+        var fn = function (q) {
+          if (kind === 'scroll') UI.whScroll(kk2, q, dirNow);
+          else if (kind === 'mat') UI.whMat(kk2, q, dirNow);
+          else UI.whPotion(kk2, q, dirNow);
+        };
+        UI.addBtn('wh:' + kind + ':' + kk2 + ':1', bx0, byy, btnW, 36, function () { fn(1); }, { kind: dis ? 'dark' : 'gold', label: '+1', fs: 10.8, r: 8, disabled: dis });
+        UI.addBtn('wh:' + kind + ':' + kk2 + ':5', bx0 + btnW + 4, byy, btnW, 36, function () { fn(5); }, { kind: 'dark', label: '+5', fs: 10.8, r: 8, disabled: dis });
+        UI.addBtn('wh:' + kind + ':' + kk2 + ':all', bx0 + (btnW + 4) * 2, byy, btnW3, 36, function () { fn('all'); }, { kind: 'dark', label: '전체', fs: 10.4, r: 8, disabled: dis });
+      })(rw.kind, kk, disabledAll, dir);
+    }
+  }
+  pager(ctx, px + 12, pagerY, pw - 24, ov.page, pages);
 }
 
 function enhGlowColor(e) { return enhTierColor(e); }
@@ -6039,18 +7571,23 @@ function paintEnhance(ctx) {
 
   if (ov.view === 'list') {
     panelTitle(ctx, px, py, pw, '장비 강화', '최대 +' + MAX_ENH + ' · +0~+' + SAFE_ENH + ' 안전 · +' + (SAFE_ENH + 1) + ' 시도부터 실패 시 파괴');
-    var pills = [['데이', 'weapon'], ['젤', 'armor'], ['축데이', 'blessW'], ['축젤', 'blessA']];
-    var pillW = (pw - 24 - 3 * 4) / 4;
+    /* 9차: 주문서 6종 선택 → 장비 탭하면 지르기(바르기) */
+    var pills = SLAM_SCROLLS;
+    var pillW = (pw - 24 - 5 * 3) / 6;
     for (i = 0; i < pills.length; i++) {
-      var pk = pills[i][1], pc = SCROLLS[pk].color, pn = S.bag.scroll[pk] || 0;
-      var qx = px + 12 + i * (pillW + 4), qy = py + 76;
-      fillRR(ctx, qx, qy, pillW, 32, 10, 'rgba(10,8,16,0.7)', rgba(pc, pn > 0 ? 0.55 : 0.22), 1.2);
-      drawItemIcon(ctx, 'scroll', qx + 17, qy + 16, 16, pc);
-      txt(ctx, pills[i][0], qx + 29, qy + 10.5, 9.4, pn > 0 ? pc : COL.dim, { weight: 800 });
-      txt(ctx, '×' + pn, qx + 29, qy + 22.5, 10, pn > 0 ? pc : COL.dim, { weight: 800 });
+      var pk = pills[i], pc = SCROLLS[pk].color, pn = S.bag.scroll[pk] || 0;
+      var qx = px + 12 + i * (pillW + 3), qy = py + 72;
+      var selP = ov.selScroll === pk;
+      fillRR(ctx, qx, qy, pillW, 36, 9, selP ? rgba(pc, 0.22) : 'rgba(10,8,16,0.7)', rgba(pc, selP ? 0.95 : (pn > 0 ? 0.55 : 0.22)), selP ? 1.8 : 1.2);
+      if (selP) glow(ctx, qx + pillW / 2, qy + 18, 26, pc, 0.3);
+      txt(ctx, SCROLLS[pk].short, qx + pillW / 2, qy + 12, 8.8, pn > 0 ? pc : COL.dim, { align: 'center', weight: 800 });
+      txt(ctx, '×' + pn, qx + pillW / 2, qy + 26, 9.4, pn > 0 ? pc : COL.dim, { align: 'center', weight: 800 });
+      (function (kk) { UI.addBtn('enh:scroll:' + kk, qx, qy, pillW, 36, function () { UI.enhSelectScroll(kk); }, { silent: true }); })(pk);
     }
+    var selSc = ov.selScroll && SCROLLS[ov.selScroll] ? SCROLLS[ov.selScroll] : null;
+    txtClip(ctx, selSc ? ('✦ ' + selSc.short + ' 선택됨 — 빛나는 장비를 탭해서 지르기!') : '주문서를 고르고 대상 장비를 탭하면 바로 지르기!', px + pw / 2, py + 119, 10.2, selSc ? selSc.color : COL.muted, pw - 28, { align: 'center', weight: selSc ? 800 : 600 });
     var list = allEquipment();
-    var listY = py + 118, gap = 5;
+    var listY = py + 131, gap = 5;
     var pagerY = py + ph - 112;
     var avail = pagerY - 8 - listY;
     var per = 3, rowH = Math.floor((avail - gap * 2) / 3);
@@ -6070,13 +7607,21 @@ function paintEnhance(ctx) {
       var ry = listY + i * (rowH + gap);
       var gl = enhGlowColor(it.e);
       var danger = it.e >= SAFE_ENH && it.e < MAX_ENH;
-      fillRR(ctx, px + 12, ry, pw - 24, rowH, 10, danger ? 'rgba(70,22,18,0.34)' : 'rgba(255,255,255,0.035)', danger ? 'rgba(255,110,80,0.5)' : rgba(gc, 0.25), 1);
-      circ(ctx, px + 43, ry + rowH / 2, 23, 'rgba(10,8,16,0.8)', rgba(gc, 0.5), 1.2);
+      var fitsSel = !!(selSc && scrollFitsSlot(ov.selScroll, def.slot));
+      var pulse = 0.55 + 0.3 * Math.sin(tm * 5 + i * 0.8);
+      fillRR(ctx, px + 12, ry, pw - 24, rowH, 10, fitsSel ? rgba(selSc.color, 0.10) : (danger ? 'rgba(70,22,18,0.34)' : 'rgba(255,255,255,0.035)'), fitsSel ? rgba(selSc.color, pulse) : (danger ? 'rgba(255,110,80,0.5)' : rgba(gc, 0.25)), fitsSel ? 1.8 : 1);
+      if (fitsSel) glow(ctx, px + 43, ry + rowH / 2, 32, selSc.color, 0.26 * pulse + 0.08);
+      circ(ctx, px + 43, ry + rowH / 2, 23, 'rgba(10,8,16,0.8)', rgba(fitsSel ? selSc.color : gc, fitsSel ? 0.8 : 0.5), 1.2);
       drawItemIcon(ctx, def.icon, px + 43, ry + rowH / 2, 27, gc, gl);
-      txt(ctx, itemName(it), px + 76, ry + rowH / 2 - 10, 13.5, gc, { weight: 700 });
+      txtClip(ctx, itemName(it), px + 76, ry + rowH / 2 - 10, 13.5, gc, pw - 24 - 76 - 78, { weight: 700 });
       txtClip(ctx, SLOT_NAMES[def.slot] + (ref.where === 'equip' ? ' · 장착 중' : '') + ' · ' + itemStatLine(it), px + 76, ry + rowH / 2 + 10, 9.4, COL.muted, pw - 24 - 76 - 76);
       var ch = enhanceChance(it);
-      if (it.e >= MAX_ENH) {
+      if (fitsSel) {
+        txt(ctx, '지르기 ›', px + pw - 16, ry + rowH / 2 - 8, 12, selSc.color, { align: 'right', weight: 800 });
+        if (it.e >= MAX_ENH) txt(ctx, '최대 +' + MAX_ENH, px + pw - 16, ry + rowH / 2 + 9, 9.4, '#ffd76a', { align: 'right', weight: 700 });
+        else if (ch >= 1) txt(ctx, '안전 100%', px + pw - 16, ry + rowH / 2 + 9, 9.4, '#8fe0a8', { align: 'right', weight: 700 });
+        else txt(ctx, '성공 ' + Math.round(ch * 100) + '% · 파괴 ' + Math.round((1 - ch) * 100) + '%', px + pw - 16, ry + rowH / 2 + 9, 9, '#ff8a7a', { align: 'right', weight: 700 });
+      } else if (it.e >= MAX_ENH) {
         txt(ctx, '최대 +' + MAX_ENH, px + pw - 16, ry + rowH / 2, 12, '#ffd76a', { align: 'right', weight: 800 });
       } else if (ch >= 1) {
         txt(ctx, '안전 100%', px + pw - 16, ry + rowH / 2, 12, '#8fe0a8', { align: 'right', weight: 800 });
@@ -6288,6 +7833,476 @@ function paintEnhance(ctx) {
   }
 }
 
+/* ---------- 9차: 주문서 지르기(바르기) 손맛 연출 — 1초 차징 → 성공/대성공/저주/증발 ---------- */
+function slamBolt(ctx, cx, cy, r0, r1, seed, alpha, color) {
+  if (alpha <= 0) return;
+  for (var b = 0; b < 3; b++) {
+    var a = seed * 1.7 + b * 2.1;
+    ctx.beginPath();
+    var segs = 5, len = (r1 - r0) / segs;
+    ctx.moveTo(cx + Math.cos(a) * r0, cy + Math.sin(a) * r0 * 0.85);
+    for (var j = 1; j <= segs; j++) {
+      var nx = cx + Math.cos(a) * (r0 + len * j) + Math.cos(a + 1.57) * Math.sin(j * 2.3 + seed * 5) * 16;
+      var ny = cy + Math.sin(a) * (r0 + len * j) * 0.85 + Math.sin(a + 1.57) * Math.cos(j * 1.9 + seed * 3) * 16;
+      ctx.lineTo(nx, ny);
+    }
+    ctx.strokeStyle = rgba(color, alpha); ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.stroke();
+    ctx.strokeStyle = rgba('#ffffff', alpha * 0.8); ctx.lineWidth = 0.9; ctx.stroke();
+  }
+}
+
+function paintSlam(ctx) {
+  var W = V.W, H = V.H, s = UI.slam;
+  if (!s) return;
+  var tm = G.time, k = clamp(s.t / s.dur, 0, 1);
+  var res = s.phase === 'result';
+  var fxT = res ? Math.max(0, s.t - s.dur) : 0;
+  var sc = SCROLLS[s.scrollKind] || SCROLLS.weapon;
+  var def = ITEMS[s.key] || { name: '장비', slot: 'weapon', icon: 'sword', grade: 'common' };
+  var gc = GRADE[def.grade].color;
+  var ocol = s.outcome === 'destroy' ? '#ff4a3a' : (s.outcome === 'curse' ? '#a07cff' : (s.outcome === 'great' ? '#ffd35a' : '#7fd4ff'));
+  var px = 12, pw = W - 24, py = V.top + 20, ph = H - py - V.pad - 14;
+  var cw = W / 2;
+
+  ctx.fillStyle = '#04030a'; ctx.fillRect(0, 0, W, H);
+  var bg = ctx.createRadialGradient(cw, py + ph * 0.42, 16, cw, py + ph * 0.42, H * 0.62);
+  bg.addColorStop(0, rgba(res ? ocol : sc.color, res ? 0.2 : 0.12 + 0.14 * k));
+  bg.addColorStop(1, 'rgba(4,3,9,0)');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  /* 화면 흔들림: 차징 미세 진동, 결과는 종류별 강도 */
+  var shx = 0, shy = 0;
+  if (res) {
+    var shAmp = s.outcome === 'destroy' ? 11 : (s.outcome === 'great' ? 4.5 : (s.outcome === 'curse' ? 1.5 : 3));
+    var shDur = s.outcome === 'destroy' ? 0.6 : 0.38;
+    var shD = Math.max(0, 1 - fxT / shDur);
+    if (shD > 0) { shx = Math.sin(tm * 97 + (s.serial || 0)) * shAmp * shD; shy = Math.cos(tm * 83 + (s.serial || 0)) * shAmp * shD * 0.8; }
+  } else {
+    shx = Math.sin(tm * 71) * k * 1.5; shy = Math.cos(tm * 63) * k * 1.2;
+  }
+
+  /* 레이아웃 계산 (320×568 / 360×640 / 390×844 반응형) */
+  var infoH = 158;
+  var areaTop = py + 70, areaBot = py + ph - infoH;
+  var cx = cw, cy = (areaTop + areaBot) / 2, areaH = areaBot - areaTop;
+  var R = clamp(Math.min(W * 0.205, areaH * 0.30), 40, 84);
+
+  /* 대성공 황금 빛기둥: 패널 뒤 배경에 먼저 그린다 */
+  if (res && s.outcome === 'great') {
+    var pgl = Math.max(0, 1 - fxT / 1.4);
+    var pga = 0.34 + 0.4 * pgl;
+    var plg = ctx.createLinearGradient(0, areaTop - 20, 0, areaBot + 30);
+    plg.addColorStop(0, 'rgba(255,211,90,0)'); plg.addColorStop(0.25, rgba('#ffd35a', pga)); plg.addColorStop(0.75, rgba('#ffe6a0', pga)); plg.addColorStop(1, 'rgba(255,211,90,0)');
+    ctx.fillStyle = plg; ctx.fillRect(cx - R * 0.85, areaTop - 20, R * 1.7, areaH + 50);
+    var plg2 = ctx.createLinearGradient(0, areaTop - 20, 0, areaBot + 30);
+    plg2.addColorStop(0, 'rgba(255,255,255,0)'); plg2.addColorStop(0.3, rgba('#ffffff', 0.5 * pga + 0.2)); plg2.addColorStop(0.75, rgba('#fffbe8', 0.5 * pga + 0.2)); plg2.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = plg2; ctx.fillRect(cx - 10, areaTop - 20, 20, areaH + 50);
+    for (var pr = 0; pr < 12; pr++) {
+      var pa = pr * Math.PI / 6 + tm * 0.5;
+      var pL = R * 2.2;
+      ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(pa - 0.07) * pL, cy + Math.sin(pa - 0.07) * pL);
+      ctx.lineTo(cx + Math.cos(pa + 0.07) * pL, cy + Math.sin(pa + 0.07) * pL); ctx.closePath();
+      ctx.fillStyle = rgba('#ffe08a', 0.10 + 0.10 * pgl); ctx.fill();
+    }
+  }
+
+  ctx.save();
+  ctx.translate(shx, shy);
+
+  /* 타이틀 + 주문서 배지 */
+  txt(ctx, '주문서 지르기', cw, py + 26, 19, COL.goldHi, { align: 'center', weight: 800, serif: true });
+  var badge = sc.short + '  ×' + (S.bag.scroll[s.scrollKind] || 0);
+  var bdw = textW(badge, 11.5) + 44;
+  fillRR(ctx, cw - bdw / 2, py + 38, bdw, 24, 12, 'rgba(10,8,16,0.82)', rgba(sc.color, 0.6), 1.2);
+  drawItemIcon(ctx, 'scroll', cw - bdw / 2 + 16, py + 50, 15, sc.color);
+  txt(ctx, badge, cw - bdw / 2 + 28, py + 50.5, 11.5, sc.color, { weight: 800 });
+
+  /* 마법진 바깥 회전 룬 링 */
+  var ringCol = res ? ocol : sc.color;
+  ctx.save(); ctx.translate(cx, cy);
+  ctx.rotate(tm * 0.5 + k * 2.4);
+  for (var q = 0; q < 16; q++) {
+    var qa = q * Math.PI / 8;
+    var rr0 = R + 26, rr1 = R + 32 + (q % 2 ? 4 : 0);
+    seg(ctx, Math.cos(qa) * rr0, Math.sin(qa) * rr0, Math.cos(qa) * rr1, Math.sin(qa) * rr1, rgba('#ffd76a', 0.5 + 0.3 * k), 2);
+  }
+  ctx.beginPath(); ctx.arc(0, 0, R + 40, 0, Math.PI * 2); ctx.strokeStyle = rgba('#ffd76a', 0.22); ctx.lineWidth = 1; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+
+  /* 회전 마법진 (기존 강화 원형 재사용 + 추가 룬 링) */
+  drawEnhanceCircle(ctx, cx, cy, R, ringCol, tm * (res ? 0.8 : (0.6 + k * 9)), k);
+
+  if (!res) {
+    /* --- 차징: 빛이 모이고 주문서가 장비로 빨려 들어간다 --- */
+    for (var lb = 0; lb < 12; lb++) {
+      var la = lb * Math.PI / 6 + tm * 1.4;
+      var rOut = R + 90, rIn = R + 12 + (1 - k) * 30;
+      seg(ctx, cx + Math.cos(la) * rOut, cy + Math.sin(la) * rOut * 0.9, cx + Math.cos(la) * rIn, cy + Math.sin(la) * rIn * 0.9, rgba(sc.color, 0.12 + 0.3 * k), 1.4 + k * 1.2);
+    }
+    for (var sp = 0; sp < 16; sp++) {
+      var sph = ((tm * 1.7 + sp * 0.117) % 1);
+      var rad = (R + 84) * (1 - sph);
+      var sa = sp * 2.4 + tm * 0.6;
+      glow(ctx, cx + Math.cos(sa) * rad, cy + Math.sin(sa) * rad * 0.9, 8, sp % 2 ? sc.color : '#ffe6a0', 0.5 * sph + 0.2);
+      circ(ctx, cx + Math.cos(sa) * rad, cy + Math.sin(sa) * rad * 0.9, 1.8, rgba('#fff6d8', 0.5 + 0.4 * sph));
+    }
+    var pulseS = 1 + Math.sin(tm * 10) * 0.03 * k;
+    glow(ctx, cx, cy, R * 1.05, sc.color, 0.2 + 0.35 * k);
+    drawItemIcon(ctx, def.icon, cx, cy, R * 0.9 * pulseS, gc, enhGlowColor(s.before));
+    /* 주문서가 위에서 빛나며 장비로 빨려 들어감 */
+    if (k < 0.86) {
+      var fly = clamp(k / 0.8, 0, 1);
+      var ease = fly * fly * (3 - 2 * fly);
+      var sgy = (areaTop - 4) + (cy - (areaTop - 4)) * ease;
+      var sgs = 30 + 20 * ease;
+      for (var tr = 3; tr >= 1; tr--) {
+        var e2 = clamp((s.t - tr * 0.07) / s.dur / 0.8, 0, 1); e2 = e2 * e2 * (3 - 2 * e2);
+        var ty2 = (areaTop - 4) + (cy - (areaTop - 4)) * e2;
+        ctx.save(); ctx.globalAlpha = 0.16 * (4 - tr) / 4;
+        drawItemIcon(ctx, 'scroll', cx, ty2, 30 + 20 * e2, sc.color, '#ffe6a0');
+        ctx.restore();
+      }
+      glow(ctx, cx, sgy, 34, sc.color, 0.65);
+      drawItemIcon(ctx, 'scroll', cx, sgy, sgs, sc.color, '#fff2c0');
+    }
+    /* 차징 진행 링 */
+    ctx.beginPath(); ctx.arc(cx, cy, R + 14, 0, Math.PI * 2); ctx.strokeStyle = rgba(sc.color, 0.22); ctx.lineWidth = 5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy, R + 14, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k);
+    ctx.strokeStyle = '#ffe6a0'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke();
+    circ(ctx, cx + Math.cos(-Math.PI / 2 + Math.PI * 2 * k) * (R + 14), cy + Math.sin(-Math.PI / 2 + Math.PI * 2 * k) * (R + 14), 5, '#fff6d8');
+    /* 차징 문구 */
+    var dots = ['', '.', '..', '...'][Math.floor(tm * 8) % 4];
+    txt(ctx, '빛이 모이고 있다' + dots, cx, cy + R + 40, 13, '#ffe6b0', { align: 'center', weight: 800 });
+    if (s.before >= SAFE_ENH) txt(ctx, '⚠ 실패하면 +' + s.before + ' 장비가 증발합니다!', cx, cy + R + 60, W >= 360 ? 10.6 : 9.8, '#ff9a7a', { align: 'center', weight: 700 });
+    else txt(ctx, '안전 구간 · +' + s.before + ' → +' + (s.before + 1) + ' 확정!', cx, cy + R + 60, W >= 360 ? 10.6 : 9.8, '#9fe6c8', { align: 'center', weight: 700 });
+  } else {
+    /* --- 결과 연출 --- */
+    if (s.outcome === 'destroy') {
+      var rfa = Math.max(0, 0.55 * (1 - fxT / 0.24));
+      if (rfa > 0) { ctx.fillStyle = rgba('#ff2416', rfa); ctx.fillRect(-40, -40, W + 80, H + 80); }
+      var ckA = Math.max(0, 1 - fxT / 1.3);
+      for (var ck = 0; ck < 9; ck++) {
+        var ca = ck * 0.698 + 0.3;
+        var x0 = cx, y0 = cy;
+        ctx.beginPath(); ctx.moveTo(x0, y0);
+        for (var cs = 1; cs <= 4; cs++) {
+          var cl = R * 0.3 * cs + 6;
+          x0 = cx + Math.cos(ca + Math.sin(cs * 3.1 + ck) * 0.28) * cl;
+          y0 = cy + Math.sin(ca + Math.sin(cs * 3.1 + ck) * 0.28) * cl * 0.86;
+          ctx.lineTo(x0, y0);
+        }
+        ctx.strokeStyle = rgba('#ffb0a0', 0.75 * ckA); ctx.lineWidth = 2; ctx.lineCap = 'round'; ctx.stroke();
+        ctx.strokeStyle = rgba('#2a0c0a', 0.8 * ckA); ctx.lineWidth = 0.9; ctx.stroke();
+      }
+      var fragA = Math.max(0, 1 - fxT / 1.1);
+      for (var fr = 0; fr < 16; fr++) {
+        var fa = fr * 0.43 + 0.15;
+        var fd = (30 + (fr % 5) * 16) + fxT * (180 + (fr % 4) * 45);
+        var fx0 = cx + Math.cos(fa) * fd, fy0 = cy + Math.sin(fa) * fd * 0.78 + fxT * fxT * 60;
+        var fsz = 6 + (fr % 4) * 2.6;
+        var frot = fa + fxT * (3 + fr % 3);
+        ctx.save(); ctx.translate(fx0, fy0); ctx.rotate(frot); ctx.globalAlpha = fragA;
+        poly(ctx, [[-fsz, -fsz * 0.5], [fsz, -fsz * 0.15], [fsz * 0.2, fsz * 0.8]], 'rgba(190,214,236,0.62)', 'rgba(255,240,230,0.85)', 1.1);
+        ctx.restore();
+      }
+      ctx.save(); ctx.globalAlpha = Math.max(0, 1 - fxT / 0.9);
+      for (var sm = 0; sm < 8; sm++) {
+        var sma = sm * 0.8 + tm;
+        circ(ctx, cx + Math.cos(sma) * (R * 0.7 + fxT * 30), cy - 10 - ((fxT * 46 + sm * 17) % 80), 12 + (sm % 3) * 6, 'rgba(40,30,32,0.22)');
+      }
+      ctx.restore();
+      var deadA = Math.max(0, 1 - fxT / 0.3);
+      if (deadA > 0) {
+        ctx.save(); ctx.globalAlpha = deadA * 0.7;
+        drawItemIcon(ctx, def.icon, cx, cy, R * 0.9, '#9a8a80');
+        ctx.restore();
+        seg(ctx, cx - R * 0.34, cy - R * 0.4, cx - R * 0.05, cy - R * 0.05, '#241010', 3);
+        seg(ctx, cx - R * 0.05, cy - R * 0.05, cx - R * 0.2, cy + R * 0.24, '#241010', 3);
+        seg(ctx, cx + R * 0.3, cy - R * 0.34, cx + R * 0.03, cy - R * 0.02, '#241010', 3);
+        seg(ctx, cx + R * 0.03, cy - R * 0.02, cx + R * 0.24, cy + R * 0.3, '#241010', 3);
+      }
+      var dz = Math.min(1, fxT / 0.12);
+      var dfs = (W >= 360 ? 30 : 25) * (0.7 + 0.3 * dz);
+      var dtext = s.flashText || '💥 증발!';
+      glow(ctx, cx, cy - R - 26, 80, '#ff4a3a', 0.35 * dz);
+      enhResultTitle(ctx, dtext, cx, cy - R - 26, dfs, '#ff5a48');
+      if (fxT > 0.05) txt(ctx, '강렬한 충격과 함께 장비가 잿더미가 되었습니다', cx, cy - R - 58, 10.4, '#ffb0a0', { align: 'center', weight: 700 });
+    } else if (s.outcome === 'great') {
+      var gA = Math.max(0, 1 - fxT / 1.6);
+      for (var gp = 0; gp < 24; gp++) {
+        var gpH = ((fxT * 0.75 + gp * 0.131) % 1);
+        var gx = cx + Math.sin(gp * 2.7 + fxT * 0.8) * (R * 1.45 + gp % 3 * 12);
+        var gy = cy + R * 0.75 - gpH * (R * 3.3 + 60);
+        var gou = 1 - gpH;
+        glow(ctx, gx, gy, 10 * (0.5 + gou * 0.5), gp % 2 ? '#ffe08a' : '#ffd35a', 0.7 * gou);
+        circ(ctx, gx, gy, 1.8 + (gp % 3), rgba('#fff6d8', 0.9 * gou));
+      }
+      var gr0 = R + fxT * 200, grA = Math.max(0, 1 - fxT / 0.7);
+      if (grA > 0) { ctx.beginPath(); ctx.arc(cx, cy, gr0, 0, Math.PI * 2); ctx.strokeStyle = rgba('#ffe08a', grA); ctx.lineWidth = 5; ctx.stroke(); }
+      drawItemIcon(ctx, def.icon, cx, cy, R * 0.9, gc, enhGlowColor(s.after));
+      /* 금박 축하 배너 (화면 전체 폭) */
+      var bnT = Math.min(1, fxT / 0.14);
+      var bnY = areaTop + 4, bnH = W >= 360 ? 62 : 54;
+      ctx.save(); ctx.globalAlpha = bnT;
+      var bnG = ctx.createLinearGradient(0, bnY, 0, bnY + bnH);
+      bnG.addColorStop(0, 'rgba(20,12,4,0.86)'); bnG.addColorStop(0.5, 'rgba(60,38,8,0.92)'); bnG.addColorStop(1, 'rgba(20,12,4,0.86)');
+      ctx.fillStyle = bnG; ctx.fillRect(0, bnY, W, bnH);
+      var bnL = ctx.createLinearGradient(0, 0, W, 0);
+      bnL.addColorStop(0, 'rgba(255,211,90,0)'); bnL.addColorStop(0.2, '#ffd35a'); bnL.addColorStop(0.8, '#ffe6a0'); bnL.addColorStop(1, 'rgba(255,211,90,0)');
+      ctx.fillStyle = bnL; ctx.fillRect(0, bnY, W, 2.4); ctx.fillRect(0, bnY + bnH - 2.4, W, 2.4);
+      glow(ctx, cw, bnY + bnH / 2, 150, '#ffd35a', 0.3);
+      var btext = s.flashText || ('✨ 축복 대성공! +' + s.after + '!');
+      var bfs = W >= 360 ? 24 : 20;
+      while (bfs > 12 && textW(btext, bfs) > W - 20) bfs -= 1;
+      enhResultTitle(ctx, btext, cw, bnY + bnH / 2, bfs, '#ffe27a');
+      ctx.restore();
+      var g2r = R + 8 + Math.min(40, fxT * 90);
+      ctx.beginPath(); ctx.arc(cx, cy, g2r, 0, Math.PI * 2); ctx.strokeStyle = rgba('#fff2c0', Math.max(0, 0.8 - fxT)); ctx.lineWidth = 3; ctx.stroke();
+    } else if (s.outcome === 'curse') {
+      var cuA = Math.max(0, 1 - fxT / 1.4);
+      ctx.fillStyle = rgba('#2a1250', 0.26 * cuA); ctx.fillRect(-40, -40, W + 80, H + 80);
+      for (var sm2 = 0; sm2 < 10; sm2++) {
+        var s2a = sm2 * 0.63;
+        var s2x = cx + Math.cos(s2a) * (R * 0.5 + (sm2 % 3) * 14);
+        var s2y = cy + R * 0.4 - ((fxT * 42 + sm2 * 19) % 100);
+        ctx.save(); ctx.globalAlpha = 0.24 * cuA; circ(ctx, s2x, s2y, 16 + (sm2 % 3) * 7, '#8a62e0'); ctx.restore();
+      }
+      drawItemIcon(ctx, def.icon, cx, cy, R * 0.9, gc, enhGlowColor(s.after));
+      var czt = Math.min(1, fxT / 0.12), czf = (W >= 360 ? 28 : 23) * (0.7 + 0.3 * czt);
+      glow(ctx, cx, cy - R - 26, 70, '#8a62e0', 0.3 * czt);
+      enhResultTitle(ctx, '▼ ' + (s.flashText || '-1 하락'), cx, cy - R - 26, czf, '#c0a4ff');
+      txt(ctx, '보랏빛 저주가 강화 수치를 끌어내렸습니다', cx, cy - R - 58, 10.4, '#b9a8e8', { align: 'center', weight: 700 });
+    } else {
+      var flA = Math.max(0, 1 - fxT / 0.3) * (0.55 + 0.45 * Math.abs(Math.sin(fxT * 46 + 1)));
+      if (flA > 0) slamBolt(ctx, cx, cy, R * 0.45, R * 2.05, tm * 3 + 1, flA, '#8fd8ff');
+      for (var ep = 0; ep < 14; ep++) {
+        var eph = ((fxT * 0.9 + ep * 0.107) % 1);
+        var ex = cx + Math.sin(ep * 2.1 + fxT) * (R * 0.75);
+        var ey = cy + R * 0.35 - eph * 118;
+        glow(ctx, ex, ey, 9 * (0.5 + (1 - eph) * 0.5), '#ffe08a', 0.7 * (1 - eph));
+        circ(ctx, ex, ey, 1.7, rgba('#fff6d8', 0.85 * (1 - eph)));
+      }
+      var sr0 = R + fxT * 190, srA = Math.max(0, 1 - fxT / 0.55);
+      if (srA > 0) { ctx.beginPath(); ctx.arc(cx, cy, sr0, 0, Math.PI * 2); ctx.strokeStyle = rgba('#8fd8ff', srA * 0.8); ctx.lineWidth = 4; ctx.stroke(); }
+      glow(ctx, cx, cy, R * 0.95, '#8fd8ff', 0.25 + 0.25 * Math.max(0, 1 - fxT));
+      drawItemIcon(ctx, def.icon, cx, cy, R * 0.9, gc, enhGlowColor(s.after));
+      var szt = Math.min(1, fxT / 0.12), szf = (W >= 360 ? 27 : 22) * (0.7 + 0.3 * szt);
+      glow(ctx, cx, cy - R - 26, 70, '#7fd4ff', 0.32 * szt);
+      enhResultTitle(ctx, s.flashText || ('⚡ +' + s.after + ' 성공!'), cx, cy - R - 26, szf, '#bfeaff');
+      txt(ctx, '맑은 종소리와 함께 장비가 빛났습니다', cx, cy - R - 58, 10.4, '#a8d4e8', { align: 'center', weight: 700 });
+    }
+  }
+  ctx.restore();
+
+  /* 하단 정보 패널 */
+  var infoY = py + ph - infoH + 6;
+  fillRR(ctx, px, infoY, pw, infoH - 8, 14, 'rgba(12,9,20,0.94)', rgba(res ? ocol : sc.color, 0.48), 1.4);
+  var iconCol = (res && s.outcome === 'destroy') ? '#8a8078' : gc;
+  circ(ctx, px + 42, infoY + 42, 26, 'rgba(8,6,14,0.9)', rgba(gc, 0.6), 1.4);
+  ctx.save(); if (res && s.outcome === 'destroy') ctx.globalAlpha = 0.35;
+  drawItemIcon(ctx, def.icon, px + 42, infoY + 42, 30, iconCol, (res && s.outcome !== 'destroy') ? enhGlowColor(s.after) : null);
+  ctx.restore();
+  var nm = itemName({ k: s.key, e: res ? (s.outcome === 'destroy' ? s.before : s.after) : s.before });
+  txtClip(ctx, nm, px + 78, infoY + 30, 16, (res && s.outcome === 'destroy') ? '#c9bda8' : gc, pw - 78 - 14, { weight: 800, serif: true });
+  txtClip(ctx, SLOT_NAMES[def.slot] + ' · ' + GRADE[def.grade].name + '   +' + s.before + ' → ' + (s.outcome === 'destroy' && res ? '증발' : '+' + s.after), px + 78, infoY + 51, 10.2, COL.muted, pw - 78 - 14, { weight: 600 });
+  var msg = '';
+  if (!res) {
+    if (s.before >= SAFE_ENH) {
+      var chc = enhanceChance({ k: s.key, e: s.before });
+      msg = '지르는 중... 성공 ' + Math.round(chc * 100) + '% · 파괴 ' + Math.round((1 - chc) * 100) + '%';
+    } else msg = '지르는 중... 안전 구간 (실패·파괴 없음)';
+  } else if (s.outcome === 'destroy') msg = '+' + s.before + ' ' + def.name + '이(가) 잿더미가 되었습니다';
+  else if (s.outcome === 'curse') msg = '저주받은 주문서가 +' + s.before + ' → +' + s.after + ' 로 끌어내렸습니다';
+  else if (s.outcome === 'great') msg = '축복의 빛이 장비를 크게 끌어올렸습니다 (+' + s.before + ' → +' + s.after + ')';
+  else msg = '장비가 단단해졌습니다 (+' + s.before + ' → +' + s.after + ')';
+  txtWrapClip(ctx, msg, px + 20, infoY + 74, 10.8, res ? (s.outcome === 'destroy' ? '#ff9a8a' : (s.outcome === 'curse' ? '#c9b4ff' : '#e6dac4')) : COL.muted, pw - 40, 14, 2);
+  if (res) {
+    UI.addBtn('slam:ok', px + 16, infoY + 100, pw - 32, 44, function () { UI.finishSlam(); }, { kind: 'gold', label: '확인', fs: 16, r: 13 });
+  } else {
+    /* 차징 중에는 결과 확인 버튼이 나타나지 않는다 (중복 탭 잠금) */
+    UI.addBtn('slam:charging', px + 16, infoY + 100, pw - 32, 44, function () { }, { kind: 'dark', label: '기 모으는 중...', fs: 14, r: 13, disabled: true });
+  }
+}
+
+/* ---------- 10차: 대장간 제작 연출 — 망치 3회 타격(깡! 깡! 깡!) → 완성 배너 ---------- */
+function craftHammerAngle(t, res) {
+  if (res) return 1.82;
+  var a = 1.82 + Math.sin(t * 3.2) * 0.05;
+  for (var i = 0; i < CRAFT_STRIKES.length; i++) {
+    var st = CRAFT_STRIKES[i], d = t - st;
+    if (d >= -0.26 && d <= 0) { var p = (d + 0.26) / 0.26; a = 1.82 + 0.96 * (p * p * (3 - 2 * p)); }
+    else if (d > 0 && d <= 0.14) { a = 2.78 - 0.05 * (d / 0.14); }
+    else if (d > 0.14 && d <= 0.34) { var q = (d - 0.14) / 0.2; a = 2.73 - 0.91 * q; }
+  }
+  return a;
+}
+function paintCraft(ctx) {
+  var W = V.W, H = V.H, s = UI.craft;
+  if (!s) return;
+  var tm = G.time, k = clamp(s.t / s.dur, 0, 1);
+  var res = s.phase === 'result';
+  var fxT = res ? Math.max(0, s.t - s.dur) : 0;
+  var rc = recipeById(s.recipeId) || CRAFT_RECIPES[0];
+  var def = ITEMS[s.key] || ITEMS[rc.result];
+  var gc = GRADE[def.grade].color;
+  var px = 12, pw = W - 24, py = V.top + 20, ph = H - py - V.pad - 14;
+  var cw = W / 2;
+
+  ctx.fillStyle = '#050308'; ctx.fillRect(0, 0, W, H);
+  var bg = ctx.createRadialGradient(cw, py + ph * 0.4, 16, cw, py + ph * 0.4, H * 0.64);
+  bg.addColorStop(0, res ? rgba(gc, 0.24 + 0.1 * Math.max(0, 1 - fxT)) : 'rgba(255,150,50,' + (0.10 + 0.16 * k) + ')');
+  bg.addColorStop(1, 'rgba(4,3,9,0)');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+
+  /* 화면 흔들림: 망치 타격 순간마다 짧게, 완성 배너는 크게 */
+  var shx = 0, shy = 0;
+  if (res) {
+    var shD = Math.max(0, 1 - fxT / 0.42);
+    if (shD > 0) { shx = Math.sin(tm * 93 + (s.serial || 0)) * 5 * shD; shy = Math.cos(tm * 81 + (s.serial || 0)) * 4 * shD; }
+  } else {
+    for (var si = 0; si < CRAFT_STRIKES.length; si++) {
+      var sd = s.t - CRAFT_STRIKES[si];
+      if (sd >= 0 && sd < 0.16) { var amp = (1 - sd / 0.16) * (3.4 + si * 1.4); shx += Math.sin(tm * 120 + si) * amp; shy += Math.cos(tm * 104 + si) * amp * 0.8; }
+    }
+  }
+
+  /* 레이아웃 */
+  var infoH = 150;
+  var areaTop = py + 68, areaBot = py + ph - infoH;
+  var cx = cw, cy2 = (areaTop + areaBot) / 2, areaH = areaBot - areaTop;
+  var R = clamp(Math.min(W * 0.195, areaH * 0.28), 38, 78);
+
+  ctx.save();
+  ctx.translate(shx, shy);
+
+  /* 타이틀 + 완성품 배지 */
+  txt(ctx, '대장간 — 제작', cw, py + 26, 19, COL.goldHi, { align: 'center', weight: 800, serif: true });
+  var badge = (res ? '완성  ' : '제작 중  ') + def.name;
+  var bdw = Math.min(pw - 20, textW(badge, 11.5) + 44);
+  fillRR(ctx, cw - bdw / 2, py + 38, bdw, 24, 12, 'rgba(10,8,16,0.82)', rgba(gc, 0.6), 1.2);
+  drawItemIcon(ctx, 'hammer', cw - bdw / 2 + 16, py + 50, 15, '#e6d6ae');
+  txtClip(ctx, badge, cw - bdw / 2 + 28, py + 50.5, 11.5, gc, bdw - 34, { weight: 800 });
+
+  /* 용광로 불의 룬 링 */
+  ctx.save(); ctx.translate(cx, cy2);
+  ctx.rotate(tm * 0.4 + k * 1.8);
+  for (var q = 0; q < 16; q++) {
+    var qa = q * Math.PI / 8, rr0 = R + 26, rr1 = R + 32 + (q % 2 ? 4 : 0);
+    seg(ctx, Math.cos(qa) * rr0, Math.sin(qa) * rr0, Math.cos(qa) * rr1, Math.sin(qa) * rr1, rgba('#ffb04a', 0.45 + 0.3 * k), 2);
+  }
+  ctx.beginPath(); ctx.arc(0, 0, R + 40, 0, Math.PI * 2); ctx.strokeStyle = rgba('#ffb04a', 0.2); ctx.lineWidth = 1; ctx.setLineDash([6, 8]); ctx.stroke(); ctx.setLineDash([]);
+  ctx.restore();
+
+  drawEnhanceCircle(ctx, cx, cy2, R, res ? gc : '#ffb04a', tm * (res ? 0.8 : (0.5 + k * 7)), k);
+
+  /* 모루(anvil) */
+  var ay0 = cy2 + R * 0.86;
+  poly(ctx, [[cx - R * 0.66, ay0], [cx + R * 0.66, ay0], [cx + R * 0.5, ay0 + R * 0.2], [cx + R * 0.2, ay0 + R * 0.22], [cx + R * 0.26, ay0 + R * 0.42], [cx - R * 0.26, ay0 + R * 0.42], [cx - R * 0.2, ay0 + R * 0.22], [cx - R * 0.5, ay0 + R * 0.2]], '#2c2f3c', '#6a7088', 1.4);
+  seg(ctx, cx - R * 0.56, ay0 + R * 0.05, cx + R * 0.56, ay0 + R * 0.05, 'rgba(255,255,255,0.14)', 1.6);
+
+  /* 완성품(담금질되는 장비) */
+  var pulseS = res ? 1 : 1 + Math.sin(tm * 10) * 0.03 * k;
+  glow(ctx, cx, cy2, R * 1.05, res ? gc : '#ffb04a', res ? 0.34 : 0.2 + 0.35 * k);
+  drawItemIcon(ctx, def.icon, cx, cy2, R * 0.84 * pulseS, gc, res ? gc : null);
+
+  /* 망치 3회 타격 */
+  var L = R * 1.5;
+  var pvx = cx + R * 1.16, pvy = cy2 - R * 0.44;
+  var hAng = craftHammerAngle(s.t, res);
+  ctx.save(); ctx.translate(pvx, pvy); ctx.rotate(hAng);
+  fillRR(ctx, -L * 0.04, -R * 0.075, L * 0.92, R * 0.15, R * 0.06, '#8a6534', '#3a2812', 1.2);
+  fillRR(ctx, L * 0.06, -R * 0.03, L * 0.7, R * 0.05, R * 0.025, 'rgba(255,220,160,0.3)');
+  var hx = L * 0.86, hw = R * 0.36, hh = R * 0.62;
+  fillRR(ctx, hx, -hh / 2, hw, hh, R * 0.07, '#98a2b8', '#eef4ff', 1.5);
+  fillRR(ctx, hx + hw * 0.12, -hh / 2 + hh * 0.1, hw * 0.3, hh * 0.8, R * 0.04, 'rgba(255,255,255,0.32)');
+  fillRR(ctx, hx - hw * 0.08, -hh * 0.34, hw * 0.2, hh * 0.68, R * 0.04, '#5a6278');
+  ctx.restore();
+
+  /* 타격 순간 불티·충격파 */
+  for (var si2 = 0; si2 < CRAFT_STRIKES.length; si2++) {
+    var age = s.t - CRAFT_STRIKES[si2];
+    if (age >= 0 && age < 0.42) {
+      var ia = 1 - age / 0.42;
+      ctx.beginPath(); ctx.arc(cx, cy2, R * 0.5 + age * R * 3.2, 0, Math.PI * 2); ctx.strokeStyle = rgba('#ffd88a', ia * 0.8); ctx.lineWidth = 3 * ia + 0.6; ctx.stroke();
+      for (var sp = 0; sp < 12; sp++) {
+        var sa = sp * 0.524 + si2 * 0.4, sdist = R * 0.35 + age * (R * 2.6 + (sp % 3) * 30);
+        var sx2 = cx + Math.cos(sa) * sdist, sy2 = cy2 - R * 0.1 + Math.sin(sa) * sdist * 0.8 + age * age * 90;
+        glow(ctx, sx2, sy2, 7, sp % 2 ? '#ffd35a' : '#ff9a4a', 0.75 * ia);
+        circ(ctx, sx2, sy2, 1.3 + (sp % 3) * 0.6, rgba('#fff2c0', 0.9 * ia));
+      }
+      if (age < 0.08) glow(ctx, cx, cy2 - R * 0.1, R * 1.2, '#fff2c0', (1 - age / 0.08) * 0.75);
+    }
+  }
+
+  if (!res) {
+    var hits = 0;
+    for (var hi = 0; hi < CRAFT_STRIKES.length; hi++) if (s.t >= CRAFT_STRIKES[hi]) hits++;
+    /* 진행 링 */
+    ctx.beginPath(); ctx.arc(cx, cy2, R + 14, 0, Math.PI * 2); ctx.strokeStyle = rgba('#ffb04a', 0.22); ctx.lineWidth = 5; ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy2, R + 14, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * k); ctx.strokeStyle = '#ffe6a0'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke();
+    circ(ctx, cx + Math.cos(-Math.PI / 2 + Math.PI * 2 * k) * (R + 14), cy2 + Math.sin(-Math.PI / 2 + Math.PI * 2 * k) * (R + 14), 5, '#fff6d8');
+    var dots = ['', '.', '..', '...'][Math.floor(tm * 8) % 4];
+    txt(ctx, '담금질 중' + dots, cx, cy2 + R + 44, 13, '#ffe6b0', { align: 'center', weight: 800 });
+    var stepTxt = hits <= 0 ? '첫 타격 준비' : (hits >= 3 ? '마지막 불꽃이 피어오른다!' : '망치 타격 ' + hits + ' / 3');
+    txt(ctx, stepTxt, cx, cy2 + R + 64, W >= 360 ? 11 : 10, hits >= 3 ? '#ffd76a' : '#ffb080', { align: 'center', weight: 800 });
+  } else {
+    /* 방사 광선 + 금빛 불티 + 충격파 링을 먼저 그리고, 완성 배너를 그 위에 올린다 */
+    var gA = Math.max(0, 1 - fxT / 1.5);
+    for (var pr2 = 0; pr2 < 12; pr2++) {
+      var pa2 = pr2 * Math.PI / 6 + tm * 0.5, pL2 = R * 1.9;
+      ctx.beginPath(); ctx.moveTo(cx, cy2);
+      ctx.lineTo(cx + Math.cos(pa2 - 0.07) * pL2, cy2 + Math.sin(pa2 - 0.07) * pL2);
+      ctx.lineTo(cx + Math.cos(pa2 + 0.07) * pL2, cy2 + Math.sin(pa2 + 0.07) * pL2); ctx.closePath();
+      ctx.fillStyle = rgba(gc, 0.1 * gA + 0.05); ctx.fill();
+    }
+    for (var gp2 = 0; gp2 < 22; gp2++) {
+      var gpH2 = ((fxT * 0.8 + gp2 * 0.137) % 1);
+      var gx2 = cx + Math.sin(gp2 * 2.7 + fxT * 0.8) * (R * 1.4 + gp2 % 3 * 12);
+      var gy2 = cy2 + R * 0.7 - gpH2 * (R * 3.2 + 70);
+      var gou2 = 1 - gpH2;
+      glow(ctx, gx2, gy2, 10 * (0.5 + gou2 * 0.5), gp2 % 2 ? '#ffe08a' : gc, 0.7 * gou2);
+      circ(ctx, gx2, gy2, 1.8 + (gp2 % 3), rgba('#fff6d8', 0.9 * gou2));
+    }
+    var gr02 = R + fxT * 200, grA2 = Math.max(0, 1 - fxT / 0.7);
+    if (grA2 > 0) { ctx.beginPath(); ctx.arc(cx, cy2, gr02, 0, Math.PI * 2); ctx.strokeStyle = rgba('#ffe08a', grA2); ctx.lineWidth = 5; ctx.stroke(); }
+    /* 완성 배너 (금박 밴드) */
+    var bnT = Math.min(1, fxT / 0.14);
+    var bnY = areaTop - 6, bnH = W >= 360 ? 58 : 50;
+    ctx.save(); ctx.globalAlpha = bnT;
+    var bnG = ctx.createLinearGradient(0, bnY, 0, bnY + bnH);
+    bnG.addColorStop(0, 'rgba(20,12,4,0.88)'); bnG.addColorStop(0.5, 'rgba(64,40,8,0.94)'); bnG.addColorStop(1, 'rgba(20,12,4,0.88)');
+    ctx.fillStyle = bnG; ctx.fillRect(0, bnY, W, bnH);
+    var bnL = ctx.createLinearGradient(0, 0, W, 0);
+    bnL.addColorStop(0, rgba(gc, 0)); bnL.addColorStop(0.2, gc); bnL.addColorStop(0.8, '#ffe6a0'); bnL.addColorStop(1, rgba(gc, 0));
+    ctx.fillStyle = bnL; ctx.fillRect(0, bnY, W, 2.4); ctx.fillRect(0, bnY + bnH - 2.4, W, 2.4);
+    glow(ctx, cw, bnY + bnH / 2, 150, gc, 0.3);
+    var btext = s.flashText || ('★ ' + GRADE[def.grade].name + ' 등급 완성!');
+    var bfs = W >= 360 ? 23 : 19;
+    while (bfs > 12 && textW(btext, bfs) > W - 20) bfs -= 1;
+    enhResultTitle(ctx, btext, cw, bnY + bnH / 2, bfs, '#ffe27a');
+    ctx.restore();
+  }
+  ctx.restore();
+
+  /* 하단 정보 패널 */
+  var infoY = py + ph - infoH + 6;
+  fillRR(ctx, px, infoY, pw, infoH - 8, 14, 'rgba(12,9,20,0.94)', rgba(res ? gc : '#ffb04a', 0.48), 1.4);
+  circ(ctx, px + 42, infoY + 40, 26, 'rgba(8,6,14,0.9)', rgba(gc, 0.6), 1.4);
+  drawItemIcon(ctx, def.icon, px + 42, infoY + 40, 30, gc, res ? gc : null);
+  txtClip(ctx, def.name, px + 78, infoY + 28, 16, gc, pw - 78 - 14, { weight: 800, serif: true });
+  txtClip(ctx, SLOT_NAMES[def.slot] + ' · ' + GRADE[def.grade].name + '   ' + itemStatLine({ k: s.key, e: 0 }), px + 78, infoY + 49, 10, COL.muted, pw - 78 - 14, { weight: 600 });
+  var msg2 = res ? '재료를 모두 쏟아부어 ' + GRADE[def.grade].name + ' 등급 장비가 완성되었습니다. 가방에 바로 넣었습니다.' : '카린의 망치가 쇠를 두드립니다... 세 번의 타격 끝에 장비가 완성됩니다.';
+  txtWrapClip(ctx, msg2, px + 20, infoY + 70, 10.2, res ? '#f2e2c4' : COL.muted, pw - 40, 14, 2);
+  if (res) {
+    var okW = (pw - 32 - 8) * 0.5, invW = (pw - 32 - 8) * 0.5;
+    UI.addBtn('craft:ok', px + 16, infoY + 100, okW, 42, function () { UI.finishCraft(false); }, { kind: 'gold', label: '확인', fs: 15, r: 12 });
+    UI.addBtn('craft:inv', px + 16 + okW + 8, infoY + 100, invW, 42, function () { UI.finishCraft(true); }, { kind: 'dark', label: '인벤토리 보기', fs: 11.4, r: 12 });
+  } else {
+    UI.addBtn('craft:charging', px + 16, infoY + 100, pw - 32, 42, function () { }, { kind: 'dark', label: '망치질하는 중...', fs: 13.5, r: 12, disabled: true });
+  }
+}
+
 /* ---------- 쓰러짐 ---------- */
 function paintDead(ctx) {
   var W = V.W, H = V.H;
@@ -6387,8 +8402,8 @@ function paint() {
 
 var UI = {
   btns: [], overlay: null, toasts: [], pressId: null, pressUntil: 0,
-  frameT: 0, enh: null, classPick: 'knight', confirmNew: false,
-  modalStart: 0, hudBtnCount: 0
+  frameT: 0, enh: null, slam: null, slamSerial: 0, classPick: 'knight', confirmNew: false,
+  modalStart: 0, hudBtnCount: 0, craft: null, craftSerial: 0
 };
 
 function toastMsg(text, color) {
@@ -6418,6 +8433,8 @@ UI.blocksWorld = function () { return !!UI.overlay; };
 UI.openOverlay = function (o) {
   UI.overlay = o;
   UI.enh = null;
+  UI.slam = null;
+  UI.craft = null;
   if (G && G.input) {
     G.input.joyActive = false; G.input.jx = 0; G.input.jy = 0; G.input.attackHeld = false;
     if (typeof IN !== 'undefined') IN.joyId = null;
@@ -6425,8 +8442,14 @@ UI.openOverlay = function (o) {
   SFX.play('click');
 };
 UI.closeOverlay = function () {
+  /* 9차: 차징 중에 닫기/뒤로가기를 눌러도 결과를 놓치지 않도록 결과 화면으로 마무리 */
+  if (UI.slam && UI.slam.phase === 'charging') { UI.resolveSlam(); return; }
+  /* 10차: 제작 망치 차징 중 닫기/뒤로가기 → 완성 결과 화면으로 마무리 */
+  if (UI.craft && UI.craft.phase === 'charging') { UI.resolveCraft(); return; }
   UI.overlay = null;
   UI.enh = null;
+  UI.slam = null;
+  UI.craft = null;
   saveAll();
   SFX.play('click');
 };
@@ -6496,6 +8519,7 @@ UI.openStoreShell = function () {
 UI.menuTab = function (i) {
   if (!UI.overlay || UI.overlay.type !== 'menu') return;
   UI.overlay.tab = i; UI.overlay.page = 0;
+  if (i !== MENU_TAB_SCROLL) UI.overlay.pick = null;
   SFX.play('click');
 };
 UI.openNpc = function (id) {
@@ -6503,6 +8527,7 @@ UI.openNpc = function (id) {
   if (id === 'shop') UI.openOverlay({ type: 'shop', tab: 0, page: 0 });
   else if (id === 'forge') UI.openOverlay({ type: 'forge', tab: 0, page: 0 });
   else if (id === 'teleport') UI.openOverlay({ type: 'teleport' });
+  else if (id === 'warehouse') UI.openOverlay({ type: 'menu', tab: MENU_TAB_WAREHOUSE, page: 0, whDir: 0, whCat: 0 });
 };
 UI.toggleMute = function () {
   S.settings.muted = !S.settings.muted;
@@ -6516,9 +8541,38 @@ UI.toggleAutoSkill = function () {
   SFX.play('click');
 };
 UI.adjPotion = function (d) {
-  S.settings.autoPotion = clamp((S.settings.autoPotion || 50) + d, 20, 80);
+  /* 11차: OFF/30/50/70 4단계 — ± 방향으로 한 단계씩 이동(호환 유지) */
+  var cur = normAutoPotion(S.settings.autoPotion);
+  var idx = AUTO_POTION_OPTS.indexOf(cur);
+  if (idx < 0) idx = 0;
+  idx = clamp(idx + (d < 0 ? -1 : 1), 0, AUTO_POTION_OPTS.length - 1);
+  return UI.setAutoPotion(AUTO_POTION_OPTS[idx]);
+};
+UI.setAutoPotion = function (v) {
+  var nv = normAutoPotion(v);
+  S.settings.autoPotion = nv;
   saveAll();
   SFX.play('click');
+  toastMsg(nv === 0 ? '자동 물약 OFF — 물약을 자동으로 마시지 않습니다' : ('자동 물약 ' + nv + '% — HP가 이 이하로 떨어지면 자동 복용'), '#ffcf8a');
+  return nv;
+};
+UI.cycleAutoPotion = function () {
+  /* 11차: HUD 퀵버튼 — 탭할 때마다 OFF → 30% → 50% → 70% 순환 */
+  var cur = normAutoPotion(S.settings.autoPotion);
+  var idx = AUTO_POTION_OPTS.indexOf(cur);
+  if (idx < 0) idx = 0;
+  return UI.setAutoPotion(AUTO_POTION_OPTS[(idx + 1) % AUTO_POTION_OPTS.length]);
+};
+UI.openQuest = function () {
+  if (UI.overlay) return;
+  UI.openOverlay({ type: 'menu', tab: MENU_TAB_QUEST, page: 0 });
+};
+UI.claimQuest = function (id) {
+  var r = questClaim(id);
+  if (r.ok) { SFX.play('pickup'); toastMsg('의뢰 보상 수령: ' + r.rewardText, '#ffd76a'); }
+  else if (r.reason === 'claimed') { SFX.play('error'); toastMsg('이미 보상을 받은 의뢰입니다', '#9d907f'); }
+  else { SFX.play('error'); toastMsg('아직 완료되지 않은 의뢰입니다', '#9d907f'); }
+  return r;
 };
 UI.usePotion = function (kind) {
   if (!S.meta || S.meta.hp <= 0) return;
@@ -6564,9 +8618,206 @@ UI.useScroll = function (kind) {
     if (kind === 'teleport' || kind === 'transform') { UI.overlay = null; saveAll(); }
   }
 };
+
+/* ---------- 9차: 개인창고 입출고 ---------- */
+UI.whDir = function (i) {
+  if (!UI.overlay) return;
+  UI.overlay.whDir = i; UI.overlay.page = 0;
+  SFX.play('click');
+};
+UI.whCat = function (i) {
+  if (!UI.overlay) return;
+  UI.overlay.whCat = i; UI.overlay.page = 0;
+  SFX.play('click');
+};
+UI.whScroll = function (kind, qty, deposit) {
+  var n = deposit ? whDepositScroll(kind, qty) : whTakeScroll(kind, qty);
+  if (n > 0) { SFX.play('pickup'); if (deposit) toastMsg(SCROLLS[kind].short + ' ×' + n + ' 창고에 맡김', SCROLLS[kind].color); else toastMsg(SCROLLS[kind].short + ' ×' + n + ' 꺼냄', SCROLLS[kind].color); }
+  else { SFX.play('error'); toastMsg(deposit ? '맡길 주문서가 없습니다' : '꺼낼 주문서가 없습니다', '#9d907f'); }
+};
+UI.whPotion = function (kind, qty, deposit) {
+  var nm = kind === STAT_RESET_KEY ? STAT_RESET_NAME : POTIONS[kind].name;
+  var col = kind === STAT_RESET_KEY ? '#b58cff' : POTIONS[kind].color;
+  var n = deposit ? whDepositPotion(kind, qty) : whTakePotion(kind, qty);
+  if (n > 0) { SFX.play('pickup'); toastMsg(nm + ' ×' + n + (deposit ? ' 창고에 맡김' : ' 꺼냄'), col); }
+  else { SFX.play('error'); toastMsg(deposit ? '맡길 물약이 없습니다' : '꺼낼 물약이 없습니다', '#9d907f'); }
+};
+UI.whItem = function (uid) {
+  var dir = UI.overlay ? (UI.overlay.whDir || 0) : 0;
+  var n = dir === 0 ? whTakeItem(uid) : whDepositItem(uid);
+  if (n > 0) { SFX.play('equip'); toastMsg(dir === 0 ? '창고에서 장비를 꺼냈습니다' : '장비를 창고에 맡겼습니다', '#ffe6b0'); }
+  else { SFX.play('error'); toastMsg(dir === 0 ? '가방이 가득 찼거나 꺼낼 장비가 없습니다' : '맡길 장비가 없습니다', '#ff8a6a'); }
+};
+
+/* ---------- 10차: 올인원 인벤토리 · 제작(조합) 대장간 ---------- */
+UI.invCat = function (i) {
+  if (!UI.overlay) return;
+  UI.overlay.invCat = i; UI.overlay.page = 0;
+  SFX.play('click');
+};
+/* 인벤토리 주문서 [지르기] → 주문서 탭의 대상 선택 화면으로 이동 */
+UI.invSlam = function (kind) {
+  if (!UI.overlay || UI.overlay.type !== 'menu') return;
+  if (!SCROLLS[kind] || (S.bag.scroll[kind] || 0) <= 0) { toastMsg('주문서가 부족합니다', '#ff8a6a'); SFX.play('error'); return; }
+  UI.overlay.tab = MENU_TAB_SCROLL; UI.overlay.pick = kind; UI.overlay.page = 0;
+  SFX.play('click');
+};
+UI.whMat = function (kind, qty, deposit) {
+  var md = MAT_DEFS[kind]; if (!md) return;
+  var n = deposit ? whDepositMat(kind, qty) : whTakeMat(kind, qty);
+  if (n > 0) { SFX.play('pickup'); toastMsg(md.name + ' ×' + n + (deposit ? ' 창고에 맡김' : ' 깨냄'), md.color); }
+  else { SFX.play('error'); toastMsg(deposit ? '맡길 재료가 없습니다' : '깨낼 재료가 없습니다', '#9d907f'); }
+};
+UI.craftFilter = function (i) {
+  if (!UI.overlay) return;
+  UI.overlay.craftFilter = i; UI.overlay.page = 0;
+  SFX.play('click');
+};
+/* 제작 시작: 재료·아데나를 먼저 차감하고 완성품을 가방에 넣은 뒤 망치 3회 차징 연출 */
+UI.startCraft = function (id) {
+  if (!S.meta || S.meta.hp <= 0) return null;
+  if (UI.craft && UI.craft.phase === 'charging') return null;
+  var rc = recipeById(id);
+  if (!rc) return null;
+  var stt = craftStatus(rc);
+  if (!stt.ok) {
+    if (stt.reason === 'bagfull') toastMsg('가방이 가득 찼습니다 — 빈 칸을 만든 뒤 제작하세요', '#ff8a6a');
+    else if (stt.reason === 'mat') toastMsg('제작 재료가 부족합니다', '#ff8a6a');
+    else if (stt.reason === 'adena') toastMsg('아데나가 부족합니다', '#ff8a6a');
+    else toastMsg('제작할 수 없습니다', '#ff8a6a');
+    SFX.play('error');
+    return null;
+  }
+  var res = craftItem(id);
+  if (!res.ok) {
+    toastMsg(res.reason === 'bagfull' ? '가방이 가득 찼습니다' : '제작에 실패했습니다', '#ff8a6a');
+    SFX.play('error');
+    return null;
+  }
+  var ov = UI.overlay;
+  var serial = (UI.craftSerial = (UI.craftSerial || 0) + 1);
+  UI.craft = {
+    serial: serial, recipeId: id, key: rc.result, t: 0, dur: CRAFT_DUR, phase: 'charging', flashText: '',
+    ret: { filter: (ov && ov.craftFilter) || 0, page: (ov && ov.page) || 0 }
+  };
+  UI.overlay = { type: 'craft' };
+  SFX.play('click');
+  if (SFX.craftCharge) SFX.craftCharge(CRAFT_DUR);
+  /* 프레임이 멈춰도(백그라운드 전환 등) 안전하게 결과로 넘어가도록 타이머 폴백 */
+  try {
+    setTimeout(function () {
+      if (UI.craft && UI.craft.serial === serial && UI.craft.phase === 'charging') UI.resolveCraft();
+    }, CRAFT_DUR * 1000 + 80);
+  } catch (e) {}
+  return res;
+};
+UI.resolveCraft = function () {
+  var s = UI.craft;
+  if (!s || s.phase !== 'charging') return false;
+  s.phase = 'result';
+  s.t = s.dur;
+  var def = ITEMS[s.key];
+  s.flashText = '★ ' + GRADE[def.grade].name + ' 등급 완성!';
+  /* 11차: 월드 티커 — 신화 제작 완성 */
+  if (def && def.grade === 'mythic') tickerPush('전체', '신화 제작 완성 — ' + def.name + '!', '#ff9a5a');
+  SFX.play('craftSuccess');
+  FX.flash = Math.max(FX.flash, 0.4); FX.flashColor = '#ffe6a0';
+  return true;
+};
+UI.finishCraft = function (toInv) {
+  var s = UI.craft;
+  if (!s) { if (UI.overlay && UI.overlay.type === 'craft') { UI.overlay = null; UI.craft = null; } return; }
+  var ret = s.ret || { filter: 0, page: 0 };
+  UI.craft = null;
+  if (toInv) UI.openOverlay({ type: 'menu', tab: MENU_TAB_BAG, page: 0, invCat: INV_CAT_ALL });
+  else UI.openOverlay({ type: 'menu', tab: MENU_TAB_CRAFT, page: ret.page || 0, craftFilter: ret.filter || 0 });
+  saveAll();
+};
+
+/* ---------- 9차: 스탯 초기화 ---------- */
+UI.resetStats = function () {
+  var r = resetStats();
+  if (r.ok) { SFX.play('buff'); toastMsg('스탯 초기화 완료 · 포인트 ' + r.refunded + 'P 회수!', '#c9b4ff'); }
+  else if (r.reason === 'nopotion') { SFX.play('error'); toastMsg('스탯 초기화 물약이 없습니다 (창고·가방 확인)', '#ff8a6a'); }
+  else { SFX.play('error'); toastMsg('초기화할 투자 포인트가 없습니다', '#9d907f'); }
+};
+
+/* ---------- 9차: 주문서 지르기(바르기) ---------- */
+UI.openSlamPicker = function (kind) {
+  if (!UI.overlay || UI.overlay.type !== 'menu') return;
+  if (!SCROLLS[kind] || (S.bag.scroll[kind] || 0) <= 0) { toastMsg('주문서가 부족합니다', '#ff8a6a'); SFX.play('error'); return; }
+  UI.overlay.pick = kind; UI.overlay.page = 0;
+  SFX.play('click');
+};
+UI.closeSlamPicker = function () {
+  if (!UI.overlay) return;
+  UI.overlay.pick = null; UI.overlay.page = 0;
+  SFX.play('click');
+};
+UI.enhSelectScroll = function (kind) {
+  if (!UI.overlay || UI.overlay.type !== 'enhance') return;
+  var ov = UI.overlay;
+  ov.selScroll = (ov.selScroll === kind) ? null : kind;
+  ov.page = 0;
+  SFX.play('click');
+};
+UI.startSlam = function (uid, scrollKind, ret) {
+  if (!S.meta || S.meta.hp <= 0) return null;
+  /* 재탭 중복 차징 방지 잠금 */
+  if (UI.slam && UI.slam.phase === 'charging') return null;
+  var res = enhanceItem(uid, scrollKind);
+  if (res.outcome === 'none') { toastMsg('장비를 찾을 수 없습니다', '#ff8a6a'); SFX.play('error'); return null; }
+  if (res.outcome === 'wrongscroll') { toastMsg('이 장비에는 사용할 수 없는 주문서입니다', '#ff8a6a'); SFX.play('error'); return null; }
+  if (res.outcome === 'max') { toastMsg('이미 최고 강화 단계(+' + MAX_ENH + ')입니다', '#ffd76a'); SFX.play('error'); return null; }
+  if (res.outcome === 'minenh') { toastMsg('이미 +0 강화입니다 — 더 낮출 수 없습니다', '#9d907f'); SFX.play('error'); return null; }
+  if (res.outcome === 'noscroll') { toastMsg('주문서가 부족합니다', '#ff8a6a'); SFX.play('error'); return null; }
+  var serial = (UI.slamSerial = (UI.slamSerial || 0) + 1);
+  UI.slam = {
+    serial: serial, scrollKind: scrollKind, uid: uid, key: res.key, before: res.before, after: res.after,
+    gained: res.gained || 0, outcome: res.outcome, destroyed: !!res.destroyed,
+    t: 0, dur: SLAM_DUR, phase: 'charging', flashText: '', ret: ret || { kind: 'menu' }
+  };
+  UI.overlay = { type: 'slam', ret: ret || { kind: 'menu' } };
+  SFX.play('click');
+  SFX.slamCharge(SLAM_DUR);
+  /* 프레임이 멈춰도(백그라운드 전환 등) 안전하게 결과로 넘어가도록 타이머 폴백 */
+  try {
+    setTimeout(function () {
+      if (UI.slam && UI.slam.serial === serial && UI.slam.phase === 'charging') UI.resolveSlam();
+    }, SLAM_DUR * 1000 + 60);
+  } catch (e) {}
+  return res;
+};
+UI.resolveSlam = function () {
+  var s = UI.slam;
+  if (!s || s.phase !== 'charging') return false;
+  s.phase = 'result';
+  s.t = s.dur;
+  if (s.outcome === 'destroy') { s.flashText = '💥 증발!'; SFX.play('slamDestroy'); }
+  else if (s.outcome === 'curse') { s.flashText = '-1 하락'; SFX.play('slamCurse'); }
+  else if (s.outcome === 'great') { s.flashText = '✨ 축복 대성공! +' + s.after + '!'; SFX.play('slamGreat'); }
+  else { s.flashText = '⚡ +' + s.after + ' 성공!'; SFX.play('slamSuccess'); }
+  return true;
+};
+UI.finishSlam = function () {
+  var s = UI.slam;
+  if (!s) { if (UI.overlay && UI.overlay.type === 'slam') { UI.overlay = null; UI.slam = null; } return; }
+  var ret = s.ret || { kind: 'menu' };
+  var sc = s.scrollKind;
+  UI.slam = null;
+  if (ret.kind === 'enhance') UI.openOverlay({ type: 'enhance', uid: null, view: 'list', page: 0, selScroll: sc });
+  else {
+    var ov = { type: 'menu', tab: MENU_TAB_SCROLL, page: 0 };
+    if ((S.bag.scroll[sc] || 0) > 0) ov.pick = sc;
+    UI.openOverlay(ov);
+  }
+  saveAll();
+};
 UI.forgeTab = function (i) {
   if (!UI.overlay || UI.overlay.type !== 'forge') return;
   if (i === 3) { UI.openOverlay({ type: 'enhance', uid: null, view: 'list', page: 0 }); return; }
+  /* 10차: 대장간 [제작/조합] 탭 → 제작 대장간(레시피 목록)으로 바로 진입 */
+  if (i === 4) { UI.openOverlay({ type: 'menu', tab: MENU_TAB_CRAFT, page: 0, craftFilter: 0 }); return; }
   UI.overlay.tab = i; UI.overlay.page = 0;
   SFX.play('click');
 };
@@ -6600,8 +8851,16 @@ UI.investStat = function (k) {
 /* ---------- 강화 ---------- */
 UI.pickEnhance = function (uid) {
   if (!UI.overlay || UI.overlay.type !== 'enhance') return;
-  UI.overlay.uid = uid;
-  UI.overlay.view = 'detail';
+  var ov = UI.overlay;
+  if (ov.view === 'list' && ov.selScroll) {
+    var rf = findItemRef(uid);
+    if (rf && scrollFitsSlot(ov.selScroll, ITEMS[rf.item.k].slot)) {
+      UI.startSlam(uid, ov.selScroll, { kind: 'enhance' });
+      return;
+    }
+  }
+  ov.uid = uid;
+  ov.view = 'detail';
   SFX.play('click');
 };
 UI.enhBackToList = function () {
@@ -6661,7 +8920,21 @@ UI.update = function (dt) {
       else { FX.flash = 0.35; FX.flashColor = '#ffe6a0'; SFX.play('success'); }
     }
   }
+  /* 9차: 주문서 지르기 — 1초 차징 타이머가 끝나면 결과로 전환 (프레임/dt 기반이라 테스트·백그라운드 모두 안전) */
+  if (UI.slam) {
+    var sl = UI.slam;
+    sl.t += dt;
+    if (sl.phase === 'charging' && sl.t >= sl.dur) UI.resolveSlam();
+  }
+  /* 10차: 대장간 제작 — 망치 3회 타격 차징이 끝나면 완성 결과로 전환 */
+  if (UI.craft) {
+    var cr = UI.craft;
+    cr.t += dt;
+    if (cr.phase === 'charging' && cr.t >= cr.dur) UI.resolveCraft();
+  }
   if (UI.pressId && G.time >= UI.pressUntil) UI.pressId = null;
+  /* 11차: 월드 알림 티커 — 8초 유지 후 페이드아웃 */
+  updateTicker(dt);
 };
 
 /* ============================================================
