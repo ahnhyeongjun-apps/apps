@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "아덴 크로니클 — 다크 판타지 RPG",
+  "short_name": "아덴 크로니클",
+  "description": "기사·요정·마법사, 5대 사냥터·보스 5종·물약·데이/젤 인챈트·자동사냥을 즐기는 정통 다크 판타지 RPG",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#07050c",
+  "theme_color": "#07050c",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
