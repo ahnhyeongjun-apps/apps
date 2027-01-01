@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FBF6EC" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#181B22" media="(prefers-color-scheme: dark)">
+<title>이야기 성경 66권 — 초·중·고 쉬운 성경 전자책</title>
+<meta name="description" content="구약 39권·신약 27권 총 66권을 따뜻한 수채화 일러스트 26컷과 함께 쉽게 읽는 전자책(읽음 체크·책갈피·검색 지원)">
+<meta name="application-name" content="이야기 성경 66권">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="이야기 성경 66권">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="canonical" href="https://story-bible-66.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="이야기 성경 66권">
+<meta property="og:title" content="이야기 성경 66권 — 초·중·고 쉬운 성경 전자책">
+<meta property="og:description" content="구약 39권·신약 27권 총 66권을 따뜻한 수채화 일러스트 26컷과 함께 쉽게 읽는 전자책(읽음 체크·책갈피·검색 지원)">
+<meta property="og:url" content="https://story-bible-66.netlify.app/">
+<meta property="og:image" content="https://story-bible-66.netlify.app/icons/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="이야기 성경 66권 — 크림색 바탕에 펼친 오픈북과 별이 빛나는 버건디·골드 아이콘">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="이야기 성경 66권 — 초·중·고 쉬운 성경 전자책">
+<meta name="twitter:description" content="구약 39권·신약 27권 총 66권을 따뜻한 수채화 일러스트 26컷과 함께 쉽게 읽는 전자책(읽음 체크·책갈피·검색 지원)">
+<meta name="twitter:image" content="https://story-bible-66.netlify.app/icons/icon-512.png">
+<style>
+:root{
+  --bg:#FBF6EC; --card:#FFFDF8; --ink:#2F3440; --navy:#22304A; --gold:#B8872F; --gold-d:#7C5C1B;
+  --gold-l:#E4D2A8; --teal:#3F6E7C; --teal-bg:#E2EEF0; --gold-bg:#F7ECD2; --muted:#766F60;
+  --line:#E8DCC2; --shadow:0 1px 2px rgba(60,45,15,.06),0 4px 14px rgba(60,45,15,.06);
+  --fs:17px; --lh:1.78;
+  --sans:Pretendard,"Noto Sans KR","Apple SD Gothic Neo",system-ui,sans-serif;
+  --serif:Hahmlet,"Noto Serif KR",Batang,serif;
+  --title:Jua,Pretendard,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#181B22; --card:#21252E; --ink:#E8E2D6; --navy:#F1E9DA; --gold:#D6AE62; --gold-d:#E3C07E;
+    --gold-l:#5A4C30; --teal:#8DBFC9; --teal-bg:#22363B; --gold-bg:#332B1C; --muted:#A69D8B;
+    --line:#3A3E48; --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.25); }
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0; padding:0; background:var(--bg); color:var(--ink);}
+body{font-family:var(--sans); font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%;}
+button{font:inherit; color:inherit; cursor:pointer; border:0; background:none; padding:0;}
+button:active{transform:scale(.97); opacity:.85;}
+input{font:inherit; color:inherit;}
+[hidden]{display:none !important;}
+#app{max-width:720px; margin:0 auto; min-height:100dvh; position:relative;}
+
+/* ── 목록 화면 ── */
+.hero{position:relative; height:232px; overflow:hidden; background:#22304A;}
+.hero img{width:100%; height:100%; object-fit:cover; object-position:50% 38%; display:block; opacity:.92;}
+.hero::after{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,26,40,.10) 0%, rgba(20,26,40,.18) 45%, rgba(20,26,40,.86) 100%);}
+.hero-txt{position:absolute; left:20px; right:20px; bottom:18px; z-index:2; color:#FBF3E2;}
+.hero-kicker{font-size:12px; letter-spacing:.08em; color:#E9D6A6; font-weight:600;}
+.hero-txt h1{font-family:var(--title); font-weight:400; font-size:31px; margin:4px 0 2px; line-height:1.15; color:#FFF8E8; text-shadow:0 2px 10px rgba(10,14,24,.45);}
+.hero-sub{font-size:13px; color:#E4D7BC;}
+
+.progress-wrap{padding:14px 20px 4px;}
+.progress-top{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; color:var(--muted); margin-bottom:6px;}
+.progress-top b{color:var(--gold-d); font-size:14px;}
+.bar{height:9px; border-radius:99px; background:var(--gold-bg); overflow:hidden;}
+.bar>i{display:block; height:100%; width:0%; border-radius:99px; background:linear-gradient(90deg,var(--gold),#D9B25F); transition:width .35s ease;}
+
+.continue{display:flex; align-items:center; gap:8px; margin:12px 20px 0; padding:10px 14px; border-radius:14px; background:var(--gold-bg); color:var(--gold-d); font-size:13.5px; font-weight:600; width:calc(100% - 40px); text-align:left; min-height:44px;}
+.continue span{flex:1;}
+
+.controls{padding:14px 20px 0; position:sticky; top:0; z-index:5; background:linear-gradient(180deg,var(--bg) 82%, rgba(0,0,0,0));}
+.search{display:flex; align-items:center; gap:8px; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:0 14px; height:46px; box-shadow:var(--shadow);}
+.search svg{width:18px; height:18px; color:var(--muted); flex:none;}
+.search input{flex:1; border:0; outline:0; background:none; height:100%; font-size:15px; min-width:0;}
+.search input::placeholder{color:var(--muted);}
+.search input::-webkit-search-cancel-button, .search input::-webkit-search-decoration{-webkit-appearance:none; appearance:none; display:none;}
+.search .clr{font-size:13px; color:var(--muted); padding:8px; min-width:32px; min-height:32px;}
+
+.tabs{display:flex; gap:8px; margin-top:12px;}
+.tab{flex:1; min-height:42px; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:14px; font-weight:600; color:var(--muted); padding:0 6px;}
+.tab .n{font-weight:500; font-size:11.5px; margin-left:2px; opacity:.8;}
+.tab.on{background:var(--navy); color:#FBF3E2; border-color:var(--navy);}
+@media (prefers-color-scheme: dark){ .tab.on{background:var(--gold); color:#1A1D24; border-color:var(--gold);} }
+
+.chips{display:flex; gap:8px; overflow-x:auto; padding:12px 20px 4px; margin:0; scrollbar-width:none; min-width:0; max-width:100%;}
+.chips::-webkit-scrollbar{display:none;}
+.chip{flex:none; min-height:40px; padding:0 14px; border-radius:99px; border:1px solid var(--line); background:var(--card); font-size:13px; color:var(--muted); font-weight:500;}
+.chip.on{background:var(--gold-bg); color:var(--gold-d); border-color:var(--gold-l); font-weight:700;}
+.row2{display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:10px;}
+.fs{display:flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:3px;}
+.fs button{min-width:44px; min-height:40px; border-radius:99px; font-size:12.5px; color:var(--muted); padding:0 10px;}
+.fs button.on{background:var(--navy); color:#FBF3E2; font-weight:700;}
+@media (prefers-color-scheme: dark){ .fs button.on{background:var(--gold); color:#1A1D24;} }
+.r-fs{display:flex; align-items:center; gap:4px; background:var(--card); border:1px solid var(--line); border-radius:99px; padding:3px;}
+.r-fs button{min-width:44px; min-height:40px; border-radius:99px; font-size:12.5px; color:var(--muted); padding:0 10px;}
+.r-fs button.on{background:var(--navy); color:#FBF3E2; font-weight:700;}
+@media (prefers-color-scheme: dark){ .r-fs button.on{background:var(--gold); color:#1A1D24;} }
+mark.hl{background:var(--gold-bg); color:var(--gold-d); font-weight:800; border-radius:3px; padding:0 2px; box-shadow:inset 0 0 0 1px var(--gold-l);}
+.count{font-size:12.5px; color:var(--muted);}
+
+.list{padding:12px 20px calc(40px + env(safe-area-inset-bottom)); display:flex; flex-direction:column; gap:10px;}
+.card{display:flex; align-items:stretch; gap:0; background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:var(--shadow); overflow:hidden; min-height:84px; width:100%; text-align:left; position:relative;}
+.card:active{transform:scale(.985);}
+.card .num{flex:none; width:46px; display:flex; align-items:center; justify-content:center; font-family:var(--title); font-size:19px; font-weight:400; color:#fff;}
+.card.ot .num{background:linear-gradient(160deg,#C99C43,#A97C2B);}
+.card.nt .num{background:linear-gradient(160deg,#4E8492,#35606D);}
+.card .body{flex:1; min-width:0; padding:11px 64px 11px 13px;}
+.card .k{display:inline-block; font-size:11px; font-weight:700; color:var(--gold-d); background:var(--gold-bg); padding:2px 8px; border-radius:99px; margin-bottom:5px;}
+.card.nt .k{color:var(--teal); background:var(--teal-bg);}
+.card .name{font-family:var(--serif); font-weight:700; font-size:18px; color:var(--navy); line-height:1.25;}
+.card .en{font-size:11.5px; color:var(--muted); margin-left:6px; font-weight:500;}
+.card .tag{font-size:13px; color:var(--ink); opacity:.82; margin-top:4px; overflow:hidden; text-overflow:ellipsis; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;}
+.card .acts{position:absolute; right:6px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:0;}
+.iconbtn{width:44px; height:40px; display:flex; align-items:center; justify-content:center; border-radius:12px;}
+.iconbtn svg{width:21px; height:21px;}
+.iconbtn.read svg{color:var(--muted); opacity:.55;}
+.iconbtn.read.on svg{color:#fff; opacity:1;}
+.iconbtn.read{width:40px; height:40px; border-radius:50%; border:1.6px solid var(--line); margin:0 2px;}
+.iconbtn.read.on{background:var(--gold); border-color:var(--gold);}
+.iconbtn.bm svg{color:var(--muted); opacity:.5;}
+.iconbtn.bm.on svg{color:var(--gold); opacity:1;}
+.empty{text-align:center; color:var(--muted); padding:40px 20px; font-size:14px; line-height:1.7;}
+.empty-reset{display:inline-flex; align-items:center; justify-content:center; margin-top:12px; min-height:40px; padding:0 16px; border-radius:99px; border:1px solid var(--gold-l); background:var(--gold-bg); color:var(--gold-d); font-family:var(--sans); font-size:13px; font-weight:700;}
+
+/* ── 읽기 화면 ── */
+#readerView{position:fixed; inset:0; max-width:720px; margin:0 auto; background:var(--bg); overflow-y:auto; -webkit-overflow-scrolling:touch; z-index:20;}
+.r-top{position:sticky; top:0; z-index:3; display:flex; align-items:center; gap:6px; height:52px; padding:0 8px; background:color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+.r-top .back{display:flex; align-items:center; gap:2px; min-height:44px; padding:0 8px; font-size:14.5px; font-weight:600; color:var(--navy);}
+.r-top .back svg{width:20px; height:20px;}
+.r-top .rt{flex:1; min-width:0; text-align:center; font-size:13.5px; font-weight:700; color:var(--navy); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+.r-top .bm{width:44px; height:44px; display:flex; align-items:center; justify-content:center;}
+.r-top .bm svg{width:22px; height:22px; color:var(--muted); opacity:.55;}
+.r-top .bm.on svg{color:var(--gold); opacity:1;}
+.r-tools{position:sticky; top:calc(52px + env(safe-area-inset-top)); z-index:2; display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 14px; background:color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter:blur(10px); border-bottom:1px solid var(--line);}
+.r-tools .lbl{font-size:12px; font-weight:700; color:var(--muted);}
+.r-img{position:relative; aspect-ratio:16/9; overflow:hidden; background:#22304A;}
+.r-img img{width:100%; height:100%; object-fit:cover; display:block;}
+.r-img .badge{position:absolute; left:14px; bottom:12px; font-size:11.5px; font-weight:700; color:#FFF6E2; background:rgba(25,32,46,.62); padding:5px 10px; border-radius:99px; backdrop-filter:blur(4px);}
+.r-body{padding:18px 22px calc(120px + env(safe-area-inset-bottom));}
+.r-meta{font-size:13px; font-weight:700; color:var(--gold-d); letter-spacing:.01em;}
+.r-title{font-family:var(--serif); font-weight:700; font-size:30px; color:var(--navy); margin:4px 0 2px; line-height:1.2;}
+.r-en{font-size:13px; color:var(--muted);}
+.r-tag{font-family:var(--serif); font-weight:700; font-size:calc(var(--fs) + 3px); line-height:1.55; color:var(--navy); margin:16px 0 6px; padding-left:14px; border-left:3px solid var(--gold);}
+.sec{margin-top:20px;}
+.sec .lbl{display:flex; align-items:center; gap:6px; font-size:12.5px; font-weight:800; color:var(--gold-d); letter-spacing:.02em; margin-bottom:6px;}
+.sec .lbl i{width:7px; height:7px; border-radius:2px; background:var(--gold); display:inline-block;}
+.sec p{margin:0; font-family:var(--serif); font-size:var(--fs); line-height:var(--lh); color:var(--ink); word-break:keep-all;}
+.verse{margin-top:20px; background:var(--gold-bg); border-left:3px solid var(--gold); border-radius:0 14px 14px 0; padding:13px 16px 14px;}
+.verse .ref{font-size:13px; font-weight:800; color:var(--gold-d); margin-bottom:4px;}
+.verse p{margin:0; font-family:var(--serif); font-size:var(--fs); line-height:var(--lh); color:var(--ink); word-break:keep-all;}
+.quest{margin-top:14px; background:var(--teal-bg); border-left:3px solid var(--teal); border-radius:0 14px 14px 0; padding:13px 16px 14px;}
+.quest .ref{font-size:12.5px; font-weight:800; color:var(--teal); margin-bottom:4px;}
+.quest p{margin:0; font-family:var(--serif); font-weight:700; font-size:var(--fs); line-height:var(--lh); color:var(--navy); word-break:keep-all;}
+.r-nav{position:fixed; left:0; right:0; bottom:0; max-width:720px; margin:0 auto; display:flex; gap:8px; padding:10px 14px calc(10px + env(safe-area-inset-bottom)); background:color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter:blur(10px); border-top:1px solid var(--line); z-index:5;}
+.r-nav button{flex:1; min-height:48px; border-radius:13px; border:1px solid var(--line); background:var(--card); font-size:14px; font-weight:700; color:var(--navy); display:flex; align-items:center; justify-content:center; gap:4px;}
+.r-nav button:disabled{opacity:.35;}
+.r-nav .mid{flex:1.25; background:var(--navy); color:#FBF3E2; border-color:var(--navy);}
+.r-nav .mid.on{background:var(--gold); border-color:var(--gold); color:#2A1E05;}
+@media (prefers-color-scheme: dark){ .r-nav .mid{background:var(--gold); border-color:var(--gold); color:#1A1D24;} .r-nav .mid.on{color:#1A1D24;} }
+.r-nav svg{width:18px; height:18px;}
+.done-tag{font-size:11px; font-weight:700; background:var(--gold); color:#2A1E05; border-radius:99px; padding:2px 8px; margin-left:6px; vertical-align:middle;}
+@media (min-width:640px){
+  .hero{height:280px;} .hero-txt h1{font-size:38px;}
+  .list{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+}
+/* ── Play Store 패키지 추가: 안전 영역 · 앱 정보/부분유료 · 학습 워크시트 ── */
+html { overscroll-behavior-y: none; }
+button, a, input, select { touch-action: manipulation; }
+.hero { height: calc(232px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+.controls { top: env(safe-area-inset-top); }
+.r-top { height: calc(52px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+#listView .list { padding-bottom: 10px; }
+@media (min-width: 640px) {
+  .hero { height: calc(280px + env(safe-area-inset-top)); padding-top: env(safe-area-inset-top); }
+}
+.site-footer { padding: 10px 20px calc(34px + env(safe-area-inset-bottom)); text-align: center; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.site-footer p { margin: 0 0 3px; }
+.sb-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 10px; }
+.sb-links a, .sb-links button {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 99px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 12.5px; font-weight: 600; text-decoration: none;
+}
+.info-sheet { position: fixed; inset: 0; z-index: 40; display: flex; align-items: flex-end; justify-content: center; background: rgba(20, 16, 8, .44); }
+.info-panel {
+  width: 100%; max-width: 720px; max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  background: var(--card); border-radius: 22px 22px 0 0; padding: 14px 18px calc(22px + env(safe-area-inset-bottom));
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, .22);
+}
+.info-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: sticky; top: 0; background: var(--card); padding: 4px 0 8px; z-index: 2; }
+.info-head h2 { margin: 0; font-size: 18px; font-weight: 800; color: var(--navy); }
+.info-x { width: 44px; height: 44px; border-radius: 50%; background: var(--gold-bg); font-size: 16px; color: var(--gold-d); }
+.pb-app-meta { margin: 0; font-size: 12.5px; color: var(--muted); }
+.pb-badge { display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 99px; background: var(--gold-bg); color: var(--gold-d); font-size: 12px; font-weight: 700; margin-top: 8px; }
+.pb-badge.on { background: var(--teal-bg); color: var(--teal); }
+.pb-pro-box { margin-top: 12px; background: var(--gold-bg); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.pb-pro-box h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--navy); }
+.pb-feature-list { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--ink); line-height: 1.6; }
+.pb-product-list { display: flex; flex-direction: column; gap: 8px; }
+.pb-product { display: flex; align-items: center; justify-content: space-between; gap: 10px; background: var(--card); border-radius: 12px; padding: 10px 12px; }
+.pb-product-info { min-width: 0; }
+.pb-product-title { font-size: 14px; font-weight: 700; color: var(--navy); }
+.pb-product-desc { font-size: 12px; color: var(--muted); line-height: 1.45; margin-top: 2px; }
+.pb-product-price { font-size: 12.5px; font-weight: 700; color: var(--gold-d); margin-top: 3px; }
+.pb-buy { flex: none; min-height: 40px; padding: 0 14px; border-radius: 12px; background: var(--navy); color: #FBF3E2; font-size: 13px; font-weight: 700; }
+.pb-buy.owned { background: var(--teal-bg); color: var(--teal); }
+.pb-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.pb-note { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.pb-legal-box { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+.pb-legal-box h3 { margin: 0; font-size: 14px; font-weight: 800; color: var(--navy); }
+.pb-link-grid { display: flex; flex-wrap: wrap; gap: 6px; }
+.pb-link-grid a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--gold-bg); color: var(--navy); font-size: 13px; font-weight: 600; text-decoration: none; }
+.pb-result { margin: 0; font-size: 12.5px; color: var(--muted); min-height: 1em; }
+#sbWsBook { min-height: 44px; flex: 1; min-width: 150px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: inherit; font-size: 14px; padding: 0 10px; }
+.ws-out { margin-top: 8px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; font-family: var(--serif); font-size: 15px; line-height: 1.7; color: var(--ink); }
+.ws-out h4 { margin: 0 0 4px; font-family: var(--title); font-weight: 400; font-size: 20px; color: var(--navy); }
+.ws-out .ws-meta { font-family: var(--sans); font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.ws-out .ws-sec { margin-top: 12px; font-family: var(--sans); font-size: 12.5px; font-weight: 800; color: var(--gold-d); }
+.ws-out p { margin: 2px 0 0; }
+.ws-line { height: 30px; border-bottom: 1px solid var(--line); }
+.ws-row { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.ws-row b { flex: none; width: 28px; color: var(--gold-d); font-family: var(--sans); }
+.ws-row span.t { flex: 1; min-width: 0; }
+.ws-row .box { flex: none; width: 16px; height: 16px; border: 1.5px solid var(--muted); border-radius: 4px; }
+/* ── 3차 프리미엄: 구약·신약 진도 칩 · 오늘의 추천 · 진행 기록 초기화 · 카드 접근성 ── */
+.prog-split { display: flex; gap: 8px; margin-top: 10px; }
+.prog-chip { flex: 1; min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 7px 10px 8px; }
+.pc-top { display: flex; align-items: baseline; gap: 5px; min-width: 0; }
+.pc-tag { font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 99px; white-space: nowrap; }
+.prog-chip.ot .pc-tag { color: var(--gold-d); background: var(--gold-bg); }
+.prog-chip.nt .pc-tag { color: var(--teal); background: var(--teal-bg); }
+.pc-num { font-size: 12px; font-weight: 700; color: var(--navy); white-space: nowrap; }
+.pc-num b { font-size: 13px; }
+.pc-pct { margin-left: auto; font-size: 12px; font-weight: 800; color: var(--gold-d); }
+.prog-chip.nt .pc-pct { color: var(--teal); }
+.pc-mini { height: 5px; border-radius: 99px; background: var(--gold-bg); overflow: hidden; margin-top: 6px; }
+.prog-chip.nt .pc-mini { background: var(--teal-bg); }
+.pc-mini i { display: block; height: 100%; width: 0%; border-radius: 99px; background: var(--gold); transition: width .35s ease; }
+.prog-chip.nt .pc-mini i { background: var(--teal); }
+.prog-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+.prog-reset-btn { display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 99px; font-size: 12px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); background: var(--card); }
+.reset-confirm { margin: 10px 20px 0; padding: 14px 16px; background: var(--card); border: 1px solid var(--gold-l); border-radius: 16px; box-shadow: var(--shadow); }
+.reset-confirm .rc-title { font-size: 13.5px; font-weight: 800; color: var(--navy); }
+.reset-confirm .rc-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; margin-top: 4px; }
+.reset-confirm .rc-acts { display: flex; gap: 8px; margin-top: 12px; }
+.reset-confirm .rc-acts button { flex: 1; min-height: 44px; border-radius: 12px; font-size: 13.5px; font-weight: 700; border: 1px solid var(--line); background: var(--bg); color: var(--navy); }
+.reset-confirm .rc-acts .rc-yes { background: var(--gold); border-color: var(--gold); color: #2A1E05; }
+.rec-wrap { padding: 14px 20px 0; }
+.rec-label { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 800; color: var(--gold-d); letter-spacing: .02em; margin-bottom: 6px; }
+.rec-label i { width: 7px; height: 7px; border-radius: 2px; background: var(--gold); display: inline-block; }
+.rec-card { display: flex; align-items: stretch; gap: 12px; width: 100%; text-align: left; background: var(--card); border: 1px solid var(--gold-l); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow); padding: 0; min-height: 86px; }
+.rec-card:active { transform: scale(.985); }
+.rec-thumb { flex: none; width: 78px; background: #22304A; overflow: hidden; display: block; }
+.rec-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rec-body { flex: 1; min-width: 0; padding: 11px 0 11px 0; display: block; }
+.rec-kicker { display: inline-block; font-size: 11px; font-weight: 800; color: var(--gold-d); background: var(--gold-bg); padding: 2px 8px; border-radius: 99px; }
+.rec-name { display: block; font-family: var(--serif); font-weight: 700; font-size: 19px; color: var(--navy); line-height: 1.25; margin-top: 4px; }
+.rec-name .rn { font-family: var(--title); color: var(--gold-d); font-size: 15px; margin-right: 6px; }
+.rec-tag { display: block; font-size: 13px; color: var(--ink); opacity: .82; margin-top: 3px; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.rec-go { flex: none; align-self: center; padding-right: 12px; color: var(--gold-d); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.card-open { flex: 1; min-width: 0; display: flex; align-items: stretch; gap: 0; padding: 0; margin: 0; background: none; border: 0; border-radius: 0; color: inherit; font: inherit; text-align: left; }
+.card-open:active { transform: none; opacity: .9; }
+.card-open .body { display: block; }
+.card-open .name { display: block; }
+.card-open .tag { display: block; }
+@media print {
+  body * { visibility: hidden !important; }
+  #sbWsOut, #sbWsOut * { visibility: visible !important; }
+  #sbWsOut { position: absolute !important; left: 0 !important; top: 0 !important; width: 100% !important; border: 0 !important; background: #fff !important; color: #000 !important; }
+  .info-sheet { position: static !important; background: #fff !important; display: block !important; }
+  .info-panel { max-height: none !important; overflow: visible !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
+}
+</style>
+</head>
+<body>
+<main id="app">
+  <section id="listView" aria-label="66권 목록">
+    <header class="hero">
+      <img src="images/cover.jpg" alt="열린 성경과 별빛, 비둘기 일러스트">
+      <div class="hero-txt">
+        <div class="hero-kicker">초·중·고등학생을 위한</div>
+        <h1>이야기 성경 66권</h1>
+        <div class="hero-sub">구약 39권 · 신약 27권 — 쉽고 따뜻한 66권 이야기</div>
+      </div>
+    </header>
+
+    <div class="progress-wrap">
+      <div class="progress-top"><span>나의 읽기 진도</span><span><b id="pDone">0</b> / 66권</span></div>
+      <div class="bar"><i id="pBar"></i></div>
+      <div class="prog-split" role="group" aria-label="구약·신약 개별 진도">
+        <div class="prog-chip ot" id="pOtChip">
+          <div class="pc-top"><span class="pc-tag">구약</span><span class="pc-num"><b id="pOtDone">0</b>/39권</span><span class="pc-pct" id="pOtPct">0%</span></div>
+          <div class="pc-mini"><i id="pOtBar"></i></div>
+        </div>
+        <div class="prog-chip nt" id="pNtChip">
+          <div class="pc-top"><span class="pc-tag">신약</span><span class="pc-num"><b id="pNtDone">0</b>/27권</span><span class="pc-pct" id="pNtPct">0%</span></div>
+          <div class="pc-mini"><i id="pNtBar"></i></div>
+        </div>
+      </div>
+      <div class="prog-foot"><button type="button" class="prog-reset-btn" id="resetOpen" hidden aria-controls="resetConfirm">진행 기록 초기화</button></div>
+    </div>
+    <div class="reset-confirm" id="resetConfirm" role="group" aria-labelledby="resetTitle" hidden>
+      <div class="rc-title" id="resetTitle">진행 기록을 초기화할까요?</div>
+      <div class="rc-desc" id="resetDesc">읽음 표시·책갈피·이어 읽기 위치가 모두 지워지고 되돌릴 수 없어요. 글자 크기 설정은 그대로 남아요.</div>
+      <div class="rc-acts">
+        <button type="button" id="resetCancel">취소</button>
+        <button type="button" class="rc-yes" id="resetYes">초기화</button>
+      </div>
+    </div>
+    <button class="continue" id="continueBtn" hidden>▶ <span id="continueTxt"></span></button>
+
+    <div class="rec-wrap" id="recWrap">
+      <div class="rec-label"><i></i>오늘의 추천 한 권 · <span id="recDate"></span></div>
+      <button type="button" class="rec-card" id="recCard">
+        <span class="rec-thumb"><img id="recImg" alt=""></span>
+        <span class="rec-body">
+          <span class="rec-kicker" id="recKicker"></span>
+          <span class="rec-name" id="recName"></span>
+          <span class="rec-tag" id="recTag"></span>
+        </span>
+        <span class="rec-go" aria-hidden="true">읽기 ›</span>
+      </button>
+    </div>
+
+    <div class="controls">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="q" type="search" placeholder="권명 · 키워드 검색 (예: 다윗, 사랑)" autocomplete="off">
+        <button class="clr" id="clr" hidden aria-label="검색어 지우기">✕</button>
+      </label>
+      <div class="tabs" role="tablist">
+        <button class="tab on" role="tab" aria-selected="true" data-tab="all">전체<span class="n">66</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="ot">구약<span class="n">39</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="nt">신약<span class="n">27</span></button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="bm">책갈피<span class="n" id="bmN">0</span></button>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="controls" style="position:static; padding-top:8px;">
+      <div class="row2">
+        <span class="count" id="cnt" aria-live="polite" aria-atomic="true"></span>
+        <div class="fs" role="group" aria-label="글자 크기">
+          <button data-fs="s">작게</button><button data-fs="m" class="on">보통</button><button data-fs="l">크게</button>
+        </div>
+      </div>
+    </div>
+    <div class="list" id="list"></div>
+    <footer class="site-footer">
+      <p>개신교 66권 정경 기준 · 쉬운 뜻풀이(직역·개역개정 본문 인용 아님) · 수채화 일러스트 26컷</p>
+      <p>가족 친화 콘텐츠 · 폭력·선정·도박 요소 없음 · 회원가입·채팅 없음</p>
+      <nav class="sb-links" aria-label="앱 정보 및 약관">
+        <button type="button" id="btnAppInfo">앱 정보 · 부분유료</button>
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./terms.html">이용약관</a>
+        <a href="./support.html">고객지원</a>
+        <button type="button" id="btnRestoreFooter">구매 복원</button>
+      </nav>
+    </footer>
+  </section>
+
+  <section id="readerView" hidden aria-label="읽기">
+    <div class="r-top">
+      <button class="back" id="backBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>목록</button>
+      <div class="rt" id="rTop">이야기 성경 66권</div>
+      <button class="bm" id="rBm" aria-label="책갈피" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>
+      </button>
+    </div>
+    <div class="r-tools">
+      <span class="lbl">글자 크기</span>
+      <div class="r-fs" role="group" aria-label="읽기 화면 글자 크기">
+        <button type="button" data-rfs="s">작게</button><button type="button" data-rfs="m">보통</button><button type="button" data-rfs="l">크게</button>
+      </div>
+    </div>
+    <div class="r-img"><img id="rImg" alt=""><span class="badge" id="rBadge"></span></div>
+    <div class="r-body">
+      <div class="r-meta" id="rMeta"></div>
+      <h1 class="r-title" id="rTitle"></h1>
+      <div class="r-en" id="rEn"></div>
+      <p class="r-tag" id="rTag"></p>
+      <div class="sec"><div class="lbl"><i></i>배경 안내</div><p id="rBg"></p></div>
+      <div class="sec"><div class="lbl"><i></i>쉬운 이야기</div><p id="rStory"></p></div>
+      <div class="verse"><div class="ref" id="rVref"></div><p id="rVm"></p></div>
+      <div class="quest"><div class="ref">생각해 볼 질문</div><p id="rQ"></p></div>
+    </div>
+    <nav class="r-nav">
+      <button id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>이전</button>
+      <button class="mid" id="readBtn" aria-pressed="false">읽음 체크</button>
+      <button id="nextBtn">다음<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </nav>
+  </section>
+</main>
+
+<!-- 앱 정보 · 부분유료 · 학습 팩 -->
+<div class="info-sheet" id="infoSheet" role="dialog" aria-modal="true" aria-labelledby="infoTitle" hidden>
+  <div class="info-panel">
+    <div class="info-head">
+      <h2 id="infoTitle">앱 정보 · 부분유료</h2>
+      <button type="button" class="info-x" id="btnCloseInfo" aria-label="닫기">✕</button>
+    </div>
+    <p class="pb-app-meta">이야기 성경 66권 · 버전 2.0.0 · 패키지명 kr.maker.storybible</p>
+    <div><span class="pb-badge" id="pbModeBadge">체험 모드 · 실제 결제 연동 전</span></div>
+
+    <section class="pb-pro-box" id="pbProBox">
+      <h3>전체 학습 팩 (부분유료)</h3>
+      <ul class="pb-feature-list">
+        <li>권별 학습 워크시트 — 핵심 구절·생각해 볼 질문·필사 칸</li>
+        <li>전체 66권 인쇄용 학습표</li>
+        <li>광고 제거</li>
+      </ul>
+      <div class="pb-product-list" id="pbProductList"></div>
+      <div id="sbPackTools" hidden>
+        <div class="pb-row">
+          <select id="sbWsBook" aria-label="워크시트를 만들 권 선택"></select>
+          <button type="button" class="pb-buy" id="btnOpenWs">학습 워크시트 보기</button>
+        </div>
+        <div class="pb-row" style="margin-top:6px">
+          <button type="button" class="pb-buy" id="btnPrintAll">66권 인쇄용 학습표 만들기</button>
+          <button type="button" class="pb-buy" id="btnPrint">인쇄 · PDF 저장</button>
+        </div>
+        <div id="sbWsOut" class="ws-out" hidden></div>
+      </div>
+      <p class="pb-note">표시된 가격은 예시이며, 실제 구매는 Google Play 결제 창에서 이루어집니다. 지금은 체험 모드로, 버튼을 누르면 실제 결제 없이 이 기기에만 혜택이 켜집니다.</p>
+    </section>
+
+    <section class="pb-legal-box">
+      <h3>약관 · 고객지원 · 구매 복원</h3>
+      <div class="pb-link-grid">
+        <a href="./privacy.html">개인정보처리방침</a>
+        <a href="./terms.html">이용약관</a>
+        <a href="./support.html">고객지원 · FAQ</a>
+      </div>
+      <button type="button" class="pb-buy" id="btnRestorePurchases" style="min-height:46px">구매 복원</button>
+      <p class="pb-result" id="pbRestoreResult" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="pb-legal-box">
+      <h3>콘텐츠 기준 · 면책</h3>
+      <p class="pb-note">개신교 66권 정경(구약 39권·신약 27권) 기준 · 성경 본문을 그대로 옮긴 직역이 아닌 초·중·고등학생 눈높이의 쉬운 뜻풀이와 요약 · 특정 교단의 교리적 권위를 갖지 않습니다. 정확한 성경 본문은 각 번역본 성경으로 확인해 주세요.</p>
+      <h3>가족 친화 · 등급 안내</h3>
+      <p class="pb-note">폭력·선정·도박·유해 요소가 없는 가족 친화 콘텐츠입니다. 회원가입·채팅·댓글 기능이 없고, 현재 광고를 표시하지 않습니다.</p>
+    </section>
+  </div>
+</div>
+
+<script>
+/* 안드로이드 하드웨어 뒤로가기 + 경량 전역 오류 가드 (alert/confirm/prompt 미사용)
+ * · Capacitor 앱에서는 App.addListener('backButton') 로 모달·읽기 화면을 먼저 닫고,
+ *   닫을 것이 없을 때만 앱을 최소화/종료한다.
+ * · 일반 브라우저·PWA에서는 history sentinel 로 popstate 를 가로채 같은 일을 한다.
+ * · 페이지의 앱 스크립트가 window.__appBack() 을 정의하면 true 를 반환할 때 "뒤로가기를 소비"한다.
+ */
+(function () {
+  'use strict';
+
+  window.addEventListener('error', function (ev) {
+    try {
+      window.__lastUiError = {
+        message: String((ev && ev.message) || 'script error'),
+        source: String((ev && ev.filename) || ''),
+        at: Date.now()
+      };
+    } catch (e) {}
+  });
+  window.addEventListener('unhandledrejection', function (ev) {
+    try {
+      var r = ev && ev.reason;
+      window.__lastUiError = {
+        message: String((r && r.message) || r || 'unhandled rejection'),
+        at: Date.now()
+      };
+    } catch (e) {}
+  });
+
+  function consumeBack() {
+    try { return typeof window.__appBack === 'function' && window.__appBack() === true; } catch (e) { return false; }
+  }
+
+  function setup() {
+    var capApp = null;
+    try { capApp = (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.App) || null; } catch (e) { capApp = null; }
+    if (capApp && typeof capApp.addListener === 'function') {
+      try {
+        capApp.addListener('backButton', function () {
+          if (consumeBack()) return;
+          try {
+            if (typeof capApp.minimizeApp === 'function') capApp.minimizeApp();
+            else if (typeof capApp.exitApp === 'function') capApp.exitApp();
+          } catch (e) {}
+        });
+      } catch (e) {}
+      return;
+    }
+    /* Capacitor App 플러그인이 없는 브라우저·PWA */
+    try {
+      if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+      if (window.history && typeof history.pushState === 'function') history.pushState({ pbGuard: 1 }, '');
+      window.addEventListener('popstate', function () {
+        if (consumeBack()) {
+          try { history.pushState({ pbGuard: 1 }, ''); } catch (e) {}
+        }
+      });
+    } catch (e) {}
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', setup);
+  else setup();
+})();
+
+</script>
+<script src="./play-billing.js"></script>
+<script>
+const BOOKS = [{"no": 1, "ko": "창세기", "en": "Genesis", "ch": 50, "t": "구약", "g": "ot_torah", "gn": "모세오경", "img": "ot_creation.jpg", "tag": "우주의 시작, 모든 것은 하나님이", "bg": "세상의 시작과 첫 사람들, 그리고 아브라함 가족의 이야기를 담은 첫 권이에요. 주요 인물: 아담과 하와, 노아, 아브라함, 이삭, 야곱, 요셉.", "story": "처음에는 아무것도 없었어요. 하나님은 말씀으로 하늘과 땅과 바다와 빛과 생명을 차례로 지으셨어요. 첫 사람 아담과 하와를 만드시고 에덴동산에 살게 하셨지요. 사람들이 점점 더해 갈 때 하나님은 노아에게 배를 만들게 하셔서 가족과 동물들을 구하셨어요. 그 뒤 아브라함을 불러 큰 약속을 주셨고, 그 약속은 이삭과 야곱과 요셉을 거쳐 이어졌어요.", "vref": "창세기 1:1", "vm": "세상 모든 것의 첫걸음을 하나님께서 시작하셨다는 선언이에요. 우리 삶의 시작도 이 문장 위에 놓여 있어요.", "q": "내가 오늘 하루 중에 가장 감사한 '시작'은 무엇일까요?"}, {"no": 2, "ko": "출애굽기", "en": "Exodus", "ch": 40, "t": "구약", "g": "ot_torah", "gn": "모세오경", "img": "ot_exodus.jpg", "tag": "종살이에서 자유로! 바다가 갈라진 날", "bg": "이스라엘이 이집트의 노예가 되어 고생하다가 모세를 통해 자유를 얻는 이야기예요. 주요 인물: 모세, 아론, 바로. 핵심 주제는 구원과 출발.", "story": "이스라엘 백성은 이집트에서 무거운 일을 하며 살았어요. 하나님은 모세를 보내시어 바로 왕에게 백성을 보내라고 말하게 하셨어요. 열 가지 재앙 끝에 백성은 드디어 이집트를 떠나게 되지요. 그런데 앞에는 홍해가, 뒤에는 추격하는 병거가 있었어요. 하나님은 바다를 양쪽으로 갈라 놓으시고 백성을 마른 땅으로 건너게 하셨어요. 그날부터 이스라엘은 자유한 백성이 되었고, 광야에서 성막을 짓고 하나님을 예배하는 법도 배우게 되었어요.", "vref": "출애굽기 14:14", "vm": "모세는 백성에게 싸우지 말고 가만히 서서 하나님께서 하시는 구원을 보라고 말했어요. 우리가 힘들 때도 하나님이 먼저 일하신다는 뜻이지요.", "q": "내가 혼자 힘으로 해결할 수 없어 하나님께 맡겨야 할 일은 무엇일까요?"}, {"no": 3, "ko": "레위기", "en": "Leviticus", "ch": 27, "t": "구약", "g": "ot_torah", "gn": "모세오경", "img": "ot_tabernacle.jpg", "tag": "거룩한 예배, 하나님께 가까이 가는 길", "bg": "광야 성막에서 드리는 예배와 규례를 다룬 제사장의 책이에요. 주요 인물: 모세와 제사장 아론. 핵심 주제는 거룩과 용서.", "story": "이스라엘 백성은 광야 한가운데 성막을 세우고 그곳에서 하나님을 만났어요. 레위기는 그 성막 안에서 어떻게 예배하고, 실수했을 때 어떻게 용서를 받고, 서로 어떻게 사랑하며 살아야 하는지 가르쳐요. 음식과 건강과 이웃에 대한 세세한 규칙들도 있어요. 그 규칙들의 중심에는 '하나님은 거룩하시니 우리도 서로를 소중히 여기며 살라'는 마음이 담겨 있답니다.", "vref": "레위기 19:18", "vm": "이웃을 내 몸처럼 사랑하라는 말씀이에요. 예수님께서도 이 말씀을 가장 중요한 계명 중 하나로 꼽으셨어요.", "q": "오늘 내 주변에서 '내 몸처럼' 사랑해 주어야 할 사람은 누구일까요?"}, {"no": 4, "ko": "민수기", "en": "Numbers", "ch": 36, "t": "구약", "g": "ot_torah", "gn": "모세오경", "img": "ot_tabernacle.jpg", "tag": "광야 사십 년, 하나님의 인도하심", "bg": "약속의 땅을 향해 광야를 걸어간 이스라엘의 여정과 인구 조사를 담았어요. 주요 인물: 모세, 아론, 미리암, 여호수아, 갈렙. 핵심 주제는 믿음과 인도하심.", "story": "이스라엘 백성은 약속의 땅을 눈앞에 두고도 두려움에 떨며 돌아가자고 했어요. 그래서 그들은 생각보다 오래 광야를 떠돌게 됩니다. 낮에는 구름기둥, 밤에는 불기둥으로 하나님이 길을 인도하셨어요. 먹을 것과 물이 떨어질 때마다 하나님은 하늘에서 만나를 내리고 바위에서 물을 내주셨지요. 오래 걸렸지만 하나님은 끝까지 백성을 돌보시며 약속의 땅 문턱까지 인도하셨어요.", "vref": "민수기 6:24-26", "vm": "하나님이 얼굴을 비추시고 평강을 주시기를 빈다는 축복의 기도예요. 우리가 다른 사람에게 해 줄 수 있는 가장 따뜻한 기도이기도 해요.", "q": "요즘 내가 두려워하는 일 앞에서 하나님께 어떤 도움을 구할 수 있을까요?"}, {"no": 5, "ko": "신명기", "en": "Deuteronomy", "ch": 34, "t": "구약", "g": "ot_torah", "gn": "모세오경", "img": "ot_tabernacle.jpg", "tag": "떠나기 전 들려주는 두 번째 율법", "bg": "약속의 땅을 앞두고 모세가 백성에게 하나님의 사랑과 순종을 다시 일러 주는 고별 설교예요. 주요 인물: 모세. 핵심 주제는 사랑과 순종.", "story": "광야를 걷던 세대가 지나가고, 이제 그들의 자녀들이 약속의 땅에 들어갈 차례가 되었어요. 모세는 요단강 동쪽에서 백성을 불러 모아 놓고 마지막으로 긴 이야기를 들려줘요. 잊지 말라고, 하나님은 늘 함께 계셨다고, 마음을 다해 하나님을 사랑하고 이웃을 사랑하라고 당부해요. 그리고 느보 산에 올라 약속의 땅을 바라본 뒤 조용히 생을 마쳤어요.", "vref": "신명기 6:5", "vm": "마음을 다하고 뜻을 다하고 힘을 다해 하나님을 사랑하라는 말씀은 이스라엘의 가장 중요한 기도예요. 예수님도 이 말씀을 첫째 계명으로 가르치셨어요.", "q": "하나님을 '마음 다해' 사랑한다는 것은 오늘 내 행동으로 어떻게 나타날까요?"}, {"no": 6, "ko": "여호수아", "en": "Joshua", "ch": 24, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_jericho.jpg", "tag": "약속의 땅에 첫발을 내딛다", "bg": "모세의 뒤를 이은 여호수아가 이스라엘을 이끌고 약속의 땅에 들어가 정착하는 이야기예요. 주요 인물: 여호수아, 라합. 핵심 주제는 약속의 성취.", "story": "모세가 떠난 뒤 하나님은 여호수아에게 '강하고 담대하라, 내가 너와 함께 하리라'고 말씀하셨어요. 백성은 법궤를 앞세우고 요단강을 건넜고, 첫 성 여리고 앞에서는 엿새 동안 하루에 한 번씩 성을 돌았지요. 일곱째 날 나팔을 불고 함께 소리쳤을 때 성벽이 무너졌어요. 그 뒤로도 이스라엘은 한 성씩 정복하며 약속의 땅을 나누어 받았어요. 여호수아는 마지막에 '나는 나와 내 집은 오직 하나님을 섬기겠다'고 고백했답니다.", "vref": "여호수아 1:9", "vm": "두려워하지 말고 강하고 담대하라는 격려예요. 하나님이 어디로 가든지 함께 계시겠다고 약속하셨기 때문이에요.", "q": "내가 '강하고 담대하게' 해야 할 일은 무엇일까요?"}, {"no": 7, "ko": "사사기", "en": "Judges", "ch": 21, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_judges.jpg", "tag": "왕이 없던 시대, 지도자들의 이야기", "bg": "약속의 땅에 정착한 뒤 이스라엘이 여러 지도자(사사)를 세워 살아간 시대의 기록이에요. 주요 인물: 드보라, 기드온, 입다, 삼손. 핵심 주제는 돌아옴과 용기.", "story": "여호수아 이후 이스라엘에는 왕이 없었어요. 백성은 이웃 민족의 괴롭힘을 받을 때마다 하나님께 부르짖었고, 하나님은 용감한 지도자를 세워 그들을 도우셨어요. 종려나무 아래에서 재판을 하던 드보라, 나팔과 횃불로 적을 놀라게 한 기드온 같은 사람들이에요. 하지만 백성은 도울 때가 지나면 다시 잊어버리곤 했지요. 사사기는 '하나님이 중심에 있을 때 평화가 있다'는 것을 보여 주고, 다음 이야기인 왕 시대를 기다리게 해요.", "vref": "사사기 6:16", "vm": "겁이 많던 기드온에게 하나님이 '내가 너와 함께 하리니'라고 말씀하신 구절이에요. 함께 계심이 곧 용기예요.", "q": "내가 겁이 날 때 '함께 계신 하나님'을 기억하면 어떤 힘이 생길까요?"}, {"no": 8, "ko": "룻기", "en": "Ruth", "ch": 4, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_ruth.jpg", "tag": "충성과 사랑이 피어난 보리밭", "bg": "모압 땅에서 시어머니를 따라 고향으로 돌아온 룻의 충성과 새로운 가정의 이야기예요. 주요 인물: 룻, 나오미, 보아스. 핵심 주제는 성실과 친절.", "story": "나오미 가족은 흉년을 피해 모압 땅으로 이사를 갔지만 남편과 두 아들을 잃었어요. 며느리 룻은 고향으로 돌아가는 시어머니를 따라가겠다고 말했어요. 룻은 낯선 베들레헴의 보리밭에서 이삭을 주우며 정직하게 일했지요. 밭 주인 보아스는 룻의 착한 마음을 알아보고 그녀를 따뜻하게 보살폈어요. 결국 룻과 보아스는 가정을 이루었고, 그 가정에서 다윗 왕이 태어나게 되었답니다.", "vref": "룻기 1:16", "vm": "룻이 시어머니에게 '어머니의 하나님이 나의 하나님'이 되실 것이라고 고백한 말이에요. 사랑과 충성의 고백이지요.", "q": "내가 끝까지 함께 지켜 주고 싶은 사람은 누구일까요?"}, {"no": 9, "ko": "사무엘상", "en": "1 Samuel", "ch": 31, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_david.jpg", "tag": "마음을 보는 하나님, 목자 소년을 부르시다", "bg": "왕이 생기기 시작한 이스라엘에서 사무엘, 사울, 다윗의 이야기가 펼쳐져요. 주요 인물: 사무엘, 사울, 다윗. 핵심 주제는 마음을 보시는 하나님.", "story": "한나의 눈물의 기도로 태어난 사무엘은 어려서부터 하나님의 음성을 듣는 선지자가 되었어요. 백성은 다른 나라처럼 왕을 세워 달라고 했고, 하나님은 사울을 왕으로 세우셨어요. 하지만 사울은 하나님의 말씀을 가볍게 여겼지요. 하나님은 베들레헴의 막내아들, 양을 치며 수금을 타던 소년 다윗에게 기름을 부으셨어요. 다윗은 큰 장수 골리앗 앞에서도 '하나님의 이름으로' 담대하게 나아갔답니다.", "vref": "사무엘상 16:7", "vm": "하나님은 사람이 보는 겉모습이 아니라 마음을 보신다는 말씀이에요. 그래서 어린 소년 다윗도 선택받았지요.", "q": "사람들이 보지 않는 내 마음을 나는 어떻게 가꾸고 있을까요?"}, {"no": 10, "ko": "사무엘하", "en": "2 Samuel", "ch": 24, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_david.jpg", "tag": "목자가 된 왕, 사랑과 약속의 노래", "bg": "다윗이 온 이스라엘의 왕이 되어 나라를 세우고, 실수도 저지르며 성장하는 이야기예요. 주요 인물: 다윗, 요나단, 밧세바, 나단. 핵심 주제는 하나님과의 언약.", "story": "다윗은 사울 왕이 세상을 떠난 뒤 마침내 온 이스라엘의 왕이 되었어요. 그는 예루살렘을 수도로 삼고 법궤를 모셔 와 하나님께 기쁨으로 춤추며 감사했지요. 하나님은 '네 집과 네 나라가 영원하리라'는 큰 약속을 주셨어요. 그러나 다윗도 큰 잘못을 저질렀고, 예언자 나단에게 책망을 받고 눈물로 회개했어요. 그는 완벽한 왕은 아니었지만 잘못을 인정하고 하나님께 돌아올 줄 아는 왕이었어요.", "vref": "사무엘하 22:2", "vm": "다윗이 노래한 '여호와는 나의 반석, 나의 요새, 나의 구원자'라는 고백이에요. 하나님은 흔들리지 않는 든든한 버팀목이시지요.", "q": "내가 잘못을 깨달았을 때 어떻게 솔직하게 사과하고 돌아설 수 있을까요?"}, {"no": 11, "ko": "열왕기상", "en": "1 Kings", "ch": 22, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_temple.jpg", "tag": "솔로몬의 지혜와 갈라진 나라", "bg": "솔로몬의 지혜로운 통치와 성전 건축, 그리고 나라가 둘로 나뉘는 이야기예요. 주요 인물: 솔로몬, 엘리야, 아합, 이세벨. 핵심 주제는 지혜와 우상숭배의 경고.", "story": "다윗의 아들 솔로몬은 하나님께 '듣는 마음'을 달라고 기도했고, 누구도 따라올 수 없는 지혜를 받았어요. 그는 예루살렘에 아름다운 성전을 지어 하나님께 바쳤지요. 그러나 마음이 점점 흔들려 다른 신들을 섬기게 되었고, 그의 후에 나라는 북쪽 이스라엘과 남쪽 유다로 갈라졌어요. 북쪽에서는 엘리야가 바알 선지자들과 갈멜 산에서 겨루어 '하나님만이 참된 하나님'임을 보여 주었답니다.", "vref": "열왕기상 18:39", "vm": "갈멜 산에서 엘리야의 기도에 불이 내려온 뒤 백성이 '하나님만이 참 하나님이시다'라고 고백한 장면이에요.", "q": "내 마음속에 하나님보다 더 중요하게 여겨지는 것은 무엇일까요?"}, {"no": 12, "ko": "열왕기하", "en": "2 Kings", "ch": 25, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_temple.jpg", "tag": "예언의 목소리와 무너진 성전", "bg": "두 나라의 왕들이 이어지고, 선지자들의 경고 뒤에 성전이 무너지는 아픈 역사예요. 주요 인물: 엘리사, 히스기야, 요시야. 핵심 주제는 경고와 회개.", "story": "엘리야의 뒤를 이은 엘리사는 어려운 이들을 도우며 하나님의 마음을 보여 주었어요. 두 나라에는 좋은 왕과 나쁜 왕이 번갈아 왔지만, 대부분은 하나님의 말씀을 듣지 않았지요. 선지자들은 계속해서 돌아오라고 외쳤어요. 결국 북쪽 이스라엘은 앗수르에, 남쪽 유다는 바벨론에 정복당하고 예루살렘 성전도 무너지게 되었어요. 하지만 마지막 장에는 끊어지지 않은 희망도 함께 남아 있답니다.", "vref": "열왕기하 6:16", "vm": "엘리사가 놀란 종에게 '우리와 함께 하는 자가 그들보다 더 많다'고 말한 구절이에요. 눈에 보이지 않아도 하나님의 도움이 함께 있어요.", "q": "겉으로는 어려워 보여도 나와 함께하는 '보이지 않는 도움'은 무엇일까요?"}, {"no": 13, "ko": "역대상", "en": "1 Chronicles", "ch": 29, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_temple.jpg", "tag": "처음부터 다시 보는, 다윗과 성전", "bg": "아담부터 다시 시작해 다윗의 통치와 성전 준비를 정리한 책이에요. 주요 인물: 다윗, 아사프와 레위 사람들. 핵심 주제는 예배와 감사.", "story": "바벨론 포로에서 돌아온 백성에게 '우리는 누구인가'를 다시 알려 주려는 책이에요. 그래서 아담부터 족보를 이어 가며 하나님이 이 민족을 어떻게 이끌어 오셨는지 보여 줘요. 다윗은 성전을 직접 짓지는 못했지만, 아들 솔로몬이 지을 성전을 위해 재료와 설계를 정성껏 준비했어요. 백성이 함께 즐거운 마음으로 예물을 드리는 장면이 이 책의 하이라이트랍니다.", "vref": "역대상 16:34", "vm": "'여호와께 감사하라 그는 선하시며 그의 인자하심이 영원함이로다'라는 찬양이에요. 감사는 하나님을 만나는 가장 좋은 문이에요.", "q": "오늘 내가 하나님께 감사할 수 있는 작은 일 세 가지는 무엇일까요?"}, {"no": 14, "ko": "역대하", "en": "2 Chronicles", "ch": 36, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_temple.jpg", "tag": "성전을 중심으로 보는 유다 왕들의 이야기", "bg": "솔로몬의 성전 봉헌부터 유다 왕들의 개혁과 마지막 회복의 약속까지 담은 책이에요. 주요 인물: 솔로몬, 히스기야, 요시야, 고레스. 핵심 주제는 겸손과 회개.", "story": "역대하는 성전을 중심으로 남쪽 유다의 왕들을 살펴봐요. 히스기야는 나라가 흔들릴 때 하나님 앞에 겸손히 기도했고, 요시야는 오래 잊힌 율법책을 발견하고 기뻐하며 개혁했어요. 나쁜 왕들이 이어지며 나라는 결국 바벨론에 망했지만, 이 책은 마지막에 페르시아의 고레스 왕이 '성전을 다시 지으라'는 칙령을 내리는 장면으로 끝나요. 어둠 뒤에 회복이 기다리고 있다는 희망이에요.", "vref": "역대하 7:14", "vm": "'내 백성이 겸비하여 기도하며 나의 얼굴을 찾으면 내가 그들의 땅을 고치리라'는 약속이에요. 겸손한 기도에 하나님이 응답하세요.", "q": "요즘 내가 겸손히 하나님께 고백하고 싶은 것은 무엇일까요?"}, {"no": 15, "ko": "에스라", "en": "Ezra", "ch": 10, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_temple.jpg", "tag": "귀향한 사람들, 다시 세워지는 성전", "bg": "포로에서 돌아온 이스라엘 사람들이 성전을 다시 짓고 말씀을 배우는 이야기예요. 주요 인물: 스룹바벨, 에스라, 고레스 왕. 핵심 주제는 회복과 말씀.", "story": "70년 동안 바벨론에 있던 백성 일부가 고향으로 돌아올 수 있게 되었어요. 그들은 무너진 예루살렘으로 돌아와 기초를 다시 놓고, 감사하며 성전을 짓기 시작했지요. 어려움도 있었지만 예언자들의 격려로 성전이 완성되었어요. 제사장 겸 학자인 에스라는 백성에게 하나님의 말씀을 가르치며 마음을 새롭게 했답니다.", "vref": "에스라 7:10", "vm": "에스라는 말씀을 열심히 배우고, 지키려고 애쓰며, 다른 사람에게 가르친 사람이었어요. 배우고 사는 사람의 모범이에요.", "q": "요즘 내가 배우고 싶은 하나님의 말씀이나 성경 이야기는 무엇일까요?"}, {"no": 16, "ko": "느헤미야", "en": "Nehemiah", "ch": 13, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_nehemiah.jpg", "tag": "모두가 함께 세운 예루살렘 성벽", "bg": "왕의 시종이던 느헤미야가 고향에 돌아가 무너진 성벽을 다시 세우는 이야기예요. 주요 인물: 느헤미야, 에스라. 핵심 주제는 기도와 협력.", "story": "느헤미야는 페르시아 궁정에서 일하던 중 고향 예루살렘의 성벽이 무너진 소식을 듣고 눈물로 기도했어요. 하나님이 길을 열어 주셔서 그는 총독으로 고향에 돌아갔지요. 모두가 '하나 같이' 힘을 모아 52일 만에 성벽을 다시 세웠어요. 힘든 일이 있을 때마다 그는 기도하며 이겨 냈고, 백성이 말씀을 읽을 때 큰 기쁨으로 함께 예배했답니다.", "vref": "느헤미야 8:10", "vm": "'하나님으로 인하여 기뻐하는 것이 너희의 힘이니라'는 말씀이에요. 기쁨도 하나님이 주시는 놀라운 힘이에요.", "q": "친구들과 함께 힘을 모으면 우리가 해낼 수 있는 일은 무엇일까요?"}, {"no": 17, "ko": "에스더", "en": "Esther", "ch": 10, "t": "구약", "g": "ot_history", "gn": "역사서", "img": "ot_esther.jpg", "tag": "용기를 낸 왕비, 이 때를 위함이 아닌가", "bg": "페르시아 궁전의 왕비 에스더가 민족을 지키기 위해 용기를 내는 이야기예요. 주요 인물: 에스더, 모르드개, 하만. 핵심 주제는 용기와 보이지 않는 섭리.", "story": "유다 사람 에스더는 페르시아의 아하수에로 왕의 왕비가 되었어요. 그런데 궁전의 높은 관리 하만이 유다 사람들을 모두 해치려는 나쁜 계획을 세웠어요. 모르드개는 에스더에게 '이 때를 위함이 아닌지 누가 알겠느냐'고 말했어요. 에스더는 금식하며 용기를 내어 왕 앞에 나아갔다가 지혜로운 잔치를 열어 계획을 밝혔지요. 그 결과 유다 사람들은 살아남았고, 그 날이 지금까지 '부림절'로 기억되고 있어요. 이 책에는 하나님의 이름이 한 번도 나오지 않지만, 모든 순간에 하나님이 함께하신다는 걸 보여 준답니다.", "vref": "에스더 4:14", "vm": "어쩌면 이런 어려운 때를 위해 내가 이 자리에 있는 것인지도 모른다고 모르드개가 말했어요. 우리에게도 지금 이 자리가 의미가 있어요.", "q": "지금 내가 있는 자리에서 '용기를 내야 할 때'는 언제일까요?"}, {"no": 18, "ko": "욥기", "en": "Job", "ch": 42, "t": "구약", "g": "ot_wisdom", "gn": "시가서", "img": "ot_job.jpg", "tag": "모든 것을 잃어도 간직한 믿음", "bg": "의로우며 복을 받던 욥이 갑자기 큰 고난을 겪으며 하나님을 향해 솔직한 질문을 던지는 책이에요. 주요 인물: 욥, 세 친구, 하나님. 핵심 주제는 고난 속의 신뢰.", "story": "동방에서 가장 복을 많이 받던 욥은 하루아침에 재산과 자녀를 잃고 몸까지 병들었어요. 세 친구는 와서 '네가 벌을 받은 것'이라고 말했지만 욥은 억울함을 토로하며 하나님께 솔직하게 질문했어요. 욥은 끝까지 하나님을 원망하지 않고 '그분이 나를 아신다'고 고백했지요. 하나님은 폭풍 가운데서 놀라운 자연 이야기로 응답하셨고, 욥은 다시 회복되어 가족과 기쁨을 누리게 되었어요.", "vref": "욥기 19:25", "vm": "욥이 '나의 구속자가 살아 계시며'라고 고백한 구절이에요. 다 모든 것을 잃은 순간에도 하나님은 살아 계신다는 믿음이었어요.", "q": "나에게 고난이 찾아올 때, 욥처럼 하나님께 솔직하게 무엇을 말씀드릴 수 있을까요?"}, {"no": 19, "ko": "시편", "en": "Psalms", "ch": 150, "t": "구약", "g": "ot_wisdom", "gn": "시가서", "img": "ot_psalms.jpg", "tag": "기쁨도 슬픔도 하나님께 노래해요", "bg": "다윗 등 여러 사람이 지은 150편의 기도와 찬양 모음이에요. 주요 인물: 다윗, 아삽, 고라 자손. 핵심 주제는 예배와 정직한 고백.", "story": "시편은 성경의 노래책이에요. 기쁠 때의 감사, 슬플 때의 눈물, 무서울 때의 간구, 죄를 고백하는 회개, 하나님을 향한 사랑을 150편의 시로 담았어요. 다윗은 양치기 시절부터 왕이 된 뒤까지 하나님을 향한 마음을 시로 노래했지요. '하나님은 나의 목자시니 부족함이 없다'는 23편처럼, 시편은 우리가 어떤 마음일 때도 하나님께 다 가지고 갈 수 있다는 걸 가르쳐요.", "vref": "시편 23:1", "vm": "다윗이 하나님을 '내 목자'라고 고백한 말이에요. 목자가 양을 돌보듯 하나님이 내 모든 날을 돌보신다는 믿음이 담겨 있어요.", "q": "오늘 내 마음을 시편의 시처럼 한 줄 노래로 표현해 본다면 어떤 노래일까요?"}, {"no": 20, "ko": "잠언", "en": "Proverbs", "ch": 31, "t": "구약", "g": "ot_wisdom", "gn": "시가서", "img": "ot_wisdom.jpg", "tag": "하나님을 경외하는 것이 지혜의 시작", "bg": "지혜로운 삶을 위한 짧고 강한 교훈들이 모인 책이에요. 주요 인물: 솔로몬과 여러 지혜자. 핵심 주제는 지혜와 선택.", "story": "잠언은 '이렇게 살면 좋다'는 지혜를 하나씩 짧게 담은 보물 상자 같아요. 정직하게 말하기, 친구를 잘 사귀기, 게으르지 않기, 혀를 조심하기, 부모를 공경하기 같은 매일의 지혜들이 가득해요. 잠언은 지혜의 시작이 '하나님을 두려워하고 존중하는 마음'이라고 가르쳐요. 작은 선택 하나하나가 우리의 인생을 지혜롭게 바꾸어 간답니다.", "vref": "잠언 3:5", "vm": "내 생각만 믿지 말고 온 마음으로 하나님을 신뢰하라는 말이에요. 지혜롭게 사는 가장 좋은 방법이지요.", "q": "오늘 하루의 작은 선택 중에서 지혜롭게 하고 싶은 것은 무엇일까요?"}, {"no": 21, "ko": "전도서", "en": "Ecclesiastes", "ch": 12, "t": "구약", "g": "ot_wisdom", "gn": "시가서", "img": "ot_wisdom.jpg", "tag": "세상의 모든 일에는 때가 있어요", "bg": "지혜로운 왕이 '무엇이 참으로 값진 삶인가'를 깊이 생각하며 쓴 책이에요. 주요 인물: 전도자(솔로몬으로 여겨져요). 핵심 주제는 삶의 의미와 하나님 경외.", "story": "전도자는 돈, 쾌락, 명예, 지혜까지 다 가져 봐도 그것만으로는 마음이 끝까지 채워지지 않는다는 걸 솔직하게 고백해요. 그래서 그는 '태어날 때가 있고 죽을 때가 있으며, 심을 때가 있고 거둘 때가 있다'고 노래하지요. 그래서 매일의 작은 기쁨—맛있게 먹고, 열심히 일하고, 사랑하는 사람과 함께하는 것—을 하나님의 선물로 즐기라고 말해요. 그리고 마지막에는 '하나님을 경외하고 그분의 말씀을 따르라'로 모든 이야기를 마무리한답니다.", "vref": "전도서 3:1", "vm": "태어나고 죽고 웃고 우는 모든 일에 저마다의 때가 있다는 말이에요. 그래서 지금 이 순간을 소중히 여겨야 해요.", "q": "지금 내 삶에서 소중히 여기며 즐기고 있는 '작은 선물'은 무엇일까요?"}, {"no": 22, "ko": "아가", "en": "Song of Songs", "ch": 8, "t": "구약", "g": "ot_wisdom", "gn": "시가서", "img": "ot_ruth.jpg", "tag": "사랑은 죽음보다도 강해요", "bg": "신랑과 신부가 주고받은 아름다운 사랑의 노래예요. 주요 인물: 신랑과 신부. 핵심 주제는 사랑과 아름다움.", "story": "아가는 포도원과 백합, 비둘기와 사슴 같은 아름다운 자연의 비유로 가득한 사랑 노래예요. 신랑은 신부를 '내 사랑, 내 어여쁜 자'라고 부르고, 신부도 신랑을 그리워하며 노래해요. 서로를 아끼고 기다려 주며 소중히 여기는 사랑의 마음이 담겨 있지요. 전통적으로 이 노래는 하나님과 백성 사이의 깊은 사랑을 닮은 노래로 읽혀 왔어요.", "vref": "아가 8:7", "vm": "큰 물이 사랑을 끌어내지 못한다는 말이에요. 진짜 사랑은 어떤 어려움도 이길 만큼 강하다는 뜻이지요.", "q": "나에게 사랑은 어떤 모습일 때 가장 아름다울까요?"}, {"no": 23, "ko": "이사야", "en": "Isaiah", "ch": 66, "t": "구약", "g": "ot_major", "gn": "대선지서", "img": "ot_isaiah.jpg", "tag": "새 힘을 얻어 독수리처럼 날아오르리라", "bg": "남쪽 유다에서 약 60년 넘게 활동한 선지자 이사야의 예언과 회복의 노래예요. 주요 인물: 이사야, 히스기야 왕. 핵심 주제는 거룩과 소망.", "story": "이사야는 하나님의 거룩함을 본 뒤 '내가 깨끗하지 않습니다'라고 고백하고 두려움 없이 백성에게 말하게 되었어요. 그는 어려운 시기에도 하나님께 돌아오라고 외치며, 미래에 오실 '평화의 왕'을 예고했지요. 사막에 물이 흐르고 늑대와 어린양이 함께 노는 새 세상의 꿈을 노래했어요. 그리고 '오직 하나님을 바라는 자는 새 힘을 얻어 독수리처럼 날아오른다'고 약속했답니다.", "vref": "이사야 40:31", "vm": "하나님을 기다리고 바라는 사람에게 새 힘을 주신다는 말씀이에요. 지치고 힘들 때 다시 일어설 수 있는 힘의 약속이지요.", "q": "내가 지쳐 있을 때 '다시 날아오르는 힘'을 어디서 받을 수 있을까요?"}, {"no": 24, "ko": "예레미야", "en": "Jeremiah", "ch": 52, "t": "구약", "g": "ot_major", "gn": "대선지서", "img": "ot_prophets.jpg", "tag": "눈물로 외친 회개의 목소리", "bg": "유다의 마지막 시기에 활동하며 멸망을 경고하고 회복을 약속한 '눈물의 선지자'의 책이에요. 주요 인물: 예레미야, 바룩. 핵심 주제는 회개와 새 언약.", "story": "예레미야는 청소년 같은 나이에 부름받아 40년 가까이 하나님의 말씀을 전했어요. 사람들은 배가 점점 멀어지고 있었지만 예레미야는 끝까지 '돌아오라'고 외쳤지요. 성전이 무너지고 백성이 바벨론으로 끌려가자 그는 눈물로 시를 썼어요. 그러나 하나님은 그에게 '새 마음, 새 언약을 주겠다'는 아름다운 약속도 함께 보여 주셨답니다.", "vref": "예레미야 29:11", "vm": "하나님이 '너희를 향한 내 생각은 평안이요 희망의 미래를 주는 것'이라고 말씀하신 구절이에요. 힘든 시기에도 희망의 약속이에요.", "q": "내가 걱정되는 미래를 하나님께 맡기면 어떤 마음이 들까요?"}, {"no": 25, "ko": "애가", "en": "Lamentations", "ch": 5, "t": "구약", "g": "ot_major", "gn": "대선지서", "img": "ot_prophets.jpg", "tag": "눈물 뒤에 새아침 같은 자비가 있어요", "bg": "무너진 예루살렘을 바라보며 슬픔을 솔직하게 하나님께 토로한 다섯 편의 슬픔의 노래예요. 주요 인물: 예레미야로 전해져요. 핵심 주제는 탄식 속의 소망.", "story": "예루살렘 성전이 무너진 뒤 도시는 폐허가 되었어요. 애가는 그 아픔을 감추지 않고 한 줄 한 줄 눈물로 노래해요. 그런데 슬픔의 한가운데서 '이것이야말로 우리의 희망이다' 하고 고백하는 장면이 나와요. '하나님의 자비는 아침마다 새로워진다'는 말이에요. 슬픔을 다 말하고 나면 다시 걸어갈 수 있게 해 주는 책이랍니다.", "vref": "애가 3:22-23", "vm": "하나님의 사랑은 아침 해처럼 언제나 새롭다는 고백이에요. 어제의 실패가 오늘의 사랑을 막지 못해요.", "q": "슬픔이 올 때 다 말하고 나면, 하나님께 어떤 희망을 구할 수 있을까요?"}, {"no": 26, "ko": "에스겔", "en": "Ezekiel", "ch": 48, "t": "구약", "g": "ot_major", "gn": "대선지서", "img": "ot_isaiah.jpg", "tag": "마른 뼈에 다시 생명을 불어넣으시는 하나님", "bg": "바벨론 포로지에서 환상을 통해 소망을 전한 제사장 출신 선지자의 책이에요. 주요 인물: 에스겔. 핵심 주제는 새 마음과 새 영.", "story": "에스겔은 포로로 잡혀 간 먼 땅에서 환상을 보며 하나님의 말씀을 전했어요. 마른 뼈들이 잔뜩 널린 골짜기에서 '이 뼈들이 다시 살 수 있겠느냐'고 물으셨을 때, 하나님은 그 뼈들에 숨을 불어넣어 큰 군대로 일으키셨어요. 그는 또한 '새 마음과 새 영을 너희 속에 두겠다'는 약속을 전했지요. 하나님은 잿더미 같은 마음도 다시 살리시는 분이랍니다.", "vref": "에스겔 36:26", "vm": "하나님이 돌 같은 마음을 걷어 내고 부드러운 새 마음을 주시겠다는 약속이에요.", "q": "내 마음의 딱딱한 부분을 하나님이 새 마음으로 바꾸어 주시길 구한다면 무엇일까요?"}, {"no": 27, "ko": "다니엘", "en": "Daniel", "ch": 12, "t": "구약", "g": "ot_major", "gn": "대선지서", "img": "ot_daniel.jpg", "tag": "왕국이 바뀌어도 흔들리지 않는 신앙", "bg": "바벨론과 페르시아 궁정에서 살아간 청년의 충성과 환상의 기록이에요. 주요 인물: 다니엘, 하나냐, 미사엘, 아사랴, 느부갓네살 왕. 핵심 주제는 충성과 용기.", "story": "다니엘과 세 친구는 어린 나이에 바벨론으로 끌려갔지만 왕의 음식보다 하나님께 충성하기를 택했어요. 세 친구는 우상을 절하지 않아 불 속에 던져졌지만, 하나님이 함께하셔서 해를 입지 않았지요. 다니엘은 하루 세 번 기도하던 이유로 사자굴에 들어갔지만, 역시 하나님이 입을 막아 주셨어요. 환상 속에서 다니엘은 어떤 왕국보다 영원한 하나님의 나라가 서는 것을 보았답니다.", "vref": "다니엘 6:23", "vm": "다니엘이 하나님을 믿는 믿음 때문에 해를 입지 않았다는 말씀이에요. 하나님이 끝까지 지켜 주신다는 증거지요.", "q": "나에게 '다니엘처럼 흔들리지 않고 지키고 싶은 것'은 무엇일까요?"}, {"no": 28, "ko": "호세아", "en": "Hosea", "ch": 14, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "변함없이 사랑으로 기다리시는 하나님", "bg": "배우자의 변함없는 사랑을 비유로 하나님의 사랑을 전한 예언자의 책이에요. 주요 인물: 호세아, 고멜. 핵심 주제는 사랑과 회복.", "story": "호세아는 하나님의 말씀대로 결혼했지만, 그의 아내는 마음이 떠났어요. 호세아는 그 아내를 끝내 사랑하고 다시 데려왔지요. 그 이야기를 통해 하나님이 떠나 버린 백성을 얼마나 사랑하고 기다리시는지 보여 주었어요. 호세아는 '하나님은 제사보다 사랑을 원하신다'고 외치며 돌아오라고 전했어요.", "vref": "호세아 6:6", "vm": "하나님은 형식적인 제사보다 진실한 사랑과 이웃에 대한 인애를 원하신다는 말씀입니다.", "q": "하나님께 '진짜 사랑'을 보여 드리는 방법은 오늘 어떤 것일까요?"}, {"no": 29, "ko": "요엘", "en": "Joel", "ch": 3, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "메뚜기 재앙 뒤에 오는 회복의 약속", "bg": "메뚜기 떼로 인한 재앙을 돌아보며 회개와 성령의 약속을 전한 책이에요. 주요 인물: 요엘. 핵심 주제는 회개와 회복.", "story": "메뚜기 떼가 들판을 다 먹어 버려 백성은 먹을 것이 없었어요. 요엘은 그것이 하나님께 조금 더 가까이 오라는 부름이라고 말했어요. 백성이 마음을 찢으며 돌아오면 하나님이 잃어버린 것을 갚아 주시겠다고 약속하셨어요. 그리고 앞으로 모든 사람에게 성령을 부어 주시겠다는 놀라운 약속도 전했지요.", "vref": "요엘 2:25", "vm": "메뚜기가 먹어 버린 세월을 하나님이 갚아 주시겠다는 약속이에요. 잃어버린 시간도 회복할 수 있어요.", "q": "내가 '이제는 늦었다'고 생각했던 일을 하나님께 맡길 수 있을까요?"}, {"no": 30, "ko": "아모스", "en": "Amos", "ch": 9, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "정의가 물처럼 흐르는 세상을 꿈꾸며", "bg": "목동이자 뽕나무 열매를 키우던 사람이 사회의 불의를 담대히 꾸짖은 책이에요. 주요 인물: 아모스. 핵심 주제는 정의와 예배의 진실.", "story": "아모스는 특별한 학교를 나온 사람이 아니라, 양을 치고 뽕나무를 돌보던 평범한 사람이었어요. 그런데 하나님이 그를 불러 예배는 열심히 드리면서도 가난한 사람을 괴롭히는 사람들에게 말하게 하셨어요. 아모스는 '정의가 강물처럼 흐르게 하라'고 외쳤지요. 예배의 진짜 모습은 이웃에게 바르게 사는 것이라는 메시지였어요.", "vref": "아모스 5:24", "vm": "정의와 공의가 마르지 않는 강처럼 흘러야 한다는 말씀이에요. 바르고 공평한 세상이 하나님의 마음이라는 뜻이지요.", "q": "우리 반이나 주변에서 '정의'가 필요할 때 나는 어떤 말을 할 수 있을까요?"}, {"no": 31, "ko": "오바댜", "en": "Obadiah", "ch": 1, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "교만한 자의 몰락, 가장 짧은 예언서", "bg": "에돔의 교만을 경고한 구약에서 가장 짧은 예언서예요. 주요 인물: 오바댜. 핵심 주제는 교만 경계와 회복.", "story": "에돔은 높은 바위산에 요새를 쌓고 '누가 나를 이길 수 있겠느냐'며 교만해졌어요. 가까운 형제 나라가 어려울 때도 도와주지 않았지요. 하나님은 오바댜를 통해 높은 곳에 있어도 교만하면 반드시 무너진다고 경고하셨어요. 동시에 하나님의 백성은 다시 회복되어 시온 산에서 새 힘을 얻으리라고 약속하셨답니다.", "vref": "오바댜 1:21", "vm": "구원받은 자들이 시온 산에서 다스리리라는 말씀으로, 이 책은 하나님의 나라가 세워질 희망으로 끝나요.", "q": "내가 '나는 괜찮아'라고 교만해질 때 스스로를 어떻게 돌아볼 수 있을까요?"}, {"no": 32, "ko": "요나", "en": "Jonah", "ch": 4, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "바다로 도망친 선지자와 큰 물고기", "bg": "하나님이 보낸 곳에서 도망친 요나가 물고기 배 속에서 회개하고 니느웨로 가는 이야기예요. 주요 인물: 요나, 큰 물고기, 니느웨 사람들. 핵심 주제는 순종과 용서.", "story": "하나님은 요나에게 폭력적인 도시 니느웨로 가서 '이제 돌아오라'고 외치라고 하셨어요. 그런데 요나는 배를 타고 반대 방향으로 도망쳤지요. 큰 폭풍이 일자 요나는 바다에 던져졌고, 큰 물고기가 그를 삼켰어요. 물고기 배 속에서 그는 이렇게 기도했어요. '하나님, 도와주세요.' 요나가 뱉어져 나와 니느웨로 가 말씀을 전하자, 도시 전체가 회개하고 하나님은 그들을 용서하셨답니다.", "vref": "요나 4:2", "vm": "요나는 하나님이 '은혜롭고 자비롭고 노하기를 더디 하며 사랑이 많으신 분'이라는 것을 알고 있었어요. 그 사랑이 너무 커서 가끔은 미울 정도라고 말했지요.", "q": "나에게 하나님께 순종하기 어려운 '니느웨' 같은 곳이 있다면 어디일까요?"}, {"no": 33, "ko": "미가", "en": "Micah", "ch": 7, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "정의를 행하고 인자를 사랑하며 겸손히 행하라", "bg": "지도자들의 불의를 꾸짖고, 하나님께서 진짜 원하시는 삶을 아름답게 요약한 예언서예요. 주요 인물: 미가. 핵심 주제는 정의와 겸손.", "story": "미가는 가난한 사람을 괴롭히는 지도자들을 향해 담대하게 말했어요. 그러면서 '하나님이 우리에게 원하시는 것이 무엇인지' 정말 간단하게 알려 주었지요. 정의를 행하고, 인자를 사랑하고, 겸손하게 하나님과 함께 걷는 것이에요. 또 베들레헴에서 평화의 왕이 태어나리라는 약속도 미리 전했답니다.", "vref": "미가 6:8", "vm": "하나님이 우리에게 원하시는 것은 정의와 사랑과 겸손의 세 가지라는 아주 유명한 말씀이에요.", "q": "오늘 '정의, 사랑, 겸손' 중에서 내가 가장 실천하기 어려운 것은 무엇일까요?"}, {"no": 34, "ko": "나훔", "en": "Nahum", "ch": 3, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "고난의 날에 피할 수 있는 반석", "bg": "폭력적인 도시 니느웨가 다시 악해져 멸망할 것을 전한 예언서예요. 주요 인물: 나훔. 핵심 주제는 하나님의 공의와 보호.", "story": "니느웨는 요나의 설교로 회개했지만 시간이 지나 다시 폭력적인 도시가 되었어요. 하나님은 나훔에게 앞으로 니느웨가 무너질 것을 알려 주셨어요. 하지만 동시에 '하나님은 선하시며 고난의 날에 피난처가 되어 주신다'고 약속하셨지요. 하나님은 억울한 사람의 편을 드시는 분이랍니다.", "vref": "나훔 1:7", "vm": "하나님이 고난의 날에 피난처(안전한 곳)가 되신다는 말씀이에요. 우리가 어려움을 만나면 달려갈 수 있는 곳이에요.", "q": "힘들고 억울할 때 내가 달려갈 수 있는 '피난처'는 어디일까요?"}, {"no": 35, "ko": "하박국", "en": "Habakkuk", "ch": 3, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "질문이 믿음의 노래로 바뀐 이야기", "bg": "세상의 불의를 보고 하나님께 질문한 선지자의 솔직한 대화와 찬양이에요. 주요 인물: 하박국. 핵심 주제는 질문과 신뢰.", "story": "하박국은 하나님께 '왜 나쁜 사람들이 잘 살고, 왜 악한 나라를 그냥 두시나요?'라고 물었어요. 하나님은 때가 되면 바로잡으실 것이라고, 그리고 '의인은 믿음으로 살 것'이라고 대답하셨어요. 하박국은 모든 것이 사라져도 '나는 하나님 안에서 기뻐하겠다'고 노래하며 책을 마쳐요.", "vref": "하박국 3:18", "vm": "먹을 것이 없고 모든 것이 없어도 하나님 안에서 기뻐하겠다는 결심의 노래예요.", "q": "하나님께 솔직하게 질문을 드려 본 적 있나요? 어떤 질문을 드리고 싶나요?"}, {"no": 36, "ko": "스바냐", "en": "Zephaniah", "ch": 3, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "너를 위해 기뻐 노래하시는 하나님", "bg": "심판을 경고하면서도 하나님이 백성 가운데 계셔서 기뻐하시는 사랑을 그린 예언서예요. 주요 인물: 스바냐. 핵심 주제는 겸손과 하나님의 기쁨.", "story": "스바냐는 교만한 사람들에게 겸손하라고 말하며 하나님의 심판의 날을 경고했어요. 그러나 그 책의 마지막 부분은 아주 다정한 노래로 가득해요. '하나님이 너의 가운데 계시니, 너로 인해 기뻐하고, 사랑으로 너를 조용히 안고, 큰 소리로 노래하실 것이다'라고요. 하나님은 화만 내는 분이 아니라 우리를 기뻐 노래하시는 사랑의 하나님이랍니다.", "vref": "스바냐 3:17", "vm": "하나님이 우리 가운데 계셔서 우리를 기뻐하시며 노래하신다는 아름다운 말씀이에요.", "q": "하나님이 나를 보며 기뻐 노래하신다고 생각하면 어떤 기분이 들까요?"}, {"no": 37, "ko": "학개", "en": "Haggai", "ch": 2, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_temple.jpg", "tag": "성전을 다시 지으라는 두 개의 짧은 외침", "bg": "포로에서 돌아온 백성이 성전 재건을 미루자 용기를 북돋운 예언서예요. 주요 인물: 학개, 스룹바벨, 여호수아. 핵심 주제는 우선순위와 용기.", "story": "백성은 고향에 돌아왔지만 모두 자기 집을 꾸미느라 하나님의 성전은 미루고 있었어요. 학개는 '지금 떠오를 때입니다'라고 담대하게 외쳤어요. 백성은 그 말을 듣고 다시 일을 시작했지요. 얼마 뒤 그들은 너무 작은 성전에 실망했지만, 학개는 '이 성전의 나중 영광이 더 크리라'고 격려했어요.", "vref": "학개 2:9", "vm": "지금 보기에는 작아도 하나님께서 함께하시면 나중 영광이 더 커진다는 약속이에요.", "q": "하나님을 가장 먼저 생각하려면 오늘 내가 바꾸어야 할 순서는 무엇일까요?"}, {"no": 38, "ko": "스가랴", "en": "Zechariah", "ch": 14, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_temple.jpg", "tag": "환상과 약속으로 지은 성전의 희망", "bg": "여러 환상을 통해 성전 재건과 미래의 평화를 보여 준 예언서예요. 주요 인물: 스가랴. 핵심 주제는 하나님의 영으로 사는 것.", "story": "스가랴는 포로에서 돌아온 백성에게 밤에 본 여러 환상을 들려주었어요. 등불과 감람나무, 측량줄, 말과 기사 같은 그림들이었지요. 그리고 '힘이나 능이 아니라 오직 하나님의 영으로 된다'고 말했어요. 그는 '왕이 나귀를 타고 평화를 알리며 오신다'는 미래의 그림도 전했답니다.", "vref": "스가랴 4:6", "vm": "사람의 힘이나 재주가 아니라 하나님의 영으로 일이 이루어진다는 말씀이에요. 우리가 하는 모든 일의 중심에는 하나님이 계셔야 해요.", "q": "내가 '내 힘만으로는 안 돼'라고 느낄 때, 하나님의 영을 어떻게 구할 수 있을까요?"}, {"no": 39, "ko": "말라기", "en": "Malachi", "ch": 4, "t": "구약", "g": "ot_minor", "gn": "소선지서", "img": "ot_jonah.jpg", "tag": "의로운 해가 떠오를 새벽을 약속하며", "bg": "구약의 마지막 책으로, 하나님의 사랑을 잊은 백성에게 다시 사랑을 회복하라고 말해요. 주요 인물: 말라기. 핵심 주제는 사랑과 회복.", "story": "포로 이후 세월이 흐르며 사람들은 '하나님이 우리를 사랑하시나요?' 하고 의심하기 시작했어요. 예배도 성의 없이 드리고, 맡은 일도 가볍게 여겼지요. 말라기는 하나님의 사랑은 변한 적 없다고, 마음을 돌이키면 큰 복을 다시 부어 주시겠다고 전했어요. 그리고 구약의 마지막 구절에서 '의로운 해가 떠올라 치료하는 빛을 비추리라'는 소망을 남겨요. 이제 신약의 이야기가 시작될 차례랍니다.", "vref": "말라기 4:2", "vm": "하나님이 의로운 해를 떠오르게 하셔서 상처를 낫게 하고 기쁨을 주신다는 약속이에요.", "q": "하나님의 사랑을 잊고 지내던 순간을 돌아보고, 다시 마음을 돌이키려면 무엇부터 해야 할까요?"}, {"no": 40, "ko": "마태복음", "en": "Matthew", "ch": 28, "t": "신약", "g": "nt_gospels", "gn": "복음서", "img": "nt_nativity.jpg", "tag": "임마누엘! 예수님이 우리와 함께하세요", "bg": "세금 징수원에서 제자가 된 마태가 유대인을 위해 예수님이 오래 기다린 왕이심을 전한 복음서예요. 주요 인물: 예수님, 제자들, 베들레헴의 동방 박사. 핵심 주제는 하나님 나라.", "story": "마태는 예수님의 탄생부터 부활까지를 '구약에서 약속한 왕이 드디어 오셨다'는 시선으로 전해요. 산 위에서 하신 팔복과 사랑의 가르침, 그리고 천국을 주제로 한 여러 비유들이 담겨 있어요. 예수님은 세상 끝날까지 우리와 함께 계시겠다고 약속하셨어요. 임마누엘, '하나님이 우리와 함께 계신다'는 이름답게요.", "vref": "마태복음 6:33", "vm": "먼저 하나님의 나라와 그분이 원하시는 바른 길을 구하라는 말씀이에요. 그럼 필요한 것은 하나님이 채워 주신다고 약속하셨어요.", "q": "오늘 내가 '먼저' 구해야 할 것은 무엇일까요?"}, {"no": 41, "ko": "마가복음", "en": "Mark", "ch": 16, "t": "신약", "g": "nt_gospels", "gn": "복음서", "img": "nt_miracle.jpg", "tag": "섬기러 오신 예수님, 가장 짧은 복음서", "bg": "빠르고 생생한 문체로 예수님의 사역을 전한, 가장 짧은 복음서예요. 주요 인물: 예수님, 베드로, 제자들. 핵심 주제는 섬김과 복음.", "story": "마가복음은 예수님이 얼마나 바쁘게 그리고 사랑으로 움직이셨는지 빠른 이야기로 보여 줘요. 병든 사람을 고치시고, 바다와 바람을 잠잠하게 하시고, 아이들을 안아 축복하셨어요. 예수님은 '나는 섬김을 받으려고 오지 않고 섬기려고 왔다'고 말씀하셨어요. 그런 예수님을 네 번이나 '곧바로'라는 말로 따라가는 책이랍니다.", "vref": "마가복음 10:45", "vm": "예수님이 오신 목적은 사람들에게 섬김을 받는 것이 아니라 스스로 섬기고 많은 사람을 구하시는 사랑이었어요.", "q": "오늘 내가 '섬기는 사람'이 되어 줄 수 있는 사람은 누구일까요?"}, {"no": 42, "ko": "누가복음", "en": "Luke", "ch": 24, "t": "신약", "g": "nt_gospels", "gn": "복음서", "img": "nt_parable.jpg", "tag": "잃어버린 이들을 찾아오신 따뜻한 이야기", "bg": "의사였던 누가가 세세하게 조사해 쓴 복음서로, 가난하고 소외된 이들에 대한 예수님의 사랑이 잘 드러나요. 주요 인물: 예수님, 마리아, 세리 삭개오, 선한 사마리아인. 핵심 주제는 긍휼과 용서.", "story": "누가는 예수님의 탄생 이야기와 예수님의 어린 시절 이야기를 세밀하게 전해요. 예수님은 잃어버린 양, 잃어버린 동전, 집을 떠난 아들을 찾는 아버지의 비유로 하나님의 사랑을 알려 주셨어요. 이웃이 된 선한 사마리아인 이야기, 회개한 세리 삭개오 이야기도 모두 누가복음에 있어요. 누가는 예수님을 '가난한 사람과 마음 상한 사람의 친구'로 그려 냈답니다.", "vref": "누가복음 2:11", "vm": "오늘 구주가 태어나셨다고 천사가 목자들에게 전한 기쁜 소식이에요. 예수님의 탄생은 모든 사람을 위한 선물이었어요.", "q": "누가복음에서 나를 가장 감동시킨 예수님의 이야기는 무엇인가요?"}, {"no": 43, "ko": "요한복음", "en": "John", "ch": 21, "t": "신약", "g": "nt_gospels", "gn": "복음서", "img": "nt_resurrection.jpg", "tag": "빛과 생명, 예수님은 하나님이세요", "bg": "예수님의 사랑받은 제자 요한이 깊은 묵상으로 예수님의 신성과 생명을 전한 복음서예요. 주요 인물: 예수님, 세례 요한, 마르다와 마리아, 도마. 핵심 주제는 생명과 사랑.", "story": "요한복음은 '태초에 말씀이 계셨다'는 장엄한 문장으로 시작해요. 예수님은 빛이요 생명이요 길이요 진리요 생명이시며, 우리를 끝까지 사랑하신 분이세요. 물을 포도주로 바꾼 첫 기적, 생명의 떡, 부활이요 생명이신 예수님, 그리고 겟세마네 동산에서 씻겨 주신 손이 이 책에 담겨 있어요. 요한은 '하나님이 세상을 이처럼 사랑하셔서 독생자를 주셨다'고 노래하며 마음이 가득해졌답니다.", "vref": "요한복음 3:16", "vm": "하나님이 세상을 너무 사랑하셔서 아들 예수님을 보내 주셨다는 복음의 핵심이에요. 믿는 사람은 영원한 생명을 받아요.", "q": "요한복음에서 예수님이 나에게 하시는 사랑의 말씀은 무엇일까요?"}, {"no": 44, "ko": "사도행전", "en": "Acts", "ch": 28, "t": "신약", "g": "nt_history", "gn": "역사서", "img": "nt_acts.jpg", "tag": "성령의 바람을 타고 세상 끝까지", "bg": "예수님 승천 이후 제자들의 활동과 교회의 시작을 담은 신약의 역사서예요. 주요 인물: 베드로, 바울, 스데반, 루디아. 핵심 주제는 성령과 증인.", "story": "예수님이 하늘로 오르신 뒤 제자들은 예루살렘 다락방에 모여 기도했어요. 오순절에 성령이 불꽃처럼 임하자 그들은 놀라운 용기로 예수님의 이야기를 전하기 시작했어요. 교회가 커지고 박해가 와도 복음은 유대와 사마리아를 넘어 안디옥과 로마까지 퍼졌지요. 바울의 여러 선교 여행과 배를 타고 항해한 이야기들이 생생하게 펼쳐진답니다.", "vref": "사도행전 1:8", "vm": "성령의 힘을 받아 예루살렘과 온 땅 끝까지 예수님의 증인이 되라는 말씀이에요. 우리도 오늘 우리 자리에서 증인이에요.", "q": "내가 가족과 친구에게 예수님의 사랑을 가장 자연스럽게 보여 줄 수 있는 방법은 무엇일까요?"}, {"no": 45, "ko": "로마서", "en": "Romans", "ch": 16, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "모든 것이 합력하여 선을 이루어요", "bg": "사도 바울이 로마의 그리스도인들에게 보낸 가장 깊이 있는 신학의 편지예요. 주요 인물: 바울. 핵심 주제는 믿음과 은혜.", "story": "바울은 로마의 교회에 '모든 사람이 죄인이지만 하나님의 은혜로 예수님을 믿으면 의롭게 된다'는 놀라운 소식을 전해요. 그는 '하나님을 사랑하는 사람들에게는 모든 것이 함께 일하여 선을 이룬다'고 말했어요. 고난이 와도 우리를 하나님의 사랑에서 끊을 수 없다는 감격도 노래하지요. 이 편지는 교회 역사에서 가장 중요한 편지로 꼽힌답니다.", "vref": "로마서 8:28", "vm": "하나님을 사랑하는 사람에게는 어려운 일까지도 하나님께서 선한 일이 되도록 이끌어 주신다는 말씀이에요.", "q": "지금 내게 좋지 않아 보이는 일에서도 '선한 결과'를 기대해 볼 수 있을까요?"}, {"no": 46, "ko": "고린도전서", "en": "1 Corinthians", "ch": 16, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "사랑은 오래 참고, 가장 큰 것은 사랑", "bg": "갈등과 어려움이 많던 고린도 교회에 바울이 사랑과 질서를 가르친 편지예요. 주요 인물: 바울, 고린도 교회. 핵심 주제는 사랑과 하나됨.", "story": "고린도 교회는 여러 문제로 다투고 있었어요. 누가 더 위대한지, 어떻게 살아야 하는지 이야기가 많았지요. 바울은 '사랑은 오래 참고 친절하며, 시기하지 않는다'는 아름다운 사랑의 노래를 불러 주었어요. 그리고 부활의 소망을 전하며, 서로 사랑하고 모든 일을 사랑으로 하라고 말했답니다.", "vref": "고린도전서 13:13", "vm": "믿음과 소망과 사랑 세 가지가 항상 남는데, 그중 가장 큰 것은 사랑이라는 말씀이에요.", "q": "오늘 '사랑은 오래 참고 친절하다'는 말을 내 행동으로 어떻게 지켜 볼까요?"}, {"no": 47, "ko": "고린도후서", "en": "2 Corinthians", "ch": 13, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "약할 때에 오히려 강해지는 은혜", "bg": "바울이 고린도 교회와 화해하며 자신의 약함 속에 일하시는 하나님의 능력을 전한 편지예요. 주요 인물: 바울. 핵심 주제는 위로와 약함 속의 능력.", "story": "바울은 고린도 교회 사람들에게 오해를 받고 마음이 상한 적도 있었어요. 그는 솔직하게 자기 약함과 고난 이야기를 나누며, '내 은혜가 네게 족하도다. 내 능력은 약한 데에서 완전해진다'는 하나님의 말씀을 전해요. 그리고 예수님 안에 있으면 누구나 새롭게 창조된다는 기쁨을 노래하지요. 어려움 속에서도 서로를 위로하는 공동체를 세워 가라고 격려한답니다.", "vref": "고린도후서 5:17", "vm": "예수님 안에 있으면 새로운 피조물이 된다는 말씀이에요. 옛것은 지나가고 새것이 시작돼요.", "q": "내가 약하다고 느끼는 부분에서 하나님의 능력을 기대해 볼 수 있을까요?"}, {"no": 48, "ko": "갈라디아서", "en": "Galatians", "ch": 6, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "자유를 주신 그리스도, 사랑으로 섬겨요", "bg": "율법의 행위가 아니라 믿음으로 자유를 얻었다고 가르친 바울의 열정적인 편지예요. 주요 인물: 바울. 핵심 주제는 은혜와 자유.", "story": "갈라디아의 교회에 '믿음 외에 다른 것까지 해야 구원받는다'고 가르치는 사람들이 찾아왔어요. 바울은 크게 놀라 그들에게 '우리는 그리스도로 말미암아 자유를 얻었다'고 편지를 써요. 하지만 자유란 마음대로 사는 것이 아니라 사랑으로 서로 섬기는 것이에요. 바울은 성령의 열매—사랑, 기쁨, 평화, 오래 참음—를 삶에서 맺으라고 말했답니다.", "vref": "갈라디아서 5:22", "vm": "성령이 우리 삶에 맺어 주시는 아름다운 마음의 열매들을 소개한 말씀입니다.", "q": "성령의 열매 아홉 가지 중에서 이번 주에 가장 키우고 싶은 열매는 무엇일까요?"}, {"no": 49, "ko": "에베소서", "en": "Ephesians", "ch": 6, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "사랑 안에서 하나 되는 하나님의 가족", "bg": "그리스도 안에서 하나가 된 교회와 가정, 그리고 영적 전투를 가르친 편지예요. 주요 인물: 바울. 핵심 주제는 하나됨과 사랑.", "story": "바울은 에베소의 그리스도인들에게 '하나님이 우리를 창세 전부터 사랑하셔서 아들로 삼아 주셨다'고 전해요. 그래서 서로 다른 사람들이 예수님 안에서 하나가 되어 아름다운 집처럼 함께 세워진다는 것이지요. 그는 서로 친절하고 용서하라고, 부모와 자녀, 남편과 아내가 서로 사랑하라고 가르쳐요. 그리고 '하나님의 전신갑주를 입으라'며 믿음과 말씀으로 매일 담대하라고 격려한답니다.", "vref": "에베소서 4:32", "vm": "서로 친절하게 하고, 거저 베풀어 주시고, 서로 용서하라는 말씀이에요. 하나님이 우리를 용서하신 것처럼요.", "q": "오늘 내가 '친절과 용서'로 베풀 수 있는 사람은 누구일까요?"}, {"no": 50, "ko": "빌립보서", "en": "Philippians", "ch": 4, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "아무것도 염려하지 말고 기뻐하며 기도해요", "bg": "감옥에서도 기쁨을 잃지 않은 바울이 빌립보 교회에 보낸 사랑의 편지예요. 주요 인물: 바울, 빌립보 교회, 에바브로디도. 핵심 주제는 기쁨과 평안.", "story": "바울은 빌립보 교회의 도움에 감사하며, 감옥 안에서도 기뻐하는 방법을 알려 줘요. '아무것도 염려하지 말고 기도로 하나님께 아뢰라. 그러면 이해를 넘어서는 하나님의 평안이 마음을 지켜 줄 것이다'라고 말이에요. 그는 '할 수 있는 모든 것을 할 수 있다'고, '내게 능력 주시는 분 안에서'라고 고백했지요. 어려운 상황 속에서도 기쁨은 하나님에게서 온다는 걸 보여 준 편지랍니다.", "vref": "빌립보서 4:6-7", "vm": "걱정 대신 기도로 하나님께 맡기면, 마음을 지켜 주시는 하나님의 놀라운 평안을 받게 된다는 말씀이에요.", "q": "지금 내가 염려하는 일을 기도로 하나님께 맡긴다면 어떻게 말씀드릴 수 있을까요?"}, {"no": 51, "ko": "골로새서", "en": "Colossians", "ch": 4, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "그리스도 안에서 숨겨진 지혜의 보물", "bg": "예수님이 모든 것의 머리이시며, 그 안에 지혜와 지식의 보물이 있다고 전한 편지예요. 주요 인물: 바울. 핵심 주제는 그리스도의 충만함.", "story": "골로새 교회에는 '다른 철학이나 천사 숭배도 함께 믿어야 한다'는 가르침이 들어오고 있었어요. 바울은 '예수님 안에 신비한 지혜와 지식의 모든 보물이 숨겨져 있다'고 담대하게 말해요. 그래서 무엇을 하든 마음을 다해 주님께 하듯 하고, 서로 사랑하며 감사하라고 가르쳤지요. 우리가 찾는 진짜 지혜는 예수님 안에 있다는 것이 이 편지의 핵심이에요.", "vref": "골로새서 3:23", "vm": "무슨 일을 하든지 마음을 다해 주님께 하듯 하라는 말씀이에요. 공부도, 집안일도, 친구를 돕는 일도 예수님께 드리는 일이 될 수 있어요.", "q": "오늘 내가 '주님께 하듯' 마음을 다해 할 수 있는 일은 무엇일까요?"}, {"no": 52, "ko": "데살로니가전서", "en": "1 Thessalonians", "ch": 5, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "항상 기뻐하고 쉬지 말고 기도하고 감사해요", "bg": "예수님이 다시 오실 소망을 전하며 데살로니가 교회를 격려한 편지예요. 주요 인물: 바울. 핵심 주제는 소망과 감사.", "story": "바울은 데살로니가 교회의 믿음과 사랑이 소문났다고 기뻐해요. 교회 사람들은 예수님이 다시 오시는 날을 기다리며 궁금해했지요. 바울은 '그날은 도둑처럼 오니 마음을 깨어 있으라'고 하며, 우리는 빛의 자녀로 살아야 한다고 전해요. 그리고 '항상 기뻐하라, 쉬지 말고 기도하라, 범사에 감사하라'고 짧고 따뜻하게 격려한답니다.", "vref": "데살로니가전서 5:16-18", "vm": "기뻐하고 기도하고 감사하라는 세 가지 말씀은 하나님께서 우리에게 바라시는 마음의 자세예요.", "q": "오늘 지금 이 순간 감사할 수 있는 일 하나를 찾아 적어 본다면 무엇일까요?"}, {"no": 53, "ko": "데살로니가후서", "en": "2 Thessalonians", "ch": 3, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "미쁘신 주님께서 굳건하게 지켜 주세요", "bg": "예수님의 재림에 대한 오해를 바로잡고 바른 삶을 권면한 짧은 편지예요. 주요 인물: 바울. 핵심 주제는 굳건함과 일상의 성실.", "story": "데살로니가 교회 가운데 '예수님이 이미 오셨다'고 흔들리는 사람들이 생겼어요. 바울은 소문에 두려워하지 말라고, 하나님의 때는 하나님이 아신다고 말해요. 그리고 일하지 않고 놀고먹는 이들에 대해서는 조용히 일하며 자기 먹을 것을 스스로 마련하라고 권해요. '주님은 미쁘신 분이시니 너희를 굳건하게 지켜 주실 것'이라는 위로로 마무리한답니다.", "vref": "데살로니가후서 3:3", "vm": "주님은 우리를 굳건하게 해 주시고 나쁜 것에서 지켜 주시는 신실한 분이라는 말씀이에요.", "q": "내 마음이 흔들릴 때 '미쁘신 주님'께 무엇을 구할 수 있을까요?"}, {"no": 54, "ko": "디모데전서", "en": "1 Timothy", "ch": 6, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "나이 어려도 말과 사랑으로 본이 되세요", "bg": "젊은 목회자 디모데에게 교회를 돌보는 지혜와 믿음의 삶을 가르친 편지예요. 주요 인물: 바울, 디모데. 핵심 주제는 바른 가르침과 본이 되는 삶.", "story": "바울은 젊은 디모데를 진심으로 아들처럼 사랑했어요. 에베소 교회에 머물며 바른 가르침을 지키고 사람들을 잘 돌보라고 편지를 보냈지요. '누구도 네가 어리다고 업신여기지 못하게 하고, 말과 행동과 사랑과 믿음과 순결로 본이 되라'고 격려해요. 또 돈을 사랑하는 것이 많은 악의 뿌리가 될 수 있으니 경건한 마음으로 만족하며 살라고 가르쳤답니다.", "vref": "디모데전서 4:12", "vm": "어린 나이라도 말과 행동으로 사랑과 믿음의 본보기가 될 수 있다는 말씀이에요.", "q": "내가 친구들에게 '본이 되는 말과 행동'을 하나만 고르라면 무엇일까요?"}, {"no": 55, "ko": "디모데후서", "en": "2 Timothy", "ch": 4, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "두려움 대신 사랑과 절제의 마음을 주셨어요", "bg": "바울이 마지막으로 사랑하는 제자 디모데에게 남긴 감동적인 고별 편지예요. 주요 인물: 바울, 디모데. 핵심 주제는 담대함과 끝까지 신실함.", "story": "바울은 이 편지를 감옥에서, 곧 순교할 것을 알면서도 썼어요. 그는 두려워하는 디모데에게 '하나님이 우리에게 준 것은 두려워하는 마음이 아니라 사랑과 절제의 마음'이라고 말해요. 그리고 자신의 삶을 '선한 싸움을 잘 싸웠고, 달려갈 길을 마쳤고, 믿음을 지켰다'고 고백하지요. 마지막에 '나를 위해 의의 면류관이 예비되어 있다'는 소망의 노래를 남겼답니다.", "vref": "디모데후서 1:7", "vm": "하나님은 두려움의 마음이 아니라 능력과 사랑과 절제의 마음을 주신다는 말씀이에요.", "q": "내가 두려움을 느낄 때, '사랑과 절제의 마음'을 구하면 어떤 변화가 생길까요?"}, {"no": 56, "ko": "디도서", "en": "Titus", "ch": 3, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "선한 일을 힘쓰는 백성이 되세요", "bg": "크레타 섬의 교회를 맡은 디도에게 바른 삶과 선한 행실을 가르친 편지예요. 주요 인물: 바울, 디도. 핵심 주제는 선한 일과 은혜.", "story": "바울은 크레타 섬에서 목회하는 디도에게 교회를 바르게 세우는 방법을 편지로 알려 줘요. '우리는 우리가 한 의로운 일로 구원받은 것이 아니라 하나님의 자비하심과 은혜로 구원받았다'고 전해요. 그래서 은혜를 받은 사람은 선한 일을 힘쓰며 살아야 한다는 것을 강조하지요. 싸우는 말 대신에 친절하고 온유하게 살아가는 것이 교회의 아름다움이랍니다.", "vref": "디도서 3:5", "vm": "우리가 한 좋은 일 때문에 구원받은 것이 아니라 하나님의 자비하심으로 구원받았다는 말씀이에요.", "q": "좋은 일을 할 때 '하나님이 나를 먼저 사랑하셨다'는 걸 기억하면 마음이 어떻게 달라질까요?"}, {"no": 57, "ko": "빌레몬서", "en": "Philemon", "ch": 1, "t": "신약", "g": "nt_paul", "gn": "바울서신", "img": "nt_letters.jpg", "tag": "도망자 오네시모, 이제는 사랑하는 형제예요", "bg": "도망친 종 오네시모를 형제로 받아 달라고 바울이 부탁한 한 장짜리 짧은 편지예요. 주요 인물: 바울, 빌레몬, 오네시모. 핵심 주제는 용서와 화해.", "story": "빌레몬의 집에서 일하던 오네시모가 도망쳐 나와 바울을 만나 예수님을 믿게 되었어요. 바울은 오네시모가 빌레몬에게 돌아가는 일을 돕기 위해 편지를 썼어요. '그를 더 이상 종이 아니라 사랑하는 형제로 받아 주세요'라고 부탁했지요. 바울은 빌레몬의 자유로운 선택을 존중하며, 사랑으로 화해하는 길을 열어 주었답니다.", "vref": "빌레몬서 1:16", "vm": "이제 오네시모는 종이 아니라 사랑하는 형제라는 말이에요. 예수님 안에서 사람 사이의 관계가 새로워집니다.", "q": "나에게 용서하거나 화해하고 싶은 사람이 있다면, 먼저 어떤 말을 건넬 수 있을까요?"}, {"no": 58, "ko": "히브리서", "en": "Hebrews", "ch": 13, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "믿음은 바라는 것들의 실상이에요", "bg": "예수님이 옛 제사보다 완전하시며, 믿음의 선배들에게 배워야 한다고 가르치는 편지예요. 주요 인물: 아브라함, 모세, 여러 믿음의 사람들. 핵심 주제는 믿음과 인내.", "story": "히브리서는 예수님이 우리를 위해 모든 것을 이루신 완전한 구원자이심을 설명해요. 그리고 아브라함과 모세, 다윗 등 믿음으로 살았던 사람들의 이야기를 '구름 같은 증인들'이라고 부르며 우리에게 힘을 줘요. '믿음은 바라는 것들의 실상이요 보이지 않는 것들의 증거'라는 유명한 말씀이 이 책에 있어요. 우리도 예수님을 바라보며 끝까지 달려가자고 격려합니다.", "vref": "히브리서 11:1", "vm": "믿음은 눈에 보이지 않아도 바라는 것을 마음에 확실히 품고, 보이지 않는 것도 있는 것처럼 신뢰하는 마음이에요.", "q": "내가 '보이지 않아도 믿는 마음'으로 기다려 볼 수 있는 것은 무엇일까요?"}, {"no": 59, "ko": "야고보서", "en": "James", "ch": 5, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "말씀을 듣기만 하지 말고 행동으로 보여요", "bg": "예수님의 동생 야고보가 믿음은 행동으로 나타나야 한다고 가르친 편지예요. 주요 인물: 야고보. 핵심 주제는 행함과 혀의 절제.", "story": "야고보는 '믿음이 있다고 하면서 행동하지 않으면 무엇이 좋겠느냐'고 솔직하게 물어요. 배고픈 친구에게 '평안하라'고만 말하지 말고 따뜻한 옷과 먹을 것을 주라는 것이지요. 그는 혀가 작지만 큰 배를 움직이는 키처럼 우리 삶을 바꿀 수 있다고 조심하라고 말해요. 그리고 시험을 참고 기도하며 서로 돌보는 것이 참된 믿음이라고 전한답니다.", "vref": "야고보서 1:22", "vm": "말씀을 듣기만 하고 잊어버리지 말고, 배운 것을 실제로 행하라는 말씀이에요.", "q": "오늘 내가 들은 하나님의 말씀을 행동으로 옮긴다면 무엇을 할 수 있을까요?"}, {"no": 60, "ko": "베드로전서", "en": "1 Peter", "ch": 5, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "너희 염려를 다 주님께 맡기세요", "bg": "박해를 받는 그리스도인들에게 소망과 담대함을 전한 베드로의 편지예요. 주요 인물: 베드로. 핵심 주제는 소망과 인내.", "story": "베드로는 예수님의 제자 중에도 늘 앞장서던 사람이었어요. 그는 어려움 속에서도 흔들리지 않고 사랑으로 서로 돌보는 것이 진짜 믿음이라고 전해요. '염려를 다 하나님께 맡기라, 하나님은 너희를 돌보신다'며 격려하지요. 그리고 겉모습이 아니라 마음의 아름다움과 온유한 태도가 하나님 앞에서 가장 소중하다고 가르쳤어요.", "vref": "베드로전서 5:7", "vm": "내 걱정을 모두 하나님께 맡기라는 말씀이에요. 하나님이 나를 정말로 돌봐 주시기 때문이에요.", "q": "지금 내가 붙잡고 있는 걱정을 하나님께 맡긴다면 어떤 말로 기도할 수 있을까요?"}, {"no": 61, "ko": "베드로후서", "en": "2 Peter", "ch": 3, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "하나님은 아무도 잃지 않길 기다리세요", "bg": "거짓 가르침을 경계하고, 하나님의 약속이 늦어 보여도 신실하심을 믿으라고 전한 편지예요. 주요 인물: 베드로. 핵심 주제는 약속의 확실함.", "story": "베드로는 예수님이 다시 오신다는 약속이 늦어지는 것처럼 보여도 조급해하지 말라고 말해요. 하나님은 시간을 재촉하지 않으시고, 아무도 멸망하지 않고 모두가 돌아오길 기다리시는 분이시거든요. 그는 거짓된 가르침에 흔들리지 말고, 바른 말씀 위에 굳게 서서 은혜와 지식 안에서 자라가라고 권해요. 그리고 날마다 깨어 있어 선한 삶을 살라고 격려한답니다.", "vref": "베드로후서 3:9", "vm": "하나님은 늦어지시는 것 같아도 아무도 잃고 싶지 않으셔서 모두가 돌아오기를 기다리신다는 말씀이에요.", "q": "하나님이 기다리시는 마음을 알면 나는 누구를 기다려 줄 수 있을까요?"}, {"no": 62, "ko": "요한일서", "en": "1 John", "ch": 5, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "하나님은 사랑이시요, 우리도 사랑해요", "bg": "사랑의 사도 요한이 '하나님은 사랑이시다'라고 고백하며 사랑의 삶을 가르친 편지예요. 주요 인물: 요한. 핵심 주제는 사랑과 빛 가운데 행하기.", "story": "요한은 '하나님은 빛이시요, 그분 안에는 어둠이 없다'고 말하며 사랑 안에서 살라고 권해요. 하나님은 우리가 세상을 사랑하기 전에 먼저 우리를 사랑하셨고, 아들 예수님을 보내 주셨어요. 그래서 '서로 사랑하라'는 것은 새로운 명령이 아니라 처음부터 우리가 들은 말씀이에요. 우리가 사랑하는 것은 그분이 먼저 우리를 사랑하셨기 때문이지요. 완벽한 사랑은 두려움을 내쫓아 준답니다.", "vref": "요한일서 4:19", "vm": "우리가 사랑하는 이유는 하나님께서 먼저 우리를 사랑하셨기 때문이라는 말씀이에요.", "q": "오늘 '하나님이 먼저 사랑하셨다'는 걸 기억하며 누구에게 사랑을 나눠 줄 수 있을까요?"}, {"no": 63, "ko": "요한이서", "en": "2 John", "ch": 1, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "진리와 사랑으로 함께 걸어요", "bg": "요한이 한 지체에게 보낸 짧은 편지로, 진리 안에서 서로 사랑하라고 권해요. 주요 인물: 요한. 핵심 주제는 진리와 사랑.", "story": "요한은 교회의 한 어머니와 자녀들에게 편지를 써요. '당신들이 처음부터 들은 계명은 서로 사랑하라는 것입니다'라고 상기시키지요. 사랑은 말로만이 아니라 하나님의 계명대로 행하는 것이에요. 그리고 예수님이 이 땅에 사람으로 오셨다는 진리를 꼭 붙잡으라고 당부한답니다.", "vref": "요한이서 1:6", "vm": "사랑은 마음속 느낌만이 아니라 하나님의 말씀대로 행동하는 것이라는 말씀이에요.", "q": "오늘 말로만이 아니라 '행동으로 사랑'을 보여 주고 싶은 사람은 누구일까요?"}, {"no": 64, "ko": "요한삼서", "en": "3 John", "ch": 1, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "진리 안에서 행하는 친구, 참 사랑받는 사람", "bg": "요한이 사랑하는 친구 가이오에게 쓴 격려의 편지예요. 주요 인물: 요한, 가이오, 디오트레베스. 핵심 주제는 환대와 선한 행동.", "story": "요한은 가이오가 진리 안에서 바르게 살고 손님들을 따뜻하게 맞아 준 소식을 듣고 크게 기뻐해요. '내가 내 자녀들이 진리 안에서 행한다는 말을 듣는 것보다 더 큰 기쁨은 없다'고 고백하지요. 반면에 손님을 받아 주지 않는 디오트레베스는 조심하라고 충고해요. 좋은 일에 본을 받는 사람이 하나님이 기뻐하시는 사람이라는 말이 담겨 있어요.", "vref": "요한삼서 1:4", "vm": "내가 사랑하는 사람들이 진리 안에서 바르게 살아가는 소식을 듣는 것이 가장 큰 기쁨이라는 말씀이에요.", "q": "내가 '진리 안에서 바르게' 해낸 작은 일은 무엇이었어요?"}, {"no": 65, "ko": "유다서", "en": "Jude", "ch": 1, "t": "신약", "g": "nt_general", "gn": "일반서신", "img": "nt_epistles_reader.jpg", "tag": "넘어지지 않게 지켜 주시는 하나님께 영광", "bg": "거짓 가르침을 경계하면서, 하나님께서 끝까지 지켜 주실 것을 확신하는 짧은 편지예요. 주요 인물: 유다(예수님의 이복동생), 미가엘. 핵심 주제는 굳건한 믿음과 찬양.", "story": "유다는 '한 번 받은 믿음을 끝까지 굳게 잡으라'고 짧지만 힘 있게 말해요. 그가 마지막에 남긴 기도는 아주 아름다워요. '하나님은 너희를 넘어지지 않게 지키실 수 있는 분이시요, 흔들림 없는 영광의 자리에 서게 하실 것이다.' 그래서 모든 것은 하나님이 지켜 주시는 은혜라는 것이지요. 이 책은 찬양으로 가득한 영광의 노래로 끝난답니다.", "vref": "유다서 1:24", "vm": "하나님이 우리를 넘어지지 않게 지켜 주시고 영광 가운데 서게 하실 수 있는 분이라는 찬양이에요.", "q": "오늘 내가 하나님께 드릴 수 있는 한 가지 감사의 찬양은 무엇일까요?"}, {"no": 66, "ko": "요한계시록", "en": "Revelation", "ch": 22, "t": "신약", "g": "nt_apocalyptic", "gn": "예언서", "img": "nt_revelation.jpg", "tag": "모든 눈물이 사라질 새 하늘과 새 땅", "bg": "사랑받은 제자 요한이 밧모 섬에서 환상으로 본 미래의 소망과 새로운 예루살렘의 책이에요. 주요 인물: 예수님, 요한, 천사들. 핵심 주제는 최후의 승리와 소망.", "story": "요한은 밧모라는 외딴 섬에서 예수님에 대한 믿음 때문에 갇혀 있었어요. 그곳에서 그는 보좌 앞의 놀라운 예배와, 어두움과 고난이 지나간 뒤에 오는 새 하늘과 새 땅을 환상으로 보았지요. 하나님은 \"내가 모든 것을 새롭게 하노라\"고 말씀하셨어요. 모든 눈물을 닦아 주시고, 다시 죽음과 슬픔과 아픔이 없는 세상이에요. 생명나무와 생명수의 강이 흐르는 그곳에서 하나님께서 우리와 함께 살아가신답니다.", "vref": "요한계시록 21:4", "vm": "하나님이 모든 눈물을 닦아 주시고, 죽음과 슬픔과 울음과 아픔이 다시는 없게 하신다는 약속이에요.", "q": "요한계시록의 소망—모든 눈물이 없어지는 세상—을 생각하며, 지금 누구를 위로해 줄 수 있을까요?"}];
+const GROUPS = [{"key": "ot_torah", "t": "구약", "name": "모세오경", "range": "1–5권", "tag": "우주의 시작과 약속의 출발점", "desc": "세상이 어떻게 시작되었는지, 그리고 한 민족이 어떻게 하나님의 백성이 되었는지를 담은 다섯 권이에요.", "img": "ot_creation.jpg"}, {"key": "ot_history", "t": "구약", "name": "역사서", "range": "6–17권", "tag": "약속의 땅에 들어가 왕과 이야기를 만든 사람들", "desc": "약속의 땅에 들어간 이스라엘이 왕을 세우고, 성전을 짓고, 여러 어려움 속에서도 하나님과 함께 걸어간 역사를 담았어요.", "img": "ot_ruth.jpg"}, {"key": "ot_wisdom", "t": "구약", "name": "시가서", "range": "18–22권", "tag": "노래하고 지혜를 찾는 마음의 책들", "desc": "하나님께 드리는 시와 노래, 그리고 우리가 어떻게 살아야 하는지 알려 주는 지혜의 이야기들이에요.", "img": "ot_psalms.jpg"}, {"key": "ot_major", "t": "구약", "name": "대선지서", "range": "23–27권", "tag": "하나님의 마음을 전하는 큰 예언의 목소리", "desc": "하나님께서 선지자들을 통해 백성에게 하신 말씀과, 심판 뒤에 오는 회복과 소망의 약속을 전해요.", "img": "ot_prophets.jpg"}, {"key": "ot_minor", "t": "구약", "name": "소선지서", "range": "28–39권", "tag": "짧지만 강한 열두 예언자의 외침", "desc": "짧은 열두 권이지만, 하나님께 돌아오라는 외침과 소망의 약속이 가득 담겨 있어요.", "img": "ot_jonah.jpg"}, {"key": "nt_gospels", "t": "신약", "name": "복음서", "range": "40–43권", "tag": "예수님의 탄생과 삶과 부활의 기쁜 소식", "desc": "예수님께서 이 땅에 오셔서 사시고, 가르치시고, 십자가와 부활로 사랑을 완성하신 이야기를 네 사람이 각자의 시선으로 전해요.", "img": "nt_nativity.jpg"}, {"key": "nt_history", "t": "신약", "name": "역사서", "range": "44권", "tag": "성령의 바람을 타고 뻗어 간 교회", "desc": "예수님께서 떠나신 뒤, 성령의 능력을 받은 제자들이 어떻게 세상 곳곳에 기쁜 소식을 전했는지 보여 주는 책이에요.", "img": "nt_acts.jpg"}, {"key": "nt_paul", "t": "신약", "name": "바울서신", "range": "45–57권", "tag": "초기 교회에 보낸 사도의 사랑 편지", "desc": "사도 바울이 여러 교회와 동역자들에게 보낸 편지로, 믿음과 사랑과 소망으로 살아가는 방법을 알려 주어요.", "img": "nt_letters.jpg"}, {"key": "nt_general", "t": "신약", "name": "일반서신", "range": "58–65권", "tag": "믿음의 길을 함께 걷는 모두를 위한 편지들", "desc": "여러 사도와 지도자들이 그리스도인들에게 보낸 편지로, 시험을 이기고 사랑과 선행으로 살도록 격려해요.", "img": "nt_epistles_reader.jpg"}, {"key": "nt_apocalyptic", "t": "신약", "name": "예언서", "range": "66권", "tag": "모든 눈물이 사라질 새로운 세상의 약속", "desc": "환상과 상징으로 미래의 소망을 보여 주는 책으로, 하나님께서 마침내 모든 것을 새롭게 하실 것임을 약속해요.", "img": "nt_revelation.jpg"}];
+const GMAP = {}; GROUPS.forEach(g => GMAP[g.key] = g);
+
+// ── 저장값 (요구된 키: sb:read, sb:bookmarks, sb:font, sb:last) ──
+const LS = {
+  get(k, d){ try{ const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }catch(e){ return d; } },
+  set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+function toReadList(v){
+  if (!Array.isArray(v)) return [];
+  const out = [];
+  for (let i = 0; i < v.length; i++) {
+    const n = Number(v[i]);
+    if (Number.isInteger(n) && n >= 1 && n <= 66 && out.indexOf(n) === -1) out.push(n);
+  }
+  return out;
+}
+const savedRead = toReadList(LS.get('sb:read', []));
+let readSet = new Set(savedRead);
+let bmSet = new Set(toReadList(LS.get('sb:bookmarks', [])));
+let fontKey = (function(){ const f = LS.get('sb:font', 'm'); return (f === 's' || f === 'm' || f === 'l') ? f : 'm'; })();
+let lastNo = (function(){ const n = Number(LS.get('sb:last', null)); return (Number.isInteger(n) && n >= 1 && n <= 66) ? n : null; })();
+// 책 번호별 마지막 읽기 스크롤 위치 — 손상 값은 자동 복구(정리 후 다시 저장)
+function toScrollMap(v){
+  const out = {};
+  let same = false;
+  if (v && typeof v === 'object' && !Array.isArray(v)) {
+    Object.keys(v).forEach(k => {
+      const no = Number(k), y = Number(v[k]);
+      if (!(Number.isInteger(no) && no >= 1 && no <= 66) || !Number.isFinite(y) || y < 0) return;
+      out[no] = Math.min(Math.round(y), 2000000);
+    });
+    try { same = JSON.stringify(out) === JSON.stringify(v); } catch (e) { same = false; }
+  }
+  // 손상·이상 값이면 정리된 값으로 덮어써 자동 복구
+  if (!same) LS.set('sb:scroll', out);
+  return out;
+}
+let scrollMap = toScrollMap(LS.get('sb:scroll', null));
+let scrollRestoring = false, scrollSaveTimer = null, scrollRestoreTimer = null;
+
+const FS = { s: 15, m: 17, l: 20 };
+function applyFont(){
+  document.documentElement.style.setProperty('--fs', FS[fontKey] + 'px');
+  document.documentElement.style.setProperty('--lh', (fontKey === 'l' ? 1.7 : 1.78));
+  document.querySelectorAll('.fs button').forEach(b => { const on = b.dataset.fs === fontKey; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('.r-fs button').forEach(b => { const on = b.dataset.rfs === fontKey; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+}
+// 검색어 하이라이트 — 조각마다 esc()를 거쳐 XSS 안전
+function hi(text, q){
+  const raw = String(text == null ? '' : text);
+  if (!q) return esc(raw);
+  const low = raw.toLowerCase(), ql = q.toLowerCase();
+  if (!ql) return esc(raw);
+  let out = '', i = 0, idx;
+  while ((idx = low.indexOf(ql, i)) !== -1) {
+    out += esc(raw.slice(i, idx)) + '<mark class="hl">' + esc(raw.slice(idx, idx + ql.length)) + '</mark>';
+    i = idx + ql.length;
+  }
+  return out + esc(raw.slice(i));
+}
+
+// ── 상태 ──
+const state = { tab: 'all', group: 'all', q: '' };
+let cur = null;
+let todayRecNo = null;
+let resetOpen = false;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const svgCheck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+const svgBm = '<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
+const svgBmO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 4h12v17l-6-4-6 4z"/></svg>';
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return BOOKS.filter(b => {
+    if (state.tab === 'ot' && b.t !== '구약') return false;
+    if (state.tab === 'nt' && b.t !== '신약') return false;
+    if (state.tab === 'bm' && !bmSet.has(b.no)) return false;
+    if (state.group !== 'all' && b.g !== state.group) return false;
+    if (q) {
+      const hay = (b.no + ' ' + b.ko + ' ' + b.en + ' ' + b.tag + ' ' + b.bg + ' ' + b.story + ' ' + b.vref + ' ' + b.vm + ' ' + b.q + ' ' + b.gn).toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function renderRec(){
+  const el = $('#recCard');
+  if (!el) return;
+  const d = new Date();
+  const y = d.getFullYear(), m = d.getMonth() + 1, day = d.getDate();
+  const dayNum = Math.floor(Date.UTC(y, m - 1, day) / 86400000);
+  const b = BOOKS[((dayNum % 66) + 66) % 66];
+  todayRecNo = b.no;
+  $('#recDate').textContent = m + '월 ' + day + '일';
+  $('#recKicker').textContent = b.t + ' · ' + b.gn;
+  $('#recName').innerHTML = '<span class="rn">' + String(b.no).padStart(2, '0') + '</span>' + esc(b.ko);
+  $('#recTag').textContent = b.tag;
+  const img = $('#recImg');
+  img.src = 'images/' + b.img;
+  img.alt = b.ko + ' 삽화';
+  el.setAttribute('aria-label', '오늘의 추천 ' + b.no + ' ' + b.ko + ' 읽기 — ' + b.tag);
+  el.dataset.no = String(b.no);
+}
+
+function renderChips(){
+  const el = $('#chips');
+  const list = (state.tab === 'ot' ? GROUPS.filter(g => g.t === '구약') : state.tab === 'nt' ? GROUPS.filter(g => g.t === '신약') : GROUPS);
+  let html = '<button class="chip' + (state.group === 'all' ? ' on' : '') + '" data-g="all">묶음 전체</button>';
+  list.forEach(g => { html += '<button class="chip' + (state.group === g.key ? ' on' : '') + '" data-g="' + g.key + '">' + esc(g.name) + '</button>'; });
+  el.innerHTML = html;
+}
+
+function renderList(){
+  renderChips();
+  const arr = filtered();
+  const hq = state.q.trim().toLowerCase();
+  $('#cnt').textContent = arr.length + '권 보기';
+  $('#bmN').textContent = bmSet.size;
+  const list = $('#list');
+  if (!arr.length){
+    if (state.tab === 'bm' && bmSet.size === 0) {
+      list.innerHTML = '<div class="empty">아직 책갈피한 책이 없어요.<br>책 오른쪽의 책갈피 아이콘을 눌러 저장해 보세요.</div>';
+    } else if (state.q.trim() || state.group !== 'all' || state.tab !== 'all') {
+      list.innerHTML = '<div class="empty">조건에 맞는 책이 없어요.<br>검색어나 필터를 바꿔 보세요.<br><button class="empty-reset" type="button" data-reset="1">검색·필터 초기화</button></div>';
+    } else {
+      list.innerHTML = '<div class="empty">표시할 책이 없어요.</div>';
+    }
+  } else {
+    list.innerHTML = arr.map(b => {
+      const isRead = readSet.has(b.no), isBm = bmSet.has(b.no);
+      return '<div class="card ' + (b.t === '구약' ? 'ot' : 'nt') + '" data-no="' + b.no + '">' +
+        '<button type="button" class="card-open" data-open="' + b.no + '" aria-label="' + esc(b.no + ' ' + b.ko + ' 읽기 — ' + b.tag) + '">' +
+        '<span class="num" aria-hidden="true">' + (b.no < 10 ? '0' : '') + b.no + '</span>' +
+        '<span class="body"><span class="k">' + esc(b.gn) + '</span>' +
+        '<span class="name">' + hi(b.ko, hq) + '<span class="en">' + hi(b.en, hq) + ' · ' + b.ch + '장</span></span>' +
+        '<span class="tag">' + hi(b.tag, hq) + '</span></span>' +
+        '</button>' +
+        '<div class="acts">' +
+          '<button class="iconbtn bm' + (isBm ? ' on' : '') + '" data-bm="' + b.no + '" aria-label="' + esc(b.ko) + ' 책갈피" aria-pressed="' + (isBm ? 'true' : 'false') + '">' + (isBm ? svgBm : svgBmO) + '</button>' +
+          '<button class="iconbtn read' + (isRead ? ' on' : '') + '" data-rd="' + b.no + '" aria-label="' + esc(b.ko) + ' 읽음 표시" aria-pressed="' + (isRead ? 'true' : 'false') + '">' + (isRead ? svgCheck : '') + '</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+  updateProgress();
+  // 이어 읽기
+  const cb = $('#continueBtn');
+  if (lastNo && BOOKS[lastNo - 1]) {
+    const b = BOOKS[lastNo - 1];
+    cb.hidden = false;
+    $('#continueTxt').textContent = '이어 읽기 — ' + b.no + ' ' + b.ko + ' : ' + b.tag;
+  } else { cb.hidden = true; }
+}
+
+function updateProgress(){
+  const n = readSet.size;
+  $('#pDone').textContent = n;
+  $('#pBar').style.width = (n / 66 * 100).toFixed(1) + '%';
+  let ot = 0, nt = 0;
+  readSet.forEach(no => { const b = BOOKS[no - 1]; if (b) { if (b.t === '구약') ot++; else nt++; } });
+  const otP = Math.round(ot / 39 * 100), ntP = Math.round(nt / 27 * 100);
+  $('#pOtDone').textContent = ot;
+  $('#pNtDone').textContent = nt;
+  $('#pOtPct').textContent = otP + '%';
+  $('#pNtPct').textContent = ntP + '%';
+  $('#pOtBar').style.width = (ot / 39 * 100).toFixed(1) + '%';
+  $('#pNtBar').style.width = (nt / 27 * 100).toFixed(1) + '%';
+  $('#pOtChip').setAttribute('aria-label', '구약 ' + ot + '/39권 · ' + otP + '%');
+  $('#pNtChip').setAttribute('aria-label', '신약 ' + nt + '/27권 · ' + ntP + '%');
+  const hasProgress = !!(readSet.size || bmSet.size || lastNo);
+  const ro = $('#resetOpen');
+  if (ro) ro.hidden = !hasProgress;
+  if (!hasProgress && resetOpen) closeResetConfirm();
+}
+
+function openResetConfirm(){
+  if (!(readSet.size || bmSet.size || lastNo)) return;
+  resetOpen = true;
+  $('#resetDesc').textContent = '읽음 표시 ' + readSet.size + '권, 책갈피 ' + bmSet.size + '개' + (lastNo ? ', 이어 읽기 위치' : '') + '가 모두 지워지고 되돌릴 수 없어요. 글자 크기 설정은 그대로 남아요.';
+  $('#resetConfirm').hidden = false;
+  $('#resetOpen').hidden = true;
+  try { $('#resetCancel').focus(); } catch (e) {}
+}
+function closeResetConfirm(){
+  resetOpen = false;
+  const rc = $('#resetConfirm');
+  if (rc) rc.hidden = true;
+  const ro = $('#resetOpen');
+  if (ro) ro.hidden = !(readSet.size || bmSet.size || lastNo);
+}
+function clearProgress(){
+  readSet.clear();
+  bmSet.clear();
+  lastNo = null;
+  scrollMap = {};
+  LS.set('sb:read', []);
+  LS.set('sb:bookmarks', []);
+  LS.set('sb:scroll', {});
+  try { localStorage.removeItem('sb:last'); } catch (e) {}
+  closeResetConfirm();
+  renderList();
+  showToastSafe('읽음 표시·책갈피 기록을 초기화했어요');
+}
+
+// ── 읽기 화면 ──
+function saveScrollNow(){
+  if (!cur) return;
+  const rv = $('#readerView');
+  if (!rv || rv.hidden) return;
+  const y = Math.max(0, Math.round(rv.scrollTop || 0));
+  if (scrollMap[cur] === y) return;
+  if (y > 0) scrollMap[cur] = y; else delete scrollMap[cur];
+  LS.set('sb:scroll', scrollMap);
+}
+function restoreScroll(no){
+  const rv = $('#readerView');
+  const y = scrollMap[no] || 0;
+  scrollRestoring = true;
+  rv.scrollTop = y;
+  clearTimeout(scrollRestoreTimer);
+  scrollRestoreTimer = setTimeout(() => {
+    if (cur === no) {
+      const at = Math.max(0, Math.round(rv.scrollTop || 0));
+      if (Math.abs(at - y) > 1) { if (at > 0) scrollMap[no] = at; else delete scrollMap[no]; LS.set('sb:scroll', scrollMap); }
+    }
+    scrollRestoring = false;
+  }, 90);
+}
+function openBook(no){
+  const b = BOOKS[no - 1];
+  if (!b) return;
+  const rvNow = $('#readerView');
+  if (cur && rvNow && !rvNow.hidden) saveScrollNow();
+  clearTimeout(scrollSaveTimer);
+  cur = no;
+  lastNo = no; LS.set('sb:last', no);
+  $('#rTop').textContent = b.no + ' ' + b.ko;
+  $('#rImg').src = 'images/' + b.img;
+  $('#rImg').alt = b.ko + ' 삽화';
+  $('#rBadge').textContent = b.t + '성서 · ' + b.gn;
+  $('#rMeta').textContent = b.no + ' / 66  ·  ' + b.gn + '  ·  ' + b.ch + '장';
+  $('#rTitle').innerHTML = esc(b.ko) + (readSet.has(b.no) ? '<span class="done-tag">읽음</span>' : '');
+  $('#rEn').textContent = b.en + ' · ' + b.ch + '장';
+  $('#rTag').textContent = b.tag;
+  $('#rBg').textContent = b.bg;
+  $('#rStory').textContent = b.story;
+  $('#rVref').textContent = '기억할 구절 · ' + b.vref;
+  $('#rVm').textContent = b.vm;
+  $('#rQ').textContent = b.q;
+  updateReaderBtns();
+  $('#listView').hidden = true;
+  const rv = $('#readerView'); rv.hidden = false;
+  restoreScroll(no);
+}
+
+function updateReaderBtns(){
+  const b = BOOKS[cur - 1];
+  const isRead = readSet.has(cur), isBm = bmSet.has(cur);
+  const rb = $('#readBtn');
+  rb.textContent = isRead ? '✓ 읽었어요' : '읽음 체크';
+  rb.classList.toggle('on', isRead);
+  rb.setAttribute('aria-pressed', isRead ? 'true' : 'false');
+  const bm = $('#rBm');
+  bm.classList.toggle('on', isBm);
+  bm.setAttribute('aria-pressed', isBm ? 'true' : 'false');
+  bm.innerHTML = isBm ? svgBm : svgBmO;
+  $('#prevBtn').disabled = cur <= 1;
+  $('#nextBtn').disabled = cur >= 66;
+  $('#rTitle').innerHTML = esc(b.ko) + (isRead ? '<span class="done-tag">읽음</span>' : '');
+  if (navigator.vibrate && isRead) { try{ navigator.vibrate(8); }catch(e){} }
+}
+
+function closeReader(){
+  clearTimeout(scrollSaveTimer);
+  saveScrollNow();
+  $('#readerView').hidden = true;
+  $('#listView').hidden = false;
+  renderList();
+}
+
+function toggleRead(no){
+  if (readSet.has(no)) readSet.delete(no); else readSet.add(no);
+  LS.set('sb:read', [...readSet].sort((a, b) => a - b));
+  updateProgress();
+}
+function toggleBm(no){
+  if (bmSet.has(no)) bmSet.delete(no); else bmSet.add(no);
+  LS.set('sb:bookmarks', [...bmSet].sort((a, b) => a - b));
+  $('#bmN').textContent = bmSet.size;
+}
+
+// ── 이벤트 ──
+function resetFilters(){
+  state.q = ''; state.group = 'all'; state.tab = 'all';
+  $('#q').value = ''; $('#clr').hidden = true;
+  document.querySelectorAll('.tab').forEach(x => {
+    const on = x.dataset.tab === 'all';
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  renderList();
+}
+$('#list').addEventListener('click', e => {
+  if (e.target.closest('[data-reset]')) { resetFilters(); return; }
+  const rd = e.target.closest('[data-rd]');
+  if (rd) { e.stopPropagation(); toggleRead(+rd.dataset.rd); renderList(); return; }
+  const bm = e.target.closest('[data-bm]');
+  if (bm) { e.stopPropagation(); toggleBm(+bm.dataset.bm); renderList(); return; }
+  const cardOpen = e.target.closest('.card-open');
+  if (cardOpen) openBook(+cardOpen.dataset.open);
+});
+$('#recCard').addEventListener('click', () => { if (todayRecNo) openBook(todayRecNo); });
+$('#resetOpen').addEventListener('click', openResetConfirm);
+$('#resetCancel').addEventListener('click', () => { closeResetConfirm(); try { $('#resetOpen').focus(); } catch (e) {} });
+$('#resetYes').addEventListener('click', clearProgress);
+$('#chips').addEventListener('click', e => {
+  const ch = e.target.closest('.chip'); if (!ch) return;
+  state.group = ch.dataset.g; renderList();
+});
+function setTab(tab){
+  state.tab = tab;
+  if (state.tab !== 'all' && state.group !== 'all') {
+    const g = GMAP[state.group];
+    if (g && state.tab === 'ot' && g.t !== '구약') state.group = 'all';
+    if (g && state.tab === 'nt' && g.t !== '신약') state.group = 'all';
+  }
+  document.querySelectorAll('.tab').forEach(x => {
+    const on = x.dataset.tab === tab;
+    x.classList.toggle('on', on);
+    x.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  renderList();
+}
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => setTab(t.dataset.tab)));
+$('#q').addEventListener('input', e => {
+  state.q = e.target.value; $('#clr').hidden = !state.q; renderList();
+});
+$('#clr').addEventListener('click', () => { state.q = ''; $('#q').value = ''; $('#clr').hidden = true; renderList(); });
+document.querySelectorAll('.fs button, .r-fs button').forEach(b => b.addEventListener('click', () => {
+  fontKey = b.dataset.fs || b.dataset.rfs; LS.set('sb:font', fontKey); applyFont();
+}));
+$('#readerView').addEventListener('scroll', () => {
+  if (scrollRestoring || $('#readerView').hidden) return;
+  clearTimeout(scrollSaveTimer);
+  scrollSaveTimer = setTimeout(saveScrollNow, 120);
+}, { passive: true });
+$('#continueBtn').addEventListener('click', () => { if (lastNo) openBook(lastNo); });
+$('#backBtn').addEventListener('click', closeReader);
+$('#rBm').addEventListener('click', () => { toggleBm(cur); updateReaderBtns(); });
+$('#readBtn').addEventListener('click', () => { toggleRead(cur); updateReaderBtns(); });
+$('#prevBtn').addEventListener('click', () => { if (cur > 1) openBook(cur - 1); });
+$('#nextBtn').addEventListener('click', () => { if (cur < 66) openBook(cur + 1); });
+
+
+/* ── Play Store 패키지: 부분유료(체험 모드) · 구매 복원 · 학습 팩 · 뒤로가기 ── */
+let pbChangeBound = false;
+function pb(){ return (typeof window !== 'undefined' && window.PlayBillingAdapter) ? window.PlayBillingAdapter : null; }
+function isPackUser(){ const a = pb(); return !!(a && a.isEntitled('full_audio_study_pack')); }
+function isAdFree(){ const a = pb(); return !!(a && a.isEntitled('remove_ads')); }
+
+function openInfoSheet(){
+  renderAppInfoProducts();
+  renderPackTools();
+  updatePbModeBadge();
+  $('#infoSheet').hidden = false;
+}
+function closeInfoSheet(){ $('#infoSheet').hidden = true; }
+
+function updatePbModeBadge(){
+  const badge = $('#pbModeBadge');
+  if (!badge) return;
+  const a = pb();
+  const provider = a && typeof a.getProvider === 'function' ? a.getProvider() : 'virtual';
+  if (provider === 'virtual' || !provider) {
+    badge.textContent = isPackUser() ? '체험 모드 · 실제 결제 연동 전 (학습 팩 체험 중)' : '체험 모드 · 실제 결제 연동 전';
+    badge.classList.toggle('on', isPackUser());
+  } else {
+    badge.textContent = 'Google Play 결제 연동됨' + (isPackUser() ? ' · 학습 팩 이용 중' : '');
+    badge.classList.toggle('on', isPackUser());
+  }
+}
+
+function renderAppInfoProducts(){
+  const box = $('#pbProductList');
+  if (!box) return;
+  const a = pb();
+  if (!a || typeof a.getProducts !== 'function') {
+    box.innerHTML = '<p class="pb-note">결제 모듈을 불러오지 못했어요. 앱을 다시 열어 주세요.</p>';
+    return;
+  }
+  a.getProducts().then(list => {
+    box.innerHTML = '';
+    (list || []).forEach(item => {
+      const row = document.createElement('div');
+      row.className = 'pb-product';
+      const info = document.createElement('div');
+      info.className = 'pb-product-info';
+      const title = document.createElement('div');
+      title.className = 'pb-product-title';
+      title.textContent = item.title + (item.type === 'subs' ? ' (월 구독)' : '');
+      const desc = document.createElement('div');
+      desc.className = 'pb-product-desc';
+      desc.textContent = item.desc || '';
+      const price = document.createElement('div');
+      price.className = 'pb-product-price';
+      price.textContent = item.priceLabel || '';
+      info.appendChild(title); info.appendChild(desc); info.appendChild(price);
+      const buy = document.createElement('button');
+      buy.type = 'button';
+      buy.className = 'pb-buy' + (item.owned ? ' owned' : '');
+      buy.textContent = item.owned ? '적용됨' : '켜 보기';
+      buy.setAttribute('aria-label', item.title + ' ' + (item.owned ? '적용됨' : '구매(체험)'));
+      if (!item.owned) buy.addEventListener('click', () => handlePurchase(item.sku, item.title));
+      row.appendChild(info); row.appendChild(buy);
+      box.appendChild(row);
+    });
+  }, () => { box.innerHTML = '<p class="pb-note">상품 목록을 불러오지 못했어요.</p>'; });
+}
+
+function handlePurchase(sku, title){
+  const a = pb();
+  if (!a) { showToastSafe('결제 모듈을 불러오지 못했어요'); return; }
+  a.purchase(sku).then(res => {
+    if (res && res.ok) showToastSafe(res.virtual ? '체험 모드: ' + (title || '혜택') + '을(를) 켰어요 (실제 결제 없음)' : (title || '구매') + '가 완료되었어요');
+    else showToastSafe('결제를 완료하지 못했어요' + (res && res.error ? ' (' + res.error + ')' : ''));
+    renderAppInfoProducts();
+    renderPackTools();
+    updatePbModeBadge();
+  }, () => showToastSafe('결제를 완료하지 못했어요'));
+}
+
+function handleRestore(){
+  const a = pb();
+  const out = $('#pbRestoreResult');
+  if (!a) { showToastSafe('결제 모듈을 불러오지 못했어요'); return; }
+  if (out) out.textContent = '구매 내역을 확인하는 중…';
+  a.restorePurchases().then(res => {
+    const count = (res && res.entitlements) ? res.entitlements.length : 0;
+    const provider = res && res.provider ? res.provider : 'virtual';
+    if (!res || !res.ok) {
+      if (out) out.textContent = '구매 복원에 실패했어요. 잠시 후 다시 시도해 주세요.';
+      showToastSafe('구매 복원에 실패했어요');
+    } else if (provider === 'virtual') {
+      if (out) out.textContent = count > 0 ? ('체험 모드 · 이 기기에 켜진 혜택 ' + count + '개를 확인했어요') : '체험 모드 · 복원할 혜택이 없어요';
+      showToastSafe(count > 0 ? '이 기기의 혜택 ' + count + '개를 확인했어요 (체험 모드)' : '복원할 혜택이 없어요 (체험 모드)');
+    } else {
+      if (out) out.textContent = count > 0 ? (count + '개 혜택을 복원했어요') : '복원할 구매 내역이 없어요';
+      showToastSafe(count > 0 ? '구매 내역을 복원했어요' : '복원할 구매 내역이 없어요');
+    }
+    renderAppInfoProducts();
+    renderPackTools();
+    updatePbModeBadge();
+  }, () => {
+    if (out) out.textContent = '구매 복원에 실패했어요. 잠시 후 다시 시도해 주세요.';
+    showToastSafe('구매 복원에 실패했어요');
+  });
+}
+
+let toastTimer = null;
+function showToastSafe(msg){
+  let t = $('#sbToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'sbToast';
+    t.setAttribute('role', 'status');
+    t.setAttribute('aria-live', 'polite');
+    t.style.cssText = 'position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:calc(100vw - 32px);background:#22304A;color:#FBF3E2;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:600;z-index:60;text-align:center;transition:opacity .16s ease;box-shadow:0 6px 18px rgba(0,0,0,.2);';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2400);
+}
+
+function renderPackTools(){
+  const tools = $('#sbPackTools');
+  if (!tools) return;
+  const unlocked = isPackUser();
+  tools.hidden = !unlocked;
+  if (!unlocked) { $('#sbWsOut').hidden = true; return; }
+  const sel = $('#sbWsBook');
+  if (sel && !sel.options.length) {
+    let html = '';
+    BOOKS.forEach(b => { html += '<option value="' + b.no + '">' + b.no + '. ' + esc(b.ko) + ' (' + esc(b.gn) + ')</option>'; });
+    sel.innerHTML = html;
+    if (lastNo) sel.value = String(lastNo);
+  }
+}
+
+function wsCurrentNo(){
+  const sel = $('#sbWsBook');
+  const n = sel ? Number(sel.value) : 0;
+  return (Number.isInteger(n) && n >= 1 && n <= 66) ? n : (lastNo || 1);
+}
+
+function buildWorksheet(no){
+  const b = BOOKS[no - 1];
+  if (!b) return '';
+  return '<h4>' + esc(b.no + '. ' + b.ko) + ' 학습 워크시트</h4>' +
+    '<div class="ws-meta">' + esc(b.t + ' · ' + b.gn + ' · ' + b.ch + '장 · 이야기 성경 66권 학습 팩') + '</div>' +
+    '<div class="ws-sec">오늘의 한 줄</div><p>' + esc(b.tag) + '</p>' +
+    '<div class="ws-sec">기억할 구절 (' + esc(b.vref) + ')</div><p>' + esc(b.vm) + '</p>' +
+    '<div class="ws-sec">생각해 볼 질문</div><p>' + esc(b.q) + '</p>' +
+    '<div class="ws-sec">나의 생각 적기</div><div class="ws-line"></div><div class="ws-line"></div><div class="ws-line"></div>' +
+    '<div class="ws-sec">기억할 구절 따라 쓰기</div><div class="ws-line"></div><div class="ws-line"></div>' +
+    '<div class="ws-sec">오늘의 기도 한 줄</div><div class="ws-line"></div>';
+}
+
+function buildAllSheet(){
+  let html = '<h4>이야기 성경 66권 인쇄용 학습표</h4><div class="ws-meta">구약 39권 · 신약 27권 · 읽으면 □에 체크하며 한 장씩 읽어 보세요.</div>';
+  BOOKS.forEach(b => {
+    html += '<div class="ws-row"><b>' + String(b.no).padStart(2, '0') + '</b><span class="t">' + esc(b.ko) + ' — ' + esc(b.tag) + '</span><span class="box" aria-hidden="true"></span></div>';
+  });
+  return html;
+}
+
+function showWs(html){
+  const out = $('#sbWsOut');
+  if (!out) return;
+  out.innerHTML = html;
+  out.hidden = false;
+  if (out.scrollIntoView) { try { out.scrollIntoView({ block: 'nearest' }); } catch (e) {} }
+}
+
+function initBilling(){
+  const a = pb();
+  if (!a) return;
+  try {
+    a.init();
+    if (window.AdMobAdapter && typeof window.AdMobAdapter.init === 'function') window.AdMobAdapter.init();
+  } catch (e) {}
+  if (!pbChangeBound) {
+    pbChangeBound = true;
+    window.addEventListener('pb:change', () => { renderAppInfoProducts(); renderPackTools(); updatePbModeBadge(); });
+  }
+  updatePbModeBadge();
+}
+
+$('#btnAppInfo').addEventListener('click', openInfoSheet);
+$('#btnCloseInfo').addEventListener('click', closeInfoSheet);
+$('#infoSheet').addEventListener('click', e => { if (e.target === $('#infoSheet')) closeInfoSheet(); });
+$('#btnRestoreFooter').addEventListener('click', handleRestore);
+$('#btnRestorePurchases').addEventListener('click', handleRestore);
+$('#btnOpenWs').addEventListener('click', () => {
+  if (!isPackUser()) { showToastSafe('학습 워크시트는 전체 학습 팩 혜택이에요'); return; }
+  showWs(buildWorksheet(wsCurrentNo()));
+});
+$('#btnPrintAll').addEventListener('click', () => {
+  if (!isPackUser()) { showToastSafe('66권 학습표는 전체 학습 팩 혜택이에요'); return; }
+  showWs(buildAllSheet());
+});
+$('#btnPrint').addEventListener('click', () => {
+  if (!isPackUser()) { showToastSafe('인쇄용 자료는 전체 학습 팩 혜택이에요'); return; }
+  if ($('#sbWsOut').hidden) showWs(buildWorksheet(wsCurrentNo()));
+  try { window.print(); } catch (e) { showToastSafe('이 기기에서는 인쇄 창을 열 수 없어요. 화면을 길게 눌러 캡처해 주세요'); }
+});
+
+window.__appBack = function(){
+  if (!$('#infoSheet').hidden) { closeInfoSheet(); return true; }
+  if (!$('#readerView').hidden) { closeReader(); return true; }
+  if (resetOpen) { closeResetConfirm(); return true; }
+  if (state.q) { state.q = ''; $('#q').value = ''; $('#clr').hidden = true; renderList(); return true; }
+  if (state.group !== 'all') { state.group = 'all'; renderList(); return true; }
+  if (state.tab !== 'all') { setTab('all'); return true; }
+  return false;
+};
+
+// ── 시작 ──
+applyFont();
+renderRec();
+renderList();
+initBilling();
+if (lastNo && BOOKS[lastNo - 1]) { /* 이어 읽기 버튼만 표시하고 목록에서 시작 */ }
+/* ---------- PWA 서비스 워커 (https/localhost에서만 조용히 등록) ---------- */
+if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' &&
+    (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+  try {
+    if (document.readyState === 'complete') {
+      navigator.serviceWorker.register('./sw.js').catch(function () { /* 조용히 무시 */ });
+    } else {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () { /* 조용히 무시 */ });
+      });
+    }
+  } catch (e) { /* 조용히 무시 */ }
+}
+
+</script>
+</body>
+</html>

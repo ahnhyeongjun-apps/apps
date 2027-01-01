@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>고객지원 — 이야기 성경 66권</title>
+<style>
+:root {
+  --bg: #FBF6EC; --card: #FFFDF8; --ink: #2F3440; --quiet: #847C6C; --line: #E8DCC2; --accent: #B8872F; --accent-bg: #F7ECD2;
+  --key: #22304A; --on-key: #FBF3E2;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #121419; --card: #1B1E25; --ink: #F1F2F5; --quiet: #B4B9C3; --line: #2E323B; --accent-bg: rgba(255,255,255,.08); --key: #F1F2F5; --on-key: #121419; }
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+body {
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, "Noto Sans KR", sans-serif;
+  font-size: 15px; line-height: 1.68; word-break: keep-all; overflow-wrap: break-word;
+  -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent;
+  padding: calc(18px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));
+}
+.wrap { max-width: 760px; margin: 0 auto; }
+.top { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.top img { width: 34px; height: 34px; border-radius: 9px; flex: none; }
+.top .name { font-size: 13px; font-weight: 700; color: var(--quiet); }
+h1 { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; margin: 6px 0 4px; }
+.meta { font-size: 12.5px; color: var(--quiet); margin: 0 0 14px; }
+nav.links { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; }
+nav.links a {
+  display: inline-flex; align-items: center; min-height: 38px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none;
+  font-size: 13px; font-weight: 600;
+}
+nav.links a.on { background: var(--key); color: var(--on-key); border-color: var(--key); }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px 16px 6px; }
+.card + .card { margin-top: 12px; }
+h2 { font-size: 17px; font-weight: 800; margin: 10px 0 6px; line-height: 1.35; }
+h3 { font-size: 15px; font-weight: 700; margin: 14px 0 4px; }
+p { margin: 0 0 10px; }
+ul, ol { margin: 0 0 10px; padding-left: 20px; }
+li { margin: 0 0 4px; }
+.muted { color: var(--quiet); font-size: 13px; }
+.box { background: var(--accent-bg); border-radius: 12px; padding: 10px 12px; margin: 0 0 12px; font-size: 13.5px; }
+.faq-q { font-weight: 700; margin: 12px 0 2px; }
+.faq-a { margin: 0 0 8px; }
+a.inline { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.back {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px;
+  border-radius: 999px; background: var(--key); color: var(--on-key); text-decoration: none;
+  font-size: 14px; font-weight: 700; margin-top: 16px;
+}
+.foot { margin-top: 18px; color: var(--quiet); font-size: 12px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <img src="./icons/icon-192.png" alt="" width="34" height="34">
+    <div class="name">이야기 성경 66권 · kr.maker.storybible</div>
+  </div>
+  <h1>고객지원</h1>
+  <p class="meta">시행일: 2027년 1월 1일 · 버전 2.0.0 · 패키지명 kr.maker.storybible</p>
+  <nav class="links" aria-label="법적 고지 및 고객지원"><a href="./privacy.html">개인정보처리방침</a><a href="./terms.html">이용약관</a><a href="./support.html" class="on" aria-current="page">고객지원</a></nav>
+  <div class="card">
+<p>이야기 성경 66권을 이용해 주셔서 감사합니다. 문의 전에 아래 자주 묻는 질문을 먼저 확인해 주세요.</p>
+<div class="box"><strong>문의처</strong> — 이메일: <a class="inline" href="mailto:a7203@daum.net">a7203@daum.net</a> · 개발자: 안형준<br>보통 영업일 기준 2~3일 안에 답변드립니다. 오류를 알려 주실 때는 기기 이름, 안드로이드 버전, 앱 버전(2.0.0), 어떤 화면에서 어떤 문제가 생겼는지 함께 적어 주시면 빠르게 도와드릴 수 있습니다.</div>
+
+<h2>자주 묻는 질문 (FAQ)</h2>
+<p class="faq-q">Q. 어떤 성경을 기준으로 했나요?</p>
+<p class="faq-a">개신교 66권 정경(구약 39권·신약 27권) 기준입니다. 본문을 그대로 옮긴 직역이 아니라 초·중·고등학생이 이해하기 쉬운 이야기와 뜻풀이로 풀어 썼습니다.</p><p class="faq-q">Q. 읽기 진도와 책갈피는 어디에 저장되나요?</p>
+<p class="faq-a">서버가 아니라 이 기기의 앱 저장공간에만 저장됩니다. 앱을 지우거나 데이터를 삭제하면 함께 초기화됩니다.</p><p class="faq-q">Q. 글자 크기나 테마를 바꿀 수 있나요?</p>
+<p class="faq-a">목록 화면의 &quot;작게 · 보통 · 크게&quot; 버튼으로 글자 크기를 바꿀 수 있고, 기기의 다크 모드 설정에 따라 밝은/어두운 테마가 자동으로 바뀝니다.</p><p class="faq-q">Q. 전체 학습 팩에는 무엇이 있나요?</p>
+<p class="faq-a">권별 학습 워크시트(핵심 구절·생각해 볼 질문·필사 칸), 전체 66권 인쇄용 학습표, 광고 제거가 포함됩니다. 현재는 체험 모드로, 앱 정보 화면에서 실제 결제 없이 혜택을 켜 보고 동작을 확인할 수 있습니다.</p><p class="faq-q">Q. 구매 복원은 어떻게 하나요?</p>
+<p class="faq-a">앱 아래 &quot;앱 정보 · 부분유료&quot;를 열고 &quot;구매 복원&quot;을 누르면 됩니다. 같은 Google 계정으로 로그인한 기기라면 구매 내역을 다시 불러옵니다.</p><p class="faq-q">Q. 아이(초등학생)가 써도 되나요?</p>
+<p class="faq-a">네. 폭력·선정·도박 요소가 없는 가족 친화적 내용이고 광고도 표시하지 않습니다. 회원가입·채팅·댓글 기능이 없어 다른 사람과 대화하거나 개인정보를 주고받는 기능이 없습니다.</p>
+
+<h2>구매 복원 안내</h2>
+<ol>
+  <li>앱 화면 아래의 <strong>앱 정보 · 부분유료</strong> 버튼을 누릅니다.</li>
+  <li>열린 시트에서 <strong>구매 복원</strong> 버튼을 누릅니다.</li>
+  <li>같은 Google 계정으로 로그인되어 있으면 구매한 혜택이 다시 표시됩니다. 앱을 다시 설치한 경우에도 복원할 수 있습니다.</li>
+</ol>
+<p class="muted">현재는 스토어 출시 전 <strong>체험 모드</strong>로, 구매 버튼을 눌러도 실제 결제 없이 이 기기에만 혜택이 켜집니다. 실제 결제는 Google Play 출시 후 Google Play 결제 창에서 이루어집니다.</p>
+
+<h2>앱 정보</h2>
+<ul>
+  <li>앱 이름: 이야기 성경 66권</li>
+  <li>패키지명: kr.maker.storybible</li>
+  <li>버전: 2.0.0</li>
+  <li>필요 안드로이드 버전: Android 7.0 (Nougat) 이상</li>
+  <li>개인정보처리방침: <a class="inline" href="./privacy.html">개인정보처리방침</a></li>
+  <li>이용약관: <a class="inline" href="./terms.html">이용약관</a></li>
+</ul>
+
+<h2>데이터 초기화 방법</h2>
+<p>기기의 설정 &gt; 애플리케이션 &gt; 이야기 성경 66권 &gt; 저장공간 &gt; 데이터 삭제를 누르면 앱 안에 저장된 모든 내용이 지워집니다. 앱을 삭제해도 같은 방식으로 삭제됩니다.</p>
+</div>
+  <a class="back" href="./index.html">앱으로 돌아가기</a>
+  <p class="foot">이야기 성경 66권<br>개발자 안형준 · 문의 <a class="inline" href="mailto:a7203@daum.net">a7203@daum.net</a></p>
+</div>
+</body>
+</html>

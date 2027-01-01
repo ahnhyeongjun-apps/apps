@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>안형준의 앱 스튜디오 — 바로 즐기는 무료 웹 앱 7종</title>
+<meta name="description" content="스타 스트라이커, 한수 · 정통 바둑, 이야기 성경 66권, 전국 음식가격 비교, 최저가 배송비 비교 — 설치 없이 브라우저에서 바로 즐기는 안형준의 무료 웹 앱 포털. 아덴 크로니클과 전설의 무기 강화소도 곧 공개됩니다.">
+<meta name="theme-color" content="#06070c">
+<meta name="color-scheme" content="dark">
+<meta property="og:title" content="안형준의 앱 스튜디오">
+<meta property="og:description" content="설치 없이 브라우저에서 바로 즐기는 무료 웹 앱 7종 — 게임, 바둑, 전자책, 생활 도구.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306070c'/%3E%3Cpath d='M32 12l5.6 14.4L52 32l-14.4 5.6L32 52l-5.6-14.4L12 32l14.4-5.6z' fill='%23d9b45a'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#06070c;
+    --ink:#f4efe2;
+    --muted:#b3aea2;
+    --quiet:#827d72;
+    --gold:#d9b45a;
+    --gold-hi:#f6df9c;
+    --gold-lo:#a57c28;
+    --line:rgba(217,180,90,.22);
+    --card:rgba(255,255,255,.035);
+    --card-hi:rgba(255,255,255,.06);
+    --radius:22px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+    font-size:15px;line-height:1.7;word-break:keep-all;overflow-wrap:break-word;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .aura{
+    position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(60% 42% at 50% -8%, rgba(217,180,90,.24), transparent 70%),
+      radial-gradient(46% 38% at 100% 8%, rgba(110,168,255,.10), transparent 70%),
+      radial-gradient(44% 36% at 0% 32%, rgba(200,85,61,.08), transparent 70%),
+      linear-gradient(180deg,#06070c 0%,#080a12 44%,#06070c 100%);
+  }
+  .aura::after{
+    content:"";position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.055) 1px, transparent 1.2px);
+    background-size:26px 26px;
+    -webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 62%);
+    mask-image:linear-gradient(180deg,#000 0%,transparent 62%);
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px;border-radius:8px}
+
+  /* ── Hero ───────────────────────────── */
+  .hero{padding:clamp(44px,9vw,84px) 0 clamp(22px,4vw,36px);text-align:center}
+  .eyebrow{
+    margin:0 0 16px;font-size:11.5px;font-weight:800;letter-spacing:.32em;
+    color:var(--gold);text-transform:uppercase;
+  }
+  h1{
+    margin:0;font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,"Times New Roman",serif;
+    font-weight:900;letter-spacing:-.02em;line-height:1.16;
+    font-size:clamp(34px,7.4vw,62px);
+    background:linear-gradient(180deg,#fff8e3 0%,var(--gold-hi) 38%,var(--gold) 66%,#9c7525 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 12px 44px rgba(217,180,90,.16);
+  }
+  h1 .thin{font-weight:400;font-style:italic}
+  .lede{max-width:640px;margin:18px auto 0;color:var(--muted);font-size:clamp(14px,2.6vw,16.5px);line-height:1.75}
+  .lede strong{color:var(--gold-hi);font-weight:800}
+  .ornament{
+    width:min(280px,62%);height:1px;margin:26px auto 0;
+    background:linear-gradient(90deg,transparent,rgba(217,180,90,.75),transparent);
+    position:relative;
+  }
+  .ornament::after{
+    content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;
+    transform:translate(-50%,-50%) rotate(45deg);
+    background:var(--gold);box-shadow:0 0 18px rgba(217,180,90,.7);
+  }
+  .tally{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:24px 0 0}
+  .tally span{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 14px;border-radius:999px;
+    font-size:12.5px;font-weight:700;color:#e8dfc8;
+    background:rgba(255,255,255,.04);border:1px solid rgba(217,180,90,.24);
+  }
+  .tally i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(217,180,90,.9);font-style:normal}
+  .tally .soon i{background:#8a8f9c;box-shadow:none}
+
+  /* ── Sections ───────────────────────── */
+  main{padding-bottom:34px}
+  .section{padding-top:30px}
+  .section-title{
+    display:flex;align-items:baseline;gap:10px;margin:0 0 16px;
+    font-size:15px;font-weight:800;letter-spacing:.04em;color:#efe6cf;
+  }
+  .section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(217,180,90,.32),transparent);transform:translateY(-4px)}
+  .section-title small{
+    font-size:11.5px;font-weight:800;letter-spacing:.04em;color:#1a1405;
+    background:linear-gradient(135deg,var(--gold-hi),var(--gold-lo));
+    border-radius:999px;padding:1px 8px;min-width:22px;text-align:center;
+  }
+  .section-title.is-soon{color:#b9b2a0}
+  .section-title.is-soon small{background:rgba(255,255,255,.10);color:#d9d2bf;border:1px solid rgba(255,255,255,.14)}
+
+  .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(272px,1fr))}
+  @media (max-width:600px){.grid{grid-template-columns:1fr;gap:14px}}
+
+  /* ── Card ───────────────────────────── */
+  .card{
+    position:relative;display:flex;flex-direction:column;gap:13px;
+    padding:22px 20px 18px;border-radius:var(--radius);
+    background:linear-gradient(165deg,var(--card-hi),var(--card) 46%,rgba(255,255,255,.015));
+    border:1px solid var(--line);
+    box-shadow:0 18px 40px -26px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.05);
+    overflow:hidden;isolation:isolate;
+    transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease;
+  }
+  .card::before{
+    content:"";position:absolute;inset:-40% -20% auto;height:190px;z-index:-1;
+    background:radial-gradient(58% 100% at 22% 100%,var(--glow),transparent 72%);
+    pointer-events:none;
+  }
+  .card::after{
+    content:"";position:absolute;left:0;right:0;top:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7;
+  }
+  @media (hover:hover){
+    .card:hover{transform:translateY(-4px);border-color:rgba(217,180,90,.5);box-shadow:0 26px 50px -26px rgba(0,0,0,.95),0 0 0 1px rgba(217,180,90,.16),inset 0 1px 0 rgba(255,255,255,.08)}
+    .cta:hover{filter:brightness(1.07)}
+    .cta:hover .arrow{transform:translateX(4px)}
+    .legal a:hover{color:var(--gold-hi)}
+  }
+  .card-top{display:flex;align-items:center;gap:14px}
+  .app-icon{
+    flex:none;width:68px;height:68px;border-radius:18px;object-fit:cover;
+    border:1px solid rgba(255,255,255,.15);
+    box-shadow:0 12px 26px -10px var(--glow),0 2px 0 rgba(255,255,255,.10) inset;
+    background:#12141c;
+  }
+  .app-icon.monogram{
+    display:grid;place-items:center;
+    font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;font-weight:900;font-size:30px;
+    color:#fff6e2;text-shadow:0 2px 10px rgba(0,0,0,.45);
+    background:linear-gradient(140deg,var(--accent),var(--accent-2));
+  }
+  .meta{min-width:0}
+  .tag{
+    display:block;font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);
+    text-transform:uppercase;margin-bottom:3px;
+  }
+  .card h3{margin:0;font-size:19.5px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:#fbf6e8}
+  .desc{margin:0;color:var(--muted);font-size:13.8px;line-height:1.68;flex:1 1 auto}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+  .chips li{
+    font-size:11.5px;font-weight:600;color:#dcd5c2;padding:3px 9px;border-radius:999px;
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);
+  }
+  .cta{
+    display:flex;align-items:center;justify-content:space-between;gap:10px;
+    min-height:48px;padding:0 16px;border-radius:14px;text-decoration:none;
+    font-size:15px;font-weight:800;letter-spacing:.01em;color:#1a1405;
+    background:linear-gradient(135deg,#f8e4a4 0%,#d9b45a 48%,#b78b30 100%);
+    box-shadow:0 12px 24px -14px rgba(217,180,90,.75),inset 0 1px 0 rgba(255,255,255,.5);
+    transition:filter .18s ease;
+  }
+  .cta .arrow{display:inline-block;transition:transform .18s ease;font-weight:900}
+  .cta.soon{
+    justify-content:center;cursor:default;color:#e2d6b2;
+    background:rgba(255,255,255,.045);border:1px dashed rgba(217,180,90,.34);
+    box-shadow:none;font-size:13.5px;letter-spacing:.02em;
+  }
+  .legal{display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:11.8px;color:var(--quiet)}
+  .legal a{color:#a49e8e;text-decoration:underline;text-decoration-color:rgba(217,180,90,.35);text-underline-offset:3px;transition:color .18s ease}
+  .legal .dot{color:rgba(217,180,90,.45)}
+  .card.is-soon::after{opacity:.3}
+  .card.is-soon .desc{color:#9d988c}
+  .card.is-soon .tag{color:#c9bfa2}
+  .soon-pill{
+    position:absolute;top:16px;right:16px;font-size:10.5px;font-weight:800;letter-spacing:.08em;
+    padding:3px 9px;border-radius:999px;color:#d9c98c;background:rgba(217,180,90,.10);
+    border:1px solid rgba(217,180,90,.3);
+  }
+
+  /* ── Footer ─────────────────────────── */
+  footer{padding:40px 0 54px;border-top:1px solid rgba(217,180,90,.14);margin-top:44px}
+  .foot-inner{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+  .brand-line{
+    font-family:"Noto Serif KR","Nanum Myeongjo",Georgia,serif;font-weight:800;font-size:16px;letter-spacing:.02em;
+    color:var(--gold-hi);
+  }
+  .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;font-size:12.5px}
+  .foot-links a{color:#b8b2a2;text-decoration:underline;text-decoration-color:rgba(217,180,90,.35);text-underline-offset:3px}
+  .foot-links a:hover{color:var(--gold-hi)}
+  .contact{font-size:13px;color:var(--muted)}
+  .contact a{color:var(--gold-hi);text-decoration:none;font-weight:700}
+  .copy{margin:0;font-size:11.5px;color:var(--quiet);letter-spacing:.02em}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="aura" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Ahn Studio · Free Web Apps</p>
+    <h1>안형준의 <span class="thin">앱 스튜디오</span></h1>
+    <p class="lede">설치도, 회원가입도 필요 없습니다. 아래 카드를 눌러 브라우저에서 바로 시작하세요. 올라온 앱은 모두 <strong>무료</strong>로 즐길 수 있습니다.</p>
+    <div class="ornament" aria-hidden="true"></div>
+    <div class="tally" aria-label="앱 구성">
+      <span><i aria-hidden="true"></i>바로 열기 5종</span>
+      <span class="soon"><i aria-hidden="true"></i>업데이트 준비 중 2종</span>
+      <span><i aria-hidden="true"></i>게임 · 바둑 · 전자책 · 생활 도구</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="section" aria-labelledby="now-title">
+    <h2 class="section-title" id="now-title">지금 바로 시작 <small>5</small></h2>
+    <div class="grid">
+
+      <article class="card" style="--accent:#7fb2ff;--glow:rgba(74,124,255,.30)">
+        <div class="card-top">
+          <img class="app-icon" src="./star-striker/icons/icon-192.png" alt="스타 스트라이커 아이콘" width="68" height="68" loading="lazy" decoding="async">
+          <div class="meta">
+            <span class="tag">Game · Arcade</span>
+            <h3>스타 스트라이커</h3>
+          </div>
+        </div>
+        <p class="desc">드래그로 우주선을 조종하고 자동 연사로 적을 격추하는 레트로 아케이드 우주 슈팅. 콤보와 보스 웨이브를 뚫고 TOP 5 기록에 도전하세요.</p>
+        <ul class="chips"><li>레트로 슈팅</li><li>보스 웨이브</li><li>TOP 5 기록</li></ul>
+        <a class="cta" href="./star-striker/">바로 플레이 <span class="arrow" aria-hidden="true">→</span></a>
+        <nav class="legal" aria-label="스타 스트라이커 약관 안내">
+          <a href="./star-striker/privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./star-striker/terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./star-striker/support.html">고객지원</a>
+        </nav>
+      </article>
+
+      <article class="card" style="--accent:#e9c98c;--glow:rgba(217,180,90,.28)">
+        <div class="card-top">
+          <img class="app-icon" src="./hansu-go/icons/icon-192.png" alt="한수 정통 바둑 아이콘" width="68" height="68" loading="lazy" decoding="async">
+          <div class="meta">
+            <span class="tag">Game · Baduk</span>
+            <h3>한수 · 정통 바둑</h3>
+          </div>
+        </div>
+        <p class="desc">9줄·13줄·19줄 바둑판에서 AI 대국과 2인 맞대국, 사활·묘수 12선, 한국 룰 계가와 기보 복기까지 한 기기에서 즐기는 정통 바둑.</p>
+        <ul class="chips"><li>AI 대국</li><li>사활 12선</li><li>한국 룰 계가</li></ul>
+        <a class="cta" href="./hansu-go/">바로 두기 <span class="arrow" aria-hidden="true">→</span></a>
+        <nav class="legal" aria-label="한수 정통 바둑 약관 안내">
+          <a href="./hansu-go/privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./hansu-go/terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./hansu-go/support.html">고객지원</a>
+        </nav>
+      </article>
+
+      <article class="card" style="--accent:#e2bd74;--glow:rgba(214,174,98,.28)">
+        <div class="card-top">
+          <img class="app-icon" src="./story-bible/icons/icon-192.png" alt="이야기 성경 66권 아이콘" width="68" height="68" loading="lazy" decoding="async">
+          <div class="meta">
+            <span class="tag">Book · Bible</span>
+            <h3>이야기 성경 66권</h3>
+          </div>
+        </div>
+        <p class="desc">구약 39권·신약 27권 총 66권을 따뜻한 수채화 일러스트 26컷과 함께 쉽게 읽는 전자책. 읽음 체크·책갈피·검색을 지원합니다.</p>
+        <ul class="chips"><li>66권 완독</li><li>수채화 26컷</li><li>책갈피 · 검색</li></ul>
+        <a class="cta" href="./story-bible/">바로 읽기 <span class="arrow" aria-hidden="true">→</span></a>
+        <nav class="legal" aria-label="이야기 성경 66권 약관 안내">
+          <a href="./story-bible/privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./story-bible/terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./story-bible/support.html">고객지원</a>
+        </nav>
+      </article>
+
+      <article class="card" style="--accent:#f08a52;--glow:rgba(232,116,59,.28)">
+        <div class="card-top">
+          <img class="app-icon" src="./food-price/icons/icon-192.png" alt="전국 음식가격 비교 아이콘" width="68" height="68" loading="lazy" decoding="async">
+          <div class="meta">
+            <span class="tag">Utility · Price</span>
+            <h3>전국 음식가격 비교</h3>
+          </div>
+        </div>
+        <p class="desc">외식 8개 품목 시·도 평균, 카페 프랜차이즈 정가, 주요 수산시장 횟감 시세를 한눈에 비교하고 내가 다녀온 가게의 가격도 기록해 보세요.</p>
+        <ul class="chips"><li>외식 8품목</li><li>카페 16곳</li><li>횟집 시세</li></ul>
+        <a class="cta" href="./food-price/">가격 비교하기 <span class="arrow" aria-hidden="true">→</span></a>
+        <nav class="legal" aria-label="전국 음식가격 비교 약관 안내">
+          <a href="./food-price/privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./food-price/terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./food-price/support.html">고객지원</a>
+        </nav>
+      </article>
+
+      <article class="card" style="--accent:#45c99a;--glow:rgba(11,135,91,.30)">
+        <div class="card-top">
+          <img class="app-icon" src="./lowest-price/icons/icon-192.png" alt="최저가 배송비 비교 아이콘" width="68" height="68" loading="lazy" decoding="async">
+          <div class="meta">
+            <span class="tag">Utility · Price</span>
+            <h3>최저가 배송비 비교</h3>
+          </div>
+        </div>
+        <p class="desc">상품가·배송비·조건부 무료배송·제주·도서산간 추가비·쿠폰 할인·단가(개·병·g·ml당)를 한 화면에서 비교하고, 비교표를 링크 하나로 공유하세요.</p>
+        <ul class="chips"><li>배송비 계산</li><li>쿠폰 · 단가</li><li>링크 공유</li></ul>
+        <a class="cta" href="./lowest-price/">최저가 찾기 <span class="arrow" aria-hidden="true">→</span></a>
+        <nav class="legal" aria-label="최저가 배송비 비교 약관 안내">
+          <a href="./lowest-price/privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./lowest-price/terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
+          <a href="./lowest-price/support.html">고객지원</a>
+        </nav>
+      </article>
+
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="soon-title">
+    <h2 class="section-title is-soon" id="soon-title">업데이트 준비 중 <small>2</small></h2>
+    <div class="grid">
+
+      <article class="card is-soon" style="--accent:#c8553d;--accent-2:#5c1a10;--glow:rgba(200,85,61,.22)">
+        <span class="soon-pill">COMING SOON</span>
+        <div class="card-top">
+          <div class="app-icon monogram" aria-hidden="true">A</div>
+          <div class="meta">
+            <span class="tag">Game · Dark Fantasy RPG</span>
+            <h3>아덴 크로니클</h3>
+          </div>
+        </div>
+        <p class="desc">리니지풍 2D 탑다운 다크 판타지 RPG. 인물·환경을 더 사실감 있게 다듬는 최신 리마스터 버전을 준비하고 있습니다.</p>
+        <ul class="chips"><li>2D 탑다운 RPG</li><li>다크 판타지</li><li>리마스터 준비 중</li></ul>
+        <span class="cta soon" aria-disabled="true">업데이트 준비 중 · 곧 공개</span>
+        <nav class="legal" aria-label="아덴 크로니클 약관 안내">
+          <a href="https://aden-chronicle.netlify.app/privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://aden-chronicle.netlify.app/terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://aden-chronicle.netlify.app/support.html">고객지원</a>
+        </nav>
+      </article>
+
+      <article class="card is-soon" style="--accent:#9b6bff;--accent-2:#3a1f7a;--glow:rgba(155,107,255,.22)">
+        <span class="soon-pill">COMING SOON</span>
+        <div class="card-top">
+          <div class="app-icon monogram" aria-hidden="true">W</div>
+          <div class="meta">
+            <span class="tag">Game · Upgrade</span>
+            <h3>전설의 무기 강화소</h3>
+          </div>
+        </div>
+        <p class="desc">사이버머니로 무기를 +100강까지 강화하고 11단계 진화를 노리는 무기 강화 게임. 최신 리마스터 버전을 준비하고 있습니다.</p>
+        <ul class="chips"><li>+100강</li><li>11단계 진화</li><li>리마스터 준비 중</li></ul>
+        <span class="cta soon" aria-disabled="true">업데이트 준비 중 · 곧 공개</span>
+        <nav class="legal" aria-label="전설의 무기 강화소 약관 안내">
+          <a href="https://ahnhyeongjun-apps.github.io/app-legal-pages/weapon-forge/privacy.html">개인정보처리방침</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://ahnhyeongjun-apps.github.io/app-legal-pages/weapon-forge/terms.html">이용약관</a><span class="dot" aria-hidden="true">·</span>
+          <a href="https://ahnhyeongjun-apps.github.io/app-legal-pages/weapon-forge/support.html">고객지원</a>
+        </nav>
+      </article>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div class="brand-line">안형준의 앱 스튜디오</div>
+    <div class="foot-links">
+      <a href="https://ahnhyeongjun-apps.github.io/app-legal-pages/">전체 개인정보처리방침 · 이용약관 · 고객지원 모아보기</a>
+    </div>
+    <p class="contact">개발자 <strong>안형준</strong> · 문의 <a href="mailto:a7203@daum.net">a7203@daum.net</a></p>
+    <p class="copy">© 2027 안형준 Apps. 모든 앱은 무료로 제공됩니다.</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "전국 음식가격 비교",
+  "short_name": "음식가격비교",
+  "description": "외식 8개 품목 시·도 평균, 카페 프랜차이즈 정가, 주요 수산시장 횟감 시세를 한눈에 비교하고 내가 다녀온 가게 가격을 평균과 비교해 보세요.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F6F7F9",
+  "theme_color": "#C2410C",
+  "categories": ["food", "utilities"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

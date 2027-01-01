@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "한수 · 정통 바둑",
+  "short_name": "한수",
+  "description": "9줄·13줄·19줄 바둑판에서 AI 대국과 2인 맞대국, 사활·묘수 12선, 한국 룰 계가와 기보 복기까지 한 기기에서 즐기는 정통 바둑",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5EFE2",
+  "theme_color": "#F5EFE2",
+  "categories": ["games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
