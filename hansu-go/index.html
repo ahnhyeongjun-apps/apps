@@ -827,10 +827,40 @@ button { font-family: inherit; color: inherit; }
 .result-sub { font-size: 13px; color: var(--ink-2); }
 .result-detail { font-size: 12.5px; color: var(--ink-3); }
 .solved-kicker { display: inline-block; align-self: center; background: linear-gradient(180deg, #24705b, #184d40); border: 1px solid rgba(233, 201, 140, .32); color: #fbf5e7; font-weight: 800; font-size: 12px; padding: 4px 14px; border-radius: 999px; letter-spacing: .08em; }
-.pos-bar { height: 22px; border-radius: 999px; overflow: hidden; display: flex; border: 1px solid var(--line-2); }
-.pos-b { background: linear-gradient(180deg, #4a4a4a, #0c0c0c); display: block; height: 100%; }
-.pos-w { background: linear-gradient(180deg, #ffffff, #d6ccb8); display: block; height: 100%; }
+.pos-bar { height: 26px; border-radius: 999px; overflow: hidden; display: flex; position: relative; border: 1px solid rgba(233, 201, 140, .70); background: #0b0c11; box-shadow: inset 0 2px 5px rgba(0, 0, 0, .6), 0 0 14px rgba(233, 201, 140, .22); }
+.pos-b { background: linear-gradient(180deg, #7a7a7a 0%, #2c2c2c 45%, #050505 100%); display: block; height: 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25); }
+.pos-w { background: linear-gradient(180deg, #ffffff 0%, #f6efe0 48%, #c9bda4 100%); display: block; height: 100%; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95); }
+.pos-bar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; transform: translateX(-50%) rotate(18deg); background: linear-gradient(180deg, #fff6d0, #d9a94e); box-shadow: 0 0 8px rgba(255, 214, 130, .95); }
 .pos-labels { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; color: var(--ink-2); }
+
+/* ───────────────────────── 8차: 금박 턴 인디케이터 · 실시간 형세 바 · 금빛 꽃가루 */
+.turn-rail { height: 3px; border-radius: 999px; margin: -3px 6px -1px; position: relative; overflow: hidden; background: linear-gradient(90deg, rgba(233, 201, 140, 0), rgba(233, 201, 140, .30), rgba(233, 201, 140, 0)); }
+.turn-rail::after { content: ""; position: absolute; top: 0; bottom: 0; width: 34%; border-radius: 999px; background: linear-gradient(90deg, rgba(255, 240, 200, 0), #ffecb8, rgba(255, 240, 200, 0)); filter: drop-shadow(0 0 4px rgba(255, 214, 130, .9)); animation: railSweep 2.1s linear infinite; }
+.turn-rail.w::after { background: linear-gradient(90deg, rgba(255, 250, 235, 0), #ffffff, rgba(255, 250, 235, 0)); }
+@keyframes railSweep { from { left: -36%; } to { left: 102%; } }
+.player-bar { transition: background .2s, border-color .2s, box-shadow .2s; }
+.player-bar.active.b { border-color: rgba(233, 201, 140, .78); background: linear-gradient(180deg, #2a2616, #17140d); box-shadow: 0 4px 14px rgba(0, 0, 0, .45), 0 0 18px rgba(255, 214, 130, .28), inset 0 1px 0 rgba(255, 235, 190, .16); }
+.player-bar.active.w { border-color: rgba(255, 246, 224, .85); background: linear-gradient(180deg, #2b2a24, #171612); box-shadow: 0 4px 14px rgba(0, 0, 0, .45), 0 0 18px rgba(255, 248, 225, .32), inset 0 1px 0 rgba(255, 240, 205, .2); }
+.turn-pill { background: linear-gradient(180deg, #ffe9b0 0%, #e3b964 42%, #b8842e 70%, #fff0c0 100%); color: #2a1602; border: 1px solid #fff0c0; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 5px rgba(0, 0, 0, .5), 0 0 12px rgba(255, 214, 120, .55); animation: pillGlow 1.6s ease-in-out infinite alternate; }
+.player-bar.active.w .turn-pill { background: linear-gradient(180deg, #ffffff 0%, #f1e6cc 40%, #c8ac74 72%, #fffaf0 100%); color: #2a1a02; }
+@keyframes pillGlow {
+  from { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 5px rgba(0, 0, 0, .5), 0 0 8px rgba(255, 214, 120, .35); }
+  to { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), 0 1px 5px rgba(0, 0, 0, .5), 0 0 18px rgba(255, 214, 120, .85); }
+}
+.live-pos { display: flex; flex-direction: column; gap: 3px; margin: -3px 2px 0; }
+.live-pos-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; font-weight: 700; letter-spacing: .02em; color: var(--ink-3); }
+.live-pos-head b { color: var(--gold-2); font-size: 11.5px; }
+.live-bar { position: relative; height: 13px; border-radius: 999px; overflow: hidden; border: 1px solid rgba(233, 201, 140, .50); background: #0c0d12; box-shadow: inset 0 2px 4px rgba(0, 0, 0, .6), 0 0 10px rgba(233, 201, 140, .14); display: flex; }
+.live-b { display: block; height: 100%; background: linear-gradient(180deg, #6d6d6d 0%, #2a2a2a 45%, #060606 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22); transition: width .28s ease; }
+.live-w { display: block; height: 100%; background: linear-gradient(180deg, #ffffff 0%, #f4eddc 50%, #c7bca4 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9); transition: width .28s ease; }
+.live-bar::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px; width: 2px; transform: translateX(-50%) rotate(18deg); background: linear-gradient(180deg, #fff6d0, #d9a94e); box-shadow: 0 0 8px rgba(255, 214, 130, .9); }
+.confetti-layer { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
+.gold-petal { position: absolute; top: -14px; width: 7px; height: 11px; border-radius: 60% 60% 50% 50% / 70% 70% 40% 40%; opacity: 0; background: linear-gradient(145deg, #fff6c8, #ffd76a 45%, #c9932e); box-shadow: 0 0 6px rgba(255, 214, 130, .7); animation: petalFall 2.8s linear forwards; }
+@keyframes petalFall {
+  0% { opacity: 0; transform: translate3d(0, -10px, 0) rotate(0deg); }
+  8% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(var(--dx, 18px), 105vh, 0) rotate(var(--rot, 380deg)); }
+}
 
 /* ───────────────────────── 토스트 */
 .toast {
@@ -878,6 +908,9 @@ button { font-family: inherit; color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .sheet { animation: none; }
   .switch, .switch .knob, .toast { transition: none; }
+  .gold-petal { display: none; }
+  .turn-rail::after, .turn-pill { animation: none; }
+  .live-b, .live-w { transition: none; }
 }</style>
 </head>
 <body>
@@ -1660,7 +1693,7 @@ button { font-family: inherit; color: inherit; }
   };
 
   function defaultSettings() {
-    return { sound: true, coords: true, confirm: true, boardSkin: 'kaya', stoneSkin: 'classic' };
+    return { sound: true, coords: true, confirm: true, numbers: false, boardSkin: 'kaya', stoneSkin: 'classic' };
   }
 
   function defaultWallet() {
@@ -2398,9 +2431,10 @@ button { font-family: inherit; color: inherit; }
     } catch (e) { /* ignore */ }
   })();
 
-  // ── 착수 파문(ripple) 애니메이션 상태
-  var ripple = null, rippleRaf = 0, lastSeenMove = -1, latestCanvas = null, latestView = null;
-  var RIPPLE_MS = 560;
+  // ── 착수 파문(ripple) · 사석 사라짐 페이드 애니메이션 상태 (8차 강화)
+  var ripple = null, fade = null, rippleRaf = 0, lastSeenMove = -1, lastSeenFadeToken = -1, latestCanvas = null, latestView = null;
+  var RIPPLE_MS = 640;
+  var FADE_MS = 460;
   function nowMs() {
     if (global.performance && global.performance.now) return global.performance.now();
     return Date.now();
@@ -2413,39 +2447,83 @@ button { font-family: inherit; color: inherit; }
     if (!(p >= 0 && p < n * n)) return;
     var cx = pad + (p % n) * cell, cy = pad + Math.floor(p / n) * cell;
     var k = el / RIPPLE_MS;
-    // 착수 직후 돌 테두리 번쩍임
-    var flashA = Math.max(0, 1 - k * 2.4);
+    ctx.save();
+    // 1) 착수 직후 돌 테두리 번쩍임 + 중심 광휘
+    var flashA = Math.max(0, 1 - k * 2.2);
     if (flashA > 0.01) {
-      ctx.strokeStyle = 'rgba(255,240,205,' + (0.9 * flashA).toFixed(3) + ')';
-      ctx.lineWidth = Math.max(1.6, r * 0.18);
+      var fg = ctx.createRadialGradient(cx, cy, 0, cx, cy, r * 1.35);
+      fg.addColorStop(0, 'rgba(255,244,214,' + (0.55 * flashA).toFixed(3) + ')');
+      fg.addColorStop(0.55, 'rgba(255,226,166,' + (0.22 * flashA).toFixed(3) + ')');
+      fg.addColorStop(1, 'rgba(255,226,166,0)');
+      ctx.fillStyle = fg;
+      ctx.beginPath(); ctx.arc(cx, cy, r * 1.35, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,246,220,' + (0.95 * flashA).toFixed(3) + ')';
+      ctx.lineWidth = Math.max(1.6, r * 0.19);
       ctx.beginPath(); ctx.arc(cx, cy, r * 1.02, 0, TAU); ctx.stroke();
     }
-    // 퍼져 나가는 파문 링 두 겹 (금빛 → 옥빛)
-    var ease = 1 - Math.pow(1 - k, 2.2);
-    for (var i = 0; i < 2; i++) {
-      var kk = Math.max(0, ease - i * 0.22);
+    // 2) 고급 동심원 파문 네 겹 (샴페인 골드 → 옥빛 → 연금 → 화이트)
+    var cols = ['255,226,166', '120,235,200', '255,214,130', '255,250,235'];
+    var ease = 1 - Math.pow(1 - k, 2.3);
+    for (var i = 0; i < 4; i++) {
+      var kk = Math.max(0, ease - i * 0.17);
       if (kk <= 0) continue;
-      var rr = r * (1.05 + kk * 1.4);
-      var aa = (1 - k) * (1 - k) * (i === 0 ? 0.9 : 0.6);
-      ctx.strokeStyle = (i === 0 ? 'rgba(255,226,166,' : 'rgba(120,235,200,') + aa.toFixed(3) + ')';
-      ctx.lineWidth = Math.max(1.2, r * (i === 0 ? 0.14 : 0.10));
+      var rr = r * (1.02 + kk * (1.05 + i * 0.16));
+      var aa = (1 - k) * (1 - k) * (i === 0 ? 0.92 : (0.66 - i * 0.09));
+      ctx.strokeStyle = 'rgba(' + cols[i] + ',' + aa.toFixed(3) + ')';
+      ctx.lineWidth = Math.max(1, r * (i === 0 ? 0.15 : 0.085 - i * 0.01));
       ctx.beginPath(); ctx.arc(cx, cy, rr, 0, TAU); ctx.stroke();
     }
+    // 3) 바깥으로 흩어지는 금빛 미세 불티
+    for (var s = 0; s < 8; s++) {
+      var a = s * TAU / 8 + 0.35;
+      var d = r * (0.7 + ease * 1.55 + (s % 2) * 0.12);
+      var sa = (1 - k) * (1 - k) * 0.85;
+      ctx.fillStyle = 'rgba(' + (s % 2 ? '255,235,180' : '150,240,210') + ',' + sa.toFixed(3) + ')';
+      ctx.beginPath(); ctx.arc(cx + Math.cos(a) * d, cy + Math.sin(a) * d, Math.max(0.9, r * 0.075 * (1 - k * 0.5)), 0, TAU); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function drawFade(ctx, pad, cell, n, r) {
+    if (!fade) return;
+    var el = nowMs() - fade.t0;
+    if (el < 0 || el > FADE_MS) { fade = null; return; }
+    var k = el / FADE_MS;
+    var e = 1 - Math.pow(1 - k, 1.6);
+    ctx.save();
+    for (var i = 0; i < fade.stones.length; i++) {
+      var st = fade.stones[i];
+      if (!(st.p >= 0 && st.p < n * n)) continue;
+      var cx = pad + (st.p % n) * cell, cy = pad + Math.floor(st.p / n) * cell;
+      // 부드럽게 밝아지며 위로 스쳐 사라지는 잔영
+      var a = Math.max(0, 1 - e);
+      ctx.globalAlpha = a * 0.92;
+      drawStone(ctx, cx, cy, r * (1 + e * 0.16), st.color, latestView && latestView.skinStone || 'classic');
+      // 사라지는 돌 주위 옥빛•금빛 미립자
+      var gg = ctx.createRadialGradient(cx, cy, r * 0.2, cx, cy, r * (1.3 + e * 0.9));
+      gg.addColorStop(0, 'rgba(255,232,170,' + (0.38 * a).toFixed(3) + ')');
+      gg.addColorStop(1, 'rgba(255,232,170,0)');
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = gg;
+      ctx.beginPath(); ctx.arc(cx, cy, r * (1.3 + e * 0.9), 0, TAU); ctx.fill();
+      for (var s = 0; s < 6; s++) {
+        var ang = s * TAU / 6 + st.p * 0.7;
+        var d = r * (0.5 + e * 1.5);
+        ctx.fillStyle = 'rgba(255,230,170,' + (a * 0.8).toFixed(3) + ')';
+        ctx.beginPath(); ctx.arc(cx + Math.cos(ang) * d, cy + Math.sin(ang) * d - e * r * 0.7, Math.max(0.8, r * 0.085 * a), 0, TAU); ctx.fill();
+      }
+    }
+    ctx.restore();
   }
   function scheduleRipple() {
     if (typeof global.requestAnimationFrame !== 'function') return;
     if (rippleRaf) return;
     var tick = function () {
       rippleRaf = 0;
-      if (!ripple) return;
-      var el = nowMs() - ripple.t0;
-      if (el >= RIPPLE_MS) {
-        ripple = null;
-        if (latestCanvas && latestView) draw(latestCanvas, latestView);
-        return;
-      }
+      var nowT = nowMs();
+      if (ripple && nowT - ripple.t0 >= RIPPLE_MS) ripple = null;
+      if (fade && nowT - fade.t0 >= FADE_MS) fade = null;
       if (latestCanvas && latestView) draw(latestCanvas, latestView);
-      if (ripple && !rippleRaf) rippleRaf = global.requestAnimationFrame(tick);
+      if ((ripple || fade) && !rippleRaf) rippleRaf = global.requestAnimationFrame(tick);
     };
     rippleRaf = global.requestAnimationFrame(tick);
   }
@@ -2748,6 +2826,12 @@ button { font-family: inherit; color: inherit; }
     } else if (view.lastMove < 0) {
       lastSeenMove = -1;
     }
+    // 사석 사라짐 페이드 트리거 (새 캡처 토큰이 오면 짧게 재생)
+    if (view.capture && view.capture.token !== lastSeenFadeToken) {
+      lastSeenFadeToken = view.capture.token;
+      fade = { stones: view.capture.stones || [], t0: nowMs() };
+      if (fade.stones.length) scheduleRipple(); else fade = null;
+    }
 
     // 격자 (음각 느낌: 아래쪽 은은한 하이라이트 + 먹선)
     var hi = view.skinBoard === 'walnut' ? 'rgba(255,230,180,0.10)' : 'rgba(255,246,224,0.16)';
@@ -2828,6 +2912,9 @@ button { font-family: inherit; color: inherit; }
       drawStone(ctx, cx, cy, r, c, view.skinStone || 'classic');
     }
 
+    // 따낸 돌(사석) 사라짐 부드러운 페이드 — 방금 잡힌 돌이 잔영처럼 날아가며 사라진다
+    drawFade(ctx, pad, cell, n, r);
+
     // 사석 표시(✕) — 옥빛 + 어두운 받침선으로 흑·백돌 모두에서 선명
     if (view.deadSet) {
       ctx.lineCap = 'round';
@@ -2857,25 +2944,63 @@ button { font-family: inherit; color: inherit; }
       }
     }
 
-    // 마지막 수 표시 — 샴페인 골드 링 (흑·백돌 모두에서 또렷하게)
+    // 마지막 수 표시 — 샴페인 골드 이중 링 + 네 방향 금빛 눈금 (흑·백돌 모두에서 또렷하게)
     if (view.lastMove >= 0 && view.board[view.lastMove]) {
       var lx = pad + (view.lastMove % n) * cell, ly = pad + Math.floor(view.lastMove / n) * cell;
-      var lg2 = ctx.createRadialGradient(lx, ly, 0, lx, ly, r * 1.18);
-      lg2.addColorStop(0, 'rgba(255,214,130,0.42)');
-      lg2.addColorStop(0.6, 'rgba(255,214,130,0.15)');
+      var lg2 = ctx.createRadialGradient(lx, ly, 0, lx, ly, r * 1.28);
+      lg2.addColorStop(0, 'rgba(255,214,130,0.50)');
+      lg2.addColorStop(0.55, 'rgba(255,214,130,0.18)');
       lg2.addColorStop(1, 'rgba(255,214,130,0)');
       ctx.fillStyle = lg2;
-      ctx.beginPath(); ctx.arc(lx, ly, r * 1.18, 0, TAU); ctx.fill();
-      ctx.strokeStyle = 'rgba(22,11,2,0.60)';
-      ctx.lineWidth = Math.max(2.6, r * 0.27);
+      ctx.beginPath(); ctx.arc(lx, ly, r * 1.28, 0, TAU); ctx.fill();
+      // 외곽 얇은 금박 링
+      ctx.strokeStyle = 'rgba(255,232,180,0.78)';
+      ctx.lineWidth = Math.max(1, r * 0.07);
+      ctx.beginPath(); ctx.arc(lx, ly, r * 0.86, 0, TAU); ctx.stroke();
+      // 네 방향 금빛 눈금
+      ctx.strokeStyle = '#ffe6ae';
+      ctx.lineWidth = Math.max(1.3, r * 0.10);
+      ctx.lineCap = 'round';
+      for (var tickI = 0; tickI < 4; tickI++) {
+        var ta = tickI * Math.PI / 2 + Math.PI / 4;
+        ctx.beginPath();
+        ctx.moveTo(lx + Math.cos(ta) * r * 0.76, ly + Math.sin(ta) * r * 0.76);
+        ctx.lineTo(lx + Math.cos(ta) * r * 1.0, ly + Math.sin(ta) * r * 1.0);
+        ctx.stroke();
+      }
+      // 중심 골드 링
+      ctx.strokeStyle = 'rgba(22,11,2,0.62)';
+      ctx.lineWidth = Math.max(2.8, r * 0.29);
       ctx.beginPath(); ctx.arc(lx, ly, r * 0.34, 0, TAU); ctx.stroke();
       ctx.strokeStyle = '#ffd98a';
-      ctx.lineWidth = Math.max(1.5, r * 0.15);
+      ctx.lineWidth = Math.max(1.6, r * 0.16);
       ctx.beginPath(); ctx.arc(lx, ly, r * 0.34, 0, TAU); ctx.stroke();
-      ctx.fillStyle = 'rgba(22,11,2,0.62)';
-      ctx.beginPath(); ctx.arc(lx, ly, r * 0.17, 0, TAU); ctx.fill();
-      ctx.fillStyle = '#ffe9b0';
-      ctx.beginPath(); ctx.arc(lx, ly, r * 0.10, 0, TAU); ctx.fill();
+      if (!(view.numbersOn && view.numbers && view.numbers[view.lastMove])) {
+        ctx.fillStyle = 'rgba(22,11,2,0.62)';
+        ctx.beginPath(); ctx.arc(lx, ly, r * 0.17, 0, TAU); ctx.fill();
+        ctx.fillStyle = '#ffe9b0';
+        ctx.beginPath(); ctx.arc(lx, ly, r * 0.10, 0, TAU); ctx.fill();
+      }
+    }
+
+    // 착수 순서 번호 표시 (설정 켜짐) — 마지막 수 링 위에 그려 번호가 가려지지 않는다
+    if (view.numbersOn && view.numbers) {
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (i = 0; i < n * n; i++) {
+        var num = view.numbers[i];
+        if (!num || !view.board[i]) continue;
+        var nx = pad + (i % n) * cell, ny = pad + Math.floor(i / n) * cell + 0.4;
+        var digits = num >= 100 ? 3 : (num >= 10 ? 2 : 1);
+        var fsN = Math.max(5.5, r * (digits === 3 ? 0.66 : (digits === 2 ? 0.78 : 0.90)));
+        ctx.font = '800 ' + fsN.toFixed(1) + 'px "JetBrains Mono", Pretendard, sans-serif';
+        var isB = view.board[i] === 1;
+        ctx.lineWidth = Math.max(1.1, fsN * 0.24);
+        ctx.strokeStyle = isB ? 'rgba(0,0,0,0.88)' : 'rgba(255,252,240,0.92)';
+        ctx.strokeText(String(num), nx, ny);
+        ctx.fillStyle = isB ? 'rgba(255,246,220,0.97)' : 'rgba(26,16,4,0.94)';
+        ctx.fillText(String(num), nx, ny);
+      }
     }
 
     // 추천 수(힌트) 표시 — 청록 링 + 발광
@@ -3231,6 +3356,7 @@ button { font-family: inherit; color: inherit; }
       switchBtn('toggle', 'sound', state.settings.sound, '효과음') +
       switchBtn('toggle', 'coords', state.settings.coords, '좌표 표시 (A~T · 1~19)') +
       switchBtn('toggle', 'confirm', state.settings.confirm, '착수 확인 (두 번 탭)') +
+      switchBtn('toggle', 'numbers', state.settings.numbers, '착수 번호 표시 (1, 2, 3…)') +
       '<p class="fine">효과음은 기기 안에서 합성하고, 대국 기록은 이 기기에만 저장됩니다. AI는 기기 안에서 즉시 두는 전술 엔진이며 KataGo 같은 신경망 엔진이 아닙니다.</p>' +
       '<div class="store-entry"><span class="se-txt">스토어 상품 · 구매 복원 · 약관<br><b>실제 결제 연동 전 · 체험 모드</b></span>' +
       '<button class="btn-outline btn-sm" data-act="open-store">설정 · 상점</button></div>' +
@@ -3291,11 +3417,11 @@ button { font-family: inherit; color: inherit; }
     else if (g.mode === 'ai') name = colorName(color) + ' · 나';
     else name = colorName(color);
     var active = g.phase === 'play' && g.turn === color;
-    return '<div class="player-bar' + (active ? ' active' : '') + '">' +
+    return '<div class="player-bar' + (active ? ' active ' + (color === 1 ? 'b' : 'w') : '') + '">' +
       '<span class="stone-dot ' + (color === 1 ? 'b' : 'w') + '"></span>' +
       '<div class="pb-info"><div class="pb-name">' + esc(name) + (pos === 'bottom' ? '' : '') + '</div>' +
       '<div class="pb-meta">따낸 돌 <b>' + g.capturedBy[color] + '</b></div></div>' +
-      (active ? '<span class="turn-pill">차례</span>' : '') +
+      (active ? '<span class="turn-pill">' + colorName(color) + ' 차례</span>' : '') +
       '</div>';
   }
 
@@ -3307,6 +3433,8 @@ button { font-family: inherit; color: inherit; }
     var botColor = 3 - topColor;
     var h = '<section class="game">';
     h += playerBar(g, topColor, 'top');
+    /* 8차: 금박 턴 레일 — 현재 차례(흑/백)에 따라 빛줄기가 흐른다 */
+    if (g.phase === 'play') h += '<div class="turn-rail ' + (g.turn === 1 ? 'b' : 'w') + '" aria-hidden="true"></div>';
     h += '<div class="board-wrap"><canvas id="board" aria-label="바둑판"></canvas></div>';
     h += playerBar(g, botColor, 'bottom');
 
@@ -3319,6 +3447,19 @@ button { font-family: inherit; color: inherit; }
     var ntype = state.notice ? state.notice.type : 'info';
     if (g.phase === 'play' || g.phase === 'scoring') {
       h += '<div class="status-line ' + ntype + '">' + esc(statusText) + '</div>';
+      /* 8차: 실시간 형세 판단 바 (금박 테두리·광택 막대) */
+      var bp;
+      if (g.phase === 'scoring' && sc) {
+        var tot = (sc.black + sc.white) || 1;
+        bp = Math.round((sc.black / tot) * 100);
+      } else {
+        bp = HS.estimatePosition(g).blackPct;
+      }
+      bp = Math.max(3, Math.min(97, bp));
+      var posLabel = g.phase === 'scoring' ? '계가 형세' : '실시간 형세';
+      h += '<div class="live-pos" aria-label="' + posLabel + '">' +
+        '<div class="live-pos-head"><span>' + posLabel + ' · 흑 <b>' + bp + '%</b></span><span>백 <b>' + (100 - bp) + '%</b></span></div>' +
+        '<div class="live-bar"><span class="live-b" style="width:' + bp + '%"></span><span class="live-w" style="width:' + (100 - bp) + '%"></span></div></div>';
     }
 
     if (g.phase === 'play') {
@@ -3592,6 +3733,21 @@ button { font-family: inherit; color: inherit; }
   }
 
   // ─────────────────────────────── 시트(모달)
+  /* 8차: 은은한 금빛 꽃가루 연출 (승리·사활 정답) */
+  function confettiHtml(n) {
+    var h = '<div class="confetti-layer" aria-hidden="true">';
+    for (var i = 0; i < (n || 18); i++) {
+      var left = (i * 53 + 7) % 100;
+      var dx = ((i % 5) - 2) * 15;
+      var rot = 200 + (i % 7) * 42;
+      var dur = 2.2 + ((i * 37) % 13) / 10;
+      var delay = ((i * 29) % 10) / 10;
+      var sz = 6 + (i % 3) * 1.6;
+      h += '<span class="gold-petal" style="left:' + left + '%;width:' + sz.toFixed(1) + 'px;height:' + (sz * 1.5).toFixed(1) + 'px;--dx:' + dx + 'px;--rot:' + rot + 'deg;animation-duration:' + dur.toFixed(2) + 's;animation-delay:' + delay.toFixed(2) + 's"></span>';
+    }
+    return h + '</div>';
+  }
+
   function renderSheets() {
     var sh = state.sheet;
     if (!sh) return '';
@@ -3619,6 +3775,7 @@ button { font-family: inherit; color: inherit; }
       var sub = (rec.mode === 'ai' ? 'AI ' + HS.aiLevel(rec.difficulty).name + ' · 내가 ' + colorName(rec.humanColor) : '2인 맞대국') +
         ' · ' + rec.size + '줄' + (rec.handicap ? ' · 접' + rec.handicap + '점' : '') + ' · ' + rec.totalMoves + '수';
       var detail = res.reason === 'score' ? ('흑 ' + fmtScore(res.black) + '집 · 백 ' + fmtScore(res.white) + '집 (덤 ' + fmtScore(rec.komi) + ' 포함)') : '돌을 거두어 대국을 마쳤습니다.';
+      var isWin = !!(res.winner && res.winner !== 0 && (rec.mode === 'ai' ? res.winner === rec.humanColor : true));
       h += '<div class="sheet-backdrop"></div>' +
         '<div class="sheet result-sheet"><div class="sheet-handle"></div>' +
         '<div class="result-kicker">대국 종료</div>' +
@@ -3626,7 +3783,7 @@ button { font-family: inherit; color: inherit; }
         '<div class="result-sub">' + esc(sub) + '</div>' +
         '<div class="result-detail">' + esc(detail) + '</div>' +
         '<div class="sheet-actions"><button class="btn-primary" data-act="go-replay">복기하기</button><button class="btn-ghost" data-act="new-game">새 대국</button></div>' +
-        '<button class="link-btn" data-act="go-home">홈으로</button></div>';
+        '<button class="link-btn" data-act="go-home">홈으로</button></div>' + (isWin ? confettiHtml(20) : '');
     } else if (sh.kind === 'solved') {
       var p = sh.puzzle;
       var nid = nextPuzzleId(p.id);
@@ -3638,7 +3795,7 @@ button { font-family: inherit; color: inherit; }
         (p.note ? '<div class="sheet-note">' + esc(p.note) + '</div>' : '') +
         '<div class="sheet-actions">' +
         (nid ? '<button class="btn-primary" data-act="pz-next">다음 문제</button>' : '') +
-        '<button class="btn-ghost" data-act="pz-list">목록으로</button></div></div>';
+        '<button class="btn-ghost" data-act="pz-list">목록으로</button></div></div>' + confettiHtml(16);
     }
     h += '</div>';
     return h;
@@ -3673,6 +3830,31 @@ button { font-family: inherit; color: inherit; }
     else if (sy > 0 && global.scrollTo) { try { global.scrollTo(0, sy); } catch (e) {} }
   }
 
+  /* 8차: 착수 순서 번호 맵 · 사석 캡처 페이드 토큰 */
+  function moveNumbersOf(moves) {
+    var map = {};
+    if (!moves) return map;
+    for (var i = 0; i < moves.length; i++) {
+      var m = moves[i];
+      var p = Array.isArray(m) ? m[1] : m.p;
+      if (typeof p === 'number' && p >= 0) map[p] = i + 1;
+    }
+    return map;
+  }
+  function captureStones(before, after) {
+    var out = [];
+    for (var i = 0; i < before.length && i < after.length; i++) {
+      if (before[i] && !after[i]) out.push({ p: i, color: before[i] });
+    }
+    return out;
+  }
+  var _captureTok = 0;
+  function noteCapture(before, after) {
+    var st = captureStones(before, after);
+    if (st.length) state.captureFx = { token: ++_captureTok, stones: st };
+    return st.length;
+  }
+
   function boardView() {
     var st = state.settings;
     if (state.screen === 'game' && state.game) {
@@ -3680,7 +3862,9 @@ button { font-family: inherit; color: inherit; }
       var view = {
         size: g.size, board: g.board, lastMove: g.lastMove,
         pending: state.pending, turnColor: g.turn, hint: state.hintMove,
-        showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin
+        showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
+        numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(g.moves) : null,
+        capture: state.captureFx || null
       };
       if (g.phase === 'scoring' && g.score) {
         view.owner = g.score.owner;
@@ -3696,7 +3880,9 @@ button { font-family: inherit; color: inherit; }
       return {
         size: pz.size, board: pz.board, lastMove: pz.lastMove,
         pending: -1, turnColor: pz.turn, hint: -1, solution: sol,
-        showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin
+        showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
+        numbersOn: false, numbers: null,
+        capture: state.captureFx || null
       };
     }
     if (state.screen === 'replay' && state.replay) {
@@ -3705,7 +3891,8 @@ button { font-family: inherit; color: inherit; }
       return {
         size: rp.rec.size, board: rp.game.board, lastMove: lastMove,
         pending: -1, turnColor: rp.game.turn, hint: -1,
-        showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin
+        showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
+        numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(rp.rec.moves.slice(0, rp.step)) : null
       };
     }
     return null;
@@ -3745,6 +3932,7 @@ button { font-family: inherit; color: inherit; }
     if (state.aiTimer) { global.clearTimeout(state.aiTimer); state.aiTimer = null; }
     state.sheet = null;
     state.screen = 'game';
+    state.captureFx = null;
     setNotice('info', g.handicap ? ('접바둑 ' + g.handicap + '점 — 백이 먼저 둡니다.') : (g.moves.length === 0 ? '흑 차례입니다. 판 위의 교점을 눌러 착수하세요.' : ''));
     if (st.mode === 'ai' && st.color === 'random') {
       setNotice('info', '돌가리기 결과 — ' + colorName(humanColor) + '을 잡았습니다.');
@@ -3793,8 +3981,10 @@ button { font-family: inherit; color: inherit; }
         doPass(true);
         return;
       }
+      var beforeBoard = cur.board.slice();
       var mv = cur.play(res.p);
       if (!mv.ok) { doPass(true); return; }
+      noteCapture(beforeBoard, cur.board);
       state.pending = -1;
       state.hintMove = -1;
       state.hintText = '';
@@ -3844,11 +4034,13 @@ button { font-family: inherit; color: inherit; }
     var g = state.game;
     if (!g || g.phase !== 'play') return;
     if (g.mode === 'ai' && g.turn !== g.humanColor) return;
+    var beforeBoard = g.board.slice();
     var res = g.play(p);
     if (!res.ok) {
       if (res.reason === 'illegal') toast(g.turn === g.koPoint ? '패 금지점에는 바로 둘 수 없습니다.' : '둘 수 없는 자리입니다.');
       return;
     }
+    noteCapture(beforeBoard, g.board);
     state.pending = -1;
     state.hintMove = -1;
     state.hintText = '';
@@ -4024,6 +4216,7 @@ button { font-family: inherit; color: inherit; }
     state.pzSolution = -1;
     state.sheet = null;
     state.screen = 'puzzle';
+    state.captureFx = null;
     render();
   }
 
@@ -4031,6 +4224,7 @@ button { font-family: inherit; color: inherit; }
     var pz = state.puzzle;
     if (!pz || pz.status !== 'playing') return;
     state.pzSolution = -1;
+    var beforeBoard = pz.board.slice();
     var res = pz.play(p);
     if (!res.ok) {
       if (res.reason === 'wrong') {
@@ -4040,6 +4234,7 @@ button { font-family: inherit; color: inherit; }
       }
       return;
     }
+    noteCapture(beforeBoard, pz.board);
     if (res.captured > 0) SFX.capture(res.captured); else SFX.place();
     if (res.solved) {
       state.pzFeedback = null;
@@ -4141,7 +4336,7 @@ button { font-family: inherit; color: inherit; }
         return;
       case 'toggle': {
         var k = ds.k;
-        if (k === 'sound' || k === 'coords' || k === 'confirm') {
+        if (k === 'sound' || k === 'coords' || k === 'confirm' || k === 'numbers') {
           state.settings[k] = !state.settings[k];
           HS.saveSettings(state.settings);
           if (k === 'sound') { SFX.setEnabled(state.settings.sound); if (state.settings.sound) SFX.tick(); }

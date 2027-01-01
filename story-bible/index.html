@@ -268,6 +268,51 @@ button, a, input, select { touch-action: manipulation; }
 .card-open .body { display: block; }
 .card-open .name { display: block; }
 .card-open .tag { display: block; }
+/* ── 4차 프리미엄: 가죽·금박 성경 마감 · 오늘의 구절 복사 · 이전/다음 권 이동 바 · 완독 링·배지 ── */
+:root { --leather:#3A1F1C; --leather-d:#24110F; --foil:#F3DDA8; --foil-line:#D9BE7A; --card-edge:#DCCB9F; }
+@media (prefers-color-scheme: dark) { :root { --leather:#241417; --leather-d:#160C0E; --foil:#F0DCA8; --foil-line:#7A6636; --card-edge:#4A4536; } }
+.hero { background: var(--leather); }
+.hero img { opacity: .64; filter: saturate(.86) contrast(1.03); }
+.hero::after { background: linear-gradient(180deg, rgba(40,20,16,.34) 0%, rgba(52,24,20,.66) 44%, rgba(30,14,13,.96) 100%); }
+.hero::before { content:""; position:absolute; left:20px; right:20px; bottom:0; height:3px; z-index:3; background: linear-gradient(90deg, rgba(217,178,95,0), #E8CE8E 18%, #B98B3B 50%, #E8CE8E 82%, rgba(217,178,95,0)); }
+.hero-frame { position:absolute; z-index:2; pointer-events:none; left:9px; right:9px; bottom:9px; top:calc(9px + env(safe-area-inset-top)); border:1px solid rgba(240,214,150,.5); border-radius:12px; box-shadow: inset 0 0 0 3px rgba(240,214,150,.07), inset 0 0 0 4px rgba(240,214,150,.26); }
+.hero-txt { z-index:4; }
+.hero-kicker { color:#F0D593; letter-spacing:.1em; font-weight:700; }
+.hero-txt h1 { font-family:var(--serif); font-weight:700; font-size:33px; letter-spacing:-.01em; color:#FFF4D9; text-shadow:0 1px 0 rgba(70,40,8,.6), 0 3px 14px rgba(0,0,0,.55); }
+.hero-sub { color:#EBD9B4; font-weight:500; }
+.hero-gem { display:inline-block; margin:0 5px; color:#E8CE8E; font-size:10px; vertical-align:middle; }
+.card { border-color: var(--card-edge); background-image: linear-gradient(180deg, rgba(217,178,95,.08) 0%, rgba(217,178,95,0) 34%); box-shadow: var(--shadow), inset 0 1.5px 0 rgba(217,178,95,.45); }
+.rec-card { background-image: linear-gradient(180deg, rgba(217,178,95,.12) 0%, rgba(217,178,95,0) 42%); box-shadow: var(--shadow), inset 0 1.5px 0 rgba(217,178,95,.6); }
+.card.ot .num { background-color:#8F6520; }
+.card.nt .num { background-color:#35606D; }
+.rec-thumb, .r-img { background-color:#22304A; }
+/* 진도 링 + 완독 배지 */
+.prog-head { display: flex; align-items: center; gap: 12px; }
+.prog-info { flex: 1; min-width: 0; }
+.prog-ring { position: relative; flex: none; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; }
+.prog-ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.prog-ring circle { fill: none; stroke-width: 5; }
+.prog-ring .ring-bg { stroke: var(--gold-bg); }
+.prog-ring .ring-fg { stroke: var(--gold); stroke-linecap: round; stroke-dasharray: 125.66; stroke-dashoffset: 125.66; transition: stroke-dashoffset .45s ease; }
+.prog-ring .ring-num { position: relative; font-size: 12.5px; font-weight: 800; color: var(--gold-d); }
+.prog-ring.complete .ring-num { color: var(--navy); }
+.done-badge { display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 10px 12px; border-radius: 14px; background-color: #E9C877; background-image: linear-gradient(135deg, #F7E7B8, #E9C877); color: #3A2604; font-size: 13px; font-weight: 700; line-height: 1.45; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 2px 8px rgba(120,85,20,.18); }
+.done-badge .db-ico { flex: none; font-size: 18px; }
+@media (prefers-color-scheme: dark) { .done-badge { background-color: #4A3A17; background-image: linear-gradient(135deg, #4A3A17, #5C4718); color: #F7E7B8; } }
+/* 오늘의 구절 + 1줄 복사 */
+.tv-card { margin-top: 10px; padding: 12px 14px 13px; border-radius: 16px; background-color: var(--card); border: 1px solid var(--card-edge); box-shadow: var(--shadow), inset 0 1.5px 0 rgba(217,178,95,.45); }
+.tv-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tv-label { font-size: 12px; font-weight: 800; color: var(--gold-d); letter-spacing: .01em; min-width: 0; }
+.tv-copy { flex: none; min-width: 68px; min-height: 40px; padding: 0 14px; border-radius: 99px; background-color: #B8872F; background-image: linear-gradient(160deg, #C99C43, #A97C2B); color: #2A1E05; font-size: 12.5px; font-weight: 800; box-shadow: inset 0 1px 0 rgba(255,255,255,.35); }
+.tv-text { margin: 6px 0 0; font-family: var(--serif); font-weight: 700; font-size: 15px; line-height: 1.6; color: var(--navy); word-break: keep-all; }
+@media (prefers-color-scheme: dark) { .tv-copy { background-color: #E3C07E; background-image: linear-gradient(160deg, #EBCB8E, #D0A757); color: #1A1408; } }
+/* 읽기 화면: 이전 권 / 다음 권 연속 이동 바 */
+.r-nextbar { display: flex; gap: 8px; margin-top: 22px; }
+.r-nextbar button { flex: 1; min-width: 0; min-height: 58px; display: flex; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 12px; border-radius: 14px; border: 1px solid var(--card-edge); background-color: var(--card); color: var(--navy); text-align: left; box-shadow: inset 0 1.5px 0 rgba(217,178,95,.4); }
+.r-nextbar .nb-next { text-align: right; align-items: flex-end; }
+.r-nextbar .nb-cap { font-size: 11px; font-weight: 800; color: var(--gold-d); letter-spacing: .02em; }
+.r-nextbar .nb-name { max-width: 100%; font-family: var(--serif); font-weight: 700; font-size: 14px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.r-nextbar button:disabled { opacity: .4; }
 @media print {
   body * { visibility: hidden !important; }
   #sbWsOut, #sbWsOut * { visibility: visible !important; }
@@ -282,16 +327,26 @@ button, a, input, select { touch-action: manipulation; }
   <section id="listView" aria-label="66권 목록">
     <header class="hero">
       <img src="images/cover.jpg" alt="열린 성경과 별빛, 비둘기 일러스트">
+      <div class="hero-frame" aria-hidden="true"></div>
       <div class="hero-txt">
         <div class="hero-kicker">초·중·고등학생을 위한</div>
         <h1>이야기 성경 66권</h1>
-        <div class="hero-sub">구약 39권 · 신약 27권 — 쉽고 따뜻한 66권 이야기</div>
+        <div class="hero-sub">구약 39권 <span class="hero-gem" aria-hidden="true">✦</span> 신약 27권 — 쉽고 따뜻한 66권 이야기</div>
       </div>
     </header>
 
     <div class="progress-wrap">
-      <div class="progress-top"><span>나의 읽기 진도</span><span><b id="pDone">0</b> / 66권</span></div>
-      <div class="bar"><i id="pBar"></i></div>
+      <div class="prog-head">
+        <div class="prog-info">
+          <div class="progress-top"><span>나의 읽기 진도</span><span><b id="pDone">0</b> / 66권</span></div>
+          <div class="bar"><i id="pBar"></i></div>
+        </div>
+        <div class="prog-ring" id="pRing" role="img" aria-label="전체 읽기 진도 0/66권 · 0%">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle class="ring-bg" cx="24" cy="24" r="20"></circle><circle class="ring-fg" id="pRingFg" cx="24" cy="24" r="20"></circle></svg>
+          <span class="ring-num" id="pRingPct">0%</span>
+        </div>
+      </div>
+      <div class="done-badge" id="doneBadge" role="status" hidden><span class="db-ico" aria-hidden="true">🏅</span><span>66권 완독을 축하해요! 구약 39권 · 신약 27권을 모두 읽었어요.</span></div>
       <div class="prog-split" role="group" aria-label="구약·신약 개별 진도">
         <div class="prog-chip ot" id="pOtChip">
           <div class="pc-top"><span class="pc-tag">구약</span><span class="pc-num"><b id="pOtDone">0</b>/39권</span><span class="pc-pct" id="pOtPct">0%</span></div>
@@ -325,6 +380,13 @@ button, a, input, select { touch-action: manipulation; }
         </span>
         <span class="rec-go" aria-hidden="true">읽기 ›</span>
       </button>
+      <div class="tv-card" id="todayVerse" aria-label="오늘의 구절">
+        <div class="tv-top">
+          <span class="tv-label">오늘의 구절 · <span id="tvRef"></span></span>
+          <button type="button" class="tv-copy" id="btnCopyVerse" aria-label="오늘의 구절 한 줄 복사">구절 복사</button>
+        </div>
+        <p class="tv-text" id="tvText"></p>
+      </div>
     </div>
 
     <div class="controls">
@@ -387,6 +449,10 @@ button, a, input, select { touch-action: manipulation; }
       <div class="sec"><div class="lbl"><i></i>쉬운 이야기</div><p id="rStory"></p></div>
       <div class="verse"><div class="ref" id="rVref"></div><p id="rVm"></p></div>
       <div class="quest"><div class="ref">생각해 볼 질문</div><p id="rQ"></p></div>
+      <nav class="r-nextbar" id="rNextBar" aria-label="이전 권·다음 권 연속 이동">
+        <button type="button" id="nbPrev"><span class="nb-cap">‹ 이전 권</span><span class="nb-name" id="nbPrevName"></span></button>
+        <button type="button" class="nb-next" id="nbNext"><span class="nb-cap">다음 권 ›</span><span class="nb-name" id="nbNextName"></span></button>
+      </nav>
     </div>
     <nav class="r-nav">
       <button id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>이전</button>
@@ -622,6 +688,15 @@ function renderRec(){
   img.alt = b.ko + ' 삽화';
   el.setAttribute('aria-label', '오늘의 추천 ' + b.no + ' ' + b.ko + ' 읽기 — ' + b.tag);
   el.dataset.no = String(b.no);
+  const tvRef = $('#tvRef'), tvText = $('#tvText'), tvCard = $('#todayVerse');
+  if (tvRef) tvRef.textContent = b.vref;
+  if (tvText) tvText.textContent = '\u201C' + b.vm + '\u201D';
+  if (tvCard) tvCard.setAttribute('aria-label', '오늘의 구절 — ' + b.ko + ' ' + b.vref);
+}
+function todayVerseLine(){
+  const b = todayRecNo ? BOOKS[todayRecNo - 1] : null;
+  if (!b) return '';
+  return '[이야기 성경 66권 · 오늘의 구절] ' + b.ko + ' ' + b.vref + ' — ' + b.vm;
 }
 
 function renderChips(){
@@ -689,6 +764,18 @@ function updateProgress(){
   $('#pNtBar').style.width = (nt / 27 * 100).toFixed(1) + '%';
   $('#pOtChip').setAttribute('aria-label', '구약 ' + ot + '/39권 · ' + otP + '%');
   $('#pNtChip').setAttribute('aria-label', '신약 ' + nt + '/27권 · ' + ntP + '%');
+  const pctAll = Math.round(n / 66 * 100);
+  const ring = $('#pRing');
+  if (ring) {
+    const fg = $('#pRingFg');
+    if (fg) fg.style.strokeDashoffset = (125.66 * (1 - n / 66)).toFixed(2);
+    const rp = $('#pRingPct');
+    if (rp) rp.textContent = pctAll + '%';
+    ring.setAttribute('aria-label', '전체 읽기 진도 ' + n + '/66권 · ' + pctAll + '%');
+    ring.classList.toggle('complete', n >= 66);
+  }
+  const db = $('#doneBadge');
+  if (db) db.hidden = n < 66;
   const hasProgress = !!(readSet.size || bmSet.size || lastNo);
   const ro = $('#resetOpen');
   if (ro) ro.hidden = !hasProgress;
@@ -788,6 +875,17 @@ function updateReaderBtns(){
   bm.innerHTML = isBm ? svgBm : svgBmO;
   $('#prevBtn').disabled = cur <= 1;
   $('#nextBtn').disabled = cur >= 66;
+  const prevBook = cur > 1 ? BOOKS[cur - 2] : null;
+  const nextBook = cur < 66 ? BOOKS[cur] : null;
+  const nbPrev = $('#nbPrev'), nbNext = $('#nbNext');
+  if (nbPrev && nbNext) {
+    nbPrev.disabled = !prevBook;
+    nbNext.disabled = !nextBook;
+    $('#nbPrevName').textContent = prevBook ? (prevBook.no + ' ' + prevBook.ko) : '첫 번째 권';
+    $('#nbNextName').textContent = nextBook ? (nextBook.no + ' ' + nextBook.ko) : '마지막 권';
+    nbPrev.setAttribute('aria-label', prevBook ? ('이전 권 ' + prevBook.no + ' ' + prevBook.ko + ' 읽기') : '이전 권 없음');
+    nbNext.setAttribute('aria-label', nextBook ? ('다음 권 ' + nextBook.no + ' ' + nextBook.ko + ' 읽기') : '다음 권 없음');
+  }
   $('#rTitle').innerHTML = esc(b.ko) + (isRead ? '<span class="done-tag">읽음</span>' : '');
   if (navigator.vibrate && isRead) { try{ navigator.vibrate(8); }catch(e){} }
 }
@@ -872,6 +970,13 @@ $('#rBm').addEventListener('click', () => { toggleBm(cur); updateReaderBtns(); }
 $('#readBtn').addEventListener('click', () => { toggleRead(cur); updateReaderBtns(); });
 $('#prevBtn').addEventListener('click', () => { if (cur > 1) openBook(cur - 1); });
 $('#nextBtn').addEventListener('click', () => { if (cur < 66) openBook(cur + 1); });
+$('#nbPrev').addEventListener('click', () => { if (cur > 1) openBook(cur - 1); });
+$('#nbNext').addEventListener('click', () => { if (cur < 66) openBook(cur + 1); });
+$('#btnCopyVerse').addEventListener('click', () => {
+  const text = todayVerseLine();
+  if (!text) return;
+  copyText(text).then(ok => showToastSafe(ok ? '오늘의 구절을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요'));
+});
 
 
 /* ── Play Store 패키지: 부분유료(체험 모드) · 구매 복원 · 학습 팩 · 뒤로가기 ── */
@@ -979,6 +1084,34 @@ function handleRestore(){
 }
 
 let toastTimer = null;
+function legacyCopy(text){
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+function copyText(text){
+  return new Promise(resolve => {
+    let done = false;
+    const finish = ok => { if (!done) { done = true; resolve(ok); } };
+    if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(() => finish(true), () => finish(legacyCopy(text)));
+      return;
+    }
+    finish(legacyCopy(text));
+  });
+}
 function showToastSafe(msg){
   let t = $('#sbToast');
   if (!t) {

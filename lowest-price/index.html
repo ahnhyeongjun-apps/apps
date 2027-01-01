@@ -1214,6 +1214,52 @@ button, a, input, select { touch-action: manipulation; }
 .offer-unit { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: var(--radius-pill); background: var(--card); box-shadow: inset 0 0 0 1px rgba(128, 128, 128, 0.14); color: var(--text); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .offer-row.winner .offer-unit { background: var(--card); }
 .summary-bar .share-bar-icon { background: var(--amber-bg); color: var(--amber); }
+/* ── 4차 프리미엄: 금박 리본 · 배송비 필터 토글 · 단가 가성비 배지 · 목록 빠른 초기화(되돌리기) ── */
+:root { --gold: #A87B22; --gold-bg: #FBF1D9; --gold-hi: #F3DDA8; --gold-ink: #2A1E05; }
+@media (prefers-color-scheme: dark) { :root { --gold: #D6AE62; --gold-bg: rgba(214, 174, 98, 0.18); --gold-hi: #F3DDA8; --gold-ink: #20180A; } }
+.offer-row.winner {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  padding: 0 14px 14px;
+  align-items: center;
+  background-color: var(--green-bg);
+  box-shadow: inset 0 0 0 1.5px var(--gold), 0 6px 18px rgba(120, 85, 20, 0.16);
+  overflow: hidden;
+}
+.gold-ribbon {
+  flex: 0 0 calc(100% + 28px);
+  margin: 0 -14px;
+  padding: 7px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background-color: #D9B25F;
+  background-image: linear-gradient(90deg, #B1873A 0%, #D9B25F 24%, #F3DDA8 50%, #D9B25F 76%, #B1873A 100%);
+  color: var(--gold-ink);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.3;
+}
+.gold-ribbon .gr-left { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.gold-ribbon .gr-right { font-weight: 700; opacity: .86; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 360px) {
+  .gold-ribbon { font-size: 11px; padding: 6px 12px; }
+  .gold-ribbon .gr-right { display: none; }
+}
+.value-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: var(--radius-pill); font-size: 11px; font-weight: 800; line-height: 1.2; white-space: nowrap; background: var(--fill); color: var(--quiet); margin-top: 2px; }
+.value-badge.best { background-color: #D9B25F; background-image: linear-gradient(135deg, #F3DDA8, #D9B25F); color: #2A1E05; }
+.ship-filter-row .sort-btn { padding: 0 10px; }
+.list-head-right { display: flex; align-items: center; gap: 8px; }
+.list-clear { min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--red-bg); color: var(--red); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.toast { display: flex; align-items: center; gap: 10px; white-space: normal; width: max-content; max-width: calc(100vw - 32px); }
+.toast.show { pointer-events: auto; }
+.toast > span { min-width: 0; text-align: center; }
+.toast .toast-action { flex: none; min-height: 44px; min-width: 44px; padding: 0 12px; border-radius: var(--radius-pill); background: var(--on-key); color: var(--key); font-size: 12.5px; font-weight: 800; }
+@media (prefers-color-scheme: dark) {
+  .value-badge.best { color: #20180A; }
+}
 </style>
 </head>
 <body>
@@ -1294,6 +1340,14 @@ button, a, input, select { touch-action: manipulation; }
             <button type="button" class="sort-btn" data-sort="unit">단가순</button>
           </div>
         </div>
+        <div class="controls-row ship-filter-row" style="margin-top:10px" id="shipFilterRow" hidden>
+          <span style="font-size:13px;color:var(--quiet);font-weight:600">배송 조건</span>
+          <div class="sort-group" id="shipFilter" role="group" aria-label="배송비 조건 필터">
+            <button type="button" class="sort-btn active" data-ship-filter="all" aria-pressed="true">전체</button>
+            <button type="button" class="sort-btn" data-ship-filter="free" aria-pressed="false">무료배송</button>
+            <button type="button" class="sort-btn" data-ship-filter="paid" aria-pressed="false">배송비 포함</button>
+          </div>
+        </div>
       </section>
 
       <button type="button" class="share-bar" id="btnShare" aria-label="비교표 공유 링크 복사">
@@ -1323,7 +1377,10 @@ button, a, input, select { touch-action: manipulation; }
       <section class="card">
         <div class="list-header">
           <h2 class="list-title">판매처별 비교</h2>
-          <span class="list-count" id="offerCount">0곳</span>
+          <div class="list-head-right">
+            <span class="list-count" id="offerCount">0곳</span>
+            <button type="button" class="list-clear hidden" id="btnClearOffers" aria-label="이 상품의 판매처 목록 비우기">목록 비우기</button>
+          </div>
         </div>
         <div class="offer-list" id="offerList"></div>
       </section>
@@ -1699,6 +1756,7 @@ button, a, input, select { touch-action: manipulation; }
   let sharedPreview = null;
   let viewingShared = false;
   let deferredInstallPrompt = null;
+  let shipFilter = 'all';
 
   function uid(prefix) {
     return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
@@ -2286,14 +2344,53 @@ button, a, input, select { touch-action: manipulation; }
     return parts.join(' · ');
   }
 
-  function showToast(msg) {
+  function showToast(msg, actionLabel, onAction) {
     const t = document.getElementById('toast');
-    t.textContent = msg;
+    t.textContent = '';
+    const span = document.createElement('span');
+    span.textContent = msg;
+    t.appendChild(span);
+    const hasAction = Boolean(actionLabel && typeof onAction === 'function');
+    if (hasAction) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'toast-action';
+      btn.textContent = actionLabel;
+      btn.addEventListener('click', function() {
+        clearTimeout(showToast._timer);
+        t.classList.remove('show');
+        onAction();
+      });
+      t.appendChild(btn);
+    }
     t.classList.add('show');
     clearTimeout(showToast._timer);
     showToast._timer = setTimeout(function() {
       t.classList.remove('show');
-    }, 2000);
+    }, hasAction ? 5600 : 2000);
+  }
+
+  function clearOffersQuick() {
+    if (isPreviewView()) { showToast('공유받은 비교표는 내 목록에 저장한 뒤 버우울 수 있어요'); return; }
+    const prod = getActiveProduct();
+    if (!prod || !prod.offers.length) return;
+    const pid = prod.id;
+    const snapshot = prod.offers.map(function(o) { return Object.assign({}, o); });
+    const n = snapshot.length;
+    prod.offers = [];
+    shipFilter = 'all';
+    saveProduct(prod);
+    render();
+    showToast('판매처 ' + n + '곳을 목록에서 비웠어요', '되돌리기', function() {
+      const p = products.find(function(x) { return x.id === pid; });
+      if (!p) { showToast('되돌릴 상품을 찾지 못했어요'); return; }
+      p.offers = snapshot;
+      saveProduct(p);
+      activeId = pid;
+      viewingShared = false;
+      render();
+      showToast('판매처 ' + n + '곳을 되돌렸어요');
+    });
   }
 
   function sortedOffers(prod) {
@@ -2343,6 +2440,8 @@ button, a, input, select { touch-action: manipulation; }
       qtyValue.textContent = '1개';
       btnIsland.classList.remove('on');
       offerCount.textContent = '0곳';
+      document.getElementById('shipFilterRow').hidden = true;
+      document.getElementById('btnClearOffers').classList.add('hidden');
       document.getElementById('btnShare').classList.add('hidden');
       document.getElementById('btnSaveShared').classList.add('hidden');
       document.getElementById('btnAddOffer').classList.remove('hidden');
@@ -2362,13 +2461,29 @@ button, a, input, select { touch-action: manipulation; }
     qtyValue.textContent = prod.qty + '개';
     btnIsland.classList.toggle('on', Boolean(prod.island));
 
-    document.querySelectorAll('.sort-btn').forEach(function(btn) {
+    document.querySelectorAll('.sort-btn[data-sort]').forEach(function(btn) {
       btn.classList.toggle('active', btn.dataset.sort === prod.sort);
     });
 
     const enriched = sortedOffers(prod);
+    const shipFilterRow = document.getElementById('shipFilterRow');
+    const clearBtn = document.getElementById('btnClearOffers');
+    if (shipFilterRow) {
+      shipFilterRow.hidden = enriched.length === 0;
+      shipFilterRow.querySelectorAll('[data-ship-filter]').forEach(function(btn) {
+        const on = btn.getAttribute('data-ship-filter') === shipFilter;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    if (clearBtn) clearBtn.classList.toggle('hidden', enriched.length === 0 || isPreview);
+    const shown = enriched.map(function(item, idx) { return { item: item, rank: idx }; }).filter(function(x) {
+      if (shipFilter === 'free') return x.item.calc.totalShip === 0;
+      if (shipFilter === 'paid') return x.item.calc.totalShip > 0;
+      return true;
+    });
 
-    offerCount.textContent = enriched.length + '곳';
+    offerCount.textContent = shipFilter === 'all' ? (enriched.length + '곳') : (shown.length + '곳 / 전체 ' + enriched.length + '곳');
     document.getElementById('btnCopySummary').classList.toggle('hidden', enriched.length === 0);
 
     if (enriched.length === 0) {
@@ -2406,8 +2521,22 @@ button, a, input, select { touch-action: manipulation; }
       '<p class="hero-price">' + fmtWon(best.calc.total) + '<span class="unit">원</span></p>' +
       '<div class="hero-meta">' + metaPills.join('') + '</div>';
 
+    let bestUnit = null;
+    enriched.forEach(function(x) {
+      if (x.calc.perUnit !== null && (bestUnit === null || x.calc.perUnit < bestUnit)) bestUnit = x.calc.perUnit;
+    });
+
     offerList.innerHTML = '';
-    enriched.forEach(function(item, idx) {
+    if (shown.length === 0) {
+      offerList.innerHTML = '<div class="empty-state">' +
+        '<div class="empty-title">조건에 맞는 판매처가 없어요</div>' +
+        '<p class="empty-desc">지금은 ' + (shipFilter === 'free' ? '무료배송' : '배송비 포함') + ' 판매처만 보고 있어요. 다른 판매처도 함께 볼 수 있어요.</p>' +
+        '<button type="button" class="empty-btn" data-empty-act="ship-all">전체 판매처 보기</button>' +
+        '</div>';
+    }
+    shown.forEach(function(entry) {
+      const item = entry.item;
+      const idx = entry.rank;
       const o = item.offer;
       const c = item.calc;
       const isWinner = idx === 0;
@@ -2437,15 +2566,22 @@ button, a, input, select { touch-action: manipulation; }
         diffHtml = '<span class="offer-diff"><span class="diff-cap">1위 대비</span><span class="diff-badge same">동일</span></span>';
       }
 
-      const unitHtml = c.perUnit !== null
+      let unitHtml = c.perUnit !== null
         ? '<span class="offer-unit">' + escapeHtml(c.unitLabel) + '당 ' + fmtWon(c.perUnit) + '원</span>'
         : '';
+      if (c.perUnit !== null && bestUnit !== null) {
+        const uGap = c.perUnit - bestUnit;
+        unitHtml += Math.abs(uGap) < 0.01
+          ? '<span class="value-badge best" title="단위당 가격이 가장 낮아요">가성비 최고</span>'
+          : '<span class="value-badge">단가 1위 대비 +' + fmtWon(Math.round(uGap)) + '원</span>';
+      }
 
       const memoHtml = o.memo
         ? '<span class="offer-memo">' + escapeHtml(o.memo) + '</span>'
         : '';
 
       btn.innerHTML =
+        (isWinner ? '<span class="gold-ribbon"><span class="gr-left">★ 1위 최저가</span><span class="gr-right">배송비·쿠폰 포함 최종 결제액 기준</span></span>' : '') +
         '<div class="offer-left">' +
           '<div class="offer-head">' +
             '<span class="rank-badge">' + (isWinner ? '최저가' : (idx + 1) + '위') + '</span>' +
@@ -2490,6 +2626,7 @@ button, a, input, select { touch-action: manipulation; }
       sb.appendChild(stag);
       sb.addEventListener('click', function() {
         viewingShared = true;
+        shipFilter = 'all';
         render();
       });
       wrap.appendChild(sb);
@@ -2507,6 +2644,7 @@ button, a, input, select { touch-action: manipulation; }
       }
       btn.addEventListener('click', function() {
         viewingShared = false;
+        shipFilter = 'all';
         setActiveId(p.id);
         render();
       });
@@ -2786,6 +2924,7 @@ button, a, input, select { touch-action: manipulation; }
       const act = b.getAttribute('data-empty-act');
       if (act === 'new-product') openProductSheet(null);
       else if (act === 'new-offer') openOfferSheet(null);
+      else if (act === 'ship-all') { shipFilter = 'all'; render(); }
     });
     document.getElementById('btnEditProduct').addEventListener('click', function() {
       const p = getActiveProduct();
@@ -2799,6 +2938,7 @@ button, a, input, select { touch-action: manipulation; }
       products = [];
       usingExampleOnly = false;
       viewingShared = false;
+      shipFilter = 'all';
       setActiveId(null);
       try {
         localStorage.setItem(KEY_SEED_DISMISSED, '1');
@@ -2839,7 +2979,7 @@ button, a, input, select { touch-action: manipulation; }
       render();
     });
 
-    document.querySelectorAll('.sort-btn').forEach(function(btn) {
+    document.querySelectorAll('.sort-btn[data-sort]').forEach(function(btn) {
       btn.addEventListener('click', function() {
         const p = getViewProduct();
         if (!p) return;
@@ -2848,6 +2988,18 @@ button, a, input, select { touch-action: manipulation; }
         render();
       });
     });
+
+    const shipFilterBox = document.getElementById('shipFilter');
+    if (shipFilterBox) {
+      shipFilterBox.addEventListener('click', function(e) {
+        const b = e.target.closest('[data-ship-filter]');
+        if (!b) return;
+        const v = b.getAttribute('data-ship-filter');
+        shipFilter = (v === 'free' || v === 'paid') ? v : 'all';
+        render();
+      });
+    }
+    document.getElementById('btnClearOffers').addEventListener('click', clearOffersQuick);
 
     document.querySelectorAll('#shipChips .pick-chip').forEach(function(ch) {
       ch.addEventListener('click', function() {
