@@ -788,6 +788,63 @@ html[data-theme="dark"] .bk-btn.primary { background: var(--gold); border-color:
   .qz-result-score { font-size: 26px; }
   .bk-btn { font-size: 12px; padding: 0 9px; }
 }
+
+/* ── 13차(v12): 주제별 큐레이션 모음집 · 책갈피 폴더 · 공유 카드 3테마 ── */
+.cu-wrap { padding: 14px 20px 0; }
+.cu-card { padding: 14px 14px 12px; }
+.cu-pct { flex: none; display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 99px; background: var(--gold-bg); border: 1px solid var(--gold-l); color: var(--gold-d); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.cu-tabs { display: flex; gap: 4px; margin-top: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 3px; }
+.cu-tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 2px; border-radius: 11px; font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.cu-tab.on { background: var(--navy); color: #FBF3E2; font-weight: 800; box-shadow: 0 3px 10px rgba(34,48,74,.22); }
+html[data-theme="dark"] .cu-tab.on { background: var(--gold); color: #1A1D24; }
+.cu-desc { margin: 9px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.cu-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.cu-row { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-align: left; transition: transform 110ms ease-out; }
+.cu-row:active { transform: scale(.99); }
+.cu-row.read { border-color: var(--gold-l); background: var(--gold-bg); }
+.cu-num { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--navy); color: #FBF3E2; font-size: 11.5px; font-weight: 800; }
+html[data-theme="dark"] .cu-num { background: var(--gold); color: #1A1D24; }
+.cu-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cu-name { font-family: var(--serif); font-size: 14px; font-weight: 800; color: var(--navy); line-height: 1.3; display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.cu-gn { font-family: var(--sans); font-size: 10.5px; font-weight: 700; color: var(--muted); }
+.cu-bm { font-size: 11px; }
+.cu-why { font-size: 11.5px; color: var(--muted); line-height: 1.4; word-break: keep-all; }
+.cu-row.read .cu-why, .cu-row.read .cu-gn { color: var(--ink); }
+.cu-state { flex: none; font-size: 11.5px; font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+
+/* 책갈피 폴더 필터 + 읽기 화면 폴더 선택 */
+.bmf-bar { margin: 8px 20px 0; }
+.bmf-label { display: block; font-size: 11.5px; font-weight: 800; color: var(--gold-d); letter-spacing: .01em; }
+.bmf-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 5px; }
+.bmf-chip { display: inline-flex; align-items: center; gap: 3px; min-height: 44px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; box-shadow: var(--sh-1, none); }
+.bmf-chip .n { font-size: 11px; font-weight: 800; color: var(--muted); }
+.bmf-chip.on { background: var(--gold-bg); border-color: var(--gold-l); color: var(--gold-d); font-weight: 800; }
+.bmf-chip.on .n { color: var(--gold-d); }
+.bms-folder { display: inline-flex; align-items: center; min-height: 22px; padding: 0 7px; border-radius: 99px; border: 1px dashed var(--gold-l); color: var(--gold-d); font-size: 10.5px; font-weight: 800; background: var(--bg); white-space: nowrap; }
+.r-bmf-row { margin-top: 10px; padding-top: 9px; border-top: 1px dashed var(--line); }
+.r-bmf-lbl { display: block; font-size: 11.5px; font-weight: 800; color: var(--gold-d); letter-spacing: .01em; }
+.r-bmf-chips { display: flex; gap: 5px; margin-top: 6px; }
+.r-bmf-chip { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 2px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.r-bmf-chip.on { background: var(--navy); border-color: var(--navy); color: #FBF3E2; font-weight: 800; }
+html[data-theme="dark"] .r-bmf-chip.on { background: var(--gold); border-color: var(--gold); color: #1A1D24; }
+
+/* 공유 카드 3테마 (양피지 · 네이비 · 포레스트) */
+.ct-pick { display: flex; gap: 4px; margin: 0 0 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 3px; }
+.ct-chip { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 2px; border-radius: 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.ct-chip.on { background: var(--navy); color: #FBF3E2; font-weight: 800; }
+html[data-theme="dark"] .ct-chip.on { background: var(--gold); color: #1A1D24; }
+.ocard[data-card-theme="navy"] { background-color: #14213B; background-image: linear-gradient(160deg, #1D3157 0%, #14213B 55%, #0D1629 100%); color: #F5EEDC; border-color: #D6AE62; box-shadow: inset 0 0 0 3px rgba(214,174,98,.28), inset 0 0 0 4px rgba(214,174,98,.55), 0 6px 18px rgba(10,16,30,.32); }
+.ocard[data-card-theme="navy"]::before, .ocard[data-card-theme="navy"]::after { color: #D6AE62; }
+.ocard[data-card-theme="navy"] .ocard-inner { border-color: rgba(230,201,135,.55); }
+.ocard[data-card-theme="navy"] .ocard-kicker, .ocard[data-card-theme="navy"] .ocard-book, .ocard[data-card-theme="navy"] .ocard-ref { color: #EBCD8C; }
+.ocard[data-card-theme="navy"] .ocard-text { color: #F5EEDC; }
+.ocard[data-card-theme="navy"] .ocard-foot { color: #DCCCA6; }
+.ocard[data-card-theme="forest"] { background-color: #173A2E; background-image: linear-gradient(160deg, #235442 0%, #173A2E 55%, #0F271F 100%); color: #F6EFD9; border-color: #C9A866; box-shadow: inset 0 0 0 3px rgba(201,168,102,.28), inset 0 0 0 4px rgba(201,168,102,.55), 0 6px 18px rgba(8,24,18,.32); }
+.ocard[data-card-theme="forest"]::before, .ocard[data-card-theme="forest"]::after { color: #C9A866; }
+.ocard[data-card-theme="forest"] .ocard-inner { border-color: rgba(231,211,160,.55); }
+.ocard[data-card-theme="forest"] .ocard-kicker, .ocard[data-card-theme="forest"] .ocard-book, .ocard[data-card-theme="forest"] .ocard-ref { color: #E7D3A0; }
+.ocard[data-card-theme="forest"] .ocard-text { color: #F6EFD9; }
+.ocard[data-card-theme="forest"] .ocard-foot { color: #D3CBA8; }
 </style>
 </head>
 <body>
@@ -911,6 +968,23 @@ html[data-theme="dark"] .bk-btn.primary { background: var(--gold); border-color:
       </div>
     </div>
 
+    <div class="cu-wrap" id="curatedWrap">
+      <div class="plan-card cu-card" id="curatedCard" aria-labelledby="curatedTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">주제별 큐레이션 읽기 모음집</span><h2 class="plan-title" id="curatedTitle">마음에 맞는 주제로 4~5권을 이어 읽어요</h2></div>
+          <span class="cu-pct" id="curatedPct" role="status" aria-live="polite">0 / 5권 읽음</span>
+        </div>
+        <div class="cu-tabs" id="curatedTabs" role="group" aria-label="큐레이션 주제 선택">
+          <button type="button" class="cu-tab on" data-curated-set="comfort" aria-pressed="true">🕊 위로</button>
+          <button type="button" class="cu-tab" data-curated-set="wisdom" aria-pressed="false">🦉 지혜</button>
+          <button type="button" class="cu-tab" data-curated-set="thanks" aria-pressed="false">🌾 감사</button>
+          <button type="button" class="cu-tab" data-curated-set="courage" aria-pressed="false">🛡 용기</button>
+        </div>
+        <p class="cu-desc" id="curatedDesc"></p>
+        <div class="cu-list" id="curatedList" role="group" aria-label="큐레이션 책 목록 · 탭하면 바로 읽기"></div>
+      </div>
+    </div>
+
     <div class="qz-wrap" id="quizWrap">
       <div class="plan-card qz-card" id="quizCard" aria-labelledby="quizTitle">
         <div class="plan-head">
@@ -963,6 +1037,16 @@ html[data-theme="dark"] .bk-btn.primary { background: var(--gold); border-color:
       <button type="button" class="rf-chip on" data-rf="all" aria-pressed="true">전체 <span class="n" id="rfAllN">66</span></button>
       <button type="button" class="rf-chip" data-rf="bm" aria-pressed="false">책갈피 <span class="n" id="rfBmN">0</span></button>
       <button type="button" class="rf-chip" data-rf="unread" aria-pressed="false">미읽음 <span class="n" id="rfUnreadN">66</span></button>
+    </div>
+    <div class="bmf-bar" id="bmfBar" aria-label="책갈피 폴더 필터" hidden>
+      <span class="bmf-label">책갈피 폴더로 보기</span>
+      <div class="bmf-chips" id="bmfChips" role="group" aria-label="책갈피 폴더 필터">
+        <button type="button" class="bmf-chip on" data-bmf="all" aria-pressed="true">전체 <span class="n" id="bmfAllN">0</span></button>
+        <button type="button" class="bmf-chip" data-bmf="basic" aria-pressed="false">📑 기본 <span class="n" id="bmfBasicN">0</span></button>
+        <button type="button" class="bmf-chip" data-bmf="grace" aria-pressed="false">✨ 은혜 <span class="n" id="bmfGraceN">0</span></button>
+        <button type="button" class="bmf-chip" data-bmf="prayer" aria-pressed="false">🙏 기도 <span class="n" id="bmfPrayerN">0</span></button>
+        <button type="button" class="bmf-chip" data-bmf="memory" aria-pressed="false">💛 암송 <span class="n" id="bmfMemoryN">0</span></button>
+      </div>
     </div>
     <div class="recent-wrap" id="recentWrap" hidden>
       <div class="rec-label"><i></i>최근 읽은 책 바로가기</div>
@@ -1044,6 +1128,15 @@ html[data-theme="dark"] .bk-btn.primary { background: var(--gold); border-color:
         </div>
         <textarea id="rMemo" class="r-memo-input" maxlength="140" rows="2" placeholder="이 권에서 기억하고 싶은 한 줄을 적어 보세요 (최대 140자)"></textarea>
         <div class="r-memo-foot"><span class="r-memo-status" id="rMemoStatus" role="status"></span><button type="button" class="r-memo-save" id="rMemoSave">메모 저장</button></div>
+        <div class="r-bmf-row" id="rBmFolderRow">
+          <span class="r-bmf-lbl">책갈피 폴더</span>
+          <div class="r-bmf-chips" id="rBmFolderChips" role="group" aria-label="이 책의 책갈피 폴더 선택">
+            <button type="button" class="r-bmf-chip" data-bm-folder="basic" aria-pressed="false">📑 기본</button>
+            <button type="button" class="r-bmf-chip" data-bm-folder="grace" aria-pressed="false">✨ 은혜</button>
+            <button type="button" class="r-bmf-chip" data-bm-folder="prayer" aria-pressed="false">🙏 기도</button>
+            <button type="button" class="r-bmf-chip" data-bm-folder="memory" aria-pressed="false">💛 암송</button>
+          </div>
+        </div>
       </div>
       <nav class="r-nextbar" id="rNextBar" aria-label="이전 권·다음 권 연속 이동">
         <button type="button" id="nbPrev"><span class="nb-cap">‹ 이전 권</span><span class="nb-name" id="nbPrevName"></span></button>
@@ -1193,6 +1286,11 @@ html[data-theme="dark"] .bk-btn.primary { background: var(--gold); border-color:
       <button type="button" class="cp-chip on" data-card-src="vm" aria-pressed="true">기억할 구절</button>
       <button type="button" class="cp-chip" data-card-src="tag" aria-pressed="false">오늘의 한 줄</button>
       <button type="button" class="cp-chip" data-card-src="q" aria-pressed="false">생각 질문</button>
+    </div>
+    <div class="ct-pick" id="cardThemePick" role="group" aria-label="공유 카드 테마 선택">
+      <button type="button" class="ct-chip on" data-card-theme="parchment" aria-pressed="true">양피지</button>
+      <button type="button" class="ct-chip" data-card-theme="navy" aria-pressed="false">네이비</button>
+      <button type="button" class="ct-chip" data-card-theme="forest" aria-pressed="false">포레스트</button>
     </div>
     <div class="ocard" id="cardPreview" role="img" aria-label="묵상 카드 미리보기">
       <div class="ocard-inner">
@@ -1548,13 +1646,14 @@ function renderBmSheet(){
     if (!b) return '';
     const tags = [];
     if (bmSet.has(no)) tags.push('<span class="bms-tag">🔖 책갈피</span>');
+    const bmFld = bmSet.has(no) ? ('<span class="bms-folder">' + esc(bmFolderMark(bmFolders[no] || 'basic') + ' ' + bmFolderLabel(bmFolders[no] || 'basic') + ' 폴더') + '</span>') : '';
     if (hlSet.has(no)) tags.push('<span class="bms-tag hl">✦ 하이라이트</span>');
     const verse = hlSet.has(no) ? '<span class="bms-verse">' + esc(b.vref) + ' — ' + esc(b.vm) + '</span>' : '';
     const memo = memoMap[no] ? '<span class="bms-memo">' + esc(memoMap[no]) + '</span>' : '';
     return '<button type="button" class="bms-row" data-bms-open="' + no + '" aria-label="' + esc(no + ' ' + b.ko + ' 읽기') + '">' +
       '<span class="bms-num" aria-hidden="true">' + String(no).padStart(2, '0') + '</span>' +
       '<span class="bms-body"><span class="bms-name">' + esc(b.ko) + '<span class="bms-gn">' + esc(b.gn) + '</span></span>' +
-      (tags.length ? '<span class="bms-tags">' + tags.join('') + '</span>' : '') + verse + memo + '</span>' +
+      (tags.length ? '<span class="bms-tags">' + tags.join('') + bmFld + '</span>' : '') + verse + memo + '</span>' +
       '<span class="bms-go" aria-hidden="true">읽기 ›</span></button>';
   }).join('');
 }
@@ -1594,7 +1693,7 @@ let savedTopic = 'all';
 try { const pv = JSON.parse(rawTopic); if (typeof pv === 'string') savedTopic = pv; } catch (e) { savedTopic = 'all'; }
 const initTopic = TOPIC_KEYS.indexOf(savedTopic) >= 0 ? savedTopic : 'all';
 if (rawTopic !== JSON.stringify(initTopic)) LS.set('sb:topic', initTopic);
-const state = { tab: 'all', group: 'all', q: '', rf: initRf, topic: initTopic };
+const state = { tab: 'all', group: 'all', q: '', rf: initRf, topic: initTopic, bmfolder: 'all' };
 let cur = null;
 let todayRecNo = null;
 let resetOpen = false;
@@ -1613,6 +1712,7 @@ function filtered(){
     if (state.tab === 'bm' && !bmSet.has(b.no)) return false;
     if (state.rf === 'bm' && !bmSet.has(b.no)) return false;
     if (state.rf === 'unread' && readSet.has(b.no)) return false;
+    if (state.bmfolder !== 'all' && !(bmSet.has(b.no) && (bmFolders[b.no] || 'basic') === state.bmfolder)) return false;
     if (state.group !== 'all' && b.g !== state.group) return false;
     if (state.topic !== 'all') {
       const tp = TOPIC_MAP[state.topic];
@@ -1751,7 +1851,7 @@ function renderList(){
       list.innerHTML = '<div class="empty">아직 책갈피한 책이 없어요.<br>책 오른쪽의 책갈피 아이콘을 눌러 모아 보세요.<br><button class="empty-reset" type="button" data-reset="1">전체 책 보기</button></div>';
     } else if (state.rf === 'unread' && readSet.size >= 66) {
       list.innerHTML = '<div class="empty">66권을 모두 읽었어요!<br>읽지 않은 책이 없어요.<br><button class="empty-reset" type="button" data-reset="1">전체 책 보기</button></div>';
-    } else if (state.q.trim() || state.group !== 'all' || state.tab !== 'all' || state.rf !== 'all' || state.topic !== 'all') {
+    } else if (state.q.trim() || state.group !== 'all' || state.tab !== 'all' || state.rf !== 'all' || state.topic !== 'all' || state.bmfolder !== 'all') {
       list.innerHTML = '<div class="empty">조건에 맞는 책이 없어요.<br>검색어나 필터를 바꿔 보세요.<br><button class="empty-reset" type="button" data-reset="1">검색·필터 초기화</button></div>';
     } else {
       list.innerHTML = '<div class="empty">표시할 책이 없어요.</div>';
@@ -1767,7 +1867,7 @@ function renderList(){
         '<span class="tag">' + hi(b.tag, hq) + '</span></span>' +
         '</button>' +
         '<div class="acts">' +
-          '<button class="iconbtn bm' + (isBm ? ' on' : '') + '" data-bm="' + b.no + '" aria-label="' + esc(b.ko) + ' 책갈피" aria-pressed="' + (isBm ? 'true' : 'false') + '">' + (isBm ? svgBm : svgBmO) + '</button>' +
+          '<button class="iconbtn bm' + (isBm ? ' on' : '') + '" data-bm="' + b.no + '" aria-label="' + esc(b.ko + ' 책갈피' + (isBm ? (' (' + bmFolderLabel(bmFolders[b.no] || 'basic') + ' 폴더)') : '')) + '" aria-pressed="' + (isBm ? 'true' : 'false') + '">' + (isBm ? svgBm : svgBmO) + '</button>' +
           '<button class="iconbtn read' + (isRead ? ' on' : '') + '" data-rd="' + b.no + '" aria-label="' + esc(b.ko) + ' 읽음 표시" aria-pressed="' + (isRead ? 'true' : 'false') + '">' + (isRead ? svgCheck : '') + '</button>' +
         '</div>' +
       '</div>';
@@ -1816,6 +1916,8 @@ function updateProgress(){
   if (!hasProgress && resetOpen) closeResetConfirm();
   renderRfChips();
   renderBmCount();
+  renderBmfBar();
+  renderCurated();
 }
 
 function openResetConfirm(){
@@ -1836,11 +1938,15 @@ function closeResetConfirm(){
 function clearProgress(){
   readSet.clear();
   bmSet.clear();
+  bmFolders = {};
+  state.bmfolder = 'all';
   lastNo = null;
   scrollMap = {};
   recentList = [];
   LS.set('sb:read', []);
   LS.set('sb:bookmarks', []);
+  LS.set('sb:bmfolders', {});
+  LS.set('sb:bmfolder', 'all');
   LS.set('sb:scroll', {});
   LS.set('sb:recent', []);
   try { localStorage.removeItem('sb:last'); } catch (e) {}
@@ -1944,6 +2050,12 @@ function updateReaderBtns(){
     nbNext.setAttribute('aria-label', nextBook ? ('다음 권 ' + nextBook.no + ' ' + nextBook.ko + ' 읽기') : '다음 권 없음');
   }
   $('#rTitle').innerHTML = esc(b.ko) + (isRead ? '<span class="done-tag">읽음</span>' : '');
+  document.querySelectorAll('#rBmFolderChips .r-bmf-chip').forEach(ch => {
+    const f = ch.dataset.bmFolder;
+    const on = isBm && ((bmFolders[cur] || 'basic') === f);
+    ch.classList.toggle('on', on);
+    ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   if (navigator.vibrate && isRead) { try{ navigator.vibrate(8); }catch(e){} }
 }
 
@@ -1962,16 +2074,21 @@ function toggleRead(no){
   updateProgress();
 }
 function toggleBm(no){
-  if (bmSet.has(no)) bmSet.delete(no); else bmSet.add(no);
+  if (bmSet.has(no)) { bmSet.delete(no); delete bmFolders[no]; }
+  else { bmSet.add(no); if (BM_FOLDER_IDS.indexOf(bmFolders[no]) < 0) bmFolders[no] = 'basic'; }
   LS.set('sb:bookmarks', [...bmSet].sort((a, b) => a - b));
+  LS.set('sb:bmfolders', bmFolders);
   $('#bmN').textContent = bmSet.size;
   renderBmCount();
+  renderBmfBar();
+  renderCurated();
 }
 
 // ── 이벤트 ──
 function resetFilters(){
-  state.q = ''; state.group = 'all'; state.tab = 'all'; state.rf = 'all'; state.topic = 'all';
+  state.q = ''; state.group = 'all'; state.tab = 'all'; state.rf = 'all'; state.topic = 'all'; state.bmfolder = 'all';
   LS.set('sb:rf', 'all');
+  LS.set('sb:bmfolder', 'all');
   LS.set('sb:topic', 'all');
   $('#q').value = ''; $('#clr').hidden = true;
   document.querySelectorAll('.tab').forEach(x => {
@@ -2989,7 +3106,15 @@ function renderCard(){
   if (rf) rf.textContent = '— ' + c.ref + ' —';
   if (dt) dt.textContent = cardDateLabel() + ' · 이야기 성경 66권';
   const pv = $('#cardPreview');
-  if (pv) pv.setAttribute('aria-label', '묵상 카드 미리보기 — ' + b.ko + ' ' + c.ref + ' · ' + c.text);
+  if (pv) {
+    pv.setAttribute('data-card-theme', cardTheme);
+    pv.setAttribute('aria-label', '묵상 카드 미리보기 (' + cardThemeLabel(cardTheme) + ' 테마) — ' + b.ko + ' ' + c.ref + ' · ' + c.text);
+  }
+  document.querySelectorAll('#cardThemePick .ct-chip').forEach(ch => {
+    const on = ch.dataset.cardTheme === cardTheme;
+    ch.classList.toggle('on', on);
+    ch.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   document.querySelectorAll('#cardPick .cp-chip').forEach(ch => {
     const on = ch.dataset.cardSrc === cardSrc;
     ch.classList.toggle('on', on);
@@ -3061,17 +3186,18 @@ function renderCardCanvas(){
   try { ctx = cv.getContext && cv.getContext('2d'); } catch (e) { ctx = null; }
   if (!ctx) return null;
   const serif = '"Hahmlet","Noto Serif KR",Batang,serif';
+  const pal = cardThemePalette();
   const g = ctx.createLinearGradient(0, 0, W, H);
-  g.addColorStop(0, '#FFF9EA'); g.addColorStop(0.55, '#F6E8C8'); g.addColorStop(1, '#EFDDB4');
+  g.addColorStop(0, pal.bg[0]); g.addColorStop(0.55, pal.bg[1]); g.addColorStop(1, pal.bg[2]);
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, W, H);
-  ctx.strokeStyle = '#B8872F'; ctx.lineWidth = 6;
+  ctx.strokeStyle = pal.border; ctx.lineWidth = 6;
   cardRoundRect(ctx, 46, 46, W - 92, H - 92, 36); ctx.stroke();
-  ctx.strokeStyle = 'rgba(106,77,19,.55)'; ctx.lineWidth = 2;
+  ctx.strokeStyle = pal.inner; ctx.lineWidth = 2;
   if (typeof ctx.setLineDash === 'function') ctx.setLineDash([10, 8]);
   cardRoundRect(ctx, 72, 72, W - 144, H - 144, 24); ctx.stroke();
   if (typeof ctx.setLineDash === 'function') ctx.setLineDash([]);
-  ctx.fillStyle = '#B8872F';
+  ctx.fillStyle = pal.corner;
   const corners = [[104, 104], [W - 104, 104], [104, H - 104], [W - 104, H - 104]];
   for (let i = 0; i < corners.length; i++) {
     const px = corners[i][0], py = corners[i][1];
@@ -3081,13 +3207,13 @@ function renderCardCanvas(){
   }
   ctx.textAlign = 'center';
   ctx.textBaseline = 'alphabetic';
-  ctx.fillStyle = '#6A4D13';
+  ctx.fillStyle = pal.kicker;
   ctx.font = '700 34px ' + serif;
   ctx.fillText('✦  오늘의 묵상 · 이야기 성경 66권  ✦', W / 2, 190);
   ctx.font = '700 40px ' + serif;
-  ctx.fillStyle = '#8A651F';
+  ctx.fillStyle = pal.book;
   ctx.fillText(String(b.no).padStart(2, '0') + ' ' + b.ko, W / 2, 268);
-  ctx.strokeStyle = 'rgba(184,135,47,.75)'; ctx.lineWidth = 3;
+  ctx.strokeStyle = pal.divider; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(W / 2 - 120, 306); ctx.lineTo(W / 2 + 120, 306); ctx.stroke();
   const verse = '“' + c.text + '”';
   const maxW = W - 260;
@@ -3101,16 +3227,16 @@ function renderCardCanvas(){
     lineH = Math.round(size * 1.5);
     if (lines.length * lineH <= (zoneBottom - zoneTop)) break;
   }
-  ctx.fillStyle = '#2A2108';
+  ctx.fillStyle = pal.text;
   ctx.font = '700 ' + size + 'px ' + serif;
   const totalH = lines.length * lineH;
   const y0 = zoneTop + Math.max(0, Math.round(((zoneBottom - zoneTop) - totalH) / 2)) + size;
   for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i], W / 2, y0 + i * lineH);
   ctx.font = '700 40px ' + serif;
-  ctx.fillStyle = '#6A4D13';
+  ctx.fillStyle = pal.ref;
   ctx.fillText('— ' + c.ref + ' —', W / 2, H - 200);
   ctx.font = '600 28px Pretendard,"Noto Sans KR",sans-serif';
-  ctx.fillStyle = '#5C4A1F';
+  ctx.fillStyle = pal.foot;
   ctx.fillText(cardDateLabel() + ' · 이야기 성경 66권', W / 2, H - 120);
   return cv;
 }
@@ -3122,12 +3248,12 @@ function cardPngFallback(){
       if (url && url.indexOf('data:image/png') === 0) {
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'story-bible-card-' + String(cardNo).padStart(2, '0') + '.png';
+        a.download = cardPngName();
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
-        setCardNote('PNG 이미지를 저장했어요 (다운로드 폴더)');
-        showToastSafe('묵상 카드 PNG를 저장했어요');
+        setCardNote('PNG 이미지를 저장했어요 · ' + cardThemeLabel(cardTheme) + ' 테마 (다운로드 폴더)');
+        showToastSafe('묵상 카드 PNG를 저장했어요 · ' + cardThemeLabel(cardTheme) + ' 테마');
         return;
       }
     }
@@ -3147,13 +3273,13 @@ function saveCardPng(){
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'story-bible-card-' + String(cardNo).padStart(2, '0') + '.png';
+        a.download = cardPngName();
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
-        setCardNote('PNG 이미지를 저장했어요 (다운로드 폴더)');
-        showToastSafe('묵상 카드 PNG를 저장했어요');
+        setCardNote('PNG 이미지를 저장했어요 · ' + cardThemeLabel(cardTheme) + ' 테마 (다운로드 폴더)');
+        showToastSafe('묵상 카드 PNG를 저장했어요 · ' + cardThemeLabel(cardTheme) + ' 테마');
       } catch (e) { cardPngFallback(); }
     }, 'image/png');
   } catch (e) { cardPngFallback(); }
@@ -3993,6 +4119,219 @@ $('#btnIoExport').addEventListener('click', exportBackupJSON);
 $('#btnIoImport').addEventListener('click', importBackupJSON);
 window.__sbQuiz = { bank: QUIZ_BANK };
 
+
+/* ══════════════════════════════════════════════════════════════════
+   13차(v12): 주제별 큐레이션 모음집 · 책갈피 폴더 · 공유 카드 3테마
+   ══════════════════════════════════════════════════════════════════ */
+
+/* ── 1) 주제별 큐레이션 읽기 모음집 4세트 (위로/지혜/감사/용기) ── */
+const CURATED_SETS = [
+  { id: 'comfort', name: '위로', mark: '🕊', desc: '지치고 마음이 무거울 때, 조용히 기대어 읽는 위로의 말씀 모음이에요.', books: [
+    { no: 19, why: '시편 — 눈물과 탄식 속에서도 하나님께 기도로 나아가는 노래' },
+    { no: 23, why: '이사야 — 두려워하지 말라, 내가 너를 도우리라는 약속' },
+    { no: 25, why: '애가 — 무너진 마음도 숨김없이 하나님께 쏟아내는 기도' },
+    { no: 47, why: '고린도후서 — 약할 때 오히려 강해지는 위로의 편지' },
+    { no: 60, why: '베드로전서 — 고난 중에도 소망을 붙드는 따뜻한 격려' }
+  ] },
+  { id: 'wisdom', name: '지혜', mark: '🦉', desc: '선택이 어려울 때 길을 비춰 주는 지혜의 말씀 모음이에요.', books: [
+    { no: 18, why: '욥기 — 이유를 알 수 없는 고난 앞에서 던지는 깊은 질문' },
+    { no: 20, why: '잠언 — 매일의 말과 행동을 다스리는 짧고 단단한 지혜' },
+    { no: 21, why: '전도서 — 헛됨 속에서 참된 의미를 찾아가는 탐구' },
+    { no: 59, why: '야고보서 — 믿음을 행동으로 보여 주는 실천의 지혜' }
+  ] },
+  { id: 'thanks', name: '감사', mark: '🌾', desc: '작은 은혜를 세어 보며 하루를 감사로 채우는 말씀 모음이에요.', books: [
+    { no: 13, why: '역대상 — 온 백성이 한마음으로 드리는 감사의 찬양' },
+    { no: 50, why: '빌립보서 — 어떤 형편에서도 기뻐하고 감사하는 비결' },
+    { no: 51, why: '골로새서 — 모든 일에 감사하라는 따뜻한 권면' },
+    { no: 52, why: '데살로니가전서 — 범사에 감사하라, 이것이 하나님의 뜻' }
+  ] },
+  { id: 'courage', name: '용기', mark: '🛡', desc: '두려운 일 앞에서 한 걸음 내딛게 하는 담대함의 말씀 모음이에요.', books: [
+    { no: 6, why: '여호수아 — 강하고 담대하라, 내가 너와 함께 하리라' },
+    { no: 7, why: '사사기 — 겁 많던 이들을 일으키신 하나님의 용사들' },
+    { no: 9, why: '사무엘상 — 작은 목자 다윗이 큰 골리앗 앞에 선 담대함' },
+    { no: 27, why: '다니엘 — 사자굴 앞에서도 흔들리지 않은 믿음' },
+    { no: 55, why: '디모데후서 — 두려움의 영이 아닌 사랑과 절제의 영' }
+  ] }
+];
+const CURATED_KEYS = CURATED_SETS.map(set => set.id);
+function toCuratedKey(v){ return CURATED_KEYS.indexOf(v) >= 0 ? v : 'comfort'; }
+let curatedKey = toCuratedKey(LS.get('sb:curated', 'comfort'));
+(function(){
+  let raw = null; try { raw = localStorage.getItem('sb:curated'); } catch (e) { raw = null; }
+  if (raw !== JSON.stringify(curatedKey)) LS.set('sb:curated', curatedKey);
+})();
+function curatedSet(){
+  for (let i = 0; i < CURATED_SETS.length; i++) if (CURATED_SETS[i].id === curatedKey) return CURATED_SETS[i];
+  return CURATED_SETS[0];
+}
+function renderCurated(){
+  const set = curatedSet();
+  document.querySelectorAll('#curatedTabs .cu-tab').forEach(b => {
+    const on = b.dataset.curatedSet === set.id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const desc = $('#curatedDesc');
+  if (desc) desc.textContent = set.desc;
+  const list = $('#curatedList');
+  if (!list) return;
+  let done = 0;
+  list.innerHTML = set.books.map(bk => {
+    const b = BOOKS[bk.no - 1];
+    if (!b) return '';
+    const isRead = readSet.has(b.no);
+    if (isRead) done++;
+    const isBm = bmSet.has(b.no);
+    return '<button type="button" class="cu-row' + (isRead ? ' read' : '') + '" data-curated-open="' + b.no + '" aria-label="' + esc(b.no + ' ' + b.ko + ' 바로 읽기 — ' + bk.why) + '">' +
+      '<span class="cu-num" aria-hidden="true">' + String(b.no).padStart(2, '0') + '</span>' +
+      '<span class="cu-body"><span class="cu-name">' + esc(b.ko) + '<span class="cu-gn">' + esc(b.gn) + '</span>' + (isBm ? '<span class="cu-bm" aria-label="책갈피됨">🔖</span>' : '') + '</span>' +
+      '<span class="cu-why">' + esc(bk.why) + '</span></span>' +
+      '<span class="cu-state">' + (isRead ? '✓ 읽음' : '읽기 ›') + '</span></button>';
+  }).join('');
+  const pct = $('#curatedPct');
+  if (pct) pct.textContent = done + ' / ' + set.books.length + '권 읽음';
+}
+$('#curatedTabs').addEventListener('click', e => {
+  const b = e.target.closest('.cu-tab');
+  if (!b) return;
+  curatedKey = toCuratedKey(b.dataset.curatedSet);
+  LS.set('sb:curated', curatedKey);
+  renderCurated();
+});
+$('#curatedList').addEventListener('click', e => {
+  const b = e.target.closest('[data-curated-open]');
+  if (b) openBook(+b.dataset.curatedOpen);
+});
+
+/* ── 2) 책갈피 폴더 분류 (기본/은혜/기도/암송) + 폴더 필터 ── */
+const BM_FOLDERS = [
+  { id: 'basic', label: '기본', mark: '📑' },
+  { id: 'grace', label: '은혜', mark: '✨' },
+  { id: 'prayer', label: '기도', mark: '🙏' },
+  { id: 'memory', label: '암송', mark: '💛' }
+];
+const BM_FOLDER_IDS = BM_FOLDERS.map(f => f.id);
+const BMF_KEYS = ['all'].concat(BM_FOLDER_IDS);
+function bmFolderLabel(id){ for (let i = 0; i < BM_FOLDERS.length; i++) if (BM_FOLDERS[i].id === id) return BM_FOLDERS[i].label; return '기본'; }
+function bmFolderMark(id){ for (let i = 0; i < BM_FOLDERS.length; i++) if (BM_FOLDERS[i].id === id) return BM_FOLDERS[i].mark; return '📑'; }
+
+/* sb:bmfolders — 책갈피한 책의 폴더 배정 { "7": "grace" } (손상 값 안전 정규화) */
+const rawBmFolders = LS.get('sb:bmfolders', null);
+let bmFolders = {};
+(function(){
+  if (rawBmFolders && typeof rawBmFolders === 'object' && !Array.isArray(rawBmFolders)) {
+    Object.keys(rawBmFolders).forEach(k => {
+      const no = Number(k), f = rawBmFolders[k];
+      if (!(Number.isInteger(no) && no >= 1 && no <= 66)) return;
+      if (!bmSet.has(no)) return;
+      if (BM_FOLDER_IDS.indexOf(f) < 0) return;
+      bmFolders[no] = f;
+    });
+  }
+  let same = false;
+  try { same = JSON.stringify(bmFolders) === JSON.stringify(rawBmFolders); } catch (e) { same = false; }
+  if (!same) LS.set('sb:bmfolders', bmFolders);
+})();
+
+/* sb:bmfolder — 현재 폴더 필터 ('all' | basic | grace | prayer | memory) */
+let initBmf = (function(){
+  let raw = null; try { raw = localStorage.getItem('sb:bmfolder'); } catch (e) { raw = null; }
+  let v = 'all';
+  try { const p = JSON.parse(raw); if (typeof p === 'string' && BMF_KEYS.indexOf(p) >= 0) v = p; } catch (e) { v = 'all'; }
+  if (raw !== JSON.stringify(v)) LS.set('sb:bmfolder', v);
+  return v;
+})();
+state.bmfolder = initBmf;
+
+function bmFolderCount(id){
+  let n = 0;
+  bmSet.forEach(no => { if ((bmFolders[no] || 'basic') === id) n++; });
+  return n;
+}
+function renderBmfBar(){
+  const bar = $('#bmfBar');
+  if (!bar) return;
+  if (bmSet.size === 0 && state.bmfolder !== 'all') { state.bmfolder = 'all'; LS.set('sb:bmfolder', 'all'); }
+  bar.hidden = bmSet.size === 0;
+  const allEl = $('#bmfAllN'); if (allEl) allEl.textContent = bmSet.size;
+  BM_FOLDERS.forEach(f => {
+    const el = $('#bmf' + f.id.charAt(0).toUpperCase() + f.id.slice(1) + 'N');
+    if (el) el.textContent = bmFolderCount(f.id);
+  });
+  document.querySelectorAll('#bmfChips .bmf-chip').forEach(c => {
+    const on = c.dataset.bmf === state.bmfolder;
+    c.classList.toggle('on', on);
+    c.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+}
+function setBmFolderFilter(key){
+  state.bmfolder = BMF_KEYS.indexOf(key) >= 0 ? key : 'all';
+  LS.set('sb:bmfolder', state.bmfolder);
+  renderList();
+}
+$('#bmfChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-bmf]');
+  if (b) setBmFolderFilter(b.dataset.bmf);
+});
+function setReaderBmFolder(folder){
+  const no = cur;
+  if (!no || !BOOKS[no - 1]) return;
+  if (BM_FOLDER_IDS.indexOf(folder) < 0) folder = 'basic';
+  if (!bmSet.has(no)) { bmSet.add(no); LS.set('sb:bookmarks', [...bmSet].sort((a, b) => a - b)); $('#bmN').textContent = bmSet.size; renderBmCount(); }
+  bmFolders[no] = folder;
+  LS.set('sb:bmfolders', bmFolders);
+  updateReaderBtns();
+  renderBmfBar();
+  renderCurated();
+  showToastSafe(BOOKS[no - 1].ko + ' 책갈피 · ' + bmFolderLabel(folder) + ' 폴더에 담았어요');
+}
+$('#rBmFolderChips').addEventListener('click', e => {
+  const b = e.target.closest('[data-bm-folder]');
+  if (b) setReaderBmFolder(b.dataset.bmFolder);
+});
+
+/* ── 3) 일일 말씀 공유 카드 3테마 (양피지/네이비/포레스트) ── */
+const CARD_THEMES = [
+  { id: 'parchment', label: '양피지', suffix: '',
+    bg: ['#FFF9EA', '#F6E8C8', '#EFDDB4'], border: '#B8872F', inner: 'rgba(106,77,19,.55)', corner: '#B8872F',
+    kicker: '#6A4D13', book: '#8A651F', text: '#2A2108', ref: '#6A4D13', foot: '#5C4A1F', divider: 'rgba(184,135,47,.75)' },
+  { id: 'navy', label: '네이비', suffix: '-navy',
+    bg: ['#1D3157', '#14213B', '#0D1629'], border: '#D6AE62', inner: 'rgba(230,201,135,.55)', corner: '#D6AE62',
+    kicker: '#EBCD8C', book: '#E7C57B', text: '#F5EEDC', ref: '#EBCD8C', foot: '#DCCCA6', divider: 'rgba(230,201,135,.75)' },
+  { id: 'forest', label: '포레스트', suffix: '-forest',
+    bg: ['#235442', '#173A2E', '#0F271F'], border: '#C9A866', inner: 'rgba(231,211,160,.55)', corner: '#C9A866',
+    kicker: '#E7D3A0', book: '#E3C98B', text: '#F6EFD9', ref: '#E7D3A0', foot: '#D3CBA8', divider: 'rgba(231,211,160,.75)' }
+];
+const CARD_THEME_IDS = CARD_THEMES.map(t => t.id);
+function toCardTheme(v){ return CARD_THEME_IDS.indexOf(v) >= 0 ? v : 'parchment'; }
+function cardThemeLabel(id){ for (let i = 0; i < CARD_THEMES.length; i++) if (CARD_THEMES[i].id === id) return CARD_THEMES[i].label; return '양피지'; }
+function cardThemePalette(){ for (let i = 0; i < CARD_THEMES.length; i++) if (CARD_THEMES[i].id === cardTheme) return CARD_THEMES[i]; return CARD_THEMES[0]; }
+let cardTheme = toCardTheme(LS.get('sb:cardtheme', 'parchment'));
+(function(){
+  let raw = null; try { raw = localStorage.getItem('sb:cardtheme'); } catch (e) { raw = null; }
+  if (raw !== JSON.stringify(cardTheme)) LS.set('sb:cardtheme', cardTheme);
+})();
+function cardPngName(){
+  const pal = cardThemePalette();
+  return 'story-bible-card-' + String(cardNo).padStart(2, '0') + (pal.suffix || '') + '.png';
+}
+function setCardTheme(id){
+  cardTheme = toCardTheme(id);
+  LS.set('sb:cardtheme', cardTheme);
+  renderCard();
+  setCardNote('카드 테마를 ' + cardThemeLabel(cardTheme) + '로 바꿨어요. PNG 저장·복사에 그대로 적용돼요.');
+}
+$('#cardThemePick').addEventListener('click', e => {
+  const b = e.target.closest('.ct-chip');
+  if (b) setCardTheme(b.dataset.cardTheme);
+});
+window.__sbR21 = {
+  curated: CURATED_SETS,
+  folders: BM_FOLDERS,
+  cardThemes: CARD_THEMES,
+  getState: function(){ return { curated: curatedKey, bmFolders: bmFolders, bmfolder: state.bmfolder, cardTheme: cardTheme }; }
+};
+
 window.__appBack = function(){
   if (!$('#bmSheet').hidden) { closeBmSheet(); return true; }
   if ($('#cardSheet') && !$('#cardSheet').hidden) { closeCardSheet(); return true; }
@@ -4000,6 +4339,7 @@ window.__appBack = function(){
   if (!$('#readerView').hidden) { closeReader(); return true; }
   if (resetOpen) { closeResetConfirm(); return true; }
   if (state.q) { state.q = ''; $('#q').value = ''; $('#clr').hidden = true; renderList(); return true; }
+  if (state.bmfolder !== 'all') { state.bmfolder = 'all'; LS.set('sb:bmfolder', 'all'); renderList(); return true; }
   if (state.rf !== 'all') { state.rf = 'all'; LS.set('sb:rf', 'all'); renderList(); return true; }
   if (state.group !== 'all') { state.group = 'all'; renderList(); return true; }
   if (state.tab !== 'all') { setTab('all'); return true; }
@@ -4012,6 +4352,7 @@ applyTheme();
 applyFont();
 renderPlan();
 renderRoutine();
+renderCurated();
 renderQuiz();
 renderStreak();
 renderRec();

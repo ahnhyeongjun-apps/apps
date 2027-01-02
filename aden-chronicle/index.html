@@ -93,7 +93,9 @@ var SAVE_KEYS = {
   zone: 'ac:zone', settings: 'ac:settings', best: 'ac:best', warehouse: 'ac:warehouse',
   quest: 'ac:quest',
   /* v18: 몬스터·보스 도감 · 업적 칭호 */
-  dex: 'ac:dex', titles: 'ac:titles'
+  dex: 'ac:dex', titles: 'ac:titles',
+  /* v19: AI 용병 동료 · 레이드 타임어택 · 7일 출석 · 스킬 우선순위 매크로 */
+  merc: 'ac:merc', raid: 'ac:raid', checkin: 'ac:checkin', macro: 'ac:macro'
 };
 var MAX_ENH = 10;          /* 7차: 최고 강화 +10 */
 var MAX_BAG = 30;
@@ -338,8 +340,10 @@ var MENU_TABS = ['인벤토리', '스탯', '기록', '주문서', '설정', '창
 var MENU_TAB_BAG = 0, MENU_TAB_STATS = 1, MENU_TAB_RECORD = 2, MENU_TAB_SCROLL = 3, MENU_TAB_SETTING = 4, MENU_TAB_WAREHOUSE = 5, MENU_TAB_CRAFT = 6;
 /* 11차: 아덴 일일 의뢰 탭(8번째) · 자동 물약 임계치 4단계 */
 var MENU_TAB_QUEST = 7;
+/* v19: 모험가 길드 탭(9번째) — 용병 · 레이드 타임어택 · 7일 출석 · 스킬 매크로 */
+var MENU_TAB_GUILD = 8;
 /* 15차: 메뉴 상단 CP 배지·팝업 위치 계산에 쓰는 탭 제목 목록(paintMenu 와 같은 순서) */
-var CP_MENU_TITLES = ['인벤토리', '스탯 분배', '모험 기록', '주문서', '설정', '개인창고', '제작 대장간', '아덴 일일 의뢰'];
+var CP_MENU_TITLES = ['인벤토리', '스탯 분배', '모험 기록', '주문서', '설정', '개인창고', '제작 대장간', '아덴 일일 의뢰', '모험가 길드'];
 var AUTO_POTION_OPTS = [0, 30, 50, 70];
 function normAutoPotion(v) {
   if (v === 0 || v === '0' || v === 'off' || v === 'OFF' || v === false) return 0;
@@ -545,8 +549,8 @@ function titlesBonus(st) {
 }
 /* v18: 도감 수집 + 장착 칭호의 영구 보너스(%) — calcCP 와 실제 전투 스탯(computeStats)에 똑같이 반영 */
 function metaBonusPct(st) {
-  var d = dexBonus(st), t = titlesBonus(st);
-  return { atk: d.atk + t.atk, def: d.def + t.def, hp: d.hp + t.hp };
+  var d = dexBonus(st), t = titlesBonus(st), m = mercBonusPct(st);   /* v19: 용병 동료 보너스 합산 */
+  return { atk: d.atk + t.atk + m.atk, def: d.def + t.def + m.def, hp: d.hp + t.hp + m.hp };
 }
 function titlesEquippedName(st) {
   var t = (st && st.titles) ? st.titles : null;
@@ -684,6 +688,530 @@ function effShiftH() {
   if (!z || z.safe) return 0;
   var b = effWidgetBox();
   return b.h + 12;
+}
+/* ============================================================
+   v19: AI 용병 동료(ac:merc) · 레이드 보스 타임어택(ac:raid) · 7일 출석 캘린더(ac:checkin) · 스킬 우선순위 매크로(ac:macro)
+   ============================================================ */
+
+/* ---------- ① AI 용병 동료 — 방패병·궁수·사제 중 1명 고용/해제 · 사냥터 동행 ---------- */
+var MERC_ORDER = ['shield', 'archer', 'priest'];
+var MERC_MAX_LV = 10;
+var MERCS = {
+  shield: { id: 'shield', name: '방패병', role: '전열 방패', icon: 'armor', color: '#8fb8ff',
+            act: '근접 공격', desc: '적 앞에 서서 방패로 내려칩니다 (ATK 34%)', buff: { def: 1, hp: 1 } },
+  archer: { id: 'archer', name: '궁수', role: '원거리 저격', icon: 'bow', color: '#8fe0a8',
+            act: '원거리 화살', desc: '먼 거리의 적을 화살로 노립니다 (ATK 30%)', buff: { atk: 1 } },
+  priest: { id: 'priest', name: '사제', role: '치유의 손', icon: 'heal', color: '#ffe6a0',
+            act: '치유 · 성광', desc: 'HP 70% 이하일 때 회복 · 평시 성광 공격', buff: { hp: 1 } }
+};
+var MERC_ATTACK = { shield: 0.34, archer: 0.30, priest: 0.18 };
+var MERC_CD = { shield: 1.15, archer: 1.4, priest: 1.6 };
+var MERC_RANGE = { shield: 96, archer: 330, priest: 240 };
+var MERC_HEAL_PCT = 0.06;
+var MERC_HEAL_CD = 4.0;
+var MERC_HEAL_HP = 0.70;
+function makeMercState() { return { id: null, lv: 1, xp: 0, kills: 0, hiredAt: 0 }; }
+function normalizeMerc(m) {
+  var st = makeMercState();
+  if (!m || typeof m !== 'object' || Object.prototype.toString.call(m) === '[object Array]') return st;
+  st.id = (typeof m.id === 'string' && hasOwnKey(MERCS, m.id)) ? m.id : null;
+  if (!st.id) return st;
+  st.lv = safeInt(m.lv, 1, 1, MERC_MAX_LV);
+  st.xp = safeInt(m.xp, 0, 0, 9999999);
+  st.kills = safeInt(m.kills, 0, 0, 9999999);
+  st.hiredAt = safeInt(m.hiredAt, 0, 0);
+  return st;
+}
+function ensureMercState() {
+  if (!S.merc || typeof S.merc !== 'object') S.merc = makeMercState();
+  return S.merc;
+}
+function mercDef(st) {
+  var s = st || S;
+  var m = (s && s.merc) ? s.merc : null;
+  return (m && m.id && hasOwnKey(MERCS, m.id)) ? MERCS[m.id] : null;
+}
+function mercXpNeed(lv) { return 50 + Math.max(1, lv | 0) * 30; }
+/* 용병 레벨에 따른 소폭 영구 보너스(%) — calcCP·computeStats 와 같은 배율(metaBonusPct)로 반영 */
+function mercBonusPct(st) {
+  var s = st || S;
+  var m = (s && s.merc) ? s.merc : null;
+  if (!m || !m.id || !hasOwnKey(MERCS, m.id)) return { atk: 0, def: 0, hp: 0 };
+  var lv = clamp(safeInt(m.lv, 1, 1, MERC_MAX_LV), 1, MERC_MAX_LV);
+  var p = 1 + Math.floor((lv - 1) / 3);
+  var b = MERCS[m.id].buff || {};
+  return { atk: b.atk ? p : 0, def: b.def ? p : 0, hp: b.hp ? p : 0 };
+}
+function mercBonusText(id, lv) {
+  var def = MERCS[id]; if (!def) return '';
+  var l = clamp(safeInt(lv, 1, 1, MERC_MAX_LV), 1, MERC_MAX_LV);
+  var p = 1 + Math.floor((l - 1) / 3);
+  var b = def.buff || {}, parts = [];
+  if (b.atk) parts.push('ATK +' + p + '%');
+  if (b.def) parts.push('DEF +' + p + '%');
+  if (b.hp) parts.push('HP +' + p + '%');
+  return parts.join(' · ');
+}
+/* 용병 실체(휘발성 G.merc)를 주인 곁에 다시 세운다 — 입장·고용·해제 시 호출 */
+function resetMercRuntime() {
+  ensureMercState();
+  var d = mercDef();
+  if (!d || !S.meta || !G.player) { G.merc = null; return null; }
+  var p = G.player;
+  var fx = (p.facing || 1) * -28;
+  if (!G.merc || typeof G.merc !== 'object') {
+    G.merc = { x: p.x + fx, y: p.y + 12, facing: p.facing || 1, walk: 0, walkD: 0, moving: false, atkCd: 0.5, healCd: 1.5, swing: 0 };
+  }
+  G.merc.x = p.x + fx; G.merc.y = p.y + 12;
+  G.merc.facing = p.facing || 1; G.merc.moving = false;
+  G.merc.atkCd = 0.5; G.merc.healCd = 1.5; G.merc.swing = 0;
+  return G.merc;
+}
+function mercHire(id) {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  if (!hasOwnKey(MERCS, id)) return { ok: false, reason: 'unknown' };
+  ensureMercState();
+  var prev = S.merc.id, changed = prev !== id;
+  if (changed) S.merc = { id: id, lv: 1, xp: 0, kills: 0, hiredAt: Date.now() };
+  resetMercRuntime();
+  refreshStats();
+  if (S.meta.hp > G.stats.maxHP) S.meta.hp = G.stats.maxHP;
+  if (S.meta.mp > G.stats.maxMP) S.meta.mp = G.stats.maxMP;
+  saveAll();
+  if (changed) cpSync('용병 고용 — ' + MERCS[id].name);
+  return { ok: true, id: id, prev: prev, name: MERCS[id].name, lv: S.merc.lv, changed: changed };
+}
+function mercDismiss() {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  ensureMercState();
+  var prev = S.merc.id;
+  if (!prev) return { ok: false, reason: 'none' };
+  var nm = MERCS[prev].name;
+  S.merc = makeMercState();
+  G.merc = null;
+  refreshStats();
+  saveAll();
+  cpSync('용병 해제');
+  return { ok: true, id: null, prev: prev, name: nm };
+}
+function mercXpAdd(n) {
+  var s = S.merc;
+  if (!s || !s.id || !hasOwnKey(MERCS, s.id)) return null;
+  var gain = Math.max(0, Math.round(Number(n) || 0));
+  if (!gain) return null;
+  var ups = 0;
+  s.xp = (s.xp | 0) + gain;
+  while (s.lv < MERC_MAX_LV && s.xp >= mercXpNeed(s.lv)) { s.xp -= mercXpNeed(s.lv); s.lv++; ups++; }
+  if (s.lv >= MERC_MAX_LV) s.xp = Math.min(s.xp, mercXpNeed(MERC_MAX_LV));
+  if (ups > 0) {
+    refreshStats();
+    cpSync('용병 레벨 업');
+    var d = MERCS[s.id];
+    toastMsg(d.name + ' Lv.' + s.lv + ' 달성 — ' + mercBonusText(s.id, s.lv), d.color);
+    tickerPush('전체', d.name + ' Lv.' + s.lv + ' 달성!', d.color);
+    pushLog('용병 레벨 업 — ' + d.name + ' Lv.' + s.lv, d.color);
+    if (G.merc) fxFloat(G.merc.x, G.merc.y - 52, '용병 Lv.' + s.lv + '!', d.color, 13, true);
+  }
+  return { lv: s.lv, ups: ups, xp: s.xp };
+}
+function mercOnKill(m) {
+  var s = S.merc;
+  if (!s || !s.id || !hasOwnKey(MERCS, s.id)) return;
+  s.kills = (s.kills | 0) + 1;
+  mercXpAdd(Math.max(1, Math.round((m.xp || 0) * (m.boss ? 0.6 : 0.4))));
+}
+
+/* 사냥터 동행 — 주인을 따라다니며 적 공격(방패병·궁수) 또는 HP 회복·성광(사제) */
+function updateMerc(dt) {
+  var s = S.merc, p = G.player, m = S.meta, st = G.stats;
+  if (!s || !s.id || !hasOwnKey(MERCS, s.id) || !p || !m || m.hp <= 0) return;
+  if (!G.merc || typeof G.merc !== 'object') resetMercRuntime();
+  var mh = G.merc; if (!mh) return;
+  var z = ZONES[G.zoneId]; if (!z) return;
+  mh.atkCd = Math.max(0, (mh.atkCd || 0) - dt);
+  mh.healCd = Math.max(0, (mh.healCd || 0) - dt);
+  mh.swing = Math.max(0, (mh.swing || 0) - dt);
+  /* 따라다니기: 64px보다 멀어지면 주인을 쫓고, 520px 이상 벌어지면 곁으로 순간이동 */
+  var dp = dist(mh.x, mh.y, p.x, p.y);
+  if (dp > 520) {
+    mh.x = clamp(p.x - 30 * (p.facing || 1), 46, z.w - 46); mh.y = clamp(p.y + 12, 46, z.h - 46);
+    dp = dist(mh.x, mh.y, p.x, p.y);
+  }
+  var follow = 64;
+  if (dp > follow) {
+    var spd = Math.min(230, (effMoveSpd ? effMoveSpd() : 150) * 1.12);
+    var ux = (p.x - mh.x) / dp, uy = (p.y - mh.y) / dp;
+    var ox = mh.x, oy = mh.y;
+    moveEntity(mh, ux * spd * dt, uy * spd * dt, 10);
+    var mv = dist(mh.x, mh.y, ox, oy);
+    if (mv > 0.2) { mh.moving = true; mh.walk += dt; mh.walkD = (mh.walkD || 0) + mv; if (Math.abs(ux) > 0.1) mh.facing = ux > 0 ? 1 : -1; }
+    else mh.moving = false;
+  } else mh.moving = false;
+  if (z.safe) return;   /* 마을에서는 전투·치유 없이 동행만 */
+  var hpR = m.hp / st.maxHP;
+  if (s.id === 'priest' && hpR <= MERC_HEAL_HP && mh.healCd <= 0) {
+    var heal = Math.max(1, Math.round(st.maxHP * MERC_HEAL_PCT + (s.lv | 0)));
+    var before = m.hp;
+    m.hp = Math.min(st.maxHP, m.hp + heal);
+    var gained = Math.round(m.hp - before);
+    mh.healCd = MERC_HEAL_CD; mh.swing = 0.3;
+    fxFloat(p.x + rnd(-6, 6), p.y - 60, '+' + gained, '#ffe6a0', 14, true);
+    fxGround({ type: 'heal', x: p.x, y: p.y, r: 30, life: 0.6, color: '#ffe6a0' });
+    pushLog('사제의 치유 — HP +' + gained, '#ffe6a0');
+    SFX.play('heal');
+    return;
+  }
+  var tgt = null, best = 1e9, rng = MERC_RANGE[s.id] || 100;
+  for (var i = 0; i < G.mons.length; i++) {
+    var mo = G.mons[i];
+    if (mo.dead) continue;
+    var dd = dist(mh.x, mh.y, mo.x, mo.y);
+    if (dd <= rng + mo.r && dd < best) { best = dd; tgt = mo; }
+  }
+  if (tgt && mh.atkCd <= 0) {
+    mh.atkCd = MERC_CD[s.id] || 1.3; mh.swing = 0.24;
+    mh.facing = tgt.x >= mh.x ? 1 : -1;
+    var raw = st.atk * (MERC_ATTACK[s.id] || 0.25);
+    if (s.id === 'archer') {
+      var ang = Math.atan2(tgt.y - 8 - mh.y, tgt.x - mh.x);
+      spawnProj({ owner: 'merc', type: 'arrow', x: mh.x + Math.cos(ang) * 12, y: mh.y - 12 + Math.sin(ang) * 8,
+        vx: Math.cos(ang) * 520, vy: Math.sin(ang) * 520, r: 6, raw: raw, crit: false, life: 0.7, color: '#a8f0c0', pierce: false });
+      SFX.play('bow');
+    } else if (s.id === 'shield') {
+      damageMonster(tgt, raw, { color: '#b8d8ff', kb: 200 });
+      fxSlash(mh.x, mh.y - 14, mh.facing, 44, '#b8d8ff', 1.1);
+      SFX.play('slash');
+    } else {
+      damageMonster(tgt, raw, { color: '#ffe6a0', kb: 60 });
+      fxGround({ type: 'hitring', x: tgt.x, y: tgt.y - tgt.r, r: 12, life: 0.2, color: '#ffe6a0' });
+      SFX.play('magic');
+    }
+  }
+}
+
+/* ---------- ② 레이드 보스 타임어택 — 보스 5종 처치 최단 시간(초) 기록 · 도전 완료 보상 ---------- */
+var RAID_ORDER = ['plain', 'forest', 'graveyard', 'lair', 'tower'];
+var RAID_REWARD = {
+  plain:     { adena: 400,  shard: 2 },
+  forest:    { adena: 700,  shard: 3 },
+  graveyard: { adena: 1000, shard: 4 },
+  lair:      { adena: 1500, shard: 6 },
+  tower:     { adena: 2200, shard: 8 }
+};
+function makeRaidState() { return { best: {}, rewarded: {}, clears: { plain: 0, forest: 0, graveyard: 0, lair: 0, tower: 0 } }; }
+function normalizeRaid(r) {
+  var st = makeRaidState();
+  if (!r || typeof r !== 'object' || Object.prototype.toString.call(r) === '[object Array]') return st;
+  var b = (r.best && typeof r.best === 'object' && Object.prototype.toString.call(r.best) !== '[object Array]') ? r.best : {};
+  var rw = (r.rewarded && typeof r.rewarded === 'object' && Object.prototype.toString.call(r.rewarded) !== '[object Array]') ? r.rewarded : {};
+  var cl = (r.clears && typeof r.clears === 'object' && Object.prototype.toString.call(r.clears) !== '[object Array]') ? r.clears : {};
+  for (var i = 0; i < RAID_ORDER.length; i++) {
+    var z = RAID_ORDER[i];
+    var sec = Number(b[z]);
+    if (isFinite(sec) && sec > 0) st.best[z] = Math.round(clamp(sec, 0.1, 99999) * 10) / 10;
+    if (rw[z] === true) st.rewarded[z] = true;
+    st.clears[z] = safeInt(cl[z], 0, 0, 999999);
+  }
+  return st;
+}
+function ensureRaidState() {
+  if (!S.raid || typeof S.raid !== 'object' || Object.prototype.toString.call(S.raid) === '[object Array]') S.raid = makeRaidState();
+  if (!S.raid.best || typeof S.raid.best !== 'object') S.raid.best = {};
+  if (!S.raid.rewarded || typeof S.raid.rewarded !== 'object') S.raid.rewarded = {};
+  if (!S.raid.clears || typeof S.raid.clears !== 'object') S.raid.clears = {};
+  return S.raid;
+}
+function raidBossName(zoneId) {
+  var z = ZONES[zoneId];
+  var mo = (z && z.boss && MONSTERS[z.boss]) ? MONSTERS[z.boss] : null;
+  return mo ? mo.name : '보스';
+}
+function raidStart(zoneId) {
+  if (RAID_ORDER.indexOf(zoneId) < 0) return null;
+  G.raidZone = zoneId; G.raidT0 = G.time || 0.0001;
+  return { zoneId: zoneId, t0: G.raidT0 };
+}
+function raidAbort() { G.raidT0 = 0; G.raidZone = ''; }
+function raidElapsed() {
+  if (!G.raidT0) return 0;
+  return Math.max(0, (G.time || 0) - G.raidT0);
+}
+function raidActive() { return !!(G.raidT0 && G.raidZone && RAID_ORDER.indexOf(G.raidZone) >= 0); }
+function raidBestText(sec) {
+  if (sec === null || sec === undefined || !(Number(sec) > 0)) return '기록 없음';
+  return (Math.round(Number(sec) * 10) / 10).toFixed(1) + '초';
+}
+function raidRewardText(zoneId) {
+  var rw = RAID_REWARD[zoneId] || { adena: 0, shard: 0 }, parts = [];
+  if (rw.adena) parts.push('아데나 ' + fmt(rw.adena));
+  if (rw.shard) parts.push(SHARD_NAME + ' ' + rw.shard);
+  return parts.join(' · ');
+}
+/* 보드 행용 짧은 보상 문구 — 예: '아데나 400 · 조각 2' */
+function raidRewardShort(zoneId) {
+  var rw = RAID_REWARD[zoneId] || { adena: 0, shard: 0 }, parts = [];
+  if (rw.adena) parts.push('아데나 ' + fmt(rw.adena));
+  if (rw.shard) parts.push('조각 ' + rw.shard);
+  return parts.join(' · ');
+}
+function raidRewardCount(st) {
+  var r = (st && st.raid) ? st.raid : S.raid, n = 0;
+  if (!r || !r.rewarded) return 0;
+  for (var i = 0; i < RAID_ORDER.length; i++) if (r.rewarded[RAID_ORDER[i]] === true) n++;
+  return n;
+}
+function raidClearedCount(st) {
+  var r = (st && st.raid) ? st.raid : S.raid, n = 0;
+  if (!r || !r.best) return 0;
+  for (var i = 0; i < RAID_ORDER.length; i++) if (r.best[RAID_ORDER[i]] > 0) n++;
+  return n;
+}
+/* 보스 격파 순간 호출 — 최단 시간 갱신 · 신기록/완료 안내 (보상은 보드의 [보상 받기]로 수령) */
+function raidOnBossKill(zoneId) {
+  var zid = zoneId || G.zoneId;
+  if (!S.meta || RAID_ORDER.indexOf(zid) < 0) return null;
+  if (!G.raidT0 || G.raidZone !== zid) return null;
+  var secs = Math.round(Math.max(0.1, (G.time || 0) - G.raidT0) * 10) / 10;
+  raidAbort();
+  var r = ensureRaidState();
+  var prev = (r.best[zid] > 0) ? r.best[zid] : null;
+  var newRecord = (prev === null || secs < prev);
+  if (newRecord) r.best[zid] = secs;
+  r.clears[zid] = (r.clears[zid] | 0) + 1;
+  saveAll();
+  var bname = raidBossName(zid);
+  var recTxt = newRecord ? '신기록!' : ('최고 ' + raidBestText(r.best[zid]));
+  toastMsg('레이드 타임어택 — ' + bname + ' ' + secs.toFixed(1) + '초 · ' + recTxt, newRecord ? '#ffd76a' : '#ffe6c0');
+  tickerPush('전체', bname + ' 타임어택 ' + secs.toFixed(1) + '초' + (newRecord ? ' 신기록!' : ''), '#ffd76a');
+  pushLog('타임어택: ' + bname + ' ' + secs.toFixed(1) + '초 · ' + recTxt, '#ffd76a');
+  if (G.player) fxFloat(G.player.x, G.player.y - 78, '타임어택 ' + secs.toFixed(1) + '초', '#ffd76a', 14, true);
+  return { ok: true, zoneId: zid, secs: secs, prev: prev, newRecord: newRecord, best: r.best[zid], clears: r.clears[zid], rewardReady: r.rewarded[zid] !== true };
+}
+function raidClaimReward(zoneId) {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  var zid = zoneId;
+  if (RAID_ORDER.indexOf(zid) < 0) return { ok: false, reason: 'zone' };
+  var r = ensureRaidState();
+  if (!(r.best[zid] > 0)) return { ok: false, reason: 'norecord' };
+  if (r.rewarded[zid] === true) return { ok: false, reason: 'claimed' };
+  var rw = RAID_REWARD[zid] || { adena: 0, shard: 0 };
+  r.rewarded[zid] = true;
+  if (rw.adena) S.wallet.adena += rw.adena;
+  if (rw.shard) S.bag.shard = ensureBagShard() + rw.shard;
+  saveAll();
+  var bname = raidBossName(zid), parts = [];
+  if (rw.adena) parts.push('아데나 ' + fmt(rw.adena));
+  if (rw.shard) parts.push(SHARD_NAME + ' ×' + rw.shard);
+  toastMsg('레이드 도전 완료 보상 — ' + parts.join(' · '), '#ffd76a');
+  tickerPush('의뢰', bname + ' 타임어택 완료 보상 — ' + parts.join(' · '), '#ffd76a');
+  pushLog('레이드 완료 보상: ' + bname + ' — ' + parts.join(' · '), '#ffd76a');
+  return { ok: true, zoneId: zid, adena: rw.adena, shard: rw.shard, parts: parts, best: r.best[zid] };
+}
+
+/* ---------- ③ 7일 출석 캘린더 — 하루 1회 수령 · 연속 출석 스트릭 · 중복 수령 차단 ---------- */
+var CHECKIN_REWARDS = [
+  { day: 1, l1: '빨간 물약', l2: '×5', desc: '빨간 물약 ×5', icon: 'potion', color: '#e04a4a', potion: { red: 5 } },
+  { day: 2, l1: '아데나', l2: '300', desc: '아데나 300', icon: 'coin', color: '#ffd76a', adena: 300 },
+  { day: 3, l1: '주황 물약', l2: '×2', desc: '주황 물약 ×2', icon: 'potion', color: '#f08a2a', potion: { orange: 2 } },
+  { day: 4, l1: '데이', l2: '×1', desc: '무기 마법 주문서(데이) ×1', icon: 'scroll', color: '#ff9d4a', scroll: { weapon: 1 } },
+  { day: 5, l1: '아데나', l2: '600', desc: '아데나 600', icon: 'coin', color: '#ffd76a', adena: 600 },
+  { day: 6, l1: '젤', l2: '×1', desc: '갑옷 마법 주문서(젤) ×1', icon: 'scroll', color: '#6fb6ff', scroll: { armor: 1 } },
+  { day: 7, l1: '아데나 1,000', l2: '+ 조각 ×5', desc: '아데나 1,000 + 주문서 조각 ×5', icon: 'shard', color: '#9fd6ff', adena: 1000, shard: 5 }
+];
+function makeCheckinState() { return { last: '', streak: 0, day: 0, total: 0 }; }
+function normalizeCheckin(c) {
+  var st = makeCheckinState();
+  if (!c || typeof c !== 'object' || Object.prototype.toString.call(c) === '[object Array]') return st;
+  st.last = (typeof c.last === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.last)) ? c.last : '';
+  st.day = safeInt(c.day, 0, 0, 7);
+  st.streak = safeInt(c.streak, 0, 0, 999999);
+  st.total = safeInt(c.total, 0, 0, 999999);
+  if (!st.last) { st.day = 0; st.streak = 0; }
+  else {
+    if (st.day < 1) st.day = 1;
+    if (st.streak < 1) st.streak = 1;
+  }
+  return st;
+}
+function ensureCheckinState() {
+  if (!S.checkin || typeof S.checkin !== 'object') S.checkin = makeCheckinState();
+  return S.checkin;
+}
+function checkinDayShift(key, delta) {
+  var p = String(key || '').split('-');
+  var d = new Date(Number(p[0]) || 1970, (Number(p[1]) || 1) - 1, Number(p[2]) || 1);
+  d.setDate(d.getDate() + (Number(delta) || 0));
+  var mm = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + '-' + (mm < 10 ? '0' : '') + mm + '-' + (dd < 10 ? '0' : '') + dd;
+}
+function checkinStreakNow() {
+  var st = ensureCheckinState(), today = questDayKey();
+  if (st.last === today || st.last === checkinDayShift(today, -1)) return st.streak | 0;
+  return 0;
+}
+function checkinCanClaim() {
+  if (!S.meta) return false;
+  var st = ensureCheckinState();
+  return st.last !== questDayKey();
+}
+/* 오늘 수령하면 받게 될(또는 오늘 이미 받은) 일차 1~7 */
+function checkinTodayDay() {
+  var st = ensureCheckinState(), today = questDayKey();
+  if (st.last === today) return st.day || 1;
+  var cont = !!(st.last && st.last === checkinDayShift(today, -1));
+  if (cont && st.day >= 1 && st.day < 7) return st.day + 1;
+  return 1;
+}
+function checkinRewardOf(day) { return CHECKIN_REWARDS[clamp(Math.floor(Number(day) || 1), 1, 7) - 1]; }
+function checkinGrant(day) {
+  var rw = checkinRewardOf(day);
+  if (rw.adena) S.wallet.adena += rw.adena;
+  if (rw.potion) for (var pk in rw.potion) if (hasOwnKey(rw.potion, pk)) S.bag.potion[pk] = (S.bag.potion[pk] || 0) + rw.potion[pk];
+  if (rw.scroll) for (var sk in rw.scroll) if (hasOwnKey(rw.scroll, sk)) S.bag.scroll[sk] = (S.bag.scroll[sk] || 0) + rw.scroll[sk];
+  if (rw.shard) S.bag.shard = ensureBagShard() + rw.shard;
+  return rw;
+}
+function checkinClaim() {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  var st = ensureCheckinState(), today = questDayKey();
+  if (st.last === today) return { ok: false, reason: 'claimed', day: st.day, streak: st.streak };
+  var yest = checkinDayShift(today, -1);
+  var cont = (st.last === yest);
+  st.streak = cont ? ((st.streak | 0) + 1) : 1;
+  var day = (cont && st.day >= 1 && st.day < 7) ? st.day + 1 : 1;
+  st.day = day; st.last = today; st.total = (st.total | 0) + 1;
+  var rw = checkinGrant(day);
+  saveAll();
+  toastMsg('출석 ' + day + '일차 보상 — ' + rw.desc + ' (연속 ' + st.streak + '일)', '#ffd76a');
+  tickerPush('의뢰', '7일 출석 ' + day + '일차 보상 수령 — ' + rw.desc, '#ffd76a');
+  pushLog('출석 ' + day + '일차 — ' + rw.desc, '#ffd76a');
+  if (G.player) fxFloat(G.player.x, G.player.y - 62, '출석 ' + day + '일차!', '#ffd76a', 13, true);
+  return { ok: true, day: day, streak: st.streak, rewardText: rw.desc, streakContinued: cont };
+}
+
+/* ---------- ④ 스킬 우선순위 매크로 — AUTO 시전 순서 · HP% 기반 생존/힐 우선 ---------- */
+var MACRO_DEFAULT_ORDERS = { knight: [2, 0, 1], elf: [2, 1, 0], mage: [2, 1, 0] };
+var MACRO_SURVIVAL_PANIC = 0.55;   /* 생존 우선 모드: HP 55% 이하이면 회복·보호 스킬을 최우선 */
+var MACRO_DEF_IDX = { knight: 2, elf: 2, mage: 2 };
+function makeMacroState() {
+  return { survival: false, orders: { knight: [2, 0, 1], elf: [2, 1, 0], mage: [2, 1, 0] } };
+}
+function normMacroOrder(arr, cls) {
+  var def = MACRO_DEFAULT_ORDERS[cls] || [0, 1, 2];
+  if (!arr || Object.prototype.toString.call(arr) !== '[object Array]' || arr.length !== def.length) return def.slice();
+  var seen = {}, out = [];
+  for (var i = 0; i < arr.length; i++) {
+    var n = Number(arr[i]);
+    if (!isFinite(n) || n !== Math.floor(n) || n < 0 || n >= def.length || seen[n]) return def.slice();
+    seen[n] = true; out.push(n);
+  }
+  return out.length === def.length ? out : def.slice();
+}
+function normalizeMacro(m) {
+  var st = makeMacroState();
+  if (!m || typeof m !== 'object' || Object.prototype.toString.call(m) === '[object Array]') return st;
+  st.survival = m.survival === true;
+  var o = (m.orders && typeof m.orders === 'object' && Object.prototype.toString.call(m.orders) !== '[object Array]') ? m.orders : {};
+  for (var ci = 0; ci < CLASS_ORDER.length; ci++) { var cid = CLASS_ORDER[ci]; st.orders[cid] = normMacroOrder(o[cid], cid); }
+  return st;
+}
+function ensureMacroState() {
+  if (!S.macro || typeof S.macro !== 'object') S.macro = makeMacroState();
+  if (!S.macro.orders || typeof S.macro.orders !== 'object') S.macro.orders = makeMacroState().orders;
+  S.macro.survival = S.macro.survival === true;
+  for (var ci = 0; ci < CLASS_ORDER.length; ci++) { var cid = CLASS_ORDER[ci]; S.macro.orders[cid] = normMacroOrder(S.macro.orders[cid], cid); }
+  return S.macro;
+}
+function macroOrderOf(cls) {
+  var m = ensureMacroState();
+  return m.orders[cls] ? m.orders[cls].slice() : (MACRO_DEFAULT_ORDERS[cls] || [0, 1, 2]).slice();
+}
+function macroSetSurvival(on) {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  var m = ensureMacroState();
+  m.survival = !!on;
+  saveAll();
+  return { ok: true, survival: m.survival };
+}
+function macroMove(cls, idx, dir) {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  var cid = (cls && MACRO_DEFAULT_ORDERS[cls]) ? cls : S.meta.cls;
+  var m = ensureMacroState();
+  var arr = m.orders[cid] ? m.orders[cid] : (m.orders[cid] = (MACRO_DEFAULT_ORDERS[cid] || [0, 1, 2]).slice());
+  var pos = arr.indexOf(idx);
+  if (pos < 0) return { ok: false, reason: 'idx' };
+  var to = pos + (dir < 0 ? -1 : 1);
+  if (to < 0 || to >= arr.length) return { ok: false, reason: 'edge', order: arr.slice(), pos: pos };
+  arr[pos] = arr[to]; arr[to] = idx;
+  saveAll();
+  return { ok: true, order: arr.slice(), pos: to };
+}
+function macroResetOrder(cls) {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  var cid = (cls && MACRO_DEFAULT_ORDERS[cls]) ? cls : S.meta.cls;
+  var m = ensureMacroState();
+  m.orders[cid] = (MACRO_DEFAULT_ORDERS[cid] || [0, 1, 2]).slice();
+  saveAll();
+  return { ok: true, order: m.orders[cid].slice() };
+}
+/* 스킬별 AUTO 발동 조건 — 표준 모드는 v18 기존 조건과 동일, 생존 우선은 HP/MP 임계치를 올린다 */
+function macroSkillCond(cls, idx, tgt, d, nearN) {
+  var p = G.player, st = G.stats, m = S.meta;
+  if (!p || !st || !m || !tgt) return false;
+  ensureSkillCd(p);
+  if ((p.skillCd[idx] || 0) > 0) return false;
+  var sv = !!(S.macro && S.macro.survival === true);
+  var hpR = m.hp / st.maxHP, mpR = m.mp / st.maxMP;
+  if (cls === 'knight') {
+    if (idx === 0) return d < st.range + tgt.r + 20;
+    if (idx === 1) return nearN >= 1;
+    if (idx === 2) return !shieldActive() && (hpR < (sv ? 0.92 : 0.75) || d < st.range + tgt.r + 30);
+  } else if (cls === 'elf') {
+    if (idx === 0) return d < st.range;
+    if (idx === 1) return d < 280 && (nearN >= 2 || (tgt.maxHp || 0) > 400);
+    if (idx === 2) return hpR < (sv ? 0.92 : 0.75) && !(G.buffs.rush > 0);
+  } else if (cls === 'mage') {
+    if (idx === 0) return d < st.range + 10;
+    if (idx === 1) return d < 280 && countMonstersNear(200) >= 2;
+    if (idx === 2) return !shieldActive() && (hpR < (sv ? 0.82 : 0.55) || mpR < (sv ? 0.45 : 0.30));
+  }
+  return false;
+}
+function macroSkillCondText(cls, idx) {
+  var sv = !!(S.macro && S.macro.survival === true);
+  if (cls === 'knight') {
+    if (idx === 0) return '근접 적 강타 · 2.2초 기절';
+    if (idx === 1) return '주변 적 1마리 이상 회전 베기';
+    if (idx === 2) return (sv ? 'HP 92% 이하' : 'HP 75% 이하') + ' 또는 근접 시 보호막';
+  } else if (cls === 'elf') {
+    if (idx === 0) return '사거리 안 적에게 관통 3연발';
+    if (idx === 1) return '적 2마리 이상 또는 강적에게';
+    if (idx === 2) return (sv ? 'HP 92% 이하' : 'HP 75% 이하') + '일 때 회복 + 가속';
+  }
+  if (idx === 0) return '사거리 안 적에게 화염구 폭발';
+  if (idx === 1) return '적 2마리 이상일 때 연쇄 번개';
+  return (sv ? 'HP 82% 이하/MP 45% 이하' : 'HP 55% 이하/MP 30% 이하') + ' 보호막';
+}
+/* AUTO 스킬 시전 — 저장된 우선순위 순서대로 조건을 만족하는 첫 스킬을 시전한다.
+   생존 우선 모드에서는 HP 55% 이하일 때 회복·보호 스킬을 순서와 무관하게 최우선 시도. */
+function autoSkillCast(tgt, d, nearN) {
+  var m = S.meta; if (!m) return false;
+  var cls = m.cls;
+  var order = macroOrderOf(cls);
+  var mc = S.macro || {};
+  var i, idx;
+  if (mc.survival === true && m.hp / G.stats.maxHP < MACRO_SURVIVAL_PANIC) {
+    var defIdx = MACRO_DEF_IDX[cls];
+    if (defIdx !== undefined && macroSkillCond(cls, defIdx, tgt, d, nearN)) {
+      if (castSkill(defIdx)) return true;
+    }
+  }
+  for (i = 0; i < order.length; i++) {
+    idx = order[i];
+    if (!macroSkillCond(cls, idx, tgt, d, nearN)) continue;
+    if (castSkill(idx)) return true;
+  }
+  return false;
 }
 var STAT_PRESETS = {
   knight: { keys: ['str', 'con'], label: 'STR · CON', desc: '근접 공격력과 체력' },
@@ -925,7 +1453,9 @@ var S = {
   settings: { muted: false, autoPotion: 50, autoSkill: true, lowFx: false, log: true },
   best: { kills: 0, bossKills: 0, maxEnh: 0, maxLevel: 1, bosses: {}, crafted: 0 },
   quest: null,
-  dex: null, titles: null
+  dex: null, titles: null,
+  /* v19: 용병 동료(ac:merc) · 레이드 타임어택(ac:raid) · 7일 출석(ac:checkin) · 스킬 매크로(ac:macro) */
+  merc: null, raid: null, checkin: null, macro: null
 };
 
 var G = {
@@ -944,7 +1474,9 @@ var G = {
   autoTgtUid: 0, autoLootT: 0, stuckT: 0, unstickT: 0, unstickX: 0, unstickY: 0, unstickSide: 1,
   retCd: 0, retWarnT: 0, returnSummary: null,
   /* v18 휘발성 상태 — 사냥 효율 위젯 집계(최근 60초 · 세션) */
-  eff: null
+  eff: null,
+  /* v19 휘발성 상태 — 용병 동료 실체 · 레이드 타임어택 시작 시각/지역 */
+  merc: null, raidT0: 0, raidZone: ''
 };
 /* 14차: 전투 로그 피드 — 최근 처치·드랍·스킬·보스 이벤트를 왼쪽에 짧게 쌓아 보여준다 */
 function pushLog(text, color) {
@@ -1168,7 +1700,9 @@ function saveBackupNow() {
   try {
     var snap = { v: 13, t: Date.now(), meta: S.meta, wallet: S.wallet, bag: S.bag, equip: S.equip, zone: S.zone,
       settings: S.settings, best: S.best, warehouse: S.warehouse, quest: S.quest,
-      dex: S.dex || makeDexState(), titles: S.titles || makeTitlesState() };
+      dex: S.dex || makeDexState(), titles: S.titles || makeTitlesState(),
+      /* v19: 용병·레이드·출석·매크로도 통짜 백업에 포함 */
+      merc: S.merc || makeMercState(), raid: S.raid || makeRaidState(), checkin: S.checkin || makeCheckinState(), macro: S.macro || makeMacroState() };
     localStorage.setItem(SAVE_BAK_KEY, JSON.stringify(snap));
     _bakT = Date.now();
     return true;
@@ -1220,6 +1754,11 @@ function saveAll(forceBak) {
   /* v18: 도감(ac:dex) · 업적 칭호(ac:titles) */
   ok = saveKey('dex', S.dex || makeDexState()) && ok;
   ok = saveKey('titles', S.titles || makeTitlesState()) && ok;
+  /* v19: 용병(ac:merc) · 레이드(ac:raid) · 출석(ac:checkin) · 매크로(ac:macro) */
+  ok = saveKey('merc', S.merc || makeMercState()) && ok;
+  ok = saveKey('raid', S.raid || makeRaidState()) && ok;
+  ok = saveKey('checkin', S.checkin || makeCheckinState()) && ok;
+  ok = saveKey('macro', S.macro || makeMacroState()) && ok;
   /* 14차: 15초에 한 번(또는 강제 시) 통짜 백업 갱신 — 한 조각이 깨져도 직전 상태로 되돌릴 수 있다 */
   var nowT = Date.now();
   if (ok && (forceBak === true || !_bakT || nowT - _bakT > 15000)) saveBackupNow();
@@ -1358,6 +1897,11 @@ function loadAll() {
   S.dex = normalizeDex(partOf('dex'));
   S.titles = normalizeTitles(partOf('titles'));
   titleCheck(true);
+  /* v19: 용병(ac:merc) · 레이드(ac:raid) · 출석(ac:checkin) · 매크로(ac:macro) 복원 — 옛 세이브에는 없으므로 안전한 기본값 */
+  S.merc = normalizeMerc(partOf('merc'));
+  S.raid = normalizeRaid(partOf('raid'));
+  S.checkin = normalizeCheckin(partOf('checkin'));
+  S.macro = normalizeMacro(partOf('macro'));
   /* 9차: 개인창고 복원 — 없거나 손상된 옛 세이브는 빈 창고로 시작하고, warehouseInit이 false면 기본 보급품을 딱 1회 지급 */
   var wh = partOf('warehouse');
   S.warehouse = makeEmptyWarehouse();
@@ -1402,6 +1946,7 @@ function loadAll() {
     }
   }
   ensureRuntime();
+  resetMercRuntime();   /* v19: 고용 중인 용병 동료를 곁에 다시 세운다 */
   refreshStats();
   if (S.meta.hp > G.stats.maxHP) S.meta.hp = G.stats.maxHP;
   if (S.meta.mp > G.stats.maxMP) S.meta.mp = G.stats.maxMP;
@@ -1449,6 +1994,9 @@ function newGame(cls) {
   /* v18: 도감·칭호 새 상태 + 사냥 효율 집계 초기화 */
   S.dex = makeDexState(); S.titles = makeTitlesState(); S.bag.shard = 0;
   G.eff = makeEffState();
+  /* v19: 용병·레이드·출석·매크로 새 상태 + 휘발성 용병/타임어택 초기화 */
+  S.merc = makeMercState(); S.raid = makeRaidState(); S.checkin = makeCheckinState(); S.macro = makeMacroState();
+  G.merc = null; G.raidT0 = 0; G.raidZone = '';
   if (G.player) { G.player.skillCd = [0, 0, 0]; G.player.shieldHp = 0; G.player.shieldMax = 0; G.player.shieldT = 0; G.player.shieldColor = null; }
   enterZone('town', true);
   saveAll(true);
@@ -1516,6 +2064,14 @@ function ensureRuntime() {
   if (!G.eff || typeof G.eff !== 'object' || !G.eff.sess) G.eff = makeEffState();
   if (!G.eff.hist) G.eff.hist = [];
   if (G.eff.open === undefined) G.eff.open = true;
+  /* v19: 용병·레이드·출석·매크로 런타임 안전 초기화 */
+  if (G.raidT0 === undefined) G.raidT0 = 0;
+  if (G.raidZone === undefined) G.raidZone = '';
+  if (G.merc === undefined) G.merc = null;
+  if (!S.merc) S.merc = makeMercState();
+  if (!S.raid) S.raid = makeRaidState();
+  if (!S.checkin) S.checkin = makeCheckinState();
+  if (!S.macro) S.macro = makeMacroState();
 }
 
 /* ============================================================
@@ -1693,7 +2249,7 @@ function cpPreviewEquip(it) {
   var eq = {};
   for (var i = 0; i < SLOTS.length; i++) eq[SLOTS[i]] = (S.equip && S.equip[SLOTS[i]]) ? S.equip[SLOTS[i]] : null;
   eq[def.slot] = { k: it.k, e: Math.floor(cpNum(it.e, 0, 0, MAX_ENH)) };
-  return calcCP({ meta: S.meta, equip: eq, dex: S.dex, titles: S.titles }, (typeof G !== 'undefined' && G) ? G.buffs : null);
+  return calcCP({ meta: S.meta, equip: eq, dex: S.dex, titles: S.titles, merc: S.merc }, (typeof G !== 'undefined' && G) ? G.buffs : null);
 }
 /* 착용 전 비교 프리뷰 — 현재 CP 대비 변화량(delta)과 장착 가능 여부 */
 function cpEquipPreview(it) {
@@ -2629,6 +3185,8 @@ function enterZone(id, keepAuto) {
   p.atkCd = 0; p.atkAnim = 0; p.moving = false;
   p.shieldHp = 0; p.shieldMax = 0; p.shieldT = 0;
   p.dir = 'side'; p.dirX = 0; p.dirY = 0;
+  /* v19: 새 지역에 용병 동료를 곁에 세우고 타임어택 타이머를 초기화 */
+  G.merc = null; resetMercRuntime(); raidAbort();
   fxClean();
   G.amb = []; G.ambT = 0;
   if (id !== 'town') {
@@ -2689,6 +3247,8 @@ function spawnBoss(zoneId, nearPlayer) {
   var mo = spawnMonster(z.boss, x, y);
   mo.aggro = true;
   G.killsInZone = 0;
+  /* v19: 레이드 보스 타임어택 시작 — 이 보스를 처치할 때까지의 시간을 잰다 */
+  raidStart(zoneId);
   fxBanner('보스 출현', MONSTERS[z.boss].name, '#ff5c4d');
   /* 11차: 월드 티커 — 보스 출현 */
   tickerPush('전체', MONSTERS[z.boss].name + ' 출현!', '#ff8a5a');
@@ -2933,6 +3493,8 @@ function killMonster(m) {
     FX.shake = 0.45; FX.shakePow = 7;
     fxGround({ type: 'explosion', x: m.x, y: m.y, r: 120, life: 0.7, color: '#ffb04a' });
     SFX.play('bosskill');
+    /* v19: 레이드 타임어택 기록 갱신 (보상은 길드 보드에서 수령) */
+    raidOnBossKill(G.zoneId);
   } else {
     /* 11차: 일일 의뢰 — 몬스터 처치 카운트 */
     questAdd('kill', 1);
@@ -2946,6 +3508,8 @@ function killMonster(m) {
   effAdd({ kills: 1 });
   dexRecord(m.type);
   titleCheck();
+  /* v19: 용병 동료 경험치·처치 수 누적 */
+  mercOnKill(m);
   rollDrops(m);
   gainXp(mxp + comboBonus);
   if (comboBonus > 0 && G.player) fxFloat(G.player.x + rnd(-6, 6), G.player.y - 86, '콤보 보너스 +' + comboBonus + ' XP', '#ffe08a', 11.5);
@@ -3521,19 +4085,8 @@ function autoThink(dt) {
       var casted = false;
       if (S.settings.autoSkill && p.atkCd <= 0) {
         var nearN = countMonstersNear(122);
-        if (c.id === 'knight') {
-          if ((p.skillCd[2] || 0) <= 0 && !shieldActive() && (m.hp / st.maxHP < 0.75 || d < st.range + tgt.r + 30)) casted = castSkill(2);
-          if (!casted && (p.skillCd[0] || 0) <= 0 && d < st.range + tgt.r + 20) casted = castSkill(0);
-          if (!casted && (p.skillCd[1] || 0) <= 0 && nearN >= 1) casted = castSkill(1);
-        } else if (c.id === 'elf') {
-          if ((p.skillCd[2] || 0) <= 0 && m.hp / st.maxHP < 0.75 && !(G.buffs.rush > 0)) casted = castSkill(2);
-          if (!casted && (p.skillCd[1] || 0) <= 0 && d < 280 && (nearN >= 2 || (tgt.maxHp || 0) > 400)) casted = castSkill(1);
-          if (!casted && (p.skillCd[0] || 0) <= 0 && d < st.range) casted = castSkill(0);
-        } else if (c.id === 'mage') {
-          if ((p.skillCd[2] || 0) <= 0 && !shieldActive() && (m.hp / st.maxHP < 0.55 || m.mp / st.maxMP < 0.30)) casted = castSkill(2);
-          if (!casted && (p.skillCd[1] || 0) <= 0 && d < 280 && countMonstersNear(200) >= 2) casted = castSkill(1);
-          if (!casted && (p.skillCd[0] || 0) <= 0 && d < st.range + 10) casted = castSkill(0);
-        }
+        /* v19: 스킬 우선순위 매크로 — 저장된 순서·생존 우선(HP%) 설정으로 실제 시전 */
+        casted = autoSkillCast(tgt, d, nearN);
       }
       if (!casted && p.atkCd <= 0) doAttack();
     }
@@ -3950,7 +4503,8 @@ function updateProjectiles(dt) {
       fxPart({ x: pr.x + rnd(-8, 8), y: pr.y + rnd(-8, 8), vx: Math.cos(ba) * rnd(40, 130), vy: Math.sin(ba) * rnd(40, 130) - 20, life: rnd(0.22, 0.42), max: 0.42, size: rnd(1.6, 2.8), color: '#9ff0dc', grav: -10, type: 'spark' });
     }
     var remove = false;
-    if (pr.owner === 'player') {
+    /* v19: 용병 궁수의 화살(owner 'merc')도 같은 피해 경로로 적을 맞힌다 */
+    if (pr.owner === 'player' || pr.owner === 'merc') {
       for (j = 0; j < G.mons.length; j++) {
         var mo = G.mons[j];
         if (mo.dead) continue;
@@ -4084,6 +4638,7 @@ function step(dt) {
     paused = (typeof UI !== 'undefined' && UI.blocksWorld) ? UI.blocksWorld() : false;
     if (!paused) {
       updatePlayer(dt);
+      updateMerc(dt);   /* v19: AI 용병 동료 — 추종 · 공격 · 치유 */
       updateBuffs(dt);
       updateRegen(dt);
       updateTelegraphs(dt);
@@ -5892,6 +6447,8 @@ function paintGame(ctx) {
     ents.push({ y: mo.y, k: 3, m: mo });
   }
   ents.push({ y: p.y, k: 4 });
+  /* v19: AI 용병 동료 — 월드 엔티티로 함께 그린다 */
+  if (G.merc && mercDef()) ents.push({ y: G.merc.y, k: 5 });
   ents.sort(function (a, b) { return a.y - b.y; });
   for (i = 0; i < ents.length; i++) {
     var e = ents[i];
@@ -5899,6 +6456,7 @@ function paintGame(ctx) {
     else if (e.k === 1) drawBuilding(ctx, e.r, e.r.x - V.camX, e.r.y - V.camY, G.time);
     else if (e.k === 2) drawNpc(ctx, e.n, e.n.x - V.camX, e.n.y - V.camY, G.time);
     else if (e.k === 3) drawMonster(ctx, e.m, e.m.x - V.camX, e.m.y - V.camY, G.time);
+    else if (e.k === 5) drawMerc(ctx, G.merc, G.merc.x - V.camX, G.merc.y - V.camY, G.time);
     else drawPlayer(ctx, p.x - V.camX, p.y - V.camY, G.time);
   }
   paintProjectiles(ctx);
@@ -6677,6 +7235,44 @@ function drawNpc(ctx, n, sx, sy, tm) {
   goldStroke(ctx, sx - lw / 2, sy - 72, lw, 19, 9.5, 1, near ? 0.95 : 0.55);
   txt(ctx, label, sx, sy - 62.5, 10, near ? '#ffe6b0' : '#d9cfbd', { align: 'center', weight: 700 });
   if (near) { txt(ctx, '▼', sx, sy - 80 + Math.sin(tm * 5) * 2, 10, '#ffd88a', { align: 'center' }); }
+}
+
+/* ---------- v19: AI 용병 동료 렌더 — 망토 실루엣 + 직업 문장 + 이름표 ---------- */
+function drawMerc(ctx, mh, sx, sy, tm) {
+  var d = mercDef(), s = S.merc;
+  if (!d || !mh) return;
+  var bob = Math.sin(tm * 3.2 + (mh.walk || 0)) * 1.1 + (mh.moving ? Math.abs(Math.sin((mh.walk || 0) * 9)) * 2.2 : 0);
+  contactShadow(ctx, sx + 2, sy + 3, 21, 8, 0.5);
+  ell(ctx, sx, sy + 2, 11, 4.4, 'rgba(0,0,0,0.4)');
+  glow(ctx, sx, sy - 22, 26, d.color, 0.16);
+  ctx.save(); ctx.translate(sx, sy + bob);
+  if (mh.facing < 0) ctx.scale(-1, 1);
+  /* 망토 */
+  ctx.beginPath(); ctx.moveTo(-7, -28); ctx.quadraticCurveTo(-11, -11, -10, 0); ctx.lineTo(10, 0); ctx.quadraticCurveTo(11, -11, 7, -28); ctx.closePath();
+  ctx.fillStyle = 'rgba(20,16,30,0.92)'; ctx.fill();
+  ctx.strokeStyle = rgba(d.color, 0.8); ctx.lineWidth = 1.4; ctx.stroke();
+  fillRR(ctx, -5, -22, 10, 15, 2.5, rgba(d.color, 0.26), rgba(d.color, 0.65), 1);
+  /* 머리 */
+  circ(ctx, 0, -35, 6.6, '#e8c9a8', '#6a4a30', 1.1);
+  ctx.beginPath(); ctx.arc(0, -37, 7.2, Math.PI * 1.02, Math.PI * 1.98); ctx.lineTo(6.2, -34.4); ctx.lineTo(-6.2, -34.4); ctx.closePath();
+  ctx.fillStyle = rgba(d.color, 0.88); ctx.fill();
+  circ(ctx, -2.2, -34.2, 1, '#2a2018'); circ(ctx, 2.2, -34.2, 1, '#2a2018');
+  /* 직업 문장 */
+  drawItemIcon(ctx, d.icon, 0, -14, 15, d.color);
+  /* 공격 스윙 */
+  if ((mh.swing || 0) > 0) {
+    var sw = clamp(mh.swing / 0.24, 0, 1);
+    if (s && s.id === 'archer') seg(ctx, 8, -18, 20, -18 - 3 * sw, '#cfe8d8', 1.6);
+    else if (s && s.id === 'shield') circ(ctx, 15, -16, 7, rgba(d.color, 0.55), rgba(d.color, 0.9), 1.4);
+    else glow(ctx, 14, -22, 12, '#ffe6a0', 0.5 * sw);
+  }
+  ctx.restore();
+  /* 이름표 */
+  var label = d.name + ' Lv.' + (s ? ((s.lv | 0) || 1) : 1);
+  var lw = textW(label, 8.8) + 12;
+  fillRR(ctx, sx - lw / 2, sy - 62, lw, 15, 7.5, 'rgba(12,9,20,0.82)');
+  goldStroke(ctx, sx - lw / 2, sy - 62, lw, 15, 7.5, 1, 0.5);
+  txt(ctx, label, sx, sy - 54.2, 8.8, '#e8dcc0', { align: 'center', weight: 700 });
 }
 
 /* ---------- 드랍 아이템 ---------- */
@@ -9134,10 +9730,13 @@ function paintHud(ctx) {
     var bSt = bossStateOf(G.zoneId);
     var bcX = mmX, bcY = qY + qH + 4, bcW = mmW, bcH = 24;
     var bcCol = bSt.state === 'alive' ? '#ff8f7a' : (bSt.state === 'respawn' ? '#b9cbea' : '#d6c39a');
+    var bcTxt = bSt.text;
+    /* v19: 레이드 타임어택 진행 중이면 보스 칩에 경과 시간을 보여 준다 */
+    if (bSt.state === 'alive' && raidActive()) bcTxt = '교전 ' + raidElapsed().toFixed(1) + 's';
     fillRR(ctx, bcX, bcY, bcW, bcH, 8, bSt.state === 'alive' ? 'rgba(78,20,14,0.92)' : 'rgba(16,12,26,0.84)');
     if (bSt.state === 'alive') glow(ctx, bcX + bcW / 2, bcY + bcH / 2, 24, '#ff5c4d', 0.28 + 0.1 * Math.sin(tm * 8));
     goldStroke(ctx, bcX, bcY, bcW, bcH, 8, 1, bSt.state === 'alive' ? 0.95 : 0.5);
-    txt(ctx, bSt.text, bcX + bcW / 2, bcY + bcH / 2 + 0.6, 9.2, bcCol, { align: 'center', weight: 800 });
+    txt(ctx, bcTxt, bcX + bcW / 2, bcY + bcH / 2 + 0.6, 9.2, bcCol, { align: 'center', weight: 800 });
     UI.addBtn('hud:boss', bcX, bcY, bcW, bcH, function () { UI.openBossInfo(); }, { silent: true });
     bossChipBot = bcY + bcH;
   }
@@ -10130,7 +10729,7 @@ function paintMenu(ctx) {
   var ov = UI.overlay, m = S.meta, st = G.stats;
   var px = 12, pw = W - 24, py = V.top + 22, ph = H - py - V.pad - 16;
   panelBox(ctx, px, py, pw, ph);
-  var titles = ['인벤토리', '스탯 분배', '모험 기록', '주문서', '설정', '개인창고', '제작 대장간', '아덴 일일 의뢰'];
+  var titles = ['인벤토리', '스탯 분배', '모험 기록', '주문서', '설정', '개인창고', '제작 대장간', '아덴 일일 의뢰', '모험가 길드'];
   panelTitle(ctx, px, py, pw, titles[ov.tab] || '모험 메뉴', null);
   /* 15차: 메뉴(인벤토리·스탯 등) 상단 금박 CP 배지 — 가장 긴 제목과도 겹치지 않게 자동 축소 */
   var cpmp = cpMenuPill(px, py, pw, titles[ov.tab] || '모험 메뉴');
@@ -10138,17 +10737,17 @@ function paintMenu(ctx) {
   /* 10차: 2줄 탭바 — 윗줄 주요 4탭(인벤토리·스탯·제작·창고) + 아랫줄 보조 4탭(주문서·의뢰·기록·설정) — 11차: 의뢰 탭 추가(menu:tab:7) · 기존 0~6 호환 유지 */
   var prim = [[MENU_TAB_BAG, '인벤토리'], [MENU_TAB_STATS, '스탯'], [MENU_TAB_CRAFT, '제작'], [MENU_TAB_WAREHOUSE, '창고']];
   var qClm = questClaimableCount();
-  var sec = [[MENU_TAB_SCROLL, '주문서'], [MENU_TAB_QUEST, qClm > 0 ? ('의뢰 ' + qClm) : '의뢰'], [MENU_TAB_RECORD, '기록'], [MENU_TAB_SETTING, '설정']];
+  var sec = [[MENU_TAB_SCROLL, '주문서'], [MENU_TAB_QUEST, qClm > 0 ? ('의뢰 ' + qClm) : '의뢰'], [MENU_TAB_RECORD, '기록'], [MENU_TAB_SETTING, '설정'], [MENU_TAB_GUILD, '길드']];
   var twA = (pw - 24 - 3 * 5) / 4, tyA = py + 56, thA = 36;
   for (i = 0; i < prim.length; i++) {
     (function (ti, lb) {
       UI.addBtn('menu:tab:' + ti, px + 12 + i * (twA + 5), tyA, twA, thA, function () { UI.menuTab(ti); }, { kind: (ov.tab === ti) ? 'tabOn' : 'tab', label: lb, fs: 12.8, r: 9 });
     })(prim[i][0], prim[i][1]);
   }
-  var twB = (pw - 24 - 3 * 5) / 4, tyB = py + 96, thB = 26;
+  var twB = (pw - 24 - 4 * 5) / 5, tyB = py + 96, thB = 26;
   for (i = 0; i < sec.length; i++) {
     (function (ti, lb) {
-      UI.addBtn('menu:tab:' + ti, px + 12 + i * (twB + 5), tyB, twB, thB, function () { UI.menuTab(ti); }, { kind: (ov.tab === ti) ? 'tabOn' : 'tab', label: lb, fs: 11, r: 8 });
+      UI.addBtn('menu:tab:' + ti, px + 12 + i * (twB + 5), tyB, twB, thB, function () { UI.menuTab(ti); }, { kind: (ov.tab === ti) ? 'tabOn' : 'tab', label: lb, fs: twB < 58 ? 10.2 : 11, r: 8 });
     })(sec[i][0], sec[i][1]);
   }
   var cy = py + 128;
@@ -10376,6 +10975,9 @@ function paintMenu(ctx) {
   } else if (ov.tab === MENU_TAB_CRAFT) {
     /* 10차: 제작 대장간 — 희귀·영웅·신화 재료 조합 */
     paintCraftTab(ctx, px, pw, py, ph, cy, ov);
+  } else if (ov.tab === MENU_TAB_GUILD) {
+    /* v19: 모험가 길드 — 용병 · 레이드 타임어택 · 7일 출석 · 스킬 매크로 */
+    paintGuildTab(ctx, px, pw, py, ph, cy, ov);
   }
 
   UI.addBtn('ov:close', (W - 150) / 2, py + ph - 60, 150, 46, function () { UI.closeOverlay(); }, { kind: 'dark', label: '닫기', fs: 15, r: 12 });
@@ -10580,6 +11182,259 @@ function paintTitleView(ctx, px, pw, py, ph, cy, ov) {
       txt(ctx, '미해금', bx + bw / 2, y + rowH / 2 + 0.5, rowH >= 40 ? 9.6 : 8.6, '#9d907f', { align: 'center', weight: 800 });
     }
   }
+}
+
+/* ============================================================
+   v19: 모험가 길드 탭 — 4개 하위 보기: 용병 · 레이드 타임어택 · 7일 출석 · 스킬 매크로
+   ============================================================ */
+function paintGuildTab(ctx, px, pw, py, ph, cy, ov) {
+  var i;
+  if (ov.gView === undefined || ov.gView === null) ov.gView = 0;
+  if (ov.gView < 0 || ov.gView > 3) ov.gView = 0;
+  var gv = ov.gView;
+  var gLabels = ['용병', '레이드', '출석', '매크로'];
+  var gW = (pw - 24 - 3 * 5) / 4, gY = cy, gH = 28;
+  for (i = 0; i < 4; i++) {
+    (function (ii) {
+      UI.addBtn('guild:view:' + ii, px + 12 + ii * (gW + 5), gY, gW, gH, function () { UI.guildView(ii); }, { kind: gv === ii ? 'tabOn' : 'tab', label: gLabels[ii], fs: gW < 90 ? 10.4 : 11.4, r: 8 });
+    })(i);
+  }
+  var cy2 = cy + gH + 6;
+  if (gv === 0) paintGuildMerc(ctx, px, pw, py, ph, cy2, ov);
+  else if (gv === 1) paintGuildRaid(ctx, px, pw, py, ph, cy2, ov);
+  else if (gv === 2) paintGuildCheckin(ctx, px, pw, py, ph, cy2, ov);
+  else paintGuildMacro(ctx, px, pw, py, ph, cy2, ov);
+}
+
+/* ---------- 길드 ① 용병 — 3종 카드 [고용]/[해제] + 현재 용병 레벨·경험치 ---------- */
+function paintGuildMerc(ctx, px, pw, py, ph, cy, ov) {
+  var s = ensureMercState();
+  var cur = mercDef();
+  var bottom = py + ph - 64;
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 300 ? 1 : 2);
+  var headH = [40, 34, 30][bone];
+  fillRR(ctx, px + 12, cy, pw - 24, headH, 9, cur ? 'rgba(70,50,16,0.55)' : 'rgba(255,255,255,0.04)', cur ? 'rgba(255,216,138,0.65)' : 'rgba(201,164,92,0.24)', 1);
+  if (cur) {
+    if (bone === 0) {
+      txtClip(ctx, '고용 중: ' + cur.name + ' Lv.' + s.lv + '  ·  CP 보너스 ' + mercBonusText(s.id, s.lv), px + 24, cy + 14, 11.6, '#ffe6b0', pw - 48, { weight: 800 });
+      txtClip(ctx, 'XP ' + (s.xp | 0) + ' / ' + mercXpNeed(s.lv) + '  ·  처치 ' + (s.kills | 0) + '마리  ·  사납터에서 주인을 따라다닙니다', px + 24, cy + 29.5, 8.8, '#e6d3a6', pw - 48, { weight: 600 });
+    } else if (bone === 1) {
+      txtClip(ctx, '고용 중: ' + cur.name + ' Lv.' + s.lv + ' · ' + mercBonusText(s.id, s.lv), px + 24, cy + 12, 11, '#ffe6b0', pw - 48, { weight: 800 });
+      txtClip(ctx, 'XP ' + (s.xp | 0) + '/' + mercXpNeed(s.lv) + ' · 처치 ' + (s.kills | 0) + '마리', px + 24, cy + 25.5, 8.6, '#e6d3a6', pw - 48, { weight: 600 });
+    } else {
+      txtClip(ctx, cur.name + ' Lv.' + s.lv, px + 24, cy + 13, 12.2, '#ffe6b0', (pw - 48) * 0.4, { weight: 800 });
+      txtClip(ctx, mercBonusText(s.id, s.lv) + ' · XP ' + (s.xp | 0) + '/' + mercXpNeed(s.lv), px + 24 + (pw - 48) * 0.4, cy + 13.5, 8.8, '#e6d3a6', (pw - 48) * 0.6, { weight: 600 });
+      txtClip(ctx, '사납터에서 주인을 따라다니며 싸웁니다', px + 24, cy + 24, 8.0, '#c9b98f', pw - 48, { weight: 600 });
+    }
+  } else {
+    txtClip(ctx, bone === 2 ? '용병 미고용 — 아래에서 1명을 고용하세요' : '용병 미고용 — 3종 중 1명을 고용하면 사납터를 함께 싸웁니다', px + 24, cy + headH / 2 + 0.5, bone === 2 ? 9.8 : 11, COL.muted, pw - 48, { weight: 700 });
+  }
+  var top0 = cy + headH + 6;
+  var gap = [6, 4, 3][bone];
+  var cardH = Math.floor((bottom - top0 - gap * 2) / 3);
+  if (cardH > [104, 84, 82][bone]) cardH = [104, 84, 82][bone];
+  var used = cardH * 3 + gap * 2;
+  var top = top0 + Math.max(0, Math.min(32, Math.floor((bottom - top0 - used) / 2)));
+  for (var i = 0; i < MERC_ORDER.length; i++) {
+    var id = MERC_ORDER[i], d = MERCS[id];
+    var on = !!(cur && s.id === id);
+    var y = top + i * (cardH + gap);
+    var rx = px + 12, rw = pw - 24;
+    fillRR(ctx, rx, y, rw, cardH, 10, on ? 'rgba(64,46,16,0.62)' : 'rgba(255,255,255,0.04)', on ? 'rgba(255,216,138,0.85)' : rgba(d.color, 0.4), on ? 1.5 : 1);
+    if (on) glow(ctx, rx + rw - 44, y + cardH / 2, 30, d.color, 0.2);
+    var icoR = Math.min(20, cardH / 2 - 4), icoX = rx + 10 + icoR, icoY = y + cardH / 2;
+    circ(ctx, icoX, icoY, icoR, 'rgba(10,8,16,0.85)', rgba(d.color, 0.8), 1.4);
+    drawItemIcon(ctx, d.icon, icoX, icoY, icoR * 1.2, d.color);
+    var bw = [66, 60, 56][bone], bh = Math.min([32, 28, 26][bone], cardH - 12);
+    var bx = rx + rw - 8 - bw;
+    var tx = icoX + icoR + 8, tMax = bx - 8 - tx;
+    var nFs = cardH >= 70 ? 12.2 : (cardH >= 56 ? 11.2 : 10.2);
+    var l1 = y + cardH * (cardH >= 70 ? 0.25 : 0.3), l2 = y + cardH * (cardH >= 70 ? 0.52 : 0.58), l3 = y + cardH * 0.79;
+    txtClip(ctx, d.name + '  ·  ' + d.role, tx, l1, nFs, on ? '#ffe6b0' : d.color, tMax, { weight: 800 });
+    if (bone === 0) {
+      txtClip(ctx, d.desc, tx, l2, 8.8, '#e6d9bd', tMax, { weight: 600 });
+      txtClip(ctx, 'CP 보너스  ' + mercBonusText(id, on ? s.lv : 1) + '  (Lv.1 기준)', tx, l3, 8.4, '#c9b98f', tMax, { weight: 600 });
+    } else if (bone === 1) {
+      txtClip(ctx, d.desc, tx, l2, 8.2, '#e6d9bd', tMax, { weight: 600 });
+      txtClip(ctx, mercBonusText(id, on ? s.lv : 1) + ' · Lv.1 기준', tx, l3, 7.8, '#c9b98f', tMax, { weight: 600 });
+    } else {
+      txtClip(ctx, d.act + ' · ' + mercBonusText(id, on ? s.lv : 1), tx, l2, 8.0, '#e6d9bd', tMax, { weight: 600 });
+    }
+    if (on) {
+      (function (mid) {
+        UI.addBtn('merc:fire:' + mid, bx, y + (cardH - bh) / 2, bw, bh, function () { UI.mercToggle(mid); }, { kind: 'dark', label: '해제', fs: bone === 2 ? 9.6 : 10.4, r: 8 });
+      })(id);
+    } else {
+      (function (mid) {
+        UI.addBtn('merc:hire:' + mid, bx, y + (cardH - bh) / 2, bw, bh, function () { UI.mercToggle(mid); }, { kind: 'gold', label: '고용', fs: bone === 2 ? 9.6 : 10.4, r: 8 });
+      })(id);
+    }
+  }
+}
+
+/* ---------- 길드 ② 레이드 타임어택 — 보스 5종 최단 기록 보드 + [보상 받기] ---------- */
+function paintGuildRaid(ctx, px, pw, py, ph, cy, ov) {
+  var r = ensureRaidState();
+  var bottom = py + ph - 64;
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 300 ? 1 : 2);
+  var headH = [34, 30, 26][bone];
+  var done = raidClearedCount(), gotR = raidRewardCount();
+  fillRR(ctx, px + 12, cy, pw - 24, headH, 9, 'rgba(255,255,255,0.045)', 'rgba(201,164,92,0.3)', 1);
+  txtClip(ctx, '보스 타임어택  ·  최단 기록 ' + done + '/5', px + 24, cy + headH / 2 + 0.5, bone === 2 ? 10.4 : 11.6, COL.goldHi, pw * 0.58, { weight: 800 });
+  txt(ctx, '완료 보상 ' + gotR + '/5', px + pw - 24, cy + headH / 2 + 0.5, bone === 2 ? 9.2 : 10, gotR >= 5 ? '#8ff0b0' : COL.muted, { align: 'right', weight: 700 });
+  var top0 = cy + headH + 5;
+  var gap = [5, 4, 3][bone];
+  var rowH = Math.floor((bottom - top0 - gap * 4) / 5);
+  if (rowH > [78, 62, 60][bone]) rowH = [78, 62, 60][bone];
+  var used = rowH * 5 + gap * 4;
+  var top = top0 + Math.max(0, Math.min(24, Math.floor((bottom - top0 - used) / 2)));
+  for (var i = 0; i < RAID_ORDER.length; i++) {
+    var zid = RAID_ORDER[i], z = ZONES[zid], bdef = MONSTERS[z.boss];
+    var best = (r.best[zid] > 0) ? r.best[zid] : null;
+    var claimed = r.rewarded[zid] === true;
+    var claimable = best !== null && !claimed;
+    var y = top + i * (rowH + gap);
+    var rx = px + 12, rw = pw - 24;
+    fillRR(ctx, rx, y, rw, rowH, 9, claimable ? 'rgba(64,46,16,0.6)' : 'rgba(255,255,255,0.04)', claimable ? 'rgba(255,216,138,0.85)' : (claimed ? 'rgba(140,220,170,0.42)' : 'rgba(201,164,92,0.2)'), claimable ? 1.4 : 1);
+    if (claimable) glow(ctx, rx + rw - 42, y + rowH / 2, 26, '#ffcf6a', 0.18);
+    var icoR = Math.min(15, rowH / 2 - 3.5), icoX = rx + 9 + icoR, icoY = y + rowH / 2;
+    var zc = ZONE_ACCENT[zid] || '#ffd76a';
+    circ(ctx, icoX, icoY, icoR, 'rgba(10,8,16,0.85)', rgba(zc, 0.8), 1.3);
+    drawItemIcon(ctx, 'token', icoX, icoY, icoR * 1.15, zc);
+    var bw = [86, 80, 64][bone], bh = Math.min([30, 26, 24][bone], rowH - 10);
+    var bx = rx + rw - 8 - bw;
+    var tx = icoX + icoR + 7, tMaxFull = rx + rw - 10 - tx, tMax = bx - 8 - tx;
+    var l1 = y + rowH * (rowH >= 50 ? 0.32 : 0.3), l2 = y + rowH * (rowH >= 50 ? 0.69 : 0.72);
+    var nFs = rowH >= 50 ? 11.8 : (rowH >= 42 ? 10.8 : 9.8);
+    var bestTxt = best !== null ? raidBestText(best) : '기록 없음';
+    if (claimable) {
+      txtClip(ctx, bone === 2 ? bdef.name : (bdef.name + ' · ' + z.name), tx, l1, nFs, '#ffe6b0', tMax, { weight: 800 });
+      txtClip(ctx, bestTxt + '  ·  ' + raidRewardShort(zid), tx, l2, rowH >= 50 ? 8.6 : 8.0, '#f2d38c', tMax, { weight: 600 });
+      (function (rz) {
+        UI.addBtn('raid:claim:' + rz, bx, y + (rowH - bh) / 2, bw, bh, function () { UI.raidClaim(rz); }, { kind: 'gold', label: '보상 받기', fs: [10.4, 9.6, 8.6][bone], r: 8 });
+      })(zid);
+    } else {
+      txtClip(ctx, bdef.name + ' · ' + z.name, tx, l1, nFs, best !== null ? '#e8dcc0' : COL.muted, tMaxFull - 64, { weight: 800 });
+      txt(ctx, bestTxt, rx + rw - 10, l1, nFs, best !== null ? '#ffd76a' : COL.dim, { align: 'right', weight: 800 });
+      var subTxt = claimed ? '도전 완료 · 보상 수령됨' : ('첫 격파 도전 보상: ' + raidRewardShort(zid));
+      txtClip(ctx, subTxt, tx, l2, rowH >= 50 ? 8.4 : 7.8, claimed ? '#9fd9b0' : COL.muted, tMaxFull, { weight: 600 });
+    }
+  }
+}
+
+/* ---------- 길드 ③ 7일 출석 — 4×2 그리드(1~7일차 + 수령 버튼) · 연속 스트릭 ---------- */
+function paintGuildCheckin(ctx, px, pw, py, ph, cy, ov) {
+  var st = ensureCheckinState();
+  var bottom = py + ph - 64;
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 300 ? 1 : 2);
+  var headH = [34, 30, 26][bone];
+  var today = questDayKey();
+  var todayClaimed = (st.last === today);
+  var contY = (st.last === checkinDayShift(today, -1));
+  var streak = checkinStreakNow();
+  var todayDay = checkinTodayDay();
+  var can = !todayClaimed && !!S.meta;
+  fillRR(ctx, px + 12, cy, pw - 24, headH, 9, can ? 'rgba(70,50,16,0.55)' : 'rgba(255,255,255,0.045)', can ? 'rgba(255,216,138,0.7)' : 'rgba(201,164,92,0.26)', 1);
+  var hTxt = '7일 출석  ·  연속 ' + streak + '일' + (can ? ('  ·  오늘 ' + todayDay + '일차') : '  ·  오늘 수령 완료');
+  txtClip(ctx, hTxt, px + 24, cy + headH / 2 + 0.5, bone === 2 ? 9.8 : 11.4, can ? '#ffe6b0' : COL.muted, pw - 48, { weight: 800 });
+  var top0 = cy + headH + 6;
+  var gap = [6, 5, 4][bone];
+  var colGap = [6, 5, 4][bone];
+  var cellW = (pw - 24 - colGap * 3) / 4;
+  var cellH = Math.floor((bottom - top0 - gap) / 2);
+  if (cellH > 122) cellH = 122;
+  var gridH = cellH * 2 + gap;
+  var top = top0 + Math.max(0, Math.min(18, Math.floor((bottom - top0 - gridH) / 2)));
+  var maxCycle = todayClaimed ? (st.day | 0) : ((contY && (st.day | 0) < 7) ? (st.day | 0) : 0);
+  for (var i = 0; i < 8; i++) {
+    var col = i % 4, row = Math.floor(i / 4);
+    var x = px + 12 + col * (cellW + colGap), y = top + row * (cellH + gap);
+    if (i < 7) {
+      var rw = CHECKIN_REWARDS[i], dayN = i + 1;
+      var claimed = dayN <= maxCycle;
+      var isToday = can && dayN === todayDay;
+      fillRR(ctx, x, y, cellW, cellH, 9, claimed ? 'rgba(64,46,16,0.6)' : (isToday ? 'rgba(96,70,24,0.72)' : 'rgba(255,255,255,0.035)'), claimed ? 'rgba(255,216,138,0.75)' : (isToday ? 'rgba(255,226,150,0.95)' : 'rgba(201,164,92,0.22)'), isToday ? 1.6 : 1);
+      if (isToday) glow(ctx, x + cellW / 2, y + cellH / 2, cellW * 0.5, '#ffcf6a', 0.2);
+      txt(ctx, dayN + '일차', x + cellW / 2, y + 13, bone === 2 ? 9.4 : 10.4, claimed ? '#ffd76a' : (isToday ? '#ffe6b0' : COL.muted), { align: 'center', weight: 800 });
+      var icS = Math.min(24, cellW * 0.36);
+      drawItemIcon(ctx, rw.icon, x + cellW / 2, y + 14 + (cellH - 50) * 0.5, icS, (claimed || isToday) ? rw.color : rgba(rw.color, 0.45));
+      var tFs = cellW < 66 ? 7.6 : 8.4;
+      txtClip(ctx, rw.l1, x + cellW / 2, y + cellH - 32, tFs, claimed ? '#ffe6b0' : (isToday ? '#f2e2bd' : '#9d907f'), cellW - 7, { align: 'center', weight: 700 });
+      txtClip(ctx, rw.l2, x + cellW / 2, y + cellH - 21.5, tFs, claimed ? '#ffd76a' : (isToday ? '#ffe08a' : '#8a8072'), cellW - 7, { align: 'center', weight: 800 });
+      if (claimed) txt(ctx, '수령 완료', x + cellW / 2, y + cellH - 8.5, 7.8, '#8ff0b0', { align: 'center', weight: 800 });
+      else if (isToday) txt(ctx, '오늘', x + cellW / 2, y + cellH - 8.5, 7.8, '#ffe08a', { align: 'center', weight: 800 });
+      else txt(ctx, '예정', x + cellW / 2, y + cellH - 8.5, 7.4, COL.dim, { align: 'center', weight: 600 });
+    } else {
+      /* 8번째 칸: 오늘의 출석 수령 버튼 */
+      if (can) {
+        glow(ctx, x + cellW / 2, y + cellH / 2, cellW * 0.55, '#ffcf6a', 0.22);
+        UI.addBtn('checkin:claim', x, y, cellW, cellH, function () { UI.checkinClaim(); }, { kind: 'gold', label: '출석 수령', sub: todayDay + '일차 보상', fs: cellW < 66 ? 10.2 : 11.8, r: 10 });
+      } else {
+        UI.addBtn('checkin:done', x, y, cellW, cellH, function () { UI.checkinClaim(); }, { kind: 'dark', label: '수령 완료', sub: '내일 또', fs: cellW < 66 ? 9.2 : 10.4, r: 10, disabled: true });
+      }
+    }
+  }
+}
+
+/* ---------- 길드 ④ 스킬 매크로 — 표준/생존 우선 토글 + 직업별 AUTO 시전 순서 [▲][▼] ---------- */
+function paintGuildMacro(ctx, px, pw, py, ph, cy, ov) {
+  var m = S.meta; if (!m) return;
+  var cls = m.cls, c = CLASSES[cls];
+  var mc = ensureMacroState();
+  var bottom = py + ph - 64;
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 300 ? 1 : 2);
+  var order = macroOrderOf(cls);
+  var headH = [30, 28, 24][bone];
+  fillRR(ctx, px + 12, cy, pw - 24, headH, 8, 'rgba(255,255,255,0.045)', 'rgba(201,164,92,0.28)', 1);
+  txtClip(ctx, c.name + ' AUTO 스킬 우선순위  ·  ' + (mc.survival ? '생존 우선' : '표준'), px + 24, cy + headH / 2 + 0.5, bone === 2 ? 10 : 11.2, COL.goldHi, pw - 48, { weight: 800 });
+  var modeY = cy + headH + 5;
+  var modeH = [34, 30, 26][bone];
+  var halfW = (pw - 24 - 5) / 2;
+  UI.addBtn('macro:mode:std', px + 12, modeY, halfW, modeH, function () { UI.macroSurvival(false); }, { kind: mc.survival ? 'dark' : 'gold', label: '표준 자동', fs: [11.4, 10.6, 9.8][bone], r: 9 });
+  UI.addBtn('macro:mode:survival', px + 12 + halfW + 5, modeY, halfW, modeH, function () { UI.macroSurvival(true); }, { kind: mc.survival ? 'gold' : 'dark', label: '생존 우선', fs: [11.4, 10.6, 9.8][bone], r: 9 });
+  var descY = modeY + modeH + 2;
+  var descH = [22, 19, 16][bone];
+  var descTxt = mc.survival
+    ? (bone === 2 ? 'HP 92% 이하 회복·보호 우선 · HP 55% 이하 최우선' : 'HP 92% 이하에서 회복·보호 우선 · HP 55% 이하이면 순서와 무관하게 최우선')
+    : (bone === 2 ? '기존 자동 시전 · HP 75% 이하 회복·보호' : '기존 자동 시전 그대로 · HP 75% 이하(마법사 55%)에서 회복·보호');
+  txtClip(ctx, descTxt, px + 18, descY + descH / 2, bone === 2 ? 8.0 : 9.0, mc.survival ? '#ffe08a' : COL.muted, pw - 36, { weight: 600 });
+  var top0 = descY + descH + 4;
+  var gap = [5, 4, 3][bone];
+  var rowH = Math.floor((bottom - top0 - gap * 2 - 26) / 3);
+  if (rowH > [104, 78, 64][bone]) rowH = [104, 78, 64][bone];
+  if (rowH < 36) rowH = 36;
+  var used = rowH * 3 + gap * 2;
+  var top = top0 + Math.max(0, Math.min(20, Math.floor((bottom - top0 - 30 - used) / 2)));
+  for (var i = 0; i < order.length; i++) {
+    var idx = order[i], sk = c.skills[idx];
+    var y = top + i * (rowH + gap);
+    var rx = px + 12, rw = pw - 24;
+    var isDef = (MACRO_DEF_IDX[cls] === idx);
+    fillRR(ctx, rx, y, rw, rowH, 9, isDef ? 'rgba(70,50,16,0.45)' : 'rgba(255,255,255,0.04)', isDef ? 'rgba(255,216,138,0.55)' : 'rgba(201,164,92,0.2)', 1);
+    var numR = Math.min(13, rowH / 2 - 3), numX = rx + 10 + numR, numY = y + rowH / 2;
+    circ(ctx, numX, numY, numR, 'rgba(10,8,16,0.85)', 'rgba(255,216,138,0.7)', 1.2);
+    txt(ctx, String(i + 1), numX, numY + 0.5, bone === 2 ? 10.5 : 12, '#ffe6b0', { align: 'center', weight: 800 });
+    var skIconX = numX + numR + 16;
+    drawItemIcon(ctx, sk.id, skIconX, y + rowH / 2, 22, skillColor(sk.id));
+    var upW = [34, 30, 26][bone], upH = Math.min([30, 26, 24][bone], rowH - 10);
+    var dnX = rx + rw - 8 - upW, upX = dnX - 4 - upW;
+    var tx = skIconX + 16, tMax = upX - 6 - tx;
+    var l1 = y + rowH * (rowH >= 58 ? 0.32 : 0.3), l2 = y + rowH * (rowH >= 58 ? 0.68 : 0.72);
+    txtClip(ctx, bone === 2 ? (sk.name + ' · ' + sk.mp + 'MP · ' + sk.cd + '초') : (sk.name + '  ·  MP ' + sk.mp + ' · 쿨 ' + sk.cd + '초'), tx, l1, [12, 11, 10][bone], '#f2e8d5', tMax, { weight: 800 });
+    txtClip(ctx, macroSkillCondText(cls, idx), tx, l2, [8.8, 8.2, 7.8][bone], '#c9b98f', tMax, { weight: 600 });
+    (function (sidx, pos) {
+      UI.addBtn('macro:up:' + sidx, upX, y + (rowH - upH) / 2, upW, upH, function () { UI.macroMove(sidx, -1); }, { kind: pos === 0 ? 'dark' : 'ghost', label: '▲', fs: [12, 11, 10][bone], r: 7, disabled: pos === 0 });
+      UI.addBtn('macro:down:' + sidx, dnX, y + (rowH - upH) / 2, upW, upH, function () { UI.macroMove(sidx, 1); }, { kind: pos === order.length - 1 ? 'dark' : 'ghost', label: '▼', fs: [12, 11, 10][bone], r: 7, disabled: pos === order.length - 1 });
+    })(idx, i);
+  }
+  var resetH = [26, 24, 22][bone];
+  var rw2 = Math.min(130, pw - 24);
+  UI.addBtn('macro:reset', px + pw - 12 - rw2, bottom - resetH, rw2, resetH, function () { UI.macroReset(); }, { kind: 'dark', label: '기본 순서로', fs: [10.2, 9.6, 9.0][bone], r: 8 });
+  txtClip(ctx, bone === 2 ? 'AUTO 시전에 바로 적용' : '바꾼 순서는 전투 중 AUTO 시전에 바로 적용됩니다', px + 20, bottom - resetH / 2, bone === 2 ? 7.8 : 8.8, COL.dim, pw - 48 - rw2, { weight: 600 });
 }
 
 /* v17: 장비 잠금(🔒) 글리프 — 이모지 폰트에 의존하지 않는 캔버스 벡터 패드락 */
@@ -12345,6 +13200,71 @@ UI.toggleEff = function () {
   e.open = !(e.open !== false);
   SFX.play('click');
   return e.open;
+};
+/* ---------- v19: 모험가 길드 — 용병 · 레이드 타임어택 · 7일 출석 · 스킬 매크로 ---------- */
+UI.guildView = function (i) {
+  if (!UI.overlay || UI.overlay.type !== 'menu') return;
+  UI.overlay.tab = MENU_TAB_GUILD;
+  UI.overlay.gView = clamp(Number(i) || 0, 0, 3);
+  UI.overlay.page = 0;
+  SFX.play('click');
+};
+UI.mercToggle = function (id) {
+  if (!hasOwnKey(MERCS, id)) return;
+  ensureMercState();
+  var r;
+  if (S.merc.id === id) {
+    r = mercDismiss();
+    SFX.play('click');
+    toastMsg(r.name + ' 해제 — 동행을 마쳤습니다', '#9d907f');
+  } else {
+    r = mercHire(id);
+    if (!r.ok) { SFX.play('error'); return r; }
+    SFX.play('buff');
+    toastMsg(MERCS[id].name + ' 고용 — ' + mercBonusText(id, r.lv) + ' · 사냥터 동행', MERCS[id].color);
+    tickerPush('전체', '용병 고용 — ' + MERCS[id].name, MERCS[id].color);
+  }
+  return r;
+};
+UI.raidClaim = function (zid) {
+  var r = raidClaimReward(zid);
+  if (!r.ok) {
+    SFX.play('error');
+    toastMsg(r.reason === 'claimed' ? '이미 보상을 받은 보스입니다' : '먼저 보스를 처치해 기록을 세워 주세요', '#9d907f');
+    return r;
+  }
+  SFX.play('pickup');
+  return r;
+};
+UI.checkinClaim = function () {
+  var r = checkinClaim();
+  if (!r.ok) { SFX.play('error'); toastMsg('오늘 출석 보상은 이미 받았습니다 — 내일 다시 받을 수 있습니다', '#9d907f'); return r; }
+  SFX.play('pickup');
+  return r;
+};
+UI.macroSurvival = function (on) {
+  var r = macroSetSurvival(on);
+  if (!r.ok) return r;
+  SFX.play('click');
+  toastMsg(r.survival ? '생존 우선 매크로 ON — HP가 낮으면 회복·보호 스킬을 먼저 사용' : '표준 자동 매크로 — 기존 자동 시전 순서', r.survival ? '#ffe08a' : '#9d907f');
+  return r;
+};
+UI.macroMove = function (idx, dir) {
+  if (!S.meta) return;
+  var r = macroMove(S.meta.cls, idx, dir);
+  if (!r.ok) { SFX.play('error'); return r; }
+  SFX.play('click');
+  var cls = S.meta.cls, c = CLASSES[cls], names = [];
+  for (var i = 0; i < r.order.length; i++) names.push((i + 1) + ' ' + c.skills[r.order[i]].name);
+  toastMsg('AUTO 스킬 순서 — ' + names.join(' → '), '#ffe6b0');
+  return r;
+};
+UI.macroReset = function () {
+  if (!S.meta) return;
+  var r = macroResetOrder(S.meta.cls);
+  SFX.play('click');
+  toastMsg('AUTO 스킬 순서를 기본값으로 되돌렸습니다', '#ffe6b0');
+  return r;
 };
 UI.openQuestFromCard = function () {
   UI.openOverlay({ type: 'menu', tab: MENU_TAB_QUEST, page: 0 });

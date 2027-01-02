@@ -1671,6 +1671,46 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   .bf-chip { padding: 0 10px; font-size: 12px; }
   .ss-text { font-size: 12px; }
 }
+
+/* ── 12차(v11): 구독·정기구매 절약 계산기(lp:sub) · 무료배송 임계값 알림/추가 품목 계산 ── */
+.sub-card, .fs-card { padding: 16px 18px 15px; display: flex; flex-direction: column; gap: 10px; }
+.sub-cycles { display: flex; gap: 6px; flex-wrap: wrap; }
+.sub-chip { flex: 1 1 auto; min-width: 68px; }
+.sub-best { margin: 0; font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.5; }
+.sub-best b { color: #08603D; }
+.sub-list, .fs-list { display: flex; flex-direction: column; gap: 6px; }
+.sub-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border-radius: 12px; background: var(--fill); }
+.sub-row.best { box-shadow: inset 0 0 0 1.5px #D9B25F; }
+.sub-rank { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--key); color: var(--on-key); font-size: 11.5px; font-weight: 800; }
+.sub-mall { flex: 0 1 auto; min-width: 0; font-size: 13px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub-amt { flex: 1 1 auto; min-width: 0; text-align: right; display: flex; flex-direction: column; gap: 1px; }
+.sub-amt b { font-size: 13px; font-weight: 800; color: var(--text); }
+.sub-amt span { font-size: 11px; font-weight: 600; color: var(--quiet); }
+.sub-row-best { flex: none; display: inline-flex; align-items: center; min-height: 22px; padding: 2px 8px; border-radius: 999px; background: var(--green-bg); color: #08603D; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.sub-per { flex: none; font-size: 11px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.sub-note { flex: none; min-width: 0; }
+
+.fs-alert { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--text); background: var(--fill); border-radius: 12px; padding: 8px 11px; line-height: 1.45; }
+.fs-alert.good { background: var(--green-bg); color: #08603D; font-weight: 800; }
+.fs-row { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border-radius: 12px; background: var(--fill); }
+.fs-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fs-mall-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.fs-mall { font-size: 13px; font-weight: 800; color: var(--text); }
+.fs-main { font-size: 12px; font-weight: 700; color: var(--text); line-height: 1.4; }
+.fs-sub { font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+.fs-verdict { flex: none; display: inline-flex; align-items: center; min-height: 26px; padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; max-width: 100%; }
+.fs-verdict.save { background: var(--green-bg); color: #08603D; }
+.fs-verdict.same { background: var(--card); color: var(--text); box-shadow: inset 0 0 0 1px rgba(16,20,28,.14); }
+.fs-verdict.lose { background: var(--amber-bg); color: var(--amber); }
+.fs-verdict.done { background: var(--green-bg); color: #08603D; }
+@media (prefers-color-scheme: dark) {
+  .sub-best b, .sub-row-best, .fs-alert.good, .fs-verdict.save, .fs-verdict.done { color: var(--green); }
+}
+.fs-note { flex: none; min-width: 0; }
+@media (max-width: 359px) {
+  .sub-card, .fs-card { padding: 14px 14px 13px; }
+  .sub-chip { min-width: 60px; padding: 0 8px; }
+}
 </style>
 </head>
 <body>
@@ -1803,6 +1843,22 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         <p class="sv-note">선택한 월 구매 횟수 × 12개월의 단순 곱셈 추정치예요. 실제 구매 횟수·가격 변동·쿠폰 조건에 따라 달라질 수 있어요.</p>
       </section>
 
+      <!-- 12차(v11): 구독·정기구매 절약 계산기 (배송 주기별 월간·연간 총액 비교 · 최대 절약처 · lp:sub) -->
+      <section class="card sub-card hidden" id="subCard" aria-labelledby="subTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">구독 · 정기구매 절약 계산기</span><h2 class="ck-title" id="subTitle">배송 주기를 고르면 월간·연간 총액을 비교해요</h2></div>
+          <span class="ck-progress" id="subBadge">월 1회</span>
+        </div>
+        <div class="sub-cycles" id="subCycles" role="group" aria-label="정기배송 주기 선택">
+          <button type="button" class="sv-chip sub-chip" data-sub-cycle="weekly" aria-pressed="false">주 1회</button>
+          <button type="button" class="sv-chip sub-chip" data-sub-cycle="biweekly" aria-pressed="false">2주 1회</button>
+          <button type="button" class="sv-chip sub-chip" data-sub-cycle="monthly" aria-pressed="true">월 1회</button>
+          <button type="button" class="sv-chip sub-chip" data-sub-cycle="bimonthly" aria-pressed="false">2개월 1회</button>
+        </div>
+        <p class="sub-best" id="subBest" aria-live="polite"></p>
+        <div class="sub-list" id="subList" role="group" aria-label="판매처별 정기구매 월간·연간 총액"></div>
+        <p class="un-note sub-note" id="subNote">1회 결제액(배송비·쿠폰·카드 혜택 반영) × 연간 배송 횟수의 단순 곱셈 추정치예요 · 실제 가격·배송 조건 변동에 따라 달라질 수 있어요.</p>
+      </section>
       <section class="card goal-sum-card hidden" id="goalSumCard" aria-labelledby="goalSumTitle">
         <div class="ck-head">
           <div><span class="ck-cap">목표가 도달 · 절약 요약 카드</span><h2 class="ck-title" id="goalSumTitle">목표가와 절약액을 한 장으로</h2></div>
@@ -1849,6 +1905,16 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         <p class="un-note calc-note" id="calcNote">용량·무게·개수를 입력하면 현재 판매처 결제액을 같은 단위로 환산해 바로 비교해요 · 입력값은 이 브라우저에만 저장돼요.</p>
       </section>
 
+      <!-- 12차(v11): 무료배송 임계값 알림 · 추가 품목 계산 (무배까지 N원 더 담으면 총액 절약 자동 판정) -->
+      <section class="card fs-card hidden" id="freeshipCard" aria-labelledby="fsTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">무료배송 임계값 알림 · 추가 품목 계산</span><h2 class="ck-title" id="fsTitle">무배까지 얼마를 더 담으면 총액이 줄까요?</h2></div>
+          <span class="ck-progress off" id="fsBadge">0곳</span>
+        </div>
+        <p class="fs-alert" id="fsAlert" role="status" aria-live="polite"></p>
+        <div class="fs-list" id="fsList" role="group" aria-label="조건부 무료배송 임계값 판정"></div>
+        <p class="un-note fs-note" id="fsNote">‘N원 더 담으면’은 배송비를 면제받는 데 필요한 추가 상품 금액 기준이에요 · 총액 절약 = 배송비 − 더 담은 금액 · 같은 상품 추가 개수는 한 상품 가격으로 계산한 참고치예요.</p>
+      </section>
       <section class="card">
         <div class="controls-row">
           <div class="qty-control" aria-label="구매 수량">
@@ -3780,6 +3846,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       renderSplit(null, null);
       renderBenefit(null, null);
       renderSheetSummary(null, null);
+      renderSub(null, null);
+      renderFreeship(null, null);
       document.getElementById('btnShare').classList.add('hidden');
       document.getElementById('btnSaveShared').classList.add('hidden');
       document.getElementById('btnAddOffer').classList.remove('hidden');
@@ -3838,6 +3906,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     renderSplit(prod, enriched);
     renderBenefit(prod, enriched);
     renderSheetSummary(prod, enriched);
+    renderSub(prod, enriched);
+    renderFreeship(prod, enriched);
 
     if (enriched.length === 0) {
       if (isPreview) {
@@ -5645,6 +5715,199 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     updatePbModeBadge();
   }
 
+
+  /* =========================================================
+     12차(v11): 구독·정기구매 절약 계산기(lp:sub) ·
+                무료배송 임계값 알림 / 추가 품목 계산
+     ========================================================= */
+  const SUB_CYCLES = [
+    { id: 'weekly', label: '주 1회', perYear: 52 },
+    { id: 'biweekly', label: '2주 1회', perYear: 26 },
+    { id: 'monthly', label: '월 1회', perYear: 12 },
+    { id: 'bimonthly', label: '2개월 1회', perYear: 6 }
+  ];
+  let subState = { cycle: 'monthly' };
+
+  function sanitizeSub(v) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      for (let i = 0; i < SUB_CYCLES.length; i++) if (SUB_CYCLES[i].id === v.cycle) return { cycle: v.cycle };
+    }
+    return { cycle: 'monthly' };
+  }
+  function loadSub() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:sub'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    subState = sanitizeSub(parsed);
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(subState); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:sub', JSON.stringify(subState)); } catch (e4) { /* ignore */ } }
+  }
+  function saveSub() {
+    try { localStorage.setItem('lp:sub', JSON.stringify(subState)); } catch (e) { /* ignore */ }
+  }
+  function subCycleDef() {
+    for (let i = 0; i < SUB_CYCLES.length; i++) if (SUB_CYCLES[i].id === subState.cycle) return SUB_CYCLES[i];
+    return SUB_CYCLES[2];
+  }
+  function subFigures(prod, enriched) {
+    const cy = subCycleDef();
+    const rows = enriched.map(function (it) {
+      const perDelivery = it.calc.total;
+      const perYear = perDelivery * cy.perYear;
+      const perMonth = perYear / 12;
+      return { id: it.offer.id, mall: it.offer.mall || '판매처', perDelivery: perDelivery, perMonth: perMonth, perYear: perYear };
+    });
+    rows.sort(function (a, b) { return a.perYear - b.perYear; });
+    const best = rows[0] || null;
+    const worst = rows[rows.length - 1] || null;
+    const saveYear = (best && worst) ? (worst.perYear - best.perYear) : 0;
+    const saveMonth = saveYear / 12;
+    const gap2 = rows.length > 1 ? (rows[1].perYear - best.perYear) : 0;
+    return { cy: cy, rows: rows, best: best, worst: worst, saveYear: saveYear, saveMonth: saveMonth, gap2: gap2 };
+  }
+  function renderSub(prod, enriched) {
+    const card = document.getElementById('subCard');
+    if (!card) return;
+    if (!prod || !enriched || enriched.length < 2) { card.classList.add('hidden'); return; }
+    const f = subFigures(prod, enriched);
+    const badge = document.getElementById('subBadge');
+    if (badge) badge.textContent = f.cy.label;
+    document.querySelectorAll('#subCycles .sub-chip').forEach(function (b) {
+      const on = b.getAttribute('data-sub-cycle') === f.cy.id;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    });
+    const bestEl = document.getElementById('subBest');
+    if (bestEl) {
+      if (f.saveYear > 0) {
+        bestEl.innerHTML = '최대 절약처: <b>' + escapeHtml(f.best.mall) + '</b> — 월 ' + fmtWon(Math.round(f.best.perMonth)) + '원 · 연 ' + fmtWon(f.best.perYear) + '원' +
+          '<br><span class="fs-sub">최고가 ' + escapeHtml(f.worst.mall) + '(연 ' + fmtWon(f.worst.perYear) + '원) 대비 연 ' + fmtWon(f.saveYear) + '원 절약 · 월 ' + fmtWon(Math.round(f.saveMonth)) + '원 절약 (' + f.cy.label + ' · 연 ' + f.cy.perYear + '회 배송 기준)</span>';
+      } else {
+        bestEl.innerHTML = '판매처 간 정기구매 ' + f.cy.label + ' 총액 차이가 없어요 (' + fmtWon(f.best.perYear) + '원 / 연)';
+      }
+    }
+    const listEl = document.getElementById('subList');
+    if (listEl) {
+      listEl.innerHTML = f.rows.map(function (r, i) {
+        const isBest = i === 0 && f.saveYear > 0;
+        return '<div class="sub-row' + (isBest ? ' best' : '') + '" data-sub-row="' + escapeHtml(r.id) + '">' +
+          '<span class="sub-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+          '<span class="sub-mall">' + escapeHtml(r.mall) + '</span>' +
+          (isBest ? '<span class="sub-row-best">최대 절약</span>' : '') +
+          '<span class="sub-amt"><b>월 ' + fmtWon(Math.round(r.perMonth)) + '원 · 연 ' + fmtWon(r.perYear) + '원</b>' +
+          '<span>1회 ' + fmtWon(r.perDelivery) + '원 × 연 ' + f.cy.perYear + '회</span></span></div>';
+      }).join('');
+    }
+    card.classList.remove('hidden');
+  }
+  window.__lpSub = { cycles: SUB_CYCLES, getState: function () { return JSON.parse(JSON.stringify(subState)); } };
+
+  /* ── 무료배송 임계값 알림 / 추가 품목 계산 ── */
+  function freeshipFigures(prod, enriched) {
+    const pending = [], done = [];
+    for (let i = 0; i < enriched.length; i++) {
+      const o = enriched[i].offer, c = enriched[i].calc;
+      const baseShip = Math.max(0, Number(o.ship) || 0);
+      const freeMin = Math.max(0, Number(o.freeMin) || 0);
+      if (!(freeMin > 0 && baseShip > 0)) continue;
+      if (c.condFreeApplied) {
+        done.push({ offer: o, calc: c, applied: true });
+        continue;
+      }
+      const need = Math.max(0, Math.ceil(freeMin - c.itemSubtotal));
+      const filledItem = c.itemSubtotal + need;
+      const filledBase = Math.max(0, filledItem + c.extraIsland - c.discount);
+      const bf2 = benefitOn(filledItem, filledBase);
+      const savedTotal = c.total - bf2.realTotal; /* > 0 이면 총액 절약 */
+      const price = Math.max(0, Number(o.price) || 0);
+      const extraQty = price > 0 ? Math.ceil(need / price) : 0;
+      let filledCalc = null, extraCost = 0, filledDiff = 0;
+      if (extraQty > 0) {
+        filledCalc = calcOffer(o, prod.qty + extraQty, prod.island);
+        extraCost = price * extraQty;
+        filledDiff = filledCalc.total - c.total; /* < 0 이면 총액 절약 */
+      }
+      pending.push({ offer: o, calc: c, applied: false, need: need, savedTotal: Math.round(savedTotal), extraQty: extraQty, extraCost: extraCost, filledCalc: filledCalc, filledDiff: Math.round(filledDiff), price: price });
+    }
+    pending.sort(function (a, b) { return a.need - b.need; });
+    return { pending: pending, done: done };
+  }
+  function renderFreeship(prod, enriched) {
+    const card = document.getElementById('freeshipCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    const f = freeshipFigures(prod, enriched);
+    if (!f.pending.length && !f.done.length) { card.classList.add('hidden'); return; }
+    const badge = document.getElementById('fsBadge');
+    if (badge) {
+      badge.classList.remove('off');
+      if (f.pending.length) badge.textContent = f.pending.length + '곳 남음';
+      else { badge.textContent = '모두 달성'; badge.classList.add('off'); }
+    }
+    const alertEl = document.getElementById('fsAlert');
+    if (alertEl) {
+      alertEl.classList.remove('good');
+      if (f.pending.length) {
+        const p = f.pending[0];
+        let verdict;
+        if (p.savedTotal > 0) verdict = '총액 ' + fmtWon(p.savedTotal) + '원 절약';
+        else if (p.savedTotal === 0) verdict = '총액 그대로';
+        else verdict = '총액 +' + fmtWon(-p.savedTotal) + '원';
+        alertEl.textContent = '무료배송까지 가장 가까운 곳은 ' + (p.offer.mall || '판매처') + ' — ' + fmtWon(p.need) + '원 더 담으면 ' + verdict + ' (' + f.pending.length + '곳 남음)';
+      } else {
+        alertEl.classList.add('good');
+        alertEl.textContent = '조건부 무료배송 판매처 모두 무료배송을 채웠어요 (' + f.done.length + '곳)';
+      }
+    }
+    const rows = [];
+    f.pending.forEach(function (p) {
+      const mall = escapeHtml(p.offer.mall || '판매처');
+      let cls, label, main;
+      if (p.savedTotal > 0) {
+        cls = 'save'; label = '총액 절약 +' + fmtWon(p.savedTotal) + '원';
+        main = '무배까지 ' + fmtWon(p.need) + '원 더 담으면 총액 ' + fmtWon(p.savedTotal) + '원 절약';
+      } else if (p.savedTotal === 0) {
+        cls = 'same'; label = '총액 그대로';
+        main = '무배까지 ' + fmtWon(p.need) + '원 더 담으면 배송비와 같은 금액이라 총액은 그대로';
+      } else {
+        cls = 'lose'; label = '총액 +' + fmtWon(-p.savedTotal) + '원';
+        main = '무배까지 ' + fmtWon(p.need) + '원 더 담으면 배송비 ' + fmtWon(p.calc.effectiveBaseShip) + '원보다 커서 총액은 ' + fmtWon(-p.savedTotal) + '원 늘어요';
+      }
+      let sub = '조건부 무료배송: ' + fmtWon(p.need ? (p.calc.itemSubtotal + p.need) : p.calc.itemSubtotal) + '원 이상 (현재 상품 ' + fmtWon(p.calc.itemSubtotal) + '원 · 배송비 ' + fmtWon(p.calc.effectiveBaseShip) + '원)';
+      if (p.extraQty > 0 && p.filledCalc) {
+        sub += ' · 같은 상품 ' + p.extraQty + '개 추가(' + fmtWon(p.extraCost) + '원) 시 총액 ' + fmtWon(p.filledCalc.total) + '원 (' + (p.filledDiff < 0 ? (fmtWon(-p.filledDiff) + '원 절약') : (p.filledDiff > 0 ? ('+' + fmtWon(p.filledDiff) + '원') : '변동 없음')) + ')';
+      }
+      rows.push('<div class="fs-row" data-fs-row="' + escapeHtml(p.offer.id) + '">' +
+        '<span class="fs-row-body"><span class="fs-mall-line"><span class="fs-mall">' + mall + '</span></span>' +
+        '<span class="fs-main">' + escapeHtml(main) + '</span><span class="fs-sub">' + escapeHtml(sub) + '</span></span>' +
+        '<span class="fs-verdict ' + cls + '">' + escapeHtml(label) + '</span></div>');
+    });
+    f.done.forEach(function (d) {
+      rows.push('<div class="fs-row" data-fs-row="' + escapeHtml(d.offer.id) + '">' +
+        '<span class="fs-row-body"><span class="fs-mall-line"><span class="fs-mall">' + escapeHtml(d.offer.mall || '판매처') + '</span></span>' +
+        '<span class="fs-main">조건부 무료배송 달성 · 배송비 0원</span>' +
+        '<span class="fs-sub">상품 ' + fmtWon(d.calc.itemSubtotal) + '원 ≥ 무료배송 기준 ' + fmtWon(d.offer.freeMin) + '원</span></span>' +
+        '<span class="fs-verdict done">✓ 달성</span></div>');
+    });
+    const listEl = document.getElementById('fsList');
+    if (listEl) listEl.innerHTML = rows.join('');
+    card.classList.remove('hidden');
+  }
+  window.__lpFreeship = { figures: freeshipFigures };
+
+  document.querySelectorAll('#subCycles .sub-chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      const id = b.getAttribute('data-sub-cycle');
+      let ok = false;
+      for (let i = 0; i < SUB_CYCLES.length; i++) if (SUB_CYCLES[i].id === id) ok = true;
+      if (!ok) return;
+      subState = { cycle: id };
+      saveSub();
+      const prod = getViewProduct();
+      if (prod) renderSub(prod, sortedOffers(prod));
+    });
+  });
+
   window.__appBack = function() {
     const scrim = document.getElementById('scrim');
     if (scrim && scrim.classList.contains('open')) { closeAllSheets(); return true; }
@@ -5655,6 +5918,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   loadState();
   loadSavingPref();
   loadBenefit();
+  loadSub();
   loadCheck();
   loadTarget();
   loadBundle();

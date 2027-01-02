@@ -779,6 +779,64 @@ input[type="datetime-local"] {
   .typing .dot { animation: none; opacity: .7; }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   v4(r21): 주간 인연 리포트 · 대화 분위기 코칭 팁 6종 · 이상형 필터 저장 슬롯 3개
+   ═══════════════════════════════════════════════════════════════ */
+.week-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.week-lead { font-size: 12.5px; color: var(--ink2); line-height: 1.5; }
+.week-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.wk-stat { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; background: var(--surface2); border: 1px solid var(--line); border-radius: 12px; padding: 8px 3px; text-align: center; }
+.wk-stat.top { border-color: var(--goldline); }
+.wk-k { font-size: 10.5px; font-weight: 700; color: var(--quiet); line-height: 1.3; white-space: nowrap; }
+.wk-v { font-family: var(--serif); font-size: 19px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+.wk-stat.top .wk-v { color: var(--accent); }
+.wk-u { font-size: 10px; color: var(--quiet); font-weight: 700; white-space: nowrap; }
+.week-kw-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.week-kw-head b { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.week-kw { display: flex; flex-direction: column; gap: 6px; }
+.wk-kw-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+.wk-kw-rank { flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--surface2); border: 1px solid var(--line2); color: var(--ink); font-size: 10.5px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; }
+.wk-kw-row.top .wk-kw-rank { background: var(--goldbg); border-color: var(--goldline); color: var(--goldtx); }
+.wk-kw-name { flex: 0 0 auto; max-width: 36%; font-size: 12px; font-weight: 800; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wk-kw-bar { flex: 1 1 auto; min-width: 0; height: 10px; border-radius: 99px; background: var(--surface2); border: 1px solid var(--line); overflow: hidden; }
+.wk-kw-bar > i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+.wk-kw-row.top .wk-kw-bar > i { background: var(--goldline); }
+.wk-kw-n { flex: none; min-width: 30px; text-align: right; font-size: 11.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+
+.slot-box { margin-top: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 11px 12px; display: flex; flex-direction: column; gap: 8px; }
+.slot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.slot-head b { font-size: 12.5px; font-weight: 800; color: var(--ink); }
+.slot-list { display: flex; flex-direction: column; gap: 6px; }
+.slot-row { display: flex; flex-direction: column; gap: 6px; padding: 8px 9px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); }
+.slot-row.filled { border-color: var(--line2); }
+.slot-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.slot-no { flex: none; display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 99px; background: var(--goldbg); border: 1px solid var(--goldline); color: var(--goldtx); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.slot-sum { flex: 1 1 auto; min-width: 0; font-size: 11.5px; font-weight: 700; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+.slot-when { flex: 1 1 100%; font-size: 10.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+.slot-acts { display: flex; gap: 5px; flex-wrap: wrap; }
+.slot-btn { flex: 1 1 auto; min-height: 44px; padding: 0 10px; border-radius: 11px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.slot-btn.primary { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+.slot-btn.danger { background: var(--dangerbg); border-color: var(--danger); color: var(--danger); }
+
+.coach-open { display: flex; align-items: center; justify-content: center; gap: 6px; width: calc(100% - 24px); margin: 0 12px 8px; min-height: 44px; padding: 0 10px; border-radius: 12px; background: var(--goldbg); border: 1px solid var(--goldline); color: var(--goldtx); font-size: 12.5px; font-weight: 800; }
+.coach-sits { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.coach-sit { flex: 1 1 auto; min-height: 40px; padding: 0 10px; border-radius: 99px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.coach-sit.on { background: var(--goldbg); border-color: var(--goldline); color: var(--goldtx); font-weight: 800; }
+.coach-tip { margin-top: 10px; font-size: 12px; font-weight: 700; color: var(--ink2); line-height: 1.5; background: var(--surface2); border-radius: 10px; padding: 7px 10px; }
+.coach-cards { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+.coach-card { min-width: 0; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); display: flex; flex-direction: column; gap: 5px; }
+.coach-k { font-size: 10.5px; font-weight: 800; color: var(--goldtx); letter-spacing: .02em; }
+.coach-text { font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+.coach-acts { display: flex; gap: 5px; }
+.coach-btn { flex: 1 1 0; min-height: 42px; padding: 0 8px; border-radius: 10px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.coach-btn.primary { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+.coach-note { margin-top: 8px; min-height: 1.1em; font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+@media (max-width: 359px) {
+  .wk-k { font-size: 10px; }
+  .wk-v { font-size: 17px; }
+  .slot-btn { padding: 0 7px; font-size: 11.5px; }
+}
+
 </style>
 </head>
 <body>
@@ -836,10 +894,29 @@ input[type="datetime-local"] {
       </div>
       <div id="feedList" class="feed-list"></div>
       <div id="feedEmpty" class="empty" hidden></div>
+
+      <!-- v4: 커스텀 이상형 필터 저장 슬롯 3개 (iy:slots · 원탭 저장·불러오기·삭제) -->
+      <div class="slot-box" id="slotBox" aria-label="이상형 필터 저장 슬롯 3개">
+        <div class="slot-head"><b>이상형 필터 슬롯</b><span class="muted" id="slotCount">0 / 3 저장됨</span></div>
+        <div class="slot-list" id="slotList" role="group" aria-label="이상형 필터 저장 슬롯"></div>
+        <p class="mini-note">지금 고른 일반 필터와 키워드를 슬롯에 저장하고 다음에 원탭으로 불러와요 · 이 기기에만 저장됩니다.</p>
+      </div>
     </section>
 
     <!-- ───────────── 매칭 ───────────── -->
     <section id="view-matches" class="view" aria-label="매칭" hidden>
+      <!-- v4: 주간 인연 리포트 (좋아요·매칭·대화·만남 제안 수 · 선호 키워드 TOP 3 차트) -->
+      <div class="section-head" id="weekHead">
+        <h2>주간 인연 리포트</h2>
+        <span id="weekRange" class="muted"></span>
+      </div>
+      <div class="card week-card" id="weekCard" aria-label="최근 7일 인연 활동 리포트">
+        <p class="week-lead">최근 7일 동안의 인연 활동을 모아 보여드려요. 좋아요·매칭·대화·만남 제안 횟수와 선호 키워드 TOP 3를 확인해 보세요.</p>
+        <div class="week-stats" id="weekStats" role="group" aria-label="이번 주 인연 활동 횟수"></div>
+        <div class="week-kw-head"><b>선호 키워드 TOP 3</b><span class="muted" id="weekKwSub"></span></div>
+        <div class="week-kw" id="weekKw" role="group" aria-label="선호 키워드 TOP 3 차트"></div>
+        <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 활동 기록은 이 기기에만 저장됩니다. 좋아요·매칭 횟수는 이번 버전부터 날짜와 함께 집계돼요.</p>
+      </div>
       <div class="section-head" id="boardHead">
         <h2>관심 인연 정리 보드</h2>
         <span id="boardCount" class="muted"></span>
@@ -944,7 +1021,7 @@ input[type="datetime-local"] {
 
       <div class="card about-card">
         <h3>앱 정보</h3>
-        <p>인연의 결 — 체험 시제품 · 버전 1.0.0 (v3)</p>
+        <p>인연의 결 — 체험 시제품 · 버전 1.0.0 (v4)</p>
         <p>개발자 안형준 · 문의 <a href="mailto:a7203@daum.net">a7203@daum.net</a></p>
         <div class="about-links">
           <a class="btn btn-ghost btn-sm" href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>
@@ -998,6 +1075,7 @@ input[type="datetime-local"] {
       <button type="button" class="tool-btn" id="topicRoulette" data-act="topic-roulette" aria-label="대화 주제 룰렛으로 입력창 채우기">✦ 대화 주제 룰렛</button>
       <button type="button" class="tool-btn" id="meetProposeBtn" data-act="meet-open" aria-label="만남 약속 제안 카드 보내기">♥ 만남 제안 카드</button>
     </div>
+    <button type="button" class="coach-open" id="coachOpenBtn" data-act="coach-open" aria-haspopup="dialog" aria-label="대화 분위기 코칭 팁 6종 열기">🎯 대화 분위기 코칭 · 첫인사</button>
     <form id="chatForm" class="chat-form" autocomplete="off">
       <input id="chatInput" type="text" maxlength="200" placeholder="메시지를 입력하세요" aria-label="메시지 입력">
       <button type="submit" id="chatSend" class="btn btn-primary">전송</button>
@@ -1057,13 +1135,14 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   'use strict';
 
   var D = window.IY_DATA;
-  var VERSION = '3.0.0';
+  var VERSION = '4.0.0';
   var K = {
     profile: 'iy:profile', filters: 'iy:filters', likes: 'iy:likes', passes: 'iy:passes',
     matches: 'iy:matches', chats: 'iy:chats', quota: 'iy:quota', wallet: 'iy:wallet',
     reports: 'iy:reports', blocks: 'iy:blocks', checklist: 'iy:checklist', onboarded: 'iy:onboarded',
     balance: 'iy:balance', privacy: 'iy:privacy', checkin: 'iy:checkin',
-    tagfilter: 'iy:tagfilter', board: 'iy:board', coursepick: 'iy:coursepick'
+    tagfilter: 'iy:tagfilter', board: 'iy:board', coursepick: 'iy:coursepick',
+    activity: 'iy:activity', slots: 'iy:slots', coach: 'iy:coach'
   };
   var PB_KEY = 'pb:entitlements:kr.maker.inyeongyeol';
   var PROFILE_IDS = D.profiles.map(function (p) { return p.id; });
@@ -1125,6 +1204,35 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   ];
   var TAG_MODES = { and: '모두 만족 (AND)', or: '하나라도 (OR)' };
 
+  /* v4: 대화 분위기 코칭 팁 6종 (상황별 추천 첫마디·후속 질문) */
+  var COACH_TIPS = [
+    { id: 'first', mark: '👋', label: '첫인사',
+      tip: '프로필에서 마음에 든 한 가지를 콕 집어 말하면 대화가 훨씬 자연스럽게 시작돼요.',
+      opener: '안녕하세요 :) 프로필에 적어 주신 관심사가 반가워서 연락드렸어요. 오늘 하루는 어떠셨어요?',
+      follow: '프로필에 즐겨 보신다고 하신 그 취미, 어떤 점이 제일 좋으세요?' },
+    { id: 'hobby', mark: '🌿', label: '취미·주말',
+      tip: '취미 이야기는 질문만 던지기보다 내 경험을 한 줄 먼저 꺼내면 상대가 답하기 편해요.',
+      opener: '주말엔 보통 어떻게 쉬시는지 궁금해요. 저는 요즘 산책하다가 작은 카페를 찾는 재미가 생겼어요.',
+      follow: '혹시 주말에 가장 좋아하는 코스나 단골 자리가 있으세요?' },
+    { id: 'values', mark: '🧭', label: '가치관',
+      tip: '가치관은 심문하듯 묻기보다 내 생각을 먼저 나눠야 서로 편하게 열려요.',
+      opener: '의견이 다를 때 어떻게 풀어가시는 편인지 여쭤봐도 될까요? 저는 한 번 쉬었다가 차분히 이야기하는 편이에요.',
+      follow: '두 사람이 함께 살면서 꼭 지키고 싶은 우리만의 규칙이 있나요?' },
+    { id: 'family', mark: '🏡', label: '재혼·자녀',
+      tip: '가족 이야기는 서두르지 말고, 상대가 꺼내면 충분히 들어 주는 마음이 먼저예요.',
+      opener: '자녀와 함께하는 시간 중에 제일 좋아하는 순간이 있으세요? 저는 주말 아침 같이 밥 먹는 시간이 좋아요.',
+      follow: '함께하는 시간을 어떻게 나누는 게 서로 편할까요?' },
+    { id: 'meet', mark: '☕', label: '만남 약속',
+      tip: '만남 제안은 가벼운 한 잔부터, 낮 시간·공공장소처럼 부담 없는 코스가 좋아요.',
+      opener: '이야기 나누다 보니 더 알고 싶어요. 이번 주말 낮에 괜찮으시면 조용한 카페에서 커피 한 잔 어떠세요?',
+      follow: '편하신 시간대는 평일 저녁과 주말 오후 중 어느 쪽이세요?' },
+    { id: 'pause', mark: '💬', label: '침묵·어색함',
+      tip: '대화가 잠깐 멈췄다면 가벼운 근황 질문으로 다시 실을 수 있어요.',
+      opener: '오늘 하루는 어떠셨어요? 특별한 일 없어도 괜찮아요 :)',
+      follow: '요즘 푹 빠져 있는 거나 자주 듣는 노래가 있으세요?' }
+  ];
+  var COACH_IDS = COACH_TIPS.map(function (c) { return c.id; });
+
   /* ── 유틸 ─────────────────────────────────────────────── */
   function byId(id) { for (var i = 0; i < D.profiles.length; i++) if (D.profiles[i].id === id) return D.profiles[i]; return null; }
   function esc(s) {
@@ -1171,6 +1279,9 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       tagFilter: defaultTagFilter(),
       board: {},
       coursePick: null,
+      activity: [],
+      slots: [null, null, null],
+      coach: { situation: 'first' },
       courseMood: 'all',
       boardFilter: 'all',
       ciDraft: { when: '', place: '', memo: '' },
@@ -1429,6 +1540,121 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   function saveTagFilter() { lsSet(K.tagfilter, S.tagFilter); }
   function saveBoard() { if (S.board && Object.keys(S.board).length) lsSet(K.board, S.board); else lsDel(K.board); }
   function saveCoursePick() { if (S.coursePick) lsSet(K.coursepick, S.coursePick); else lsDel(K.coursepick); }
+
+  /* ── v4: 활동 기록(iy:activity) · 필터 슬롯(iy:slots) · 코칭 상황(iy:coach) ── */
+  var ACTIVITY_TYPES = ['like', 'match', 'chat', 'meet'];
+  var ACTIVITY_MAX = 300;
+  function sanitizeActivity(v) {
+    var out = [];
+    if (!Array.isArray(v)) return out;
+    for (var i = 0; i < v.length; i++) {
+      var e = v[i];
+      if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+      if (ACTIVITY_TYPES.indexOf(e.type) < 0) continue;
+      if (typeof e.id !== 'string' || PROFILE_IDS.indexOf(e.id) < 0) continue;
+      if (typeof e.ts !== 'number' || !isFinite(e.ts) || e.ts < 0) continue;
+      out.push({ type: e.type, id: e.id, ts: e.ts });
+    }
+    return out.slice(-ACTIVITY_MAX);
+  }
+  function backfillActivity() {
+    var out = [];
+    Object.keys(S.chats || {}).forEach(function (id) {
+      var arr = S.chats[id]; if (!Array.isArray(arr)) return;
+      for (var i = 0; i < arr.length; i++) {
+        var m = arr[i];
+        if (m && m.from === 'me' && typeof m.ts === 'number') out.push({ type: m.kind === 'meet' ? 'meet' : 'chat', id: id, ts: m.ts });
+      }
+    });
+    out.sort(function (a, b) { return a.ts - b.ts; });
+    return out.slice(-ACTIVITY_MAX);
+  }
+  function loadActivity() {
+    var raw = lsGetRaw(K.activity);
+    if (raw === null) return backfillActivity();
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.activity, 'json'); return []; }
+    if (!Array.isArray(v)) { corrupt(K.activity, 'shape'); return []; }
+    var out = sanitizeActivity(v);
+    if (out.length !== v.length) { repairs.push(K.activity + '|filtered'); lsSet(K.activity, out); }
+    return out;
+  }
+  function recordActivity(type, id) {
+    if (ACTIVITY_TYPES.indexOf(type) < 0 || PROFILE_IDS.indexOf(id) < 0) return;
+    if (!Array.isArray(S.activity)) S.activity = [];
+    S.activity.push({ type: type, id: id, ts: Date.now() });
+    if (S.activity.length > ACTIVITY_MAX) S.activity = S.activity.slice(-ACTIVITY_MAX);
+    lsSet(K.activity, S.activity);
+  }
+
+  function sanitizeSlotFilters(f) {
+    if (!f || typeof f !== 'object' || Array.isArray(f)) return null;
+    var out = { marital: 'all', regions: [], ageBands: [], values: [] };
+    if (f.marital === 'first' || f.marital === 'remarry' || f.marital === 'all') out.marital = f.marital;
+    function arr(x, vocab, max) {
+      var r = [];
+      if (!Array.isArray(x)) return r;
+      for (var i = 0; i < x.length && r.length < max; i++) {
+        var y = x[i];
+        if (typeof y === 'string' && vocab.indexOf(y) >= 0 && r.indexOf(y) < 0) r.push(y);
+      }
+      return r;
+    }
+    out.regions = arr(f.regions, D.regions, D.regions.length);
+    out.ageBands = arr(f.ageBands, ['30s', '40s', '50s'], 3);
+    out.values = arr(f.values, D.lifestyleTags, D.lifestyleTags.length);
+    return out;
+  }
+  function sanitizeSlotTag(v) {
+    var out = defaultTagFilter();
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    var vocab = allKeywordTags();
+    if (Array.isArray(v.tags)) {
+      for (var i = 0; i < v.tags.length && out.tags.length < 12; i++) {
+        var t = v.tags[i];
+        if (typeof t === 'string' && vocab.indexOf(t) >= 0 && out.tags.indexOf(t) < 0) out.tags.push(t);
+      }
+    }
+    if (v.mode === 'and' || v.mode === 'or') out.mode = v.mode;
+    return out;
+  }
+  function sanitizeSlots(v) {
+    var out = [null, null, null];
+    if (!v || typeof v !== 'object' || Array.isArray(v) || !Array.isArray(v.slots)) return out;
+    for (var i = 0; i < 3 && i < v.slots.length; i++) {
+      var s = v.slots[i];
+      if (!s || typeof s !== 'object' || Array.isArray(s)) continue;
+      var filters = sanitizeSlotFilters(s.filters);
+      if (!filters) continue;
+      var tagFilter = sanitizeSlotTag(s.tagFilter);
+      var savedAt = (typeof s.savedAt === 'number' && isFinite(s.savedAt) && s.savedAt >= 0) ? Math.floor(s.savedAt) : 0;
+      out[i] = { savedAt: savedAt, filters: filters, tagFilter: tagFilter };
+    }
+    return out;
+  }
+  function loadSlots() {
+    var raw = lsGetRaw(K.slots);
+    if (raw === null) return [null, null, null];
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.slots, 'json'); return [null, null, null]; }
+    if (!v || typeof v !== 'object' || Array.isArray(v) || !Array.isArray(v.slots)) { corrupt(K.slots, 'shape'); return [null, null, null]; }
+    var out = sanitizeSlots(v);
+    var same = false;
+    try { same = JSON.stringify(out) === JSON.stringify(v.slots) && v.slots.length === 3; } catch (e2) { same = false; }
+    if (!same) { repairs.push(K.slots + '|filtered'); lsSet(K.slots, { slots: out }); }
+    return out;
+  }
+  function saveSlots() { lsSet(K.slots, { slots: S.slots }); }
+
+  function loadCoach() {
+    var raw = lsGetRaw(K.coach);
+    if (raw === null) return { situation: 'first' };
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.coach, 'json'); return { situation: 'first' }; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.coach, 'shape'); return { situation: 'first' }; }
+    var out = { situation: 'first' };
+    if (typeof v.situation === 'string' && COACH_IDS.indexOf(v.situation) >= 0) out.situation = v.situation;
+    else if (v.situation !== undefined) { repairs.push(K.coach + '|filtered'); lsSet(K.coach, out); }
+    return out;
+  }
+  function saveCoach() { lsSet(K.coach, S.coach); }
 
   /* ── 호환도 계산 ──────────────────────────────────────── */
   function compat(p) {
@@ -1844,6 +2070,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     document.getElementById('feedCount').textContent = list.length ? '총 ' + list.length + '명' : '';
     document.getElementById('feedList').innerHTML = rest.map(function (e) { return feedCardHTML(e.p, e.c); }).join('');
     renderTagStrip();
+    renderSlots();
     var empty = document.getElementById('feedEmpty');
     if (!list.length) {
       empty.hidden = false;
@@ -1951,6 +2178,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
 
   /* ── 렌더: 매칭 ──────────────────────────────────────── */
   function renderMatches() {
+    renderWeek();
     renderBoard();
     var ml = document.getElementById('matchList');
     document.getElementById('matchCount').textContent = S.matches.length ? S.matches.length + '명' : '';
@@ -2460,11 +2688,13 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     var prevQuota = S.quota.used;
     if (via === 'super') { S.wallet.superHearts = Math.max(0, S.wallet.superHearts - 1); saveWallet(); }
     if (opts.countQuota !== false) { S.quota.used += 1; saveQuota(); }
-    if (S.likes.indexOf(id) < 0) S.likes.push(id);
+    var wasLiked = S.likes.indexOf(id) >= 0;
+    if (!wasLiked) S.likes.push(id);
     saveIds('likes');
+    if (!wasLiked) recordActivity('like', id);
     var matched = false;
     if (via === 'super' || p.instant) {
-      if (S.matches.indexOf(id) < 0) { S.matches.push(id); saveIds('matches'); matched = true; }
+      if (S.matches.indexOf(id) < 0) { S.matches.push(id); saveIds('matches'); matched = true; recordActivity('match', id); }
     }
     if (S.detailId === id) closeDetail();
     renderAll();
@@ -2604,6 +2834,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     document.getElementById('quickRow').innerHTML = qrs.map(function (q) {
       return '<button type="button" class="qchip" data-act="quick" data-text="' + esc(q) + '">' + esc(q) + '</button>';
     }).join('');
+    renderCoachButton();
   }
   function sendChat(text) {
     var id = S.chatId; if (!id) return;
@@ -2611,6 +2842,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     var t = String(text == null ? '' : text).trim().slice(0, 200); if (!t) return;
     if (!S.chats[id]) S.chats[id] = [];
     S.chats[id].push({ from: 'me', text: t, ts: Date.now() });
+    recordActivity('chat', id);
     if (S.chats[id].length > 60) S.chats[id] = S.chats[id].slice(-60);
     saveChats();
     renderChat(); scrollChatBottom();
@@ -2767,6 +2999,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     if (!S.chats[id]) S.chats[id] = [];
     var text = ('만남 약속 제안: ' + card.place + ' · ' + card.time + ' · ' + card.course).slice(0, 200);
     S.chats[id].push({ from: 'me', kind: 'meet', text: text, card: { place: card.place.slice(0, 40), time: card.time.slice(0, 40), course: card.course.slice(0, 40) }, ts: Date.now() });
+    recordActivity('meet', id);
     if (S.chats[id].length > 60) S.chats[id] = S.chats[id].slice(-60);
     saveChats();
     renderChat(); scrollChatBottom();
@@ -3185,6 +3418,14 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       case 'course-mood': setCourseMood(el.getAttribute('data-mood')); break;
       case 'course-pick': pickCourse(id); break;
       case 'course-unpick': unpickCourse(); break;
+      /* v4: 대화 코칭 · 이상형 필터 저장 슬롯 */
+      case 'coach-open': openCoachSheet(); break;
+      case 'coach-sit': setCoachSituation(el.getAttribute('data-sit')); break;
+      case 'coach-copy': coachCopy(el.getAttribute('data-kind')); break;
+      case 'coach-fill': coachFill(el.getAttribute('data-kind')); break;
+      case 'slot-save': saveSlot(parseInt(el.getAttribute('data-slot'), 10)); break;
+      case 'slot-load': loadSlot(parseInt(el.getAttribute('data-slot'), 10)); break;
+      case 'slot-del': deleteSlot(parseInt(el.getAttribute('data-slot'), 10)); break;
       default: break;
     }
   }
@@ -3307,6 +3548,9 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     S.tagFilter = loadTagFilter();
     S.board = loadBoard();
     S.coursePick = loadCoursePick();
+    S.activity = loadActivity();
+    S.slots = loadSlots();
+    S.coach = loadCoach();
     if (S.checkin) S.ciDraft = { when: S.checkin.when, place: S.checkin.place, memo: S.checkin.memo };
 
     bindEvents();
@@ -3334,15 +3578,245 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     } catch (e) {}
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     v4(r21): 주간 인연 리포트 · 대화 분위기 코칭 팁 6종 ·
+              커스텀 이상형 필터 저장 슬롯 3개
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ── 1) 주간 인연 리포트 (최근 7일) ── */
+  function weekWindow() {
+    var now = Date.now();
+    var d = new Date(now); d.setHours(0, 0, 0, 0); d.setDate(d.getDate() - 6);
+    return { start: d.getTime(), end: now };
+  }
+  function weekFigures() {
+    var win = weekWindow(), now = Date.now();
+    var counts = { like: 0, match: 0, chat: 0, meet: 0 };
+    (S.activity || []).forEach(function (ev) {
+      if (!ev || ev.ts < win.start || ev.ts > now) return;
+      if (counts[ev.type] !== undefined) counts[ev.type]++;
+    });
+    var ids = [];
+    S.likes.concat(S.matches).forEach(function (id) { if (ids.indexOf(id) < 0 && byId(id)) ids.push(id); });
+    var kwCount = {}, order = [];
+    ids.forEach(function (id) {
+      var kws = byId(id).keywords || [];
+      kws.forEach(function (k) {
+        if (kwCount[k] === undefined) { kwCount[k] = 0; order.push(k); }
+        kwCount[k]++;
+      });
+    });
+    var kw = order.map(function (k) { return { key: k, count: kwCount[k] }; }).sort(function (a, b) {
+      if (b.count !== a.count) return b.count - a.count;
+      return order.indexOf(a.key) - order.indexOf(b.key);
+    });
+    var sd = new Date(win.start), ed = new Date(now);
+    function dl(d) { return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()); }
+    return { range: dl(sd) + ' ~ ' + dl(ed), counts: counts, ids: ids, keywords: kw, top3: kw.slice(0, 3) };
+  }
+  function renderWeek() {
+    var box = document.getElementById('weekCard'); if (!box) return;
+    var f = weekFigures();
+    var range = document.getElementById('weekRange');
+    if (range) range.textContent = f.range;
+    var stats = [
+      { id: 'like', label: '좋아요', v: f.counts.like, unit: '회' },
+      { id: 'match', label: '매칭', v: f.counts.match, unit: '회' },
+      { id: 'chat', label: '대화', v: f.counts.chat, unit: '메시지' },
+      { id: 'meet', label: '만남 제안', v: f.counts.meet, unit: '회' }
+    ];
+    var sb = document.getElementById('weekStats');
+    if (sb) {
+      sb.innerHTML = stats.map(function (st) {
+        return '<div class="wk-stat' + (st.v > 0 ? ' top' : '') + '" data-week-stat="' + st.id + '"><span class="wk-k">' + st.label + '</span>' +
+          '<b class="wk-v" id="wk-' + st.id + '">' + st.v + '</b><span class="wk-u">' + st.unit + '</span></div>';
+      }).join('');
+    }
+    var sub = document.getElementById('weekKwSub');
+    if (sub) sub.textContent = f.ids.length ? ('좋아요·매칭 인연 ' + f.ids.length + '명의 키워드') : '좋아요를 보내면 쌓여요';
+    var kw = document.getElementById('weekKw');
+    if (kw) {
+      if (!f.top3.length) {
+        kw.innerHTML = '<div class="empty" id="weekKwEmpty">좋아요를 보내면 선호 키워드 TOP 3가 여기에 차트로 나타나요.</div>';
+      } else {
+        var max = f.top3[0].count;
+        kw.innerHTML = f.top3.map(function (k, i) {
+          var w = max > 0 ? Math.round(k.count / max * 100) : 0;
+          return '<div class="wk-kw-row' + (i === 0 ? ' top' : '') + '" data-week-kw="' + esc(k.key) + '">' +
+            '<span class="wk-kw-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+            '<span class="wk-kw-name">' + esc(k.key) + '</span>' +
+            '<div class="wk-kw-bar" role="img" aria-label="' + esc(k.key + ' ' + k.count + '회') + '"><i style="width:' + w + '%"></i></div>' +
+            '<span class="wk-kw-n">' + k.count + '회</span></div>';
+        }).join('');
+      }
+    }
+  }
+
+  /* ── 2) 대화 분위기 코칭 팁 6종 ── */
+  function coachCurrent() {
+    for (var i = 0; i < COACH_TIPS.length; i++) if (COACH_TIPS[i].id === S.coach.situation) return COACH_TIPS[i];
+    return COACH_TIPS[0];
+  }
+  function renderCoachButton() {
+    var b = document.getElementById('coachOpenBtn'); if (!b) return;
+    var cur = coachCurrent();
+    b.textContent = '🎯 대화 분위기 코칭 · ' + cur.label;
+    b.setAttribute('aria-label', '대화 분위기 코칭 팁 6종 열기 · 현재 ' + cur.label);
+  }
+  function coachSheetHTML() {
+    var cur = coachCurrent();
+    var sits = COACH_TIPS.map(function (c) {
+      var on = c.id === cur.id;
+      return '<button type="button" class="coach-sit' + (on ? ' on' : '') + '" data-act="coach-sit" data-sit="' + c.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(c.mark + ' ' + c.label) + '</button>';
+    }).join('');
+    function card(kind, label, text) {
+      return '<div class="coach-card" data-coach-card="' + kind + '"><span class="coach-k">' + label + '</span>' +
+        '<p class="coach-text" id="coachText-' + kind + '">' + esc(text) + '</p>' +
+        '<div class="coach-acts">' +
+          '<button type="button" class="coach-btn" data-act="coach-copy" data-kind="' + kind + '" aria-label="' + label + ' 복사">복사</button>' +
+          '<button type="button" class="coach-btn primary" data-act="coach-fill" data-kind="' + kind + '" aria-label="' + label + ' 입력창 담기">입력창 담기</button>' +
+        '</div></div>';
+    }
+    return '<div class="sheet-head"><h2>대화 분위기 코칭</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead">상황을 고르면 어울리는 <b>추천 첫마디</b>와 <b>후속 질문</b>을 드려요. 복사하거나 입력창에 바로 담아 보세요. (체험 시제품 · 가상 대화)</p>' +
+      '<div class="coach-sits" id="coachSits" role="group" aria-label="대화 상황 6종">' + sits + '</div>' +
+      '<p class="coach-tip" id="coachTip">' + esc(cur.tip) + '</p>' +
+      '<div class="coach-cards">' + card('opener', '추천 첫마디', cur.opener) + card('follow', '후속 질문', cur.follow) + '</div>' +
+      '<p class="coach-note" id="coachNote" role="status" aria-live="polite"></p>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-ghost" data-act="close-sheet">닫기</button></div>';
+  }
+  function openCoachSheet() { openSheet(coachSheetHTML()); }
+  function setCoachSituation(sit) {
+    if (COACH_IDS.indexOf(sit) < 0) return;
+    S.coach = { situation: sit };
+    saveCoach();
+    renderCoachButton();
+    if (document.querySelector('#sheetRoot .sheet')) openCoachSheet();
+    var cur = coachCurrent();
+    showToast('‘' + cur.label + '’ 상황 코칭을 골랐어요');
+  }
+  function legacyCopyCoach(text) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function copyCoachText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopyCoach(text); });
+    }
+    return Promise.resolve(legacyCopyCoach(text));
+  }
+  function coachCopy(kind) {
+    var cur = coachCurrent();
+    var text = kind === 'follow' ? cur.follow : cur.opener;
+    var label = kind === 'follow' ? '후속 질문' : '추천 첫마디';
+    var particle = kind === 'follow' ? '을' : '를';
+    copyCoachText(text).then(function (ok) {
+      var note = document.getElementById('coachNote');
+      if (note) note.textContent = ok ? (label + particle + ' 복사했어요 · 대화창에 붙여넣어 보세요') : '복사가 안 돼요. 문구를 길게 눌러 직접 복사해 주세요';
+      showToast(ok ? (label + particle + ' 복사했어요') : '복사가 안 돼요');
+    });
+  }
+  function coachFill(kind) {
+    var cur = coachCurrent();
+    var text = kind === 'follow' ? cur.follow : cur.opener;
+    var inp = document.getElementById('chatInput');
+    if (inp) { inp.value = text; try { inp.focus(); } catch (e) {} }
+    closeSheet();
+    showToast('입력창에 담았어요 · 마음에 들면 전송해요');
+  }
+
+  /* ── 3) 커스텀 이상형 필터 저장 슬롯 3개 (iy:slots) ── */
+  function slotSummary(s) {
+    var parts = [];
+    if (s.filters.marital !== 'all') parts.push(maritalLabel(s.filters.marital));
+    if (s.filters.regions.length) parts.push(s.filters.regions.join('·'));
+    if (s.filters.ageBands.length) parts.push(s.filters.ageBands.map(bandLabel).join('·'));
+    if (s.filters.values.length) parts.push(s.filters.values.slice(0, 2).join('·') + (s.filters.values.length > 2 ? (' +' + (s.filters.values.length - 2)) : ''));
+    if (s.tagFilter.tags.length) parts.push('키워드 ' + s.tagFilter.tags.slice(0, 3).join('·') + (s.tagFilter.tags.length > 3 ? (' +' + (s.tagFilter.tags.length - 3)) : '') + ' (' + tagModeLabel(s.tagFilter.mode) + ')');
+    return parts.length ? parts.join(' / ') : '조건 없음 (전체)';
+  }
+  function renderSlots() {
+    var list = document.getElementById('slotList'); if (!list) return;
+    var filled = 0, html = '';
+    for (var i = 0; i < 3; i++) {
+      var s = S.slots[i];
+      if (s) filled++;
+      var no = '<span class="slot-no">슬롯 ' + (i + 1) + '</span>';
+      if (s) {
+        html += '<div class="slot-row filled" data-slot="' + i + '">' +
+          '<div class="slot-top">' + no + '<span class="slot-sum" id="slotSum-' + i + '">' + esc(slotSummary(s)) + '</span></div>' +
+          '<span class="slot-when">' + (s.savedAt ? (fmtDateTime(s.savedAt) + ' 저장 · ') : '') + '이 기기에만 저장됨</span>' +
+          '<div class="slot-acts">' +
+            '<button type="button" class="slot-btn primary" data-act="slot-load" data-slot="' + i + '" aria-label="슬롯 ' + (i + 1) + ' 필터 불러오기">불러오기</button>' +
+            '<button type="button" class="slot-btn" data-act="slot-save" data-slot="' + i + '" aria-label="슬롯 ' + (i + 1) + '에 지금 필터 덮어쓰기">덮어쓰기</button>' +
+            '<button type="button" class="slot-btn danger" data-act="slot-del" data-slot="' + i + '" aria-label="슬롯 ' + (i + 1) + ' 필터 삭제">삭제</button>' +
+          '</div></div>';
+      } else {
+        html += '<div class="slot-row" data-slot="' + i + '">' +
+          '<div class="slot-top">' + no + '<span class="slot-sum" id="slotSum-' + i + '">비어 있음 · 지금 고른 필터와 키워드를 원탭 저장</span></div>' +
+          '<div class="slot-acts"><button type="button" class="slot-btn primary" data-act="slot-save" data-slot="' + i + '" aria-label="슬롯 ' + (i + 1) + '에 지금 필터 저장">지금 필터 저장</button></div>' +
+          '</div>';
+      }
+    }
+    list.innerHTML = html;
+    var c = document.getElementById('slotCount');
+    if (c) c.textContent = filled + ' / 3 저장됨';
+  }
+  function captureFilterSnap() {
+    return {
+      savedAt: Date.now(),
+      filters: { marital: S.filters.marital, regions: S.filters.regions.slice(), ageBands: S.filters.ageBands.slice(), values: S.filters.values.slice() },
+      tagFilter: { tags: S.tagFilter.tags.slice(), mode: S.tagFilter.mode }
+    };
+  }
+  function saveSlot(i) {
+    if (!(i >= 0 && i < 3)) return;
+    var had = !!S.slots[i];
+    S.slots[i] = captureFilterSnap();
+    saveSlots();
+    renderSlots();
+    showToast((had ? '슬롯 ' + (i + 1) + '에 지금 필터를 덮어썼어요' : '슬롯 ' + (i + 1) + '에 지금 이상형 필터를 저장했어요') + ' · 이 기기에만');
+  }
+  function loadSlot(i) {
+    if (!(i >= 0 && i < 3)) return;
+    var s = S.slots[i];
+    if (!s) { showToast('슬롯 ' + (i + 1) + '은 비어 있어요'); return; }
+    S.filters = { marital: s.filters.marital, regions: s.filters.regions.slice(), ageBands: s.filters.ageBands.slice(), values: s.filters.values.slice() };
+    S.tagFilter = { tags: s.tagFilter.tags.slice(), mode: s.tagFilter.mode };
+    saveFilters(); saveTagFilter();
+    renderDiscover();
+    showToast('슬롯 ' + (i + 1) + '의 이상형 필터를 불러왔어요');
+  }
+  function deleteSlot(i) {
+    if (!(i >= 0 && i < 3)) return;
+    if (!S.slots[i]) return;
+    S.slots[i] = null;
+    saveSlots();
+    renderSlots();
+    showToast('슬롯 ' + (i + 1) + '을 비웠어요');
+  }
+
   /* 테스트·진단용 읽기 전용 훅 (쓰기 없음) */
   window.__iy = {
     version: VERSION,
-    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider, balance: S.balance, privacy: S.privacy, checkin: S.checkin, tagFilter: S.tagFilter, board: S.board, coursePick: S.coursePick, courseMood: S.courseMood, boardFilter: S.boardFilter })); },
+    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider, balance: S.balance, privacy: S.privacy, checkin: S.checkin, tagFilter: S.tagFilter, board: S.board, coursePick: S.coursePick, courseMood: S.courseMood, boardFilter: S.boardFilter, activity: S.activity, slots: S.slots, coach: S.coach })); },
     repairs: function () { return repairs.slice(); },
     compat: function (id) { var p = byId(id); return p ? compat(p) : null; },
     report: function (id) { var p = byId(id); return p ? report(p) : null; },
     tagMatchIds: function () { return rankedFeed().map(function (e) { return e.p.id; }); },
     boardStage: function (id) { return boardStage(id); },
+    week: function () { return weekFigures(); },
+    activity: function () { return JSON.parse(JSON.stringify(S.activity)); },
+    slots: function () { return JSON.parse(JSON.stringify(S.slots)); },
+    coach: function () { return coachCurrent(); },
     charmIdeas: function () { return S.profile ? charmIdeas(S.profile) : []; },
     balanceBadges: function () {
       var out = [], qs = D.balanceQuestions || [];

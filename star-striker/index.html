@@ -1085,6 +1085,75 @@ body.no-crt .crt { display: none; }
 #hgTop5 .hg-h, #hgBossRush .hg-h { flex-wrap: wrap; row-gap: .15em; }
 #hgTop5 .hg-h > span, #hgBossRush .hg-h > span { white-space: nowrap; }
 #hgTop5 .hg-h small { text-align: left; }
+/* ===== 16차 STAR STRIKER v13 — 보급 3택 1 · 궁극기 EMP 쇼크웨이브 · 보스 파츠 3슬롯 ===== */
+.ctrl-btns { display: flex; align-items: center; gap: 10px; margin-left: auto; }
+.controls .hint { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ult {
+  position: relative; width: 58px; height: 58px; flex: 0 0 auto; border-radius: 50%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  background: radial-gradient(circle at 40% 30%, #f2fdff 0%, #9feaff 34%, #4cc2ea 68%, #247aa6 100%);
+  border: 2px solid #d6f7ff;
+  box-shadow: inset 0 2px 2px rgba(255, 255, 255, .55), inset 0 -5px 9px rgba(0, 0, 0, .34), 0 0 14px rgba(57, 231, 255, .5), 0 0 0 3px rgba(6, 18, 34, .88), 0 0 0 4px rgba(127, 233, 255, .42);
+  color: #041c26;
+  transition: transform .08s ease, filter .12s ease;
+}
+.ult:active { transform: translateY(2px) scale(.94); filter: brightness(1.1); }
+.ult-ico { font-size: 15px; line-height: 1; }
+.ult-kr { font-family: "Galmuri11", monospace; font-size: 9px; font-weight: 700; line-height: 1.1; }
+.ult-gauge { display: block; width: 36px; height: 5px; border-radius: 3px; background: rgba(4, 16, 28, .7); border: 1px solid rgba(4, 16, 28, .78); overflow: hidden; margin-top: 1px; }
+.ult-gauge i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #9ff0ff, #ffffff); border-radius: 3px; }
+.ult-n { font-family: "JetBrains Mono", monospace; font-size: 9px; font-weight: 700; line-height: 1.1; }
+.ult.empty { filter: grayscale(.72) brightness(.8); box-shadow: inset 0 2px 2px rgba(255, 255, 255, .3), inset 0 -4px 8px rgba(0, 0, 0, .4), 0 0 0 3px rgba(6, 18, 34, .88); }
+.ult.ready { animation: ultPulse 1.1s ease-in-out infinite; }
+@keyframes ultPulse {
+  0%, 100% { box-shadow: inset 0 2px 2px rgba(255, 255, 255, .55), inset 0 -5px 9px rgba(0, 0, 0, .34), 0 0 12px rgba(57, 231, 255, .62), 0 0 0 3px rgba(6, 18, 34, .88), 0 0 0 4px rgba(191, 239, 255, .7); }
+  50% { box-shadow: inset 0 2px 2px rgba(255, 255, 255, .62), inset 0 -5px 9px rgba(0, 0, 0, .34), 0 0 22px rgba(159, 240, 255, .95), 0 0 0 3px rgba(6, 18, 34, .88), 0 0 0 5px rgba(255, 255, 255, .86); }
+}
+/* 웨이브 클리어 보급 3택 1 오버레이 */
+.ov-supply {
+  z-index: 24; justify-content: center; gap: .5em; padding: 1.1em .78em .8em;
+  background: linear-gradient(180deg, rgba(4, 7, 18, .95) 0%, rgba(3, 5, 12, .985) 100%);
+}
+.sup-head { display: flex; flex-direction: column; align-items: center; gap: .24em; }
+.sup-kicker { font-family: "Press Start 2P", monospace; font-size: .5em; color: #7fe9ff; letter-spacing: .12em; }
+.sup-title { margin: 0; font-family: "Galmuri11", monospace; font-size: 1.28em; color: #fff3cf; letter-spacing: .04em; }
+.sup-title b { color: #ffe066; }
+.sup-sub { margin: 0; font-family: "Galmuri11", monospace; font-size: .72em; color: #b9cdea; text-align: center; line-height: 1.4; }
+.sup-opts { display: flex; flex-direction: column; gap: .46em; width: 100%; max-width: 17.5em; margin-top: .3em; }
+.sup-card {
+  display: grid; grid-template-columns: 2em minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .5em; row-gap: .1em;
+  align-items: center; text-align: left; padding: .52em .62em; border-radius: .6em;
+  border: 1.5px solid rgba(127, 233, 255, .55);
+  background: linear-gradient(180deg, rgba(24, 42, 74, .96) 0%, rgba(8, 14, 32, .97) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 246, 214, .22), 0 .16em .5em rgba(0, 0, 0, .5);
+  color: #eef5ff; font-family: "Galmuri11", monospace;
+}
+.sup-card:active { transform: translateY(1.5px); border-color: #ffe066; }
+.sup-ico { grid-row: 1 / span 2; display: flex; align-items: center; justify-content: center; width: 2em; height: 2em; border-radius: .5em; font-size: .95em; background: rgba(57, 231, 255, .16); border: 1px solid rgba(127, 233, 255, .42); }
+.sup-name { font-size: .92em; font-weight: 700; color: #fff3cf; }
+.sup-desc { font-size: .7em; color: #c2d5ee; line-height: 1.35; }
+.sup-stack { grid-column: 2; font-size: .64em; color: #8dffc0; font-family: "JetBrains Mono", monospace; }
+/* 보스 파츠 3슬롯 (격납고) */
+.part-row { display: grid; grid-template-columns: 1.8em minmax(0, 1fr) auto; align-items: center; gap: .45em; padding: .36em .42em; margin-top: .3em; border-radius: .46em; background: rgba(4, 6, 16, .62); border: 1px solid rgba(127, 233, 255, .2); }
+.part-row.on { border-color: rgba(141, 255, 192, .6); background: linear-gradient(180deg, rgba(14, 44, 34, .82), rgba(4, 14, 12, .88)); }
+.part-row.locked { border-style: dashed; border-color: rgba(159, 192, 232, .32); }
+.part-ico { display: flex; align-items: center; justify-content: center; width: 1.8em; height: 1.8em; border-radius: .4em; background: rgba(57, 231, 255, .12); font-size: .9em; }
+.part-tx { display: flex; flex-direction: column; gap: .08em; min-width: 0; }
+.part-tx b { font-size: .8em; color: #eaf4ff; }
+.part-tx small { font-size: .66em; color: #b9cdea; }
+.part-btn { min-height: 34px; padding: .28em .62em; border-radius: .42em; font-family: "Galmuri11", monospace; font-size: .72em; font-weight: 700; color: #04202c; background: linear-gradient(180deg, #d6fdff, #39e7ff 60%, #1b8fc0); border: 1px solid #d6fdff; white-space: nowrap; }
+.part-btn.on { color: #05301f; background: linear-gradient(180deg, #d8ffee, #58f0a8 60%, #1f9d6b); border-color: #d8ffee; }
+.part-btn[disabled] { color: #a7b6cc; background: rgba(28, 36, 56, .9); border-color: rgba(159, 192, 232, .3); }
+@media (max-width: 380px) {
+  .controls .hint { display: none; }
+  .controls { justify-content: flex-end; }
+  .ult { width: 52px; height: 52px; }
+  .ult-gauge { width: 30px; }
+  .sup-card { padding: .44em .52em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ult.ready { animation: none; }
+}
 </style>
 </head>
 <body>
@@ -1102,6 +1171,7 @@ body.no-crt .crt { display: none; }
         <li><b>이동</b> 화면 드래그 · 방향키/WASD</li>
         <li><b>발사</b> 자동 연사 (항상 켜짐)</li>
         <li><b>EMP 폭탄</b> 하단 버튼 · Space/B</li>
+        <li><b>궁극기</b> 충전 후 ⚡ 버튼 · E</li>
         <li><b>일시정지</b> P / <b>음소거</b> M</li>
       </ul>
     </div>
@@ -1266,6 +1336,16 @@ body.no-crt .crt { display: none; }
         <button class="share-link" id="btnShare" type="button">기록 자랑하기 →</button>
       </section>
 
+      <!-- 16차(v13): 웨이브 클리어 보급 3택 1 -->
+      <section class="ov ov-supply" id="ovSupply" hidden role="dialog" aria-label="웨이브 클리어 보급 선택">
+        <div class="sup-head">
+          <span class="sup-kicker">WAVE CLEAR · SUPPLY</span>
+          <h2 class="sup-title">보급 선택 <b>3택 1</b></h2>
+          <p class="sup-sub" id="supSub">웨이브를 클리어했습니다 — 하나를 골라 즉시 적용하세요</p>
+        </div>
+        <div class="sup-opts" id="supplyOpts"></div>
+      </section>
+
       <div class="record-toast" id="recordToast" role="status" aria-live="polite"></div>
       <div class="ach-toast" id="achToast" role="status" aria-live="polite"></div>
       <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1294,12 +1374,21 @@ body.no-crt .crt { display: none; }
 
   <footer class="controls" id="controls">
     <div class="hint">드래그로 이동 · 자동 연사</div>
-    <button class="bomb" id="btnBomb" type="button" aria-label="EMP 폭탄 사용">
-      <span class="bomb-ico">EMP</span>
-      <span class="bomb-kr">폭탄</span>
-      <span class="bomb-gauge" id="bombGauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      <span class="bomb-n" id="bombCount">2</span>
-    </button>
+    <div class="ctrl-btns">
+      <!-- 16차(v13): 파일럿 궁극기 EMP 쇼크웨이브 — 적 처치로 게이지 충전 -->
+      <button class="ult empty" id="btnUlt" type="button" aria-label="EMP 쇼크웨이브 궁극기 발동">
+        <span class="ult-ico" aria-hidden="true">⚡</span>
+        <span class="ult-kr">궁극기</span>
+        <span class="ult-gauge" aria-hidden="true"><i id="ultFill"></i></span>
+        <span class="ult-n" id="ultTxt">0%</span>
+      </button>
+      <button class="bomb" id="btnBomb" type="button" aria-label="EMP 폭탄 사용">
+        <span class="bomb-ico">EMP</span>
+        <span class="bomb-kr">폭탄</span>
+        <span class="bomb-gauge" id="bombGauge" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="bomb-n" id="bombCount">2</span>
+      </button>
+    </div>
   </footer>
 </div>
 
@@ -1344,7 +1433,7 @@ SPR["boss3"] = { pal: {"A": "#9fb0d0", "B": "#5b6a92", "C": "#2a3352", "D": "#15
    ============================================================ */
 const W = 270, H = 480;
 const TAU = Math.PI * 2;
-const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach', sens: 'ss:sens', coins: 'ss:coins', hangar: 'ss:hangar', daily: 'ss:daily', skin: 'ss:skin', stage: 'ss:stage', top5: 'ss:top5', rush: 'ss:bossrush', vol: 'ss:vol' };
+const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach', sens: 'ss:sens', coins: 'ss:coins', hangar: 'ss:hangar', daily: 'ss:daily', skin: 'ss:skin', stage: 'ss:stage', top5: 'ss:top5', rush: 'ss:bossrush', vol: 'ss:vol', parts: 'ss:parts' };
 /* 12차: 조작 감도 프리셋(드래그 이동 배율) — ss:sens 에 'low'|'mid'|'high' 저장 */
 const SENS_PRESETS = { low: 0.55, mid: 1, high: 1.6 };
 const SENS_NAMES = { low: '낮음', mid: '보통', high: '높음' };
@@ -1469,6 +1558,12 @@ let daily = { date: '', prog: { kills: 0, combo: 0, boss: 0 }, claimed: { kills:
 let stageSel = 1, skinSel = 'cyan', skinChosen = false, hangarOpen = false;
 /* 15차(v12): 로컬 TOP 5 랭킹 보드(ss:top5) · 보스 러시 최고기록(ss:bossrush) · 효과음 볼륨(ss:vol) */
 let top5 = [], rushBest = 0, rushBestKills = 0, sfxVol = 100, runMode = 'normal', rushSeq = 0;
+/* 16차(v13): 보급 3택 1 누적 · 궁극기 게이지 · 보스 파츠 3슬롯(ss:parts) */
+const ULT_MAX = 100;
+let supply = { atk: 0, rate: 0, shield: 0, magnet: 0, hp: 0, bomb: 0 };
+let supplyOpen = false, supplyOptions = [];
+let empGauge = 0, ultReadyToasted = false;
+let parts = { tiers: { weapon: 0, armor: 0, engine: 0 }, on: { weapon: false, armor: false, engine: false } };
 
 function todayKeyStr() {
   const d = new Date();
@@ -1514,7 +1609,7 @@ function loadHangar() {
 function saveHangar() { lsSet(SS.hangar, JSON.stringify(hangar)); }
 function fireMul() { return 1 + 0.04 * (hangar.fire || 0); }
 function shieldStartChance() { return 0.12 * (hangar.shield || 0); }
-function magnetRadius() { return 18 * (hangar.magnet || 0); }
+function magnetRadius() { return 18 * (hangar.magnet || 0) + supplyMagnetBonus(); }
 function hangarTrack(id) { for (let i = 0; i < HANGAR_TRACKS.length; i++) if (HANGAR_TRACKS[i].id === id) return HANGAR_TRACKS[i]; return null; }
 function hangarCost(id) {
   const lv = hangar[id] || 0;
@@ -1785,6 +1880,233 @@ function setVol(v) {
   return sfxVol;
 }
 
+/* ---- 16차(v13): 웨이브 클리어 로그라이크 보급 3택 1 (일반 모드) ---- */
+const SUPPLY_DEFS = [
+  { id: 'atk', icon: '⚔', name: '공격력 강화', desc: '탄 피해 +15% (누적)' },
+  { id: 'rate', icon: '⚡', name: '연사 강화', desc: '발사 간격 -8% (누적)' },
+  { id: 'shield', icon: '🛡', name: '실드 회복', desc: '실드 장착 · 이미 있으면 라이프 +1' },
+  { id: 'magnet', icon: '🧲', name: '자석 강화', desc: '아이템 흡인 반경 +26' },
+  { id: 'hp', icon: '❤', name: '라이프 보급', desc: '라이프 +1 (최대 5)' },
+  { id: 'bomb', icon: '💣', name: 'EMP 폭탄 보급', desc: 'EMP 폭탄 +1 (최대 5)' }
+];
+function supplyDef(id) { for (let i = 0; i < SUPPLY_DEFS.length; i++) if (SUPPLY_DEFS[i].id === id) return SUPPLY_DEFS[i]; return null; }
+function supplyDmgMul() { return 1 + 0.15 * (supply.atk || 0); }
+function supplyRateMul() { return Math.max(0.45, Math.pow(0.92, supply.rate || 0)); }
+function supplyMagnetBonus() { return 26 * (supply.magnet || 0); }
+function resetSupplyRun() {
+  supply = { atk: 0, rate: 0, shield: 0, magnet: 0, hp: 0, bomb: 0 };
+  supplyOpen = false; supplyOptions = [];
+  if (UI.ovSupply) UI.ovSupply.hidden = true;
+}
+function pickSupplyOptions() {
+  const pool = SUPPLY_DEFS.slice();
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    const t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  return pool.slice(0, 3).map(function (o) { return o.id; });
+}
+function supplyCardHtml(id) {
+  const d = supplyDef(id);
+  if (!d) return '';
+  const n = supply[id] || 0;
+  return '<button class="sup-card" type="button" data-supply="' + d.id + '" aria-label="' + escHtml(d.name) + ' 선택">' +
+    '<span class="sup-ico" aria-hidden="true">' + d.icon + '</span>' +
+    '<span class="sup-name">' + escHtml(d.name) + '</span>' +
+    '<span class="sup-desc">' + escHtml(d.desc) + '</span>' +
+    '<span class="sup-stack">' + (n > 0 ? ('현재 ' + n + '중첩') : '첫 획득') + '</span></button>';
+}
+function openSupply() {
+  if (runMode !== 'normal' || supplyOpen) return false;
+  supplyOptions = pickSupplyOptions();
+  supplyOpen = true;
+  const host = UI.supplyOpts;
+  if (host) host.innerHTML = supplyOptions.map(supplyCardHtml).join('');
+  const sub = document.getElementById ? document.getElementById('supSub') : null;
+  if (sub) sub.textContent = 'W' + totalWaveNum() + ' 클리어 — 하나를 골라 즉시 적용하세요';
+  if (UI.ovSupply) UI.ovSupply.hidden = false;
+  sfx('item');
+  return true;
+}
+function applySupply(id) {
+  const p = player;
+  if (id === 'atk') supply.atk = Math.min(9, supply.atk + 1);
+  else if (id === 'rate') supply.rate = Math.min(9, supply.rate + 1);
+  else if (id === 'magnet') supply.magnet = Math.min(9, supply.magnet + 1);
+  else if (id === 'shield') {
+    supply.shield += 1;
+    if (p && !p.shield) { p.shield = true; addText('실드 장착!', p.x, p.y - 22, '#8dffc0', 0.95, 50); }
+    else if (p && p.hp < p.maxHp) { p.hp += 1; addText('라이프 +1', p.x, p.y - 22, '#ff9fb8', 0.95, 50); }
+    else addScore(2000);
+  } else if (id === 'hp') {
+    if (p && p.hp < p.maxHp) { p.hp += 1; addText('라이프 +1', p.x, p.y - 22, '#ff9fb8', 0.95, 50); }
+    else addScore(2000);
+  } else if (id === 'bomb') {
+    if (p && p.bombs < p.maxBombs) { p.bombs += 1; addText('폭탄 +1', p.x, p.y - 22, '#ffb347', 0.95, 50); }
+    else addScore(2000);
+  } else return false;
+  return true;
+}
+function chooseSupply(id) {
+  if (!supplyOpen || supplyOptions.indexOf(id) < 0) return false;
+  applySupply(id);
+  supplyOpen = false;
+  if (UI.ovSupply) UI.ovSupply.hidden = true;
+  const d = supplyDef(id);
+  showToast('보급 적용: ' + (d ? d.name : id));
+  sfx('power');
+  syncHud();
+  nextWave();
+  return true;
+}
+
+/* ---- 16차(v13): 파일럿 궁극기 EMP 쇼크웨이브 — 적 처치로 게이지 충전, 터치 발동 ---- */
+function chargeUlt(n) {
+  if (!(n > 0) || state !== 'playing') return empGauge;
+  const wasReady = empGauge >= ULT_MAX;
+  empGauge = Math.min(ULT_MAX, empGauge + n);
+  if (!wasReady && empGauge >= ULT_MAX) {
+    if (!ultReadyToasted) {
+      ultReadyToasted = true;
+      showToast('⚡ 궁극기 충전 완료 — 궁극기 버튼을 터치하세요');
+      if (player) addText('ULT READY!', player.x, player.y - 34, '#9fd4ff', 1.0, 60);
+      sfx('power');
+    }
+  }
+  refreshUltUI();
+  return empGauge;
+}
+function resetUlt() { empGauge = 0; ultReadyToasted = false; refreshUltUI(); }
+function ultReady() { return empGauge >= ULT_MAX; }
+function refreshUltUI() {
+  try {
+    if (document.getElementById) {
+      const pct = Math.round(Math.max(0, Math.min(ULT_MAX, empGauge)));
+      const fill = document.getElementById('ultFill');
+      const txt = document.getElementById('ultTxt');
+      const btn = document.getElementById('btnUlt');
+      if (fill && fill.style) fill.style.width = pct + '%';
+      if (txt) txt.textContent = pct >= ULT_MAX ? 'READY' : (pct + '%');
+      if (btn && btn.classList) {
+        btn.classList.toggle('ready', pct >= ULT_MAX && state === 'playing');
+        btn.classList.toggle('empty', pct < ULT_MAX || state !== 'playing');
+      }
+    }
+  } catch (e) { /* ignore */ }
+}
+function useUlt() {
+  if (state !== 'playing' || !player || player.dead || supplyOpen) return false;
+  if (empGauge < ULT_MAX) { showToast('궁극기 게이지가 아직 부족합니다 (' + Math.floor(empGauge) + '%)'); return false; }
+  empGauge = 0; ultReadyToasted = false;
+  player.invuln = Math.max(player.invuln, 80);
+  hitstop = 10; shake = 18; flash = 0.8; flashColor = '#9fd4ff';
+  sfx('emp');
+  rings.push({ x: player.x, y: player.y, r: 8, max: 420, speed: 13, color: '#9fd4ff', w: 3 });
+  rings.push({ x: player.x, y: player.y, r: 4, max: 330, speed: 9, color: '#ffffff', w: 2 });
+  rings.push({ x: player.x, y: player.y, r: 2, max: 260, speed: 6, color: '#39e7ff', w: 2 });
+  burst(player.x, player.y, function () { return pick(['#9fd4ff', '#ffffff', '#39e7ff']); }, 40, 7, 1.3);
+  let cleared = 0;
+  for (let i = 0; i < eBullets.length; i++) {
+    burstSpark(eBullets[i].x, eBullets[i].y, eBullets[i].kind === 'orb' ? '#b06bff' : '#ff9f9f', 2);
+    cleared++;
+  }
+  eBullets.length = 0;
+  beams.length = 0;
+  clearTelegraphs();
+  if (cleared > 0) addScore(cleared * 10);
+  addText('EMP 쇼크웨이브!', player.x, player.y - 30, '#9fd4ff', 1.4, 70);
+  const dmgE = 60 + (loop - 1) * 15;
+  const list = enemies.slice();
+  for (let i = 0; i < list.length; i++) damageEnemy(list[i], dmgE, list[i].x, list[i].y);
+  if (boss && !boss.dead) {
+    if (boss.turrets) {
+      for (let i = 0; i < boss.turrets.length; i++) {
+        if (boss.turrets[i].alive) damageTurret(boss, boss.turrets[i], dmgE, boss.turrets[i].x, boss.turrets[i].y);
+      }
+    }
+    damageBoss(boss, 80 + (loop - 1) * 20, boss.x, boss.y, false);
+  }
+  syncHud();
+  return true;
+}
+
+/* ---- 16차(v13): 보스 파츠 3슬롯 (무기 · 장갑 · 엔진) — 보스 격파 드랍 · 장착 · 영구 저장(ss:parts) ---- */
+const PART_SLOTS = ['weapon', 'armor', 'engine'];
+const PART_DEFS = {
+  weapon: { icon: '⚔', name: '포신 파츠', slotName: '무기', effect: function (t) { return '탄 피해 +' + (12 * t) + '%'; } },
+  armor: { icon: '🛡', name: '장갑 파츠', slotName: '장갑', effect: function (t) { return '출격 라이프 +1 · 피격 무적 +' + (15 * t) + 'F'; } },
+  engine: { icon: '🚀', name: '엔진 파츠', slotName: '엔진', effect: function (t) { return '이동 속도 +' + (8 * t) + '% · 연사 +' + (5 * t) + '%'; } }
+};
+const PART_ROMAN = ['-', 'I', 'II', 'III'];
+function defaultParts() { return { tiers: { weapon: 0, armor: 0, engine: 0 }, on: { weapon: false, armor: false, engine: false } }; }
+function sanitizeParts(raw) {
+  const d = defaultParts();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  const t = (raw.tiers && typeof raw.tiers === 'object' && !Array.isArray(raw.tiers)) ? raw.tiers : {};
+  const o = (raw.on && typeof raw.on === 'object' && !Array.isArray(raw.on)) ? raw.on : {};
+  for (let i = 0; i < PART_SLOTS.length; i++) {
+    const s = PART_SLOTS[i];
+    const n = Math.floor(Number(t[s]));
+    d.tiers[s] = (isFinite(n) && n > 0) ? Math.min(3, n) : 0;
+    d.on[s] = !!o[s] && d.tiers[s] > 0;
+  }
+  return d;
+}
+function loadParts() {
+  const raw = lsGet(SS.parts);
+  let o = null;
+  if (raw !== null && raw !== '') { try { o = JSON.parse(raw); } catch (e) { o = null; } }
+  parts = sanitizeParts(o);
+  const norm = JSON.stringify(parts);
+  if (raw === null || norm !== raw) lsSet(SS.parts, norm);
+}
+function saveParts() { lsSet(SS.parts, JSON.stringify(parts)); }
+function partTier(slot) { return (parts.on && parts.on[slot]) ? (parts.tiers[slot] || 0) : 0; }
+function partDmgMul() { return 1 + 0.12 * partTier('weapon'); }
+function partRateMul() { return Math.max(0.80, 1 - 0.05 * partTier('engine')); }
+function partMoveMul() { return 1 + 0.08 * partTier('engine'); }
+function partInvulnBonus() { return 15 * partTier('armor'); }
+function togglePart(slot) {
+  if (PART_SLOTS.indexOf(slot) < 0) return false;
+  if (!(parts.tiers[slot] > 0)) { showToast('아직 보유하지 않은 파츠입니다 — 보스를 격파하면 드랍됩니다'); return false; }
+  parts.on[slot] = !parts.on[slot];
+  saveParts();
+  sfx('item');
+  showToast((parts.on[slot] ? '파츠 장착: ' : '파츠 해제: ') + PART_DEFS[slot].name + ' ' + PART_ROMAN[parts.tiers[slot]]);
+  refreshHangarUI();
+  return parts.on[slot];
+}
+function grantPart(slot, tier) {
+  if (PART_SLOTS.indexOf(slot) < 0) return null;
+  tier = clamp(Math.floor(Number(tier) || 1), 1, 3);
+  if ((parts.tiers[slot] || 0) >= tier) return null;
+  parts.tiers[slot] = tier;
+  parts.on[slot] = true;
+  saveParts();
+  showToast('🧩 파츠 획득: ' + PART_DEFS[slot].name + ' ' + PART_ROMAN[tier] + ' — 자동 장착');
+  return { slot: slot, tier: tier };
+}
+function dropBossPart(b) {
+  const tier = clamp(b && b.id ? b.id : 1, 1, 3);
+  const cand = [];
+  for (let i = 0; i < PART_SLOTS.length; i++) { const s = PART_SLOTS[i]; if ((parts.tiers[s] || 0) < tier) cand.push(s); }
+  if (!cand.length) { addCoins(400); showToast('파츠가 이미 최고 등급 — 대신 코인 +400'); return null; }
+  return grantPart(pick(cand), tier);
+}
+function partsHtml() {
+  let h = '';
+  for (let i = 0; i < PART_SLOTS.length; i++) {
+    const s = PART_SLOTS[i], d = PART_DEFS[s];
+    const t = parts.tiers[s] || 0, on = !!(parts.on[s] && t > 0);
+    h += '<div class="part-row' + (on ? ' on' : '') + (t ? '' : ' locked') + '" data-slot="' + s + '">' +
+      '<span class="part-ico" aria-hidden="true">' + d.icon + '</span>' +
+      '<span class="part-tx"><b>' + d.slotName + ' · ' + (t ? (d.name + ' ' + PART_ROMAN[t]) : '미보유') + '</b>' +
+      '<small>' + (t ? escHtml(d.effect(t)) : '보스 격파 시 드랍') + '</small></span>' +
+      '<button class="part-btn' + (on ? ' on' : '') + '" type="button" data-act="togglePart" data-slot="' + s + '" aria-pressed="' + (on ? 'true' : 'false') + '"' + (t ? '' : ' disabled') + '>' + (t ? (on ? '장착 중' : '장착') : '없음') + '</button></div>';
+  }
+  return h;
+}
+
 /* ---- UI 렌더 ---- */
 function renderStageRow() {
   const host = UI.stageRow;
@@ -1867,6 +2189,10 @@ function renderHangarPanel() {
     '<input type="range" id="volSlider" min="0" max="100" step="5" value="' + Math.round(sfxVol) + '" aria-label="효과음 볼륨">' +
     '<span class="hg-vol-ico" aria-hidden="true">🔊</span></div>' +
     '<p class="hg-note">슬라이더를 움직이면 효과음 크기가 바로 바뀝니다. 음소거(♪ · M · 사운드 버튼) 중에는 소리가 나지 않고, 음소거를 풀면 설정한 볼륨이 그대로 적용됩니다.</p></div>';
+  /* 16차(v13): 보스 파츠 3슬롯 (무기 · 장갑 · 엔진) — 드랍 · 장착 · 영구 저장(ss:parts) */
+  html += '<div class="hg-sec" id="hgParts"><div class="hg-h"><span>🧩 보스 파츠</span><small>무기 · 장갑 · 엔진 3슬롯</small></div>' +
+    partsHtml() +
+    '<p class="hg-note">보스를 격파하면 파츠가 드랍되어 자동 장착됩니다. 슬롯별로 장착을 켜고 끌 수 있고, 효과는 다음 출격부터 바로 반영됩니다. 최고 등급은 +50 이후 보스(id 3) 등급까지입니다.</p></div>';
   panel.innerHTML = html;
   refreshVolUI();
 }
@@ -3190,6 +3516,8 @@ function newPlayer() {
   if (psEntitled('starter_pack')) { p.hp = Math.min(p.maxHp, p.hp + 1); p.bombs = Math.min(p.maxBombs, p.bombs + 1); }
   /* 14차(v11): 격납고 실드 강화 — 확률로 출격 시 실드 장착 */
   if ((hangar.shield || 0) > 0 && Math.random() < shieldStartChance()) p.shield = true;
+  /* 16차(v13): 장갑 파츠 — 출격 라이프 +1 */
+  if (partTier('armor') >= 1) p.hp = Math.min(p.maxHp, p.hp + 1);
   return p;
 }
 function clampPlayerTarget() {
@@ -3199,7 +3527,7 @@ function clampPlayerTarget() {
 }
 function addPB(x, y, vx, vy, dmg, r, kind) {
   /* 14차(v11): 격납고 화력 강화 — 탄 피해량에 배율 적용 (기본 1.0) */
-  pBullets.push({ x: x, y: y, vx: vx, vy: vy, dmg: dmg * fireMul(), r: r, kind: kind || 'shot', t: 0, target: null });
+  pBullets.push({ x: x, y: y, vx: vx, vy: vy, dmg: dmg * fireMul() * supplyDmgMul() * partDmgMul(), r: r, kind: kind || 'shot', t: 0, target: null });
 }
 function playerShoot(dt) {
   const p = player;
@@ -3235,6 +3563,8 @@ function playerShoot(dt) {
       }
       p.cool = 7;
     }
+    /* 16차(v13): 보급 연사 · 엔진 파츠로 발사 간격 단축 */
+    p.cool = p.cool * supplyRateMul() * partRateMul();
     sfx('shoot');
     p.fireAnim = 3;
   }
@@ -3270,7 +3600,7 @@ function hitPlayer() {
     return;
   }
   player.hp--;
-  player.invuln = 110;
+  player.invuln = 110 + partInvulnBonus();
   /* 피격: 과한 화면 전체 섬광 대신 붉은 비네팅 + 미세 흔들림으로 가독성을 지킨다 */
   shake = Math.max(shake, 8); flash = Math.max(flash, 0.16); flashColor = '#ff3d5a'; hitstop = Math.max(hitstop, 5);
   hurtT = 30;
@@ -3694,6 +4024,8 @@ function killEnemy(e, byBomb) {
   if (e.type === 'runner') explosion(e.x, e.y, 1.2, ['#ffffff', '#ffe066', '#ff9f1c', '#ff4d2e']);
   if (e.waveMob && waveState && waveState.total > 0) waveState.killed = Math.min(waveState.total, (waveState.killed || 0) + 1);
   registerKill(e.x, e.y, e.score);
+  /* 16차(v13): 적 처치로 궁극기 게이지 충전 (정예 +14) */
+  chargeUlt(e.elite ? 14 : 6);
   if (e.type === 'asteroid') {
     for (let k = -1; k <= 1; k += 2) {
       const s = spawnEnemy('asteroidSmall', e.x + k * 4, e.y, {});
@@ -4347,6 +4679,9 @@ function bossDie(b) {
   for (let i = 0; i < list.length; i++) killEnemy(list[i], true);
   const drops = ['P', 'H', 'B', 'star', 'star', 'S'];
   for (let i = 0; i < drops.length; i++) spawnItem(drops[i], b.x + (i - (drops.length - 1) / 2) * 15, b.y + 6);
+  /* 16차(v13): 보스 격파 — 궁극기 게이지 +30 · 파츠 1개 드랍(등급 = 보스 id) */
+  chargeUlt(30);
+  dropBossPart(b);
   const bonus = Math.round(5000 * loop * (b.id === 3 ? 1.5 : 1));
   addScore(bonus);
   addText('+' + bonus, b.x, b.y, '#ffe066', 1.5, 100);
@@ -4601,7 +4936,11 @@ function updateWave(dt) {
   }
   if (ws.phase === 'clear') {
     ws.t += dt;
-    if (ws.t >= 90) nextWave();
+    if (ws.t >= 90) {
+      /* 16차(v13): 일반 모드 웨이브 클리어 → 로그라이크 보급 3택 1 */
+      if (runMode === 'normal' && !ws.supplyOffered) { ws.supplyOffered = true; if (openSupply()) return; }
+      nextWave();
+    }
   }
 }
 
@@ -4622,6 +4961,7 @@ function enterTitle() {
   armRestart(false);
   closeHangar();
   runMode = 'normal'; rushSeq = 0;
+  resetSupplyRun(); resetUlt();
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
   flashes = []; puffs = []; pillars = []; pendingBooms = []; phaseFx = [];
   boss = null; player = null; clearTelegraphs();
@@ -4658,6 +4998,7 @@ function startGame(mode) {
   score = 0; wave = 1; loop = 1; kills = 0; bossKills = 0;
   runMode = (mode === 'rush') ? 'rush' : 'normal';
   rushSeq = 0;
+  resetSupplyRun(); resetUlt();
   maxCombo = 0; maxMult = 1; combo = 0; comboTimer = 0; comboMult = 1;
   volleyCount = 0; shootAlt = 0;
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
@@ -4688,6 +5029,7 @@ function startGame(mode) {
   syncHud();
 }
 function togglePause(force) {
+  if (supplyOpen) return;   /* 16차(v13): 보급 선택 중에는 일시정지를 막는다 */
   if (state === 'playing') {
     state = 'paused';
     drag.active = false; drag.id = null;
@@ -4855,6 +5197,7 @@ function syncHud() {
     if (!player || player.bombs <= 0 || state !== 'playing') UI.btnBomb.classList.add('empty');
     else UI.btnBomb.classList.remove('empty');
   }
+  refreshUltUI();
 }
 
 /* ---------------- attract mode (title screen live battle) ---------------- */
@@ -4913,8 +5256,8 @@ function updatePlaying(dt) {
     const kx = (keys.right ? 1 : 0) - (keys.left ? 1 : 0);
     const ky = (keys.down ? 1 : 0) - (keys.up ? 1 : 0);
     if (kx !== 0 || ky !== 0) {
-      player.tx += kx * 4.6 * dt;
-      player.ty += ky * 4.2 * dt;
+      player.tx += kx * 4.6 * dt * partMoveMul();
+      player.ty += ky * 4.2 * dt * partMoveMul();
       clampPlayerTarget();
     }
     const k = 1 - Math.pow(0.72, dt);
@@ -4984,6 +5327,7 @@ function step(dtRaw) {
   if (bossIntroT > 0) bossIntroT = Math.max(0, bossIntroT - dt);
   if (feverT > 0) feverT = Math.max(0, feverT - dtRaw);
   if (state === 'paused' || state === 'gameover') return;
+  if (supplyOpen) return;   /* 16차(v13): 보급 3택 1 선택 중에는 전투를 멈춘다 */
   if (hitstop > 0) { hitstop -= dt; return; }
   updateStars(dt);
   if (state === 'title') { updateAttract(dt); return; }
@@ -6058,7 +6402,7 @@ function toLogical(e) {
 }
 function onPointerDown(e) {
   initAudio();
-  if (state !== 'playing' || !player || player.dead) return;
+  if (state !== 'playing' || !player || player.dead || supplyOpen) return;
   drag.active = true;
   drag.id = e.pointerId;
   const p = toLogical(e);
@@ -6092,6 +6436,8 @@ function onKey(e, down) {
       else if (state === 'title') startGame();
     }
     if (e.preventDefault) e.preventDefault();
+  } else if (kk === 'e' || kk === 'u') {
+    if (down && state === 'playing') useUlt();
   } else if (kk === 'p' || kk === 'Escape') {
     if (down && (state === 'playing' || state === 'paused')) togglePause();
   } else if (kk === 'm') {
@@ -6203,6 +6549,7 @@ function bindEvents() {
   click(UI.btnCrt, function () { toggleCrt(); });
   click(UI.btnCrtP, function () { toggleCrt(); });
   click(UI.btnBomb, function () { useBomb(); });
+  click(UI.btnUlt, function () { useUlt(); });
   click(UI.btnSettings, function () { openPlaySettings(); });
   click(UI.btnSettingsP, function () { openPlaySettings(); });
   /* 14차(v11): 격납고 · 스테이지 선택 이벤트 */
@@ -6224,6 +6571,14 @@ function bindEvents() {
     if (act === 'pickStage') { initAudio(); selectStage(parseInt(t.getAttribute('data-stage'), 10)); return; }
     if (act === 'pickSkin') { initAudio(); selectSkin(t.getAttribute('data-id')); return; }
     if (act === 'startBossRush') { initAudio(); startBossRushFromMenu(); return; }
+    if (act === 'togglePart') { initAudio(); togglePart(t.getAttribute('data-slot')); return; }
+  });
+  /* 16차(v13): 보급 3택 1 카드 선택 */
+  on(UI.ovSupply, 'click', function (e) {
+    const t = e.target && e.target.closest ? e.target.closest('[data-supply]') : null;
+    if (!t) return;
+    initAudio();
+    chooseSupply(t.getAttribute('data-supply'));
   });
   on(UI.hangarPanel, 'input', function (e) {
     const t = e.target;
@@ -6281,7 +6636,7 @@ function cacheUI() {
     'btnSettings', 'btnSettingsP', 'proBadge', 'recordToast', 'pauseSummary', 'pauseWaveProg', 'pausePower', 'pauseShield',
     'pauseShieldCell', 'pauseLife', 'pauseBomb', 'pauseCombo', 'pauseComboCell', 'pauseNext',
     'btnAch', 'achBadgeN', 'achPanel', 'achList', 'pauseAch', 'pauseAchN', 'pauseAchPips', 'achToast',
-    'stageRow', 'btnHangar', 'hangarMeta', 'hangarPanel', 'overCoins'];
+    'stageRow', 'btnHangar', 'hangarMeta', 'hangarPanel', 'overCoins', 'ovSupply', 'supplyOpts', 'btnUlt', 'ultFill', 'ultTxt'];
   for (let i = 0; i < ids.length; i++) {
     UI[ids[i]] = document.getElementById(ids[i]);
   }
@@ -6302,6 +6657,8 @@ function boot() {
   loadTop5();
   loadRush();
   loadVol();
+  /* 16차(v13): 보스 파츠(ss:parts) 로드 — 손상 값 자동 복구 */
+  loadParts();
   const canvas = UI.game;
   if (canvas && canvas.getContext) {
     ctx = canvas.getContext('2d');
@@ -6317,6 +6674,7 @@ function boot() {
   syncToggles();
   syncSensUI();
   refreshVolUI();
+  refreshUltUI();
   renderBoard();
   if (recordsRepaired) showToast('손상된 랭킹 기록을 정리했어요');
   if (UI.titleHigh) UI.titleHigh.textContent = fmt(highScore);

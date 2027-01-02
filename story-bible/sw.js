@@ -3,10 +3,10 @@
  * · 설치 시 앱 셸(HTML·매니페스트·아이콘·수채화 일러스트 26장)을 캐시해 인터넷 없이도 이야기 성경을 읽을 수 있습니다.
  * · 페이지(index.html)는 "네트워크 우선 → 실패 시 캐시"라서 새 버전이 올라오면 바로 반영됩니다.
  * · 아이콘·일러스트 같은 정적 파일은 "캐시 우선 + 뒤에서 갱신"이고, 처음 본 파일도 런타임 캐시에 들어갑니다.
- * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v11-playstore — 12차 묵상 루틴·성경 퀴즈·메모/책갈피 JSON 백업 포함)
+ * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v12-playstore — 13차 주제별 큐레이션 4세트·책갈피 폴더·공유 카드 3테마 포함)
  */
 const CACHE_PREFIX = 'story-bible-';
-const CACHE_VERSION = 'v11-playstore';
+const CACHE_VERSION = 'v12-playstore';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const APP_SHELL = [

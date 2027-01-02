@@ -1479,6 +1479,47 @@ a { color: inherit; }
 @media (max-width: 360px) {
   .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+/* ===== 16차(v17) — 룬 각인 4종 · 대장장이 환생 · 무기 도감 세트 보너스 ===== */
+.rune-card { padding: 9px 11px 10px; }
+.rune-list { display: flex; flex-direction: column; gap: 6px; }
+.rune-row { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 8px; border-radius: 12px; background: rgba(8, 5, 12, .5); border: 1px solid rgba(255, 255, 255, .08); }
+.rune-row.is-on { border-color: rgba(255, 210, 110, .62); background: linear-gradient(180deg, rgba(56, 38, 10, .62), rgba(16, 11, 4, .66)); }
+.rune-row.is-empty { border-style: dashed; }
+.rune-ico { width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; border-radius: 9px; background: rgba(120, 180, 255, .14); border: 1px solid rgba(150, 200, 255, .28); }
+.rune-main { min-width: 0; }
+.rune-name { font-family: "Galmuri11", monospace; font-size: 12.5px; color: #f3e7d2; }
+.rune-name em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #c9b48e; }
+.rune-name .rune-eq { font-family: "Galmuri11", monospace; font-size: 10px; color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-radius: 999px; padding: 1px 6px; }
+.rune-desc { font-size: 11px; color: #c8b89e; line-height: 1.35; margin-top: 1px; }
+.rune-pips { display: flex; gap: 3px; margin-top: 4px; }
+.rune-pips i { width: 14px; height: 4px; border-radius: 2px; background: #2a2233; border: 1px solid rgba(255, 220, 160, .22); }
+.rune-pips i.on { background: linear-gradient(90deg, #ffe98a, #ffd23f); border-color: #ffe9a0; }
+.rune-btns { display: flex; flex-direction: column; gap: 4px; align-items: stretch; }
+.rune-btn { min-height: 30px; padding: 0 8px; border-radius: 9px; font-family: "Galmuri11", monospace; font-size: 10.5px; font-weight: 700; color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); border: 1px solid #ffe9a0; white-space: nowrap; }
+.rune-btn.on { color: #e9dcc6; background: #2a2233; border-color: rgba(255, 220, 160, .38); }
+.rune-btn.up { color: #eaf6ff; background: linear-gradient(180deg, #2f6f9e, #173e63); border-color: rgba(140, 210, 255, .6); }
+.rune-btn:active { transform: translateY(1px); }
+.rune-max { min-height: 30px; display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; border-radius: 9px; font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; color: #ffe9a8; background: #2a2233; border: 1px solid rgba(255, 220, 160, .34); }
+.rune-foot { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+.rebirth-card { padding: 9px 11px 10px; }
+.rb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.rb-cell { min-width: 0; padding: 6px 6px 7px; border-radius: 10px; text-align: center; background: rgba(8, 5, 12, .55); border: 1px solid rgba(255, 210, 130, .22); }
+.rb-cell span { display: block; font-size: 9.5px; font-weight: 700; color: #b6a48c; margin-bottom: 2px; white-space: nowrap; }
+.rb-cell b { display: block; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
+.rb-cell small { display: block; margin-top: 2px; font-size: 9.5px; color: #c8b89e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rb-btn { width: 100%; min-height: 44px; margin-top: 8px; border-radius: 12px; font-family: "Galmuri11", monospace; font-size: 14px; font-weight: 700; color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); border: 1px solid #ffe9a0; box-shadow: 0 3px 0 #7c4a10; }
+.rb-btn:active { transform: translateY(2px); box-shadow: none; }
+.rb-btn.is-locked { color: #cbbda6; background: #241c2e; border-color: rgba(233, 201, 140, .28); box-shadow: none; }
+.rb-foot { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+.rb-foot b { color: #ffe9bd; font-weight: 700; }
+.dex-set-card { padding: 9px 11px 10px; margin-bottom: 10px; }
+.dex-set-list { display: flex; flex-direction: column; gap: 5px; }
+.dex-set-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 8px; border-radius: 9px; background: rgba(8, 5, 12, .5); border: 1px solid rgba(255, 255, 255, .07); font-family: "Galmuri11", monospace; font-size: 11px; color: #d9c9b4; }
+.dex-set-row.on { border-color: rgba(255, 210, 110, .58); background: linear-gradient(180deg, rgba(56, 38, 10, .6), rgba(16, 11, 4, .62)); color: #fff0cf; }
+.dex-set-row b { color: #ffe08a; }
+.dex-set-row em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 10px; color: #b6a48c; white-space: nowrap; }
+.dex-set-row.on em { color: #ffd98a; }
+.dex-set-total { margin-top: 6px; font-family: "Galmuri11", monospace; font-size: 11px; color: #ffe9bd; }
 </style>
 </head>
 <body>
@@ -1707,6 +1748,21 @@ a { color: inherit; }
         <p class="calc-foot" id="calcFoot"></p>
       </div>
 
+      <!-- 16차(v17): 룬 각인 4종 (wf:runes · 성공/골드/크리/보호 룬, 크리스탈로 장착·강화) -->
+      <div class="card rune-card" id="runeCard" aria-label="룬 각인">
+        <div class="card-head"><span>🔯 룬 각인</span><span class="costline" id="runeNote">각인 없음</span></div>
+        <div class="rune-list" id="runeList"></div>
+        <p class="rune-foot" id="runeFoot">룬은 한 번에 하나만 각인됩니다. 장착·강화에는 크리스탈(💎)이 들고, 효과는 확률표·골드·치명타 수식에 그대로 반영됩니다.</p>
+      </div>
+
+      <!-- 16차(v17): 대장장이 환생(프레스티지) (wf:rebirth · +50 이상 도달 시 환생) -->
+      <div class="card rebirth-card" id="rebirthCard" aria-label="대장장이 환생">
+        <div class="card-head"><span>🌟 대장장이 환생</span><span class="costline" id="rbCount">환생 0회</span></div>
+        <div class="rb-grid" id="rbGrid"></div>
+        <button class="rb-btn is-locked" id="btnRebirth" type="button" data-act="rebirthAsk">🌟 환생하기</button>
+        <p class="rb-foot" id="rbFoot"></p>
+      </div>
+
       <!-- 9차: 최근 강화 기록 로그 (최대 8줄) -->
       <div class="card log-card" id="forgeLogCard">
         <div class="card-head"><span>최근 강화 기록</span><span class="costline" id="logCount">최근 0줄</span></div>
@@ -1809,7 +1865,9 @@ var K = {
   /* 14차(v15): 장비 잠금 · 행운 게이지 · 강화 이력 */
   luck: 'wf:luck', lock: 'wf:lock', hist: 'wf:hist',
   /* 15차(v16): 대장간 업적 · 연속 출석 보너스 스트릭 */
-  ach: 'wf:ach', checkin: 'wf:checkin'
+  ach: 'wf:ach', checkin: 'wf:checkin',
+  /* 16차(v17): 룬 각인 · 대장장이 환생 */
+  runes: 'wf:runes', rebirth: 'wf:rebirth'
 };
 var LUCK_MAX = 5;        /* 연속 실패 1회 = 성공 확률 +1%p · 최대 +5%p */
 var HIST_CAP = 60;       /* 강화 이력 보관 줄 수 */
@@ -1963,7 +2021,8 @@ function nextTierAt(lv) {
   return t >= TIER_COUNT - 1 ? null : TIER_MIN[t + 1];
 }
 function powerOf(w, lv) {
-  return Math.round(POW_BASE * WEAPONS[w].pow * Math.pow(POW_GROW, lv));
+  /* 16차(v17): 도감 세트 보너스(전투력 +%)를 실제 전투력에 반영 */
+  return Math.round(POW_BASE * WEAPONS[w].pow * Math.pow(POW_GROW, lv) * dexPowerMul());
 }
 function costFor(lv) {
   if (lv >= MAX_LV) return 0;
@@ -1991,8 +2050,23 @@ function ratesFor(lv, bless, luck) {
     succ += add;
   }
   if (bless) addPoints(BLESS_BONUS);
+  /* 16차(v17): 룬 각인(성공·보호)과 환생 행운 배율을 실제 확률표에 반영 */
+  var runeSucc = (typeof runeSuccessBonus === 'function') ? runeSuccessBonus() : 0;
+  if (runeSucc > 0) addPoints(runeSucc);
   var lk = Math.max(0, Math.min(LUCK_MAX, Math.floor(Number(luck) || 0)));
-  if (lk > 0) addPoints(lk);
+  if (lk > 0) {
+    var lkMul = (typeof rebirthLuckMul === 'function') ? rebirthLuckMul() : 1;
+    addPoints(lk * lkMul);
+  }
+  var runeProt = (typeof runeProtectBonus === 'function') ? runeProtectBonus() : 0;
+  if (runeProt > 0) {
+    var ft = drop + dest;
+    var cut = Math.min(runeProt, ft);
+    if (ft > 0 && cut > 0) {
+      var keep = (ft - cut) / ft;
+      drop *= keep; dest *= keep; main += cut;
+    }
+  }
   var great = GREAT[lv];
   if (great > succ) great = succ;
   return { great: great, success: succ - great, maintain: main, drop: drop, destroy: dest };
@@ -2083,7 +2157,7 @@ function trialConfig(target, w, lv, stats, quests, today) {
 
 function hitRoll(w, lv, rDmg, rCrit) {
   var base = powerOf(w, lv) * (0.85 + rDmg * 0.3);
-  var crit = rCrit < CRIT_CHANCE;
+  var crit = rCrit < runeCritChance();
   var dmg = Math.max(1, Math.round(base * (crit ? CRIT_MULT : 1)));
   return { dmg: dmg, crit: crit };
 }
@@ -2140,13 +2214,15 @@ function claimDaily(s, now) {
   if (!st.claimable) return { ok: false, msg: '오늘의 출석 보상은 이미 받았습니다.' };
   s.quests.dailyDate = st.today;
   s.quests.dailyStreak = st.streak;
-  s.gold += DAILY_REWARD.gold;
+  var dg = dailyGoldReward();
+  s.gold += dg;
   s.gem += DAILY_REWARD.gem;
-  return { ok: true, gold: DAILY_REWARD.gold, gem: DAILY_REWARD.gem, streak: st.streak };
+  return { ok: true, gold: dg, gem: DAILY_REWARD.gem, streak: st.streak };
 }
 function freeAmount(s) {
   var pw = powerOf(s.weapon, s.lv[s.weapon]);
-  return Math.max(FREE_GOLD_MIN, Math.round(pw * 3 / 10) * 10);
+  var base = Math.max(FREE_GOLD_MIN, Math.round(pw * 3 / 10) * 10);
+  return Math.max(FREE_GOLD_MIN, Math.round(base * goldBonusMul() / 10) * 10);
 }
 function freeStatus(s, now) {
   var left = Math.max(0, (s.quests.freeAt || 0) - now);
@@ -2319,6 +2395,151 @@ function claimCheckin(s, now) {
   return { ok: true, gold: st.reward.gold, gem: st.reward.gem, streak: st.nextStreak, reward: st.reward };
 }
 
+/* ============================================================
+   16차(v17): 룬 각인 4종 (wf:runes) — 성공률/골드/크리/보호 룬, 크리스탈로 장착·강화
+   ============================================================ */
+var RUNE_DEFS = [
+  { id: 'success', icon: '✨', name: '성공의 룬', stat: '성공 확률', per: 1, unit: '%p', max: 5, desc: '강화 성공 확률 +1%p / 레벨' },
+  { id: 'gold', icon: '💰', name: '황금의 룬', stat: '골드 획득', per: 5, unit: '%', max: 5, desc: '시련·보급·출석 골드 획득 +5% / 레벨' },
+  { id: 'crit', icon: '🎯', name: '치명의 룬', stat: '치명타 확률', per: 3, unit: '%p', max: 5, desc: '치명타 확률 +3%p / 레벨' },
+  { id: 'protect', icon: '🛡', name: '수호의 룬', stat: '하락·파괴 감소', per: 2, unit: '%p', max: 5, desc: '하락·파괴 확률 -2%p / 레벨 (유지로 전환)' }
+];
+var RUNE_MAX_LV = 5;
+var RUNE_COSTS = [8, 12, 20, 32, 48];   /* index = 현재 보유 레벨 (0→1 각인 8💎 … 4→5 48💎) */
+function runeDef(id) { for (var i = 0; i < RUNE_DEFS.length; i++) if (RUNE_DEFS[i].id === id) return RUNE_DEFS[i]; return null; }
+function defaultRunes() { return { equipped: '', levels: { success: 0, gold: 0, crit: 0, protect: 0 } }; }
+function sanitizeRunes(raw) {
+  var d = defaultRunes();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  var lv = (raw.levels && typeof raw.levels === 'object' && !Array.isArray(raw.levels)) ? raw.levels : {};
+  for (var i = 0; i < RUNE_DEFS.length; i++) {
+    var id = RUNE_DEFS[i].id;
+    d.levels[id] = clamp(Math.floor(pnum(lv[id], 0)), 0, RUNE_MAX_LV);
+  }
+  var eq = (typeof raw.equipped === 'string') ? raw.equipped : '';
+  d.equipped = (runeDef(eq) && d.levels[eq] > 0) ? eq : '';
+  return d;
+}
+function runeOwnedLevel(id) {
+  if (typeof S === 'undefined' || !S || !S.runes || !S.runes.levels) return 0;
+  return clamp(Math.floor(pnum(S.runes.levels[id], 0)), 0, RUNE_MAX_LV);
+}
+function runeEqLevel(id) {
+  if (typeof S === 'undefined' || !S || !S.runes) return 0;
+  if (S.runes.equipped !== id) return 0;
+  return runeOwnedLevel(id);
+}
+function runeSuccessBonus() { return runeEqLevel('success') * 1; }
+function runeProtectBonus() { return runeEqLevel('protect') * 2; }
+function runeGoldMul() { return 1 + runeEqLevel('gold') * 0.05; }
+function runeCritChance() { return Math.min(0.95, CRIT_CHANCE + runeEqLevel('crit') * 0.03); }
+function equipRune(id) {
+  var d = runeDef(id);
+  if (!d) return { ok: false, msg: '없는 룬입니다.' };
+  if (!S.runes || typeof S.runes !== 'object') S.runes = defaultRunes();
+  if (runeOwnedLevel(id) < 1) return buyRuneLevel(id);
+  if (S.runes.equipped === id) {
+    S.runes.equipped = '';
+    persist(['runes']);
+    return { ok: true, msg: d.name + ' 각인을 해제했습니다.', off: true };
+  }
+  S.runes.equipped = id;
+  persist(['runes']);
+  return { ok: true, msg: d.name + ' 각인 완료 (Lv.' + runeOwnedLevel(id) + ')' };
+}
+function buyRuneLevel(id) {
+  var d = runeDef(id);
+  if (!d) return { ok: false, msg: '없는 룬입니다.' };
+  if (!S.runes || typeof S.runes !== 'object') S.runes = defaultRunes();
+  var lv = runeOwnedLevel(id);
+  if (lv >= RUNE_MAX_LV) return { ok: false, msg: '이미 최고 레벨(' + RUNE_MAX_LV + ')입니다.' };
+  var cost = RUNE_COSTS[lv];
+  if (S.gem < cost) return { ok: false, msg: '크리스탈이 부족합니다 (' + cost + '💎 필요).' };
+  S.gem -= cost;
+  S.runes.levels[id] = lv + 1;
+  S.runes.equipped = id;
+  persist(['gem', 'runes']);
+  return { ok: true, msg: (lv === 0 ? (d.name + ' 각인 완료!') : (d.name + ' Lv.' + (lv + 1) + ' 강화!')), cost: cost, level: lv + 1 };
+}
+
+/* ============================================================
+   16차(v17): 대장장이 환생(프레스티지) (wf:rebirth) — +50 이상 도달 시 환생, 영구 골드/행운 배율 축적
+   ============================================================ */
+var REBIRTH_MIN_LV = 50;
+var REBIRTH_GOLD_STEP = 0.10;   /* 환생 1회마다 골드 획득 +10% */
+var REBIRTH_LUCK_STEP = 0.20;   /* 환생 1회마다 행운 게이지 효율 +20% */
+function defaultRebirth() { return { count: 0 }; }
+function sanitizeRebirth(raw) {
+  var d = defaultRebirth();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  d.count = clamp(Math.floor(pnum(raw.count, 0)), 0, 9999);
+  return d;
+}
+function rebirthCount() { return (typeof S !== 'undefined' && S && S.rebirth) ? clamp(Math.floor(pnum(S.rebirth.count, 0)), 0, 9999) : 0; }
+function rebirthGoldMul() { return 1 + REBIRTH_GOLD_STEP * rebirthCount(); }
+function rebirthLuckMul() { return 1 + REBIRTH_LUCK_STEP * rebirthCount(); }
+function rebirthTopLv() {
+  if (typeof S === 'undefined' || !S || !S.lv) return 0;
+  return Math.max(S.lv.sword || 0, S.lv.greatsword || 0, S.lv.spear || 0);
+}
+function rebirthEligible() { return rebirthTopLv() >= REBIRTH_MIN_LV; }
+function doRebirth() {
+  if (!rebirthEligible()) return { ok: false, msg: '환생 조건 미달 — 아무 무기나 +' + REBIRTH_MIN_LV + ' 이상 도달해야 합니다.' };
+  if (!S.rebirth || typeof S.rebirth !== 'object') S.rebirth = defaultRebirth();
+  S.rebirth.count = Math.min(9999, (S.rebirth.count || 0) + 1);
+  /* 강화 진행 초기화 — 도감·업적·룬·출석·환생 횟수는 유지 */
+  for (var i = 0; i < WEAPON_ORDER.length; i++) S.lv[WEAPON_ORDER[i]] = 0;
+  S.weapon = 'sword';
+  S.gold = 50000; S.gem = 100; S.protect = 3; S.bless = 2;
+  S.luck = 0;
+  S.lock = { sword: false, greatsword: false, spear: false };
+  S.log = []; S.hist = [];
+  if (S.stats) { S.stats.streak = 0; S.stats.destroyStreak = 0; }
+  UI.protectOn = false; UI.blessOn = false; UI.calcTarget = null; UI.calcProtect = null;
+  UI.autoGoal = defaultAutoGoal(0);
+  UI.autoRun = { active: false, mode: '', remaining: 0, goal: 0, attempts: 0, success: 0, destroyed: 0, spent: 0, stop: false, reason: '' };
+  UI.lastTrial = null;
+  persist(['gold', 'gem', 'protect', 'bless', 'weapon', 'best', 'stats', 'quests', 'log', 'hist', 'luck', 'lock', 'rebirth', 'lv:sword', 'lv:greatsword', 'lv:spear']);
+  return { ok: true, count: S.rebirth.count, goldMul: rebirthGoldMul(), luckMul: rebirthLuckMul() };
+}
+
+/* ============================================================
+   16차(v17): 무기 도감 세트 보너스 — 5/10/20/33종 수집 시 영구 배율
+   ============================================================ */
+var DEX_SETS = [
+  { need: 5, name: '수련의 첫걸음', power: 3, gold: 0 },
+  { need: 10, name: '단련의 서고', power: 3, gold: 5 },
+  { need: 20, name: '달인의 도감', power: 5, gold: 5 },
+  { need: 33, name: '완전한 전설', power: 10, gold: 10 }
+];
+function dexGotCount() {
+  if (typeof S === 'undefined' || !S || !S.dex) return 0;
+  return dexTally(S, S.dex).got;
+}
+function dexSetState(got) {
+  if (got === undefined) got = dexGotCount();
+  var out = [], power = 0, gold = 0, next = null;
+  for (var i = 0; i < DEX_SETS.length; i++) {
+    var s = DEX_SETS[i], on = got >= s.need;
+    if (on) { power += s.power; gold += s.gold; }
+    else if (next === null) next = s.need;
+    out.push({ need: s.need, name: s.name, power: s.power, gold: s.gold, on: on });
+  }
+  return { got: got, sets: out, powerPct: power, goldPct: gold, next: next };
+}
+function dexPowerMul() { return 1 + dexSetState().powerPct / 100; }
+function dexGoldMul() { return 1 + dexSetState().goldPct / 100; }
+
+/* 골드 획득 배율 = 환생 × 룬 × 도감 세트 (영구) */
+function goldBonusMul() {
+  var m = 1;
+  if (typeof rebirthGoldMul === 'function') m *= rebirthGoldMul();
+  if (typeof runeGoldMul === 'function') m *= runeGoldMul();
+  if (typeof dexGoldMul === 'function') m *= dexGoldMul();
+  return m;
+}
+function dailyGoldReward() { return Math.round(DAILY_REWARD.gold * goldBonusMul()); }
+
 /* ---------------- state & persistence ---------------- */
 function defaultState() {
   /* Play Store 부분유료 빌드: 첫 설치 시작 자산은 균형 잡힌 소량이다.
@@ -2345,7 +2566,10 @@ function defaultState() {
     hist: [],
     /* 15차(v16): 대장간 업적(wf:ach) · 연속 출석 보너스 스트릭(wf:checkin) */
     ach: defaultForgeAch(),
-    checkin: defaultCheckin()
+    checkin: defaultCheckin(),
+    /* 16차(v17): 룬 각인(wf:runes) · 대장장이 환생(wf:rebirth) */
+    runes: defaultRunes(),
+    rebirth: defaultRebirth()
   };
 }
 
@@ -2540,6 +2764,14 @@ function loadState() {
   s.checkin = sanitizeCheckin(pjson(v, null));
   if (v === null || JSON.stringify(s.checkin) !== v) storageSet(K.checkin, JSON.stringify(s.checkin));
 
+  /* 16차(v17): 룬 각인(wf:runes) · 환생(wf:rebirth) — 손상 값 자동 복구 */
+  v = storageGet(K.runes);
+  s.runes = sanitizeRunes(pjson(v, null));
+  if (v === null || JSON.stringify(s.runes) !== v) storageSet(K.runes, JSON.stringify(s.runes));
+  v = storageGet(K.rebirth);
+  s.rebirth = sanitizeRebirth(pjson(v, null));
+  if (v === null || JSON.stringify(s.rebirth) !== v) storageSet(K.rebirth, JSON.stringify(s.rebirth));
+
   if (!s.unlocked[s.weapon]) s.weapon = 'sword';
   return s;
 }
@@ -2671,6 +2903,8 @@ function persist(names) {
     else if (n === 'hist') storageSet(K.hist, JSON.stringify(Array.isArray(S.hist) ? S.hist.slice(0, HIST_CAP) : []));
     else if (n === 'ach') storageSet(K.ach, JSON.stringify(sanitizeForgeAch(S.ach)));
     else if (n === 'checkin') storageSet(K.checkin, JSON.stringify(sanitizeCheckin(S.checkin)));
+    else if (n === 'runes') storageSet(K.runes, JSON.stringify(sanitizeRunes(S.runes)));
+    else if (n === 'rebirth') storageSet(K.rebirth, JSON.stringify(sanitizeRebirth(S.rebirth)));
     else if (n.indexOf('lv:') === 0) storageSet(K.lvPrefix + n.slice(3), S.lv[n.slice(3)]);
   }
 }
@@ -6475,6 +6709,11 @@ function onClick(ev) {
   if (act === 'calcStep') { calcStep(parseInt(node.dataset.d, 10) || 0); return; }
   if (act === 'calcPreset') { calcPreset(node.dataset.v); return; }
   if (act === 'calcProt') { toggleCalcProtect(); return; }
+  /* 16차(v17): 룬 각인 · 대장장이 환생 */
+  if (act === 'runeEquip') { doRuneEquip(node.dataset.id); return; }
+  if (act === 'runeUp') { doRuneUp(node.dataset.id); return; }
+  if (act === 'rebirthAsk') { askRebirth(); return; }
+  if (act === 'rebirthGo') { confirmRebirth(); return; }
 }
 
 function onStageDown(ev) {
@@ -7051,7 +7290,9 @@ function renderMiniDetail(r, blessOn, protOn, lv) {
   var od = el('mdOdds');
   if (od) {
     if (lv >= MAX_LV) od.innerHTML = '<b>+' + MAX_LV + '</b> 최고 강화 단계 — 더 이상 강화할 수 없습니다.';
-    else od.innerHTML = '성공 <b>' + pctStr(r.great + r.success) + '</b> <span>(대성공 ' + pctStr(r.great) + ' 포함)</span> · 유지 <b>' + pctStr(r.maintain) + '</b> · 하락 <b>' + pctStr(r.drop) + '</b> · 파괴 <b>' + pctStr(r.destroy) + '</b>' + (blessOn ? ' · <em>✨ 축복 적용</em>' : '') + ((S.luck || 0) > 0 ? ' · <em>🍀 행운 +' + sanitizeLuck(S.luck) + '%p</em>' : '');
+    else od.innerHTML = '성공 <b>' + pctStr(r.great + r.success) + '</b> <span>(대성공 ' + pctStr(r.great) + ' 포함)</span> · 유지 <b>' + pctStr(r.maintain) + '</b> · 하락 <b>' + pctStr(r.drop) + '</b> · 파괴 <b>' + pctStr(r.destroy) + '</b>' + (blessOn ? ' · <em>✨ 축복 적용</em>' : '') + ((S.luck || 0) > 0 ? ' · <em>🍀 행운 +' + sanitizeLuck(S.luck) + '%p</em>' : '') +
+      (runeSuccessBonus() > 0 ? ' · <em>🔯 성공의 룬 +' + pctStr(runeSuccessBonus()) + 'p</em>' : '') +
+      (runeProtectBonus() > 0 ? ' · <em>🔯 수호의 룬 −' + pctStr(runeProtectBonus()) + 'p</em>' : '');
   }
   var gc = el('mdGuardCell'), gs = el('mdGuardState'), gb = el('mdGuardBig'), gsub = el('mdGuardSub');
   var guardEffective = protOn && (r.destroy > 0 || r.drop > 0);
@@ -7415,7 +7656,7 @@ function finishTrial(killed) {
   if (!tr || tr.over) return;
   tr.over = true; tr.killed = !!killed;
   var rw = trialReward(tr.target, tr.power, tr.dmg, killed);
-  var gold = rw.gold, gem = 0, note = '';
+  var gold = Math.round(rw.gold * goldBonusMul()), gem = 0, note = '';   /* 16차(v17): 영구 골드 배율 적용 */
   var today = todayKey(Date.now());
   if (rw.gem > 0) {
     if (S.quests.bossGemDate !== today) { S.quests.bossGemDate = today; S.quests.bossGemCount = 0; }
@@ -7488,7 +7729,7 @@ function estimateTrialGold(cfg) {
   /* 9차: 자동 공격 첫 타(0.2초) 이후 atk 간격으로 벌 수 있는 횟수 + 치명타 15%×1.8 기대 피해 반영 */
   var atk = WEAPONS[S.weapon].atk;
   var hits = Math.floor((cfg.duration - 0.2) / atk + 1e-9) + 1;
-  var avg = cfg.power * (1 + CRIT_CHANCE * (CRIT_MULT - 1));
+  var avg = cfg.power * (1 + runeCritChance() * (CRIT_MULT - 1));
   return Math.floor(hits * avg / 10);
 }
 
@@ -7596,7 +7837,7 @@ function renderShop() {
   html += '<div class="card riveted shop-sec">';
   html += '<div class="card-head"><span>무료 보급소</span><span class="sec-sub">누구나 끝까지 무료로</span></div>';
   html += '<div class="supply-row"><span class="sr-ico" aria-hidden="true">📅</span><div class="sr-txt"><b>일일 출석 보상</b><span>' +
-    (dl.claimable ? '오늘의 보상: <em>' + fmt(DAILY_REWARD.gold) + ' G + ' + DAILY_REWARD.gem + ' 💎</em> · 연속 ' + dl.streak + '일차' : '오늘 출석 완료 · 연속 ' + dl.streak + '일차') +
+    (dl.claimable ? '오늘의 보상: <em>' + fmt(dailyGoldReward()) + ' G + ' + DAILY_REWARD.gem + ' 💎</em> · 연속 ' + dl.streak + '일차' : '오늘 출석 완료 · 연속 ' + dl.streak + '일차') +
     '</span></div><button class="claim-btn" id="btnDaily" data-act="daily"' + (dl.claimable ? '' : ' disabled') + '>' + (dl.claimable ? '받기' : '완료') + '</button></div>';
   html += '<div class="supply-row"><span class="sr-ico" aria-hidden="true">💰</span><div class="sr-txt"><b>무료 골드 보급</b><span>10분마다 <em>' + fmt(freeAmount(S)) + ' G</em>' +
     (fr.ready ? ' · 지금 받을 수 있어요!' : ' · 다음 보급 <em id="freeCd">' + mmss(fr.left) + '</em>') +
@@ -7677,7 +7918,9 @@ function buildBackup() {
     lock: { sword: !!(S.lock && S.lock.sword), greatsword: !!(S.lock && S.lock.greatsword), spear: !!(S.lock && S.lock.spear) },
     hist: Array.isArray(S.hist) ? S.hist.slice(0, HIST_CAP) : [],
     ach: sanitizeForgeAch(S.ach),
-    checkin: sanitizeCheckin(S.checkin)
+    checkin: sanitizeCheckin(S.checkin),
+    runes: sanitizeRunes(S.runes),
+    rebirth: sanitizeRebirth(S.rebirth)
   };
   return JSON.stringify(data);
 }
@@ -7735,8 +7978,10 @@ function restoreBackup(txt) {
   ns.hist = sanitizeHist(d.hist);
   ns.ach = sanitizeForgeAch(d.ach);
   ns.checkin = sanitizeCheckin(d.checkin);
+  ns.runes = sanitizeRunes(d.runes);
+  ns.rebirth = sanitizeRebirth(d.rebirth);
   S = ns;
-  persist(['gold', 'gem', 'protect', 'bless', 'weapon', 'unlocked', 'best', 'stats', 'quests', 'muted', 'log', 'dex', 'luck', 'lock', 'hist', 'ach', 'checkin', 'lv:sword', 'lv:greatsword', 'lv:spear']);
+  persist(['gold', 'gem', 'protect', 'bless', 'weapon', 'unlocked', 'best', 'stats', 'quests', 'muted', 'log', 'dex', 'luck', 'lock', 'hist', 'ach', 'checkin', 'runes', 'rebirth', 'lv:sword', 'lv:greatsword', 'lv:spear']);
   UI.protectOn = S.protect > 0;
   UI.blessOn = false;
   UI.autoGoal = defaultAutoGoal(S.lv[S.weapon]);
@@ -7883,6 +8128,16 @@ function renderCodex() {
     '<div class="dex-meta"><span>검 <b>' + dtl.per.sword + '</b>/' + TIER_NAMES.length + '</span><span>대검 <b>' + dtl.per.greatsword + '</b>/' + TIER_NAMES.length + '</span><span>전투창 <b>' + dtl.per.spear + '</b>/' + TIER_NAMES.length + '</span></div>' +
     '<div class="dex-meta"><span>' + WEAPONS[w].name + ' 현재 +' + S.lv[w] + ' · ' + (dnm === null ? '모든 마일스톤 달성' : ('다음 마일스톤 <b>+' + dnm + '</b>까지 ' + (dnm - S.lv[w]) + '단계')) + '</span></div></div>';
 
+  /* 16차(v17): 무기 도감 세트 보너스 — 5/10/20/33종 수집 시 영구 배율 */
+  var dset = dexSetState(dtl.got);
+  html += '<div class="card riveted dex-set-card" id="dexSetCard" aria-label="도감 세트 보너스"><div class="card-head"><span>🎁 도감 세트 보너스</span><span class="sec-sub">5 / 10 / 20 / 33종 · 영구 배율</span></div><div class="dex-set-list">';
+  for (var si = 0; si < dset.sets.length; si++) {
+    var st = dset.sets[si];
+    var gain = '전투력 +' + st.power + '%' + (st.gold > 0 ? ' · 골드 +' + st.gold + '%' : '');
+    html += '<div class="dex-set-row' + (st.on ? ' on' : '') + '" data-need="' + st.need + '"><span>' + (st.on ? '✓ ' : '') + st.need + '종 · <b>' + st.name + '</b></span><em>' + gain + (st.on ? '' : (' · ' + dtl.got + '/' + st.need)) + '</em></div>';
+  }
+  html += '</div><div class="dex-set-total" id="dexSetTotal">적용 중: 전투력 +' + dset.powerPct + '% · 골드 +' + dset.goldPct + '%' + (dset.next === null ? ' · 모든 세트 달성!' : (' · 다음 세트 ' + dset.next + '종까지 ' + (dset.next - dtl.got) + '종')) + '</div></div>';
+
   html += '<div class="card riveted" style="margin-bottom:10px"><div class="card-head"><span>진화 도감 · ' + TIER_NAMES.length + '단계</span><span class="sec-sub">' + WEAPONS[w].name + ' 기준</span></div>';
   html += '<div class="codex-grid">';
   for (var t = 0; t < TIER_NAMES.length; t++) {
@@ -7946,6 +8201,105 @@ function renderCodex() {
     try { c2 = cv.getContext('2d'); } catch (e) { c2 = null; }
     if (c2) drawWeaponMini(c2, px, px, w, ti, maxTier >= ti + 1);
   }
+}
+
+/* ---------- 16차(v17): 룬 각인 카드 · 환생 카드 · 도감 세트 보너스 ---------- */
+function renderRuneCard() {
+  var host = el('runeList');
+  if (!host) return;
+  var r = sanitizeRunes(S.runes);
+  var cur = runeDef(r.equipped);
+  setText('runeNote', cur ? (cur.name + ' Lv.' + r.levels[cur.id] + ' 각인 중') : '각인 없음');
+  var html = '';
+  for (var i = 0; i < RUNE_DEFS.length; i++) {
+    var d = RUNE_DEFS[i];
+    var lv = r.levels[d.id] || 0;
+    var eq = r.equipped === d.id;
+    var nextCost = lv >= RUNE_MAX_LV ? null : RUNE_COSTS[lv];
+    var pips = '';
+    for (var p = 0; p < RUNE_MAX_LV; p++) pips += '<i class="' + (p < lv ? 'on' : '') + '"></i>';
+    var eff = lv > 0 ? (d.stat + ' +' + (d.per * lv) + d.unit + ' (' + d.desc + ')') : d.desc;
+    html += '<div class="rune-row' + (eq ? ' is-on' : '') + (lv ? '' : ' is-empty') + '" data-rune="' + d.id + '">' +
+      '<span class="rune-ico" aria-hidden="true">' + d.icon + '</span>' +
+      '<div class="rune-main"><div class="rune-name">' + d.name + ' <em>Lv.' + lv + ' / ' + RUNE_MAX_LV + '</em>' + (eq ? ' <b class="rune-eq">각인 중</b>' : '') + '</div>' +
+      '<div class="rune-desc">' + eff + '</div>' +
+      '<div class="rune-pips" aria-hidden="true">' + pips + '</div></div>' +
+      '<div class="rune-btns">' +
+      '<button class="rune-btn' + (eq ? ' on' : '') + '" type="button" data-act="runeEquip" data-id="' + d.id + '" id="runeEq_' + d.id + '">' + (eq ? '해제' : (lv > 0 ? '각인' : '💎' + RUNE_COSTS[0] + ' 각인')) + '</button>' +
+      (nextCost === null ? '<span class="rune-max">MAX</span>' : '<button class="rune-btn up" type="button" data-act="runeUp" data-id="' + d.id + '" id="runeUp_' + d.id + '">💎' + nextCost + ' 강화</button>') +
+      '</div></div>';
+  }
+  host.innerHTML = html;
+}
+function renderRebirthCard() {
+  var host = el('rbGrid');
+  if (!host) return;
+  var cnt = rebirthCount();
+  setText('rbCount', '환생 ' + fmt(cnt) + '회');
+  var top = rebirthTopLv();
+  var ok = rebirthEligible();
+  function cell(label, main, sub) {
+    return '<div class="rb-cell"><span>' + label + '</span><b>' + main + '</b><small>' + sub + '</small></div>';
+  }
+  host.innerHTML =
+    cell('영구 골드 획득', '+' + Math.round(cnt * REBIRTH_GOLD_STEP * 100) + '%', '환생 1회당 +' + Math.round(REBIRTH_GOLD_STEP * 100) + '%') +
+    cell('영구 행운 효율', '+' + Math.round(cnt * REBIRTH_LUCK_STEP * 100) + '%', '환생 1회당 +' + Math.round(REBIRTH_LUCK_STEP * 100) + '%') +
+    cell('환생 조건', '+' + REBIRTH_MIN_LV + ' 달성', ok ? ('현재 최고 +' + top + ' · 환생 가능!') : ('현재 +' + top + ' · ' + (REBIRTH_MIN_LV - top) + '단계 남음')) +
+    cell('환생 횟수', fmt(cnt) + '회', '다음 환생 ' + (cnt + 1) + '회차');
+  var btn = el('btnRebirth');
+  if (btn) {
+    if (btn.classList) btn.classList.toggle('is-locked', !ok);
+    btn.textContent = ok ? '🌟 환생하기' : ('🔒 +' + REBIRTH_MIN_LV + ' 달성 시 환생 가능');
+  }
+  var foot = el('rbFoot');
+  if (foot) foot.innerHTML = '환생하면 강화 단계·재화·행운·기록이 초기화됩니다(도감·업적·룬·출석·환생 횟수는 유지). 골드 획득 <b>+' + Math.round((rebirthGoldMul() - 1) * 100) + '%</b> · 행운 게이지 효율 <b>+' + Math.round((rebirthLuckMul() - 1) * 100) + '%</b>가 영구 적용됩니다.';
+}
+function doRuneEquip(id) {
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중입니다. 잠시 후 다시 시도해 주세요.'); return; }
+  var res = equipRune(id);
+  if (!res.ok) { toast(res.msg); Sfx.deny(); return; }
+  _simCache = {};
+  Sfx.buy();
+  toast(res.msg);
+  updateUI();
+}
+function doRuneUp(id) {
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중입니다. 잠시 후 다시 시도해 주세요.'); return; }
+  var res = buyRuneLevel(id);
+  if (!res.ok) { toast(res.msg); Sfx.deny(); return; }
+  _simCache = {};
+  Sfx.buy();
+  toast(res.msg + (res.cost ? ' (💎 ' + res.cost + ' 사용)' : ''));
+  updateUI();
+}
+function askRebirth() {
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중입니다. 잠시 후 다시 시도해 주세요.'); return; }
+  if (!rebirthEligible()) {
+    toast('환생 조건 미달 — 아무 무기나 +' + REBIRTH_MIN_LV + ' 이상 도달해야 합니다.');
+    Sfx.deny();
+    return;
+  }
+  var card = el('sheetCard');
+  if (!card) return;
+  var c = rebirthCount() + 1;
+  card.innerHTML = '<h3>🌟 대장장이 환생</h3>' +
+    '<p>환생하면 강화 단계·골드·크리스탈·보호석·축복·행운·강화 기록이 초기화되고, 시작 자금 <b>50,000 G · 100 💎</b>으로 다시 시작합니다.</p>' +
+    '<p class="bk-meta">유지: 도감·업적·룬·연속 출석·환생 횟수 → 환생 ' + c + '회차 · 골드 획득 +' + Math.round(c * REBIRTH_GOLD_STEP * 100) + '% · 행운 효율 +' + Math.round(c * REBIRTH_LUCK_STEP * 100) + '%</p>' +
+    '<div class="sheet-row"><button class="btn-ghost" data-act="sheetClose">닫기</button><button class="btn-sell-go" data-act="rebirthGo" id="rbGoBtn">환생하기</button></div>';
+  var sh = el('sheet');
+  if (sh) sh.hidden = false;
+  Sfx.click();
+}
+function confirmRebirth() {
+  var res = doRebirth();
+  if (!res.ok) { toast(res.msg); Sfx.deny(); closeSheet(); return; }
+  _simCache = {};
+  closeSheet();
+  Sfx.buy();
+  toast('🌟 환생 ' + res.count + '회차! 골드 획득 +' + Math.round((res.goldMul - 1) * 100) + '% · 행운 효율 +' + Math.round((res.luckMul - 1) * 100) + '% 영구 적용');
+  updateUI();
+  if (UI.tab === 'codex') renderCodex();
+  if (UI.tab === 'shop') renderShop();
 }
 
 /* ---------- shared UI refresh ---------- */
@@ -8171,7 +8525,10 @@ function renderForge() {
       '<span><i style="background:#e06a1f"></i>하락 <b>' + pctStr(r.drop) + '</b></span>' +
       '<span><i style="background:#c2202c"></i>파괴 <b>' + pctStr(r.destroy) + '</b></span>' +
       (blessOn ? '<span style="color:#ffd23f">✨ 축복 +' + pctStr(blessGain) + 'p 적용 (' + pctStr(baseR.great + baseR.success) + ' → ' + pctStr(r.great + r.success) + ')</span>' : '') +
-      (luckNow > 0 ? '<span style="color:#8dffc0">🍀 행운 +' + luckNow + '%p 적용 (기본 ' + pctStr(ratesFor(lv, blessOn, 0).great + ratesFor(lv, blessOn, 0).success) + ' → ' + pctStr(r.great + r.success) + ')</span>' : ''));
+      (luckNow > 0 ? '<span style="color:#8dffc0">🍀 행운 +' + luckNow + '%p 적용 (기본 ' + pctStr(ratesFor(lv, blessOn, 0).great + ratesFor(lv, blessOn, 0).success) + ' → ' + pctStr(r.great + r.success) + ')</span>' : '') +
+      /* 16차(v17): 룬 각인 실제 적용 표기 */
+      (runeSuccessBonus() > 0 ? '<span style="color:#ffe9a8">🔯 성공의 룬 +' + pctStr(runeSuccessBonus()) + 'p 적용</span>' : '') +
+      (runeProtectBonus() > 0 ? '<span style="color:#ffe9a8">🔯 수호의 룬 하락·파괴 −' + pctStr(runeProtectBonus()) + 'p (유지로 전환)</span>' : ''));
   }
   var cost = costFor(lv);
   setHtml('costLine', lv >= MAX_LV ? '비용 <b>—</b>' : '비용 <b>' + fmt(cost) + ' G</b>');
@@ -8239,6 +8596,9 @@ function renderForge() {
   /* 15차(v16): 대장간 업적 6종 · 목표 강화 계산기 */
   renderForgeAchCard();
   renderCalcCard();
+  /* 16차(v17): 룬 각인 4종 · 대장장이 환생 */
+  renderRuneCard();
+  renderRebirthCard();
 }
 
 /* 11차: 최고 강화 마일스톤(+10/30/50/70/90/100) 진행 바 + 무기 도감 수집률 카드 */

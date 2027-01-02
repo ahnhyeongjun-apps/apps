@@ -1243,6 +1243,51 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   .fc-col { padding: 9px 6px; }
   .fc-fill { padding: 0 11px; font-size: 12px; }
 }
+
+/* ── 12차(v11): 월간 외식비 가계부 미니 기록(fp:ledger) · 지역별 메뉴 가격차 Top 3 ── */
+.lg-card, .gap-card { padding: 16px 18px 15px; }
+.lg-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+.lg-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.lg-field.lg-name { grid-column: 1 / -1; }
+.lg-field .input { min-height: 44px; padding: 0 12px; font-size: 15px; }
+.lg-add { grid-column: 1 / -1; min-height: 46px; border: 0; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 14px; font-weight: 800; }
+.lg-add:active { transform: scale(0.98); }
+.lg-err { margin: 6px 0 0; min-height: 1.2em; font-size: 12px; font-weight: 700; color: var(--bad); }
+.lg-sum { margin-top: 6px; }
+.lg-bar { height: 10px; margin-top: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.lg-bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--good); transition: width .2s ease; }
+.lg-bar.over > i { background: var(--bad); }
+.lg-remain { margin: 7px 0 0; font-size: 12.5px; font-weight: 700; line-height: 1.5; color: var(--text); }
+.lg-remain.over { color: var(--bad); font-weight: 800; }
+.lg-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.lg-row { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 7px 8px 7px 11px; border-radius: 12px; background: var(--fill); }
+.lg-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.lg-row-name { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
+.lg-row-date { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.lg-row-amt { flex: none; font-size: 13.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.lg-del { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: var(--card); color: var(--bad); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.lg-del:active { transform: scale(0.97); }
+.lg-empty { padding: 12px; border-radius: 12px; background: var(--fill); font-size: 12.5px; color: var(--quiet); line-height: 1.5; text-align: center; }
+.lg-note { margin-top: 8px; }
+
+.gap-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.gap-row { display: flex; align-items: center; gap: 10px; padding: 10px 11px; border-radius: 12px; background: var(--fill); }
+.gap-rank { flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--key); color: var(--on-key); font-size: 12px; font-weight: 800; }
+.gap-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.gap-name { font-size: 14px; font-weight: 800; color: var(--text); line-height: 1.3; }
+.gap-pair { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.4; }
+.gap-pair b { color: var(--text); font-weight: 800; }
+.gap-amt { flex: none; text-align: right; display: flex; flex-direction: column; gap: 1px; }
+.gap-amt b { font-size: 14px; font-weight: 800; color: var(--bad); white-space: nowrap; }
+.gap-amt span { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.gap-more { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+.gap-foot { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.gap-foot .rchart-note { flex: 1 1 140px; min-width: 0; margin-top: 0; }
+.gap-msg { margin: 6px 0 0; min-height: 1.2em; }
+@media (max-width: 359px) {
+  .lg-card, .gap-card { padding: 14px 14px 13px; }
+  .gap-row { padding: 9px 9px; gap: 8px; }
+}
 </style>
 </head>
 <body>
@@ -1355,6 +1400,17 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       <div class="rank-cols" id="rankBoard"></div>
       <p class="rank-note">지역을 누르면 ‘지역 A vs 지역 B’ 비교의 지역 A로 바로 이동해요. (단위: 원)</p>
     </section>
+    <!-- 12차(v11): 지역별 메뉴 가격차 랭킹 요약 카드 (가장 싼 곳 vs 가장 비싼 곳 격차 Top 3 + 복사) -->
+    <section class="card gap-card" id="gapCard" aria-labelledby="gapTitle">
+      <div class="rc-head"><div><span class="rc-cap">지역별 메뉴 가격차 랭킹</span><h2 class="rc-title" id="gapTitle">가장 싼 곳 vs 가장 비싼 곳, 격차 Top 3</h2></div><span class="tag" id="gapTag">외식 8품목 · 2026.11</span></div>
+      <div class="gap-list" id="gapList" role="group" aria-label="지역별 메뉴 가격차 Top 3"></div>
+      <p class="gap-more" id="gapMore"></p>
+      <div class="gap-foot">
+        <p class="rchart-note">16개 시도 공표가 기준 · 격차 = 가장 비싼 지역 − 가장 싼 지역 · 2026년 11월 한국소비자원 참가격</p>
+        <button type="button" class="budget-copy gap-copy" id="btnCopyGap" aria-label="지역별 메뉴 가격차 Top 3 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>격차 요약 복사</button>
+      </div>
+      <p class="rchart-note gap-msg" id="gapMsg" role="status" aria-live="polite"></p>
+    </section>
     <!-- 11차(v10): 1인 / 2인 / 4인 가족 외식비 자동 환산 토글 -->
     <section class="card hh-card" id="hhCard" aria-labelledby="hhTitle">
       <div class="rc-head"><div><span class="rc-cap">가족 외식 비용 자동 환산</span><h2 class="rc-title" id="hhTitle">1인 · 2인 · 4인 기준으로 한 번에 바꿔요</h2></div><span class="tag" id="hhTag">2인 기준</span></div>
@@ -1411,6 +1467,25 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       <div class="goal-body" id="goalBody" aria-live="polite"></div>
       <div class="goal-tips-wrap"><div class="goal-tips-head">절약 팁 요약</div><ul class="goal-tips" id="goalTips"></ul></div>
       <div class="goal-foot"><button type="button" class="budget-copy goal-copy" id="btnCopyGoal" aria-label="월간 예산·절약 팁 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>예산 요약 복사</button></div>
+    </section>
+    <!-- 12차(v11): 월간 외식비 가계부 미니 기록 (fp:ledger · 항목·금액·날짜 추가/삭제 · 월 합계 · 목표 대비 잔여 바) -->
+    <section class="card lg-card" id="ledgerCard" aria-labelledby="ledgerTitle">
+      <div class="rc-head"><div><span class="rc-cap">월간 외식비 가계부</span><h2 class="rc-title" id="ledgerTitle">이번 달 외식 기록을 간단히 적어 보세요</h2></div><span class="tag" id="ledgerMonth">2027년 1월</span></div>
+      <div class="lg-form">
+        <label class="lg-field lg-name"><span class="cmp-sel-cap">항목</span>
+          <input type="text" id="ledgerName" class="input" maxlength="20" placeholder="예: 점심 김밥" aria-label="외식 항목 이름" autocomplete="off"></label>
+        <label class="lg-field"><span class="cmp-sel-cap">금액 (원)</span>
+          <input type="number" id="ledgerAmount" class="input" inputmode="numeric" min="1" step="100" placeholder="예: 12000" aria-label="외식 금액 (원)" autocomplete="off"></label>
+        <label class="lg-field"><span class="cmp-sel-cap">날짜</span>
+          <input type="date" id="ledgerDate" class="input" aria-label="외식 날짜"></label>
+        <button type="button" class="lg-add" id="ledgerAdd">기록 추가</button>
+      </div>
+      <p class="lg-err" id="ledgerErr" role="alert"></p>
+      <div class="lg-sum" id="ledgerSummary" aria-live="polite"></div>
+      <div class="lg-bar" id="ledgerBar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="월간 목표 대비 지출"><i id="ledgerBarFill"></i></div>
+      <p class="lg-remain" id="ledgerRemain"></p>
+      <div class="lg-list" id="ledgerList" role="list" aria-label="이번 달 외식 기록"></div>
+      <p class="rchart-note lg-note" id="ledgerNote">기록은 이 기기에만 저장돼요 · 목표 예산은 위 ‘내 월간 외식 예산 목표’와 연동돼요.</p>
     </section>
     <!-- 11차(v10): 물가 데이터 CSV · 요약 텍스트 복사 내보내기 -->
     <section class="card px-card" id="priceExportCard" aria-labelledby="pxTitle">
@@ -3531,6 +3606,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     if (tipsEl) {
       tipsEl.innerHTML = goalTips(f).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
     }
+    renderLedger();
   }
   function buildGoalLine() {
     var f = goalFigures();
@@ -4658,6 +4734,252 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
 
   window.__fpV10 = { regionRepAvg: regionRepAvg, nationalRepAvg: nationalRepAvg, buildPriceCsv: buildPriceCsv, buildPriceSummary: buildPriceSummary, sanitizeFavcmp: sanitizeFavcmp, sanitizeHh: sanitizeHh };
 
+
+  /* =========================================================
+     12차(v11): 월간 외식비 가계부 미니 기록(fp:ledger) ·
+                지역별 메뉴 가격차 랭킹 Top 3 요약 카드
+     ========================================================= */
+  var LEDGER_MAX = 200;
+  var LEDGER_AMT_MAX = 5000000;
+  var ledgerState = { entries: [] };
+
+  function ledgerToday() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function isValidDateStr(v) {
+    if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    var p = v.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+  }
+  function sanitizeLedger(v) {
+    var src = (v && typeof v === 'object' && !Array.isArray(v) && Array.isArray(v.entries)) ? v.entries : [];
+    var out = [], seen = {};
+    for (var i = 0; i < src.length && out.length < LEDGER_MAX; i++) {
+      var e = src[i];
+      if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+      var name = typeof e.name === 'string' ? e.name.replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+      if (!name) continue;
+      var amt = Number(e.amount);
+      if (!isFinite(amt)) continue;
+      amt = Math.round(amt);
+      if (amt < 1 || amt > LEDGER_AMT_MAX) continue;
+      var date = isValidDateStr(e.date) ? e.date : '';
+      if (!date) continue;
+      var id = (typeof e.id === 'string' && /^[A-Za-z0-9_-]{1,32}$/.test(e.id) && !seen[e.id]) ? e.id : ('l' + (i + 1) + '_' + date.replace(/-/g, ''));
+      while (seen[id]) id = id + 'x';
+      seen[id] = 1;
+      out.push({ id: id, name: name, amount: amt, date: date });
+    }
+    return { entries: out };
+  }
+  function loadLedger() {
+    var raw = null, parsed = null;
+    try { raw = localStorage.getItem('fp:ledger'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    ledgerState = sanitizeLedger(parsed);
+    var same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(ledgerState); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('fp:ledger', JSON.stringify(ledgerState)); } catch (e4) { /* ignore */ } }
+  }
+  function saveLedger() {
+    try { localStorage.setItem('fp:ledger', JSON.stringify(ledgerState)); } catch (e) { /* ignore */ }
+  }
+  function ledgerMonthNow() {
+    var now = new Date();
+    return { key: monthKeyOf(now), label: now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월' };
+  }
+  function ledgerMonthEntries() {
+    var mk = ledgerMonthNow().key;
+    var list = [];
+    for (var i = 0; i < ledgerState.entries.length; i++) {
+      var e = ledgerState.entries[i];
+      if (e.date.slice(0, 7) === mk) list.push(e);
+    }
+    list.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return 0;
+    });
+    return list;
+  }
+  function ledgerFigures() {
+    var list = ledgerMonthEntries();
+    var total = 0;
+    for (var i = 0; i < list.length; i++) total += Number(list[i].amount) || 0;
+    var other = ledgerState.entries.length - list.length;
+    return { list: list, total: total, count: list.length, other: other };
+  }
+  function setLedgerErr(msg) {
+    var el = $('ledgerErr');
+    if (el) el.textContent = msg || '';
+  }
+  function renderLedger() {
+    var card = $('ledgerCard');
+    if (!card || !$('ledgerList')) return;
+    var m = ledgerMonthNow();
+    var f = ledgerFigures();
+    var badge = $('ledgerMonth');
+    if (badge) badge.textContent = m.label;
+    var dateEl = $('ledgerDate');
+    if (dateEl && !dateEl.value) dateEl.value = ledgerToday();
+    var goal = goalAmount;
+    var over = goal > 0 && f.total > goal;
+    var summary = $('ledgerSummary');
+    if (summary) {
+      var goalTxt = goal > 0 ? (fmt(goal) + '<span class="unit">원</span>') : '미설정';
+      summary.innerHTML = '<div class="goal-stats"><div class="goal-stat"><span class="cap">' + esc(m.label) + ' 합계 · ' + f.count + '건</span><b class="lg-total">' + fmt(f.total) + '<span class="unit">원</span></b></div>' +
+        '<div class="goal-stat end"><span class="cap">목표 예산</span><b>' + goalTxt + '</b></div></div>';
+    }
+    var bar = $('ledgerBar'), fill = $('ledgerBarFill'), remain = $('ledgerRemain');
+    if (bar) {
+      bar.classList.toggle('over', over);
+      if (goal > 0) {
+        var pct = Math.round(f.total / goal * 100);
+        var w = Math.min(100, f.total / goal * 100);
+        bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', String(goal));
+        bar.setAttribute('aria-valuenow', String(Math.min(f.total, goal)));
+        bar.setAttribute('aria-label', '월간 목표 대비 지출 ' + pct + '% · ' + fmt(f.total) + '원 / ' + fmt(goal) + '원');
+        if (fill) fill.style.width = w.toFixed(1) + '%';
+        if (remain) {
+          remain.classList.toggle('over', over);
+          if (over) remain.textContent = '⚠ 목표를 ' + fmt(f.total - goal) + '원 초과했어요 · 사용률 ' + pct + '% (' + m.label + ')';
+          else if (f.total === goal) remain.textContent = '딱 목표 예산만큼 썼어요 · 남은 금액 0원 (' + m.label + ')';
+          else remain.textContent = '목표까지 ' + fmt(goal - f.total) + '원 남았어요 · 사용률 ' + pct + '% (' + m.label + ')';
+        }
+      } else {
+        bar.setAttribute('aria-valuemin', '0');
+        bar.setAttribute('aria-valuemax', '100');
+        bar.setAttribute('aria-valuenow', '0');
+        bar.setAttribute('aria-label', '월간 목표 미설정 — 목표 예산을 설정하면 잔여 금액 바가 채워져요');
+        if (fill) fill.style.width = '0%';
+        if (remain) {
+          remain.classList.remove('over');
+          remain.textContent = '목표 예산을 설정하면 잔여 금액 바가 채워져요 (위 ‘내 월간 외식 예산 목표’에서 입력)';
+        }
+      }
+    }
+    var listEl = $('ledgerList');
+    if (listEl) {
+      if (!f.list.length) {
+        listEl.innerHTML = '<div class="lg-empty">' + esc(m.label) + ' 외식 기록이 아직 없어요.<br>항목·금액·날짜를 넣고 [기록 추가]를 눌러 보세요.</div>';
+      } else {
+        listEl.innerHTML = f.list.map(function (e) {
+          var dd = e.date.slice(5, 7).replace(/^0/, '') + '월 ' + e.date.slice(8, 10).replace(/^0/, '') + '일';
+          return '<div class="lg-row" role="listitem" data-ledger-row="' + esc(e.id) + '">' +
+            '<span class="lg-row-body"><span class="lg-row-name">' + esc(e.name) + '</span><span class="lg-row-date">' + esc(dd) + ' · ' + esc(e.date) + '</span></span>' +
+            '<span class="lg-row-amt">' + fmt(e.amount) + '원</span>' +
+            '<button type="button" class="lg-del" data-ledger-del="' + esc(e.id) + '" aria-label="' + esc(e.name + ' ' + fmt(e.amount) + '원 기록 삭제') + '">삭제</button></div>';
+        }).join('');
+      }
+    }
+    var note = $('ledgerNote');
+    if (note) {
+      note.textContent = '기록은 이 기기에만 저장돼요 · 목표 예산은 위 ‘내 월간 외식 예산 목표’와 연동돼요.' +
+        (f.other > 0 ? (' · 다른 달 기록 ' + f.other + '건은 보관 중이에요.') : '');
+    }
+  }
+  function ledgerAdd() {
+    var nameEl = $('ledgerName'), amtEl = $('ledgerAmount'), dateEl = $('ledgerDate');
+    var name = String(nameEl && nameEl.value ? nameEl.value : '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    var digits = String(amtEl && amtEl.value != null ? amtEl.value : '').replace(/[^0-9]/g, '');
+    var amount = digits ? parseInt(digits, 10) : 0;
+    var date = String(dateEl && dateEl.value ? dateEl.value : '').trim();
+    if (!name) { setLedgerErr('항목 이름을 입력해 주세요 (예: 점심 김밥).'); return; }
+    if (!(amount >= 1)) { setLedgerErr('금액을 1원 이상 숫자로 입력해 주세요.'); return; }
+    if (amount > LEDGER_AMT_MAX) amount = LEDGER_AMT_MAX;
+    if (!isValidDateStr(date)) { setLedgerErr('날짜를 골라 주세요 (YYYY-MM-DD).'); return; }
+    var id = 'l' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 100000).toString(36);
+    var used = {};
+    for (var i = 0; i < ledgerState.entries.length; i++) used[ledgerState.entries[i].id] = 1;
+    while (used[id]) id = id + 'x';
+    ledgerState.entries.push({ id: id, name: name, amount: amount, date: date });
+    if (ledgerState.entries.length > LEDGER_MAX) ledgerState.entries = ledgerState.entries.slice(-LEDGER_MAX);
+    saveLedger();
+    setLedgerErr('');
+    if (nameEl) nameEl.value = '';
+    if (amtEl) amtEl.value = '';
+    renderLedger();
+    showToast(fmt(amount) + '원 · ' + name + ' 기록을 추가했어요');
+  }
+  function ledgerDelete(id) {
+    var idx = -1;
+    for (var i = 0; i < ledgerState.entries.length; i++) if (ledgerState.entries[i].id === id) { idx = i; break; }
+    if (idx < 0) return;
+    var removed = ledgerState.entries.splice(idx, 1)[0];
+    saveLedger();
+    setLedgerErr('');
+    renderLedger();
+    showToast(removed.name + ' ' + fmt(removed.amount) + '원 기록을 삭제했어요');
+  }
+  if ($('ledgerAdd')) $('ledgerAdd').addEventListener('click', ledgerAdd);
+  if ($('ledgerAmount')) $('ledgerAmount').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); ledgerAdd(); } });
+  if ($('ledgerList')) $('ledgerList').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-ledger-del]');
+    if (b) ledgerDelete(b.getAttribute('data-ledger-del'));
+  });
+
+  /* ── 지역별 메뉴 가격차 랭킹 요약 카드 (Top 3 + 복사) ── */
+  function gapRanking() {
+    var rows = [];
+    for (var i = 0; i < FOOD_ITEMS.length; i++) {
+      var item = FOOD_ITEMS[i];
+      var st = foodStats(item);
+      var gap = st.max.price - st.min.price;
+      var pct = st.min.price > 0 ? Math.round(gap / st.min.price * 1000) / 10 : 0;
+      rows.push({ id: item.id, name: item.name, unit: item.unit, minRegion: st.min.region, minPrice: st.min.price, maxRegion: st.max.region, maxPrice: st.max.price, gap: gap, pct: pct, avg: st.avg });
+    }
+    rows.sort(function (a, b) { return b.gap - a.gap || a.id.localeCompare(b.id); });
+    return rows;
+  }
+  function renderGap() {
+    var card = $('gapCard');
+    if (!card || !$('gapList')) return;
+    var rows = gapRanking();
+    var top = rows.slice(0, 3);
+    $('gapList').innerHTML = top.map(function (r, i) {
+      return '<div class="gap-row" data-gap-row="' + r.id + '">' +
+        '<span class="gap-rank" aria-hidden="true">' + (i + 1) + '</span>' +
+        '<span class="gap-body"><span class="gap-name">' + (i + 1) + '위 · ' + esc(r.name) + '<span class="tag">' + esc(r.unit) + '</span></span>' +
+        '<span class="gap-pair"><b>' + esc(r.minRegion + ' ' + fmt(r.minPrice) + '원') + '</b> ↔ ' + esc(r.maxRegion + ' ' + fmt(r.maxPrice) + '원') + '</span></span>' +
+        '<span class="gap-amt"><b>' + fmt(r.gap) + '원</b><span>격차 ' + r.pct + '%</span></span></div>';
+    }).join('');
+    var rest = rows.slice(3);
+    var more = $('gapMore');
+    if (more) more.textContent = rest.length ? ('그 외 격차: ' + rest.map(function (r) { return r.name + ' ' + fmt(r.gap) + '원'; }).join(' · ')) : '';
+    var tag = $('gapTag');
+    if (tag) tag.textContent = '외식 8품목 · ' + SURVEY.month;
+  }
+  function buildGapSummary() {
+    var rows = gapRanking();
+    var top = rows.slice(0, 3), rest = rows.slice(3);
+    var lines = ['[전국 음식가격 비교 · 지역별 메뉴 가격차 Top 3] ' + SURVEY.month + ' · 외식 ' + FOOD_ITEMS.length + '품목 · 16개 시도'];
+    for (var i = 0; i < top.length; i++) {
+      var r = top[i];
+      lines.push((i + 1) + '. ' + r.name + ' — ' + r.minRegion + ' ' + fmt(r.minPrice) + '원 ↔ ' + r.maxRegion + ' ' + fmt(r.maxPrice) + '원 · 격차 ' + fmt(r.gap) + '원 (' + r.pct + '%)');
+    }
+    if (rest.length) lines.push('그 외: ' + rest.map(function (r) { return r.name + ' ' + fmt(r.gap) + '원'; }).join(' · '));
+    lines.push('출처: ' + SURVEY.source + '(행정안전부 지방물가정보) · 지역·시점마다 조사 업소가 달라 단순 비교에 주의하세요.');
+    return lines.join('\n');
+  }
+  function handleCopyGap() {
+    var txt = buildGapSummary();
+    copyText(txt).then(function (ok) {
+      var m = $('gapMsg');
+      if (m) m.textContent = ok ? '지역별 메뉴 가격차 Top 3 요약을 클립보드에 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요';
+      showToast(ok ? '가격차 Top 3 요약을 복사했어요' : '복사가 안 돼요');
+    });
+  }
+  if ($('btnCopyGap')) $('btnCopyGap').addEventListener('click', handleCopyGap);
+
+  window.__fpR21 = {
+    gapRanking: gapRanking,
+    buildGapSummary: buildGapSummary,
+    getLedger: function () { return JSON.parse(JSON.stringify(ledgerState)); },
+    getFigures: function () { return ledgerFigures(); }
+  };
+
   window.__appBack = function () {
     var open = document.querySelectorAll('.sheet:not([hidden])');
     if (open.length) { closeAllSheets(); return true; }
@@ -4679,12 +5001,15 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     loadGoal();
     loadFavcmp();
     loadHh();
+    loadLedger();
     $('mine-q').value = state.mineQ;
     $('mine-q-clr').hidden = !state.mineQ;
     renderFood();
     renderCafe();
     renderFish();
     renderMine();
+    renderGap();
+    renderLedger();
     bindEvents();
     switchTab('panel-food', true);
     setupPWA();

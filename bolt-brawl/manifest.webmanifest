@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "볼트 브롤: 아레나 — 오리지널 3v3 아레나 액션",
+  "short_name": "볼트 브롤",
+  "description": "스마트 AI와 즐기는 오리지널 탑다운 아레나 액션. 젬 그랩 3v3 · 쇼다운 6인 서바이벌 · 골든 볼 3v3, 6인의 오리지널 브롤러와 함께하는 오프라인 플레이 가능 게임.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0d1f",
+  "theme_color": "#0b0d1f",
+  "categories": ["games", "entertainment"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
