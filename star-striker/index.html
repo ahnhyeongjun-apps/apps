@@ -1063,6 +1063,28 @@ body.no-crt .crt { display: none; }
 .ov-title.panel-open .stage-row, .ov-title.panel-open .hangar-open { display: none; }
 .ov-title.panel-open { gap: .55em; }
 /* ===== 14차 STAR STRIKER v11 END ===== */
+/* ===== 15차 STAR STRIKER v12 — TOP 5 랭킹 보드 · 보스 러시 · 효과음 볼륨 ===== */
+.hg-top5 { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: .28em; }
+.hg-top5 li {
+  display: grid; grid-template-columns: 1.4em minmax(0, 1fr) auto; align-items: center; gap: .45em;
+  padding: .34em .46em; border-radius: .42em; background: rgba(4, 6, 16, .62);
+  border: 1px solid rgba(127, 233, 255, .18); font-family: "JetBrains Mono", monospace; color: #dbe8fb;
+}
+.hg-top5 li.top1 { border-color: rgba(255, 224, 102, .58); background: linear-gradient(180deg, rgba(58, 44, 16, .84), rgba(26, 18, 6, .88)); }
+.hg-top5 li.empty { display: block; padding: .58em .4em; text-align: center; color: #9fc0e8; font-family: "Galmuri11", monospace; font-size: .7em; }
+.hg-top5 .t5-rank { font-size: .82em; font-weight: 700; color: #ffe066; text-align: center; }
+.hg-top5 .t5-main { display: flex; flex-direction: column; gap: .08em; min-width: 0; }
+.hg-top5 .t5-score { font-size: .88em; font-weight: 700; color: #fff3d6; }
+.hg-top5 .t5-meta { font-size: .68em; color: #9fc0e8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hg-top5 .t5-date { font-size: .66em; color: #a9bede; white-space: nowrap; }
+.hg-rush { margin-top: .2em; }
+.hg-rush.locked { border-style: dashed; border-color: rgba(159, 192, 232, .4); background: rgba(20, 26, 44, .9); color: #c8d6ee; }
+.hg-vol-row { display: flex; align-items: center; gap: .45em; }
+.hg-vol-ico { flex: 0 0 auto; font-size: .82em; line-height: 1; }
+#volSlider { flex: 1 1 auto; min-width: 0; width: 100%; height: 30px; margin: 0; accent-color: #39e7ff; }
+#hgTop5 .hg-h, #hgBossRush .hg-h { flex-wrap: wrap; row-gap: .15em; }
+#hgTop5 .hg-h > span, #hgBossRush .hg-h > span { white-space: nowrap; }
+#hgTop5 .hg-h small { text-align: left; }
 </style>
 </head>
 <body>
@@ -1322,7 +1344,7 @@ SPR["boss3"] = { pal: {"A": "#9fb0d0", "B": "#5b6a92", "C": "#2a3352", "D": "#15
    ============================================================ */
 const W = 270, H = 480;
 const TAU = Math.PI * 2;
-const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach', sens: 'ss:sens', coins: 'ss:coins', hangar: 'ss:hangar', daily: 'ss:daily', skin: 'ss:skin', stage: 'ss:stage' };
+const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach', sens: 'ss:sens', coins: 'ss:coins', hangar: 'ss:hangar', daily: 'ss:daily', skin: 'ss:skin', stage: 'ss:stage', top5: 'ss:top5', rush: 'ss:bossrush', vol: 'ss:vol' };
 /* 12차: 조작 감도 프리셋(드래그 이동 배율) — ss:sens 에 'low'|'mid'|'high' 저장 */
 const SENS_PRESETS = { low: 0.55, mid: 1, high: 1.6 };
 const SENS_NAMES = { low: '낮음', mid: '보통', high: '높음' };
@@ -1445,6 +1467,8 @@ const SKINS = [
 let coins = 0, hangar = { fire: 0, shield: 0, magnet: 0 };
 let daily = { date: '', prog: { kills: 0, combo: 0, boss: 0 }, claimed: { kills: false, combo: false, boss: false } };
 let stageSel = 1, skinSel = 'cyan', skinChosen = false, hangarOpen = false;
+/* 15차(v12): 로컬 TOP 5 랭킹 보드(ss:top5) · 보스 러시 최고기록(ss:bossrush) · 효과음 볼륨(ss:vol) */
+let top5 = [], rushBest = 0, rushBestKills = 0, sfxVol = 100, runMode = 'normal', rushSeq = 0;
 
 function todayKeyStr() {
   const d = new Date();
@@ -1654,6 +1678,113 @@ function selectSkin(id) {
   return true;
 }
 
+/* ---- 15차(v12): 로컬 TOP 5 랭킹 보드 (ss:top5 · 점수·웨이브·스테이지·날짜) ---- */
+function loadTop5() {
+  let arr = null;
+  const raw = lsGet(SS.top5);
+  if (raw !== null && raw !== '') { try { arr = JSON.parse(raw); } catch (e) { arr = null; } }
+  const out = [];
+  if (Array.isArray(arr)) {
+    for (let i = 0; i < arr.length && out.length < 5; i++) {
+      const x = arr[i];
+      if (!x || typeof x !== 'object' || Array.isArray(x)) continue;
+      const sc = Math.floor(Number(x.score));
+      if (!isFinite(sc) || sc <= 0) continue;
+      const wv = Math.floor(Number(x.wave));
+      const sg = Math.floor(Number(x.stage));
+      const dOk = (typeof x.date === 'string') && /^[0-9.\-]{0,10}$/.test(x.date);
+      out.push({ score: Math.min(999999999, sc), wave: (isFinite(wv) && wv > 0) ? Math.min(wv, 9999) : 1,
+        stage: (isFinite(sg) && sg >= 1 && sg <= 3) ? sg : 1, date: dOk ? x.date : '' });
+    }
+  }
+  out.sort(function (a, b) { return b.score - a.score; });
+  top5 = out;
+  if (raw !== null && JSON.stringify(top5) !== raw) saveTop5();
+}
+function saveTop5() { lsSet(SS.top5, JSON.stringify(top5)); }
+function stageIdOfWave(w) { return Math.max(1, Math.min(STAGES.length, Math.floor((Math.max(1, w) - 1) / 3) + 1)); }
+function recordTop5(entry) {
+  if (!entry || !(entry.score > 0)) return 0;
+  const item = {
+    score: Math.min(999999999, Math.floor(entry.score)),
+    wave: Math.max(1, Math.min(9999, Math.floor(entry.wave || 1))),
+    stage: clamp(Math.floor(entry.stage || 1), 1, 3),
+    date: dateStamp()
+  };
+  top5.push(item);
+  top5.sort(function (a, b) { return b.score - a.score; });
+  top5 = top5.slice(0, 5);
+  saveTop5();
+  const idx = top5.indexOf(item);
+  return idx >= 0 ? idx + 1 : 0;
+}
+function top5Html() {
+  if (!top5.length) return '<li class="empty">아직 기록이 없습니다 — 첫 출격을 기록해 보세요</li>';
+  let html = '';
+  for (let i = 0; i < top5.length; i++) {
+    const e = top5[i];
+    const st = stageById(e.stage);
+    html += '<li' + (i === 0 ? ' class="top1"' : '') + ' data-rank="' + (i + 1) + '">' +
+      '<span class="t5-rank">' + (i + 1) + '</span>' +
+      '<span class="t5-main"><b class="t5-score">' + fmt(e.score) + '</b>' +
+      '<small class="t5-meta">W' + e.wave + ' · ' + st.icon + ' S' + st.id + ' ' + escHtml(st.name) + '</small></span>' +
+      '<span class="t5-date">' + escHtml(e.date || '') + '</span></li>';
+  }
+  return html;
+}
+
+/* ---- 15차(v12): 보스 러시 최고기록 (ss:bossrush) ---- */
+function loadRush() {
+  const raw = lsGet(SS.rush);
+  let o = null;
+  if (raw !== null && raw !== '') { try { o = JSON.parse(raw); } catch (e) { o = null; } }
+  const okObj = o && typeof o === 'object' && !Array.isArray(o);
+  const b = okObj ? Math.floor(Number(o.best)) : 0;
+  const k = okObj ? Math.floor(Number(o.kills)) : 0;
+  rushBest = (isFinite(b) && b > 0) ? Math.min(999999999, b) : 0;
+  rushBestKills = (isFinite(k) && k > 0) ? Math.min(99999, k) : 0;
+  const norm = JSON.stringify({ best: rushBest, kills: rushBestKills });
+  if (raw === null || norm !== raw) lsSet(SS.rush, norm);
+}
+function saveRush() { lsSet(SS.rush, JSON.stringify({ best: rushBest, kills: rushBestKills })); }
+function bossRushUnlocked() { return isStageUnlocked(2); }
+
+/* ---- 15차(v12): 효과음 볼륨 (ss:vol, 0~100 · 음소거 연동) ---- */
+function loadVol() {
+  const raw = lsGet(SS.vol);
+  if (raw === null || raw === '') { sfxVol = 100; if (raw === '') lsSet(SS.vol, '100'); return; }
+  const n = Number(raw);
+  if (!isFinite(n)) { sfxVol = 100; lsSet(SS.vol, '100'); return; }
+  sfxVol = Math.max(0, Math.min(100, Math.round(n)));
+  if (String(sfxVol) !== raw) lsSet(SS.vol, String(sfxVol));
+}
+function applyVol() {
+  if (masterGain && actx) { try { masterGain.gain.value = 0.5 * (sfxVol / 100); } catch (e) { /* ignore */ } }
+}
+function volLabel() {
+  const p = Math.round(sfxVol) + '%';
+  return muted ? (p + ' · 음소거 중') : p;
+}
+function refreshVolUI() {
+  try {
+    if (document.getElementById) {
+      const sl = document.getElementById('volSlider');
+      const vv = document.getElementById('volVal');
+      if (sl) sl.value = String(sfxVol);
+      if (vv) vv.textContent = volLabel();
+    }
+  } catch (e) { /* ignore */ }
+}
+function setVol(v) {
+  const n = Number(v);
+  if (!isFinite(n)) return sfxVol;
+  sfxVol = Math.max(0, Math.min(100, Math.round(n)));
+  lsSet(SS.vol, String(sfxVol));
+  applyVol();
+  refreshVolUI();
+  return sfxVol;
+}
+
 /* ---- UI 렌더 ---- */
 function renderStageRow() {
   const host = UI.stageRow;
@@ -1721,12 +1852,29 @@ function renderHangarPanel() {
       '<span class="hg-swatch" style="background:linear-gradient(135deg,' + sk.c + ',' + sk.r + ')" aria-hidden="true"></span><b>' + sk.name + '</b><small>' + (un ? (sk.paid ? '보유 스킨' : '무료') : '🔒 결제 스킨') + '</small></button>';
   }
   html += '</div><p class="hg-note">불사조는 기존 결제 스킨(skin_phoenix) 특전입니다. 보유하면 그대로 적용되고 목록에서 선택할 수도 있습니다.</p></div>';
+  /* 15차(v12): 로컬 TOP 5 랭킹 보드 (ss:top5) */
+  html += '<div class="hg-sec" id="hgTop5"><div class="hg-h"><span>🏅 TOP 5 랭킹 보드</span><small>점수 · 웨이브 · 스테이지 · 날짜</small></div>' +
+    '<ol class="hg-top5" id="top5List">' + top5Html() + '</ol>' +
+    '<p class="hg-note">일반 모드에서 세운 기록이 이 브라우저에만 TOP 5까지 저장됩니다. (보스 러시는 별도 최고기록)</p></div>';
+  /* 15차(v12): 보스 러시 */
+  const rUn = bossRushUnlocked();
+  html += '<div class="hg-sec" id="hgBossRush"><div class="hg-h"><span>👑 보스 러시</span><small>' + (rushBest > 0 ? ('최고 ' + fmt(rushBest) + '점 · ' + rushBestKills + '기') : '기록 없음') + '</small></div>' +
+    '<p class="hg-note" id="bossRushNote">보스를 쉬지 않고 연속으로 격파하는 모드입니다. 잡몹 웨이브 없이 보스 1 → 2 → 3 → 다시 1 순서로 점점 강해지며 이어집니다.</p>' +
+    '<button class="hg-all hg-rush' + (rUn ? '' : ' locked') + '" type="button" id="bossRushBtn" data-act="startBossRush" aria-label="보스 러시 시작">' + (rUn ? '👑 보스 러시 출격' : '🔒 보스 러시 잠김 · 스테이지 2 도달(W4) 시 해금') + '</button></div>';
+  /* 15차(v12): 효과음 볼륨 슬라이더 (음소거 연동) */
+  html += '<div class="hg-sec" id="hgAudio"><div class="hg-h"><span>🔊 효과음 볼륨</span><small id="volVal">' + volLabel() + '</small></div>' +
+    '<div class="hg-vol-row"><span class="hg-vol-ico" aria-hidden="true">🔉</span>' +
+    '<input type="range" id="volSlider" min="0" max="100" step="5" value="' + Math.round(sfxVol) + '" aria-label="효과음 볼륨">' +
+    '<span class="hg-vol-ico" aria-hidden="true">🔊</span></div>' +
+    '<p class="hg-note">슬라이더를 움직이면 효과음 크기가 바로 바뀝니다. 음소거(♪ · M · 사운드 버튼) 중에는 소리가 나지 않고, 음소거를 풀면 설정한 볼륨이 그대로 적용됩니다.</p></div>';
   panel.innerHTML = html;
+  refreshVolUI();
 }
 function refreshHangarUI() {
   if (UI.hangarMeta) UI.hangarMeta.textContent = '🪙 ' + fmt(coins) + ' · 미션 ' + dailyDoneCount() + '/3' + (dailyClaimableCount() > 0 ? ' 🎁' : '');
   renderStageRow();
   if (hangarOpen) renderHangarPanel();
+  refreshVolUI();
 }
 function openHangar() {
   if (!UI.hangarPanel) return;
@@ -1877,7 +2025,7 @@ function initAudio() {
     try {
       actx = new AudioCtx();
       masterGain = actx.createGain();
-      masterGain.gain.value = 0.5;
+      masterGain.gain.value = 0.5 * (sfxVol / 100);
       masterGain.connect(actx.destination);
     } catch (e) { actx = null; }
   }
@@ -4238,6 +4386,8 @@ function updateBossFinale(dtRaw) {
     sfx('bossDown');
     boss = null;
     bossFinale = null;
+    /* 15차(v12): 보스 러시 — 쓰러진 보스의 폭발이 끝나면 다음 보스를 이어서 소환 */
+    if (runMode === 'rush') rushNextBoss();
   }
 }
 
@@ -4347,7 +4497,35 @@ function applyEliteMarks(ev, w, lp) {
   return ev;
 }
 function totalWaveNum() { return (loop - 1) * 9 + wave; }
-function waveLabel() { return 'W' + wave + (loop > 1 ? '·L' + loop : ''); }
+function waveLabel() { return runMode === 'rush' ? ('🔥 RUSH ' + (bossKills + 1)) : ('W' + wave + (loop > 1 ? '·L' + loop : '')); }
+
+/* 15차(v12): 보스 러시 — 잡몹 웨이브 없이 보스 1→2→3→1…을 연속 격파 */
+function startBossRush() {
+  runMode = 'rush';
+  rushSeq = 0; loop = 1; wave = 3;
+  waveState = { phase: 'rush', t: 0, events: [], idx: 0, lastT: 0, bonus: 0, total: 0, killed: 0 };
+  banner('BOSS RUSH', '보스 연속 격파!', 76);
+  spawnBoss(1);
+}
+function rushNextBoss() {
+  if (runMode !== 'rush') return;
+  rushSeq += 1;
+  const id = (rushSeq % 3) + 1;
+  wave = id * 3;
+  loop = Math.floor(rushSeq / 3) + 1;
+  banner('BOSS RUSH', 'BOSS ' + (rushSeq + 1), 46);
+  spawnBoss(id);
+}
+function startBossRushFromMenu() {
+  if (!bossRushUnlocked()) {
+    showToast('보스 러시 잠김 · 스테이지 2 도달(W4) 시 해금');
+    return false;
+  }
+  sfx('power');
+  closeHangar();
+  startGame('rush');
+  return true;
+}
 
 function banner(main, sub, frames) {
   bannerMain = main; bannerSub = sub || ''; bannerT = frames; bannerMax = frames;
@@ -4397,6 +4575,7 @@ function nextWave() {
   startWave(wave);
 }
 function updateWave(dt) {
+  if (runMode === 'rush') return;   /* 15차(v12): 보스 러시는 웨이브 진행 없이 보스 소환으로 이어 간다 */
   const ws = waveState;
   if (ws.phase === 'warning') {
     ws.t += dt;
@@ -4442,6 +4621,7 @@ function enterTitle() {
   state = 'title';
   armRestart(false);
   closeHangar();
+  runMode = 'normal'; rushSeq = 0;
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
   flashes = []; puffs = []; pillars = []; pendingBooms = []; phaseFx = [];
   boss = null; player = null; clearTelegraphs();
@@ -4470,12 +4650,14 @@ function enterTitle() {
   refreshHangarUI();
   if (UI.btnHangar) UI.btnHangar.setAttribute('aria-expanded', 'false');
 }
-function startGame() {
+function startGame(mode) {
   initAudio();
   state = 'playing';
   armRestart(false);
   closeHangar();
   score = 0; wave = 1; loop = 1; kills = 0; bossKills = 0;
+  runMode = (mode === 'rush') ? 'rush' : 'normal';
+  rushSeq = 0;
   maxCombo = 0; maxMult = 1; combo = 0; comboTimer = 0; comboMult = 1;
   volleyCount = 0; shootAlt = 0;
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
@@ -4498,7 +4680,9 @@ function startGame() {
   }
   hideOverlays();
   /* 14차(v11): 선택한 스테이지의 시작 웨이브에서 출격 */
-  startWave(stageById(stageSel).start);
+  /* 15차(v12): 보스 러시 모드 — 스테이지 없이 보스 연속 격파로 출격 */
+  if (runMode === 'rush') startBossRush();
+  else startWave(stageById(stageSel).start);
   setAppState('playing');
   syncToggles();
   syncHud();
@@ -4530,6 +4714,7 @@ function toggleMute() {
   lsSet(SS.muted, muted ? '1' : '0');
   if (!muted) initAudio();
   syncToggles();
+  refreshVolUI();
 }
 function toggleCrt() {
   crtOn = !crtOn;
@@ -4559,6 +4744,7 @@ function syncToggles() {
     if (UI.btnPause.classList) UI.btnPause.classList.toggle('is-paused', p);
     UI.btnPause.textContent = p ? '▶' : '❚❚';
   }
+  refreshVolUI();
 }
 function escHtml(s) {
   return String(s).replace(/[&<>"']/g, function (c) {
@@ -4581,35 +4767,47 @@ function renderBoard() {
 function endGame() {
   state = 'gameover';
   const totalWave = totalWaveNum();
+  const isRush = (runMode === 'rush');
   const prevHigh = highScore;
-  recordThisRun = (score > prevHigh && score > 0);
-  if (score > highScore) { highScore = score; lsSet(SS.high, String(highScore)); }
-  if (totalWave > bestWave) { bestWave = totalWave; lsSet(SS.wave, String(bestWave)); }
-  let rank = 0;
-  if (score > 0) {
-    const entry = { score: score, wave: totalWave, kills: kills, date: dateStamp() };
-    board.push(entry);
-    board.sort(function (a, b) { return b.score - a.score; });
-    board = board.slice(0, 5);
-    lsSet(SS.board, JSON.stringify(board));
-    const idx = board.indexOf(entry);
-    if (idx >= 0) rank = idx + 1;
+  let rank = 0, top5Rank = 0;
+  if (isRush) {
+    /* 15차(v12): 보스 러시 — 별도 최고기록(ss:bossrush)만 갱신, 일반 최고기록·랭킹은 건드리지 않는다 */
+    recordThisRun = (score > rushBest && score > 0);
+    if (score > rushBest) rushBest = Math.min(999999999, Math.floor(score));
+    if (bossKills > rushBestKills) rushBestKills = bossKills;
+    saveRush();
+  } else {
+    recordThisRun = (score > prevHigh && score > 0);
+    if (score > highScore) { highScore = score; lsSet(SS.high, String(highScore)); }
+    if (totalWave > bestWave) { bestWave = totalWave; lsSet(SS.wave, String(bestWave)); }
+    if (score > 0) {
+      const entry = { score: score, wave: totalWave, kills: kills, date: dateStamp() };
+      board.push(entry);
+      board.sort(function (a, b) { return b.score - a.score; });
+      board = board.slice(0, 5);
+      lsSet(SS.board, JSON.stringify(board));
+      const idx = board.indexOf(entry);
+      if (idx >= 0) rank = idx + 1;
+      /* 15차(v12): 점수·웨이브·스테이지·날짜를 담은 로컬 TOP 5 랭킹 보드(ss:top5) */
+      top5Rank = recordTop5({ score: score, wave: totalWave, stage: stageIdOfWave(totalWave), date: dateStamp() });
+    }
   }
   renderBoard();
   saveAch();
   if (UI.overScore) UI.overScore.textContent = fmt(score);
-  if (UI.overWave) UI.overWave.textContent = 'W' + wave + (loop > 1 ? ' · L' + loop : '');
-  if (UI.rpWaveSub) UI.rpWaveSub.textContent = '최고 W' + (bestWave || 1);
+  if (UI.overWave) UI.overWave.textContent = isRush ? 'RUSH' : ('W' + wave + (loop > 1 ? ' · L' + loop : ''));
+  if (UI.rpWaveSub) UI.rpWaveSub.textContent = isRush ? ('보스 ' + bossKills + '기 격파') : ('최고 W' + (bestWave || 1));
   if (UI.overCombo) UI.overCombo.textContent = '×' + maxCombo;
   if (UI.rpComboSub) UI.rpComboSub.textContent = '최고 배율 ×' + maxMult;
   if (UI.overKills) UI.overKills.textContent = String(kills);
   if (UI.rpBoss) UI.rpBoss.textContent = String(bossKills);
   if (UI.rpTime) UI.rpTime.textContent = fmtTime(runFrames / 60);
-  if (UI.rpHigh) UI.rpHigh.textContent = fmt(highScore);
+  if (UI.rpHigh) UI.rpHigh.textContent = fmt(isRush ? rushBest : highScore);
   if (UI.rpHighBadge) UI.rpHighBadge.textContent = recordThisRun ? '🏆 신기록 갱신!' : '최고 기록 유지';
   if (UI.rpHighCell && UI.rpHighCell.classList) UI.rpHighCell.classList.toggle('is-new', !!recordThisRun);
   if (UI.overRank) {
-    if (rank >= 1) UI.overRank.textContent = 'TOP 5 ' + rank + '위 등록!';
+    if (isRush) UI.overRank.textContent = '🔥 보스 러시 ' + bossKills + '기 격파 · 최고 ' + fmt(rushBest) + (recordThisRun ? ' (신기록!)' : '');
+    else if (rank >= 1) UI.overRank.textContent = 'TOP 5 ' + rank + '위 등록!' + (top5Rank === 1 ? ' · 새 1위' : '');
     else if (score > 0) UI.overRank.textContent = '아쉽게 TOP 5 밖이에요';
     else UI.overRank.textContent = '';
   }
@@ -4768,7 +4966,9 @@ function updatePlaying(dt) {
     if (player) addText('FEVER END', player.x, player.y - 30, '#ffe066', 0.9, 40);
   }
   /* 9차: 플레이 중 최고 기록을 넘어서는 순간 금박 토스트로 축하 (저장은 기존처럼 게임오버 때) */
-  if (!liveRecordShown && highScore > 0 && score > highScore) {
+  if (runMode === 'rush') {
+    if (!liveRecordShown && rushBest > 0 && score > rushBest) { liveRecordShown = true; triggerRecordToast(); }
+  } else if (!liveRecordShown && highScore > 0 && score > highScore) {
     liveRecordShown = true;
     triggerRecordToast();
   }
@@ -5417,8 +5617,9 @@ function drawHUD(g) {
     gold: 'rgba(243,207,135,0.46)',
     spec: 'rgba(180,240,255,0.26)'
   });
-  const wvTxt = loop > 1 ? ('W' + wave + '·L' + loop) : ('WAVE ' + wave);
-  drawText(g, wvTxt, 122, 13.2, loop > 1 ? '#ffc2f2' : '#d2f8ff', loop > 1 ? 8 : 9, 'arcade', 'center', 1, 'rgba(0,20,50,0.92)');
+  /* 15차(v12): 보스 러시에서는 웨이브 대신 RUSH 카운터를 보여 준다 */
+  const wvTxt = runMode === 'rush' ? ('RUSH ' + (bossKills + 1)) : (loop > 1 ? ('W' + wave + '·L' + loop) : ('WAVE ' + wave));
+  drawText(g, wvTxt, 122, 13.2, (loop > 1 || runMode === 'rush') ? '#ffc2f2' : '#d2f8ff', (loop > 1 || runMode === 'rush') ? 8 : 9, 'arcade', 'center', 1, 'rgba(0,20,50,0.92)');
 
   // hearts — 좌측에 5개(최대 라이프)까지 컴팩트하게
   const deckY = 39.1, deckH = 10.6;
@@ -5985,10 +6186,10 @@ function bindEvents() {
   const on = function (el, ev, fn, opt) { if (el && el.addEventListener) el.addEventListener(ev, fn, opt); };
   const click = function (el, fn) { on(el, 'click', function (e) { initAudio(); fn(e); }); };
   click(UI.btnPlay, function () { startGame(); });
-  click(UI.btnRetry, function () { startGame(); });
+  click(UI.btnRetry, function () { startGame(runMode === 'rush' ? 'rush' : 'normal'); });
   click(UI.btnResume, function () { togglePause(); });
   click(UI.btnRestartP, function () { armRestart(true); });
-  click(UI.btnRestartYes, function () { armRestart(false); startGame(); });
+  click(UI.btnRestartYes, function () { armRestart(false); startGame(runMode === 'rush' ? 'rush' : 'normal'); });
   click(UI.btnRestartNo, function () { armRestart(false); });
   click(UI.btnTitleP, function () { enterTitle(); });
   click(UI.btnTitleO, function () { enterTitle(); });
@@ -6022,6 +6223,15 @@ function bindEvents() {
     if (act === 'buyHangar') { initAudio(); buyHangar(t.getAttribute('data-id')); return; }
     if (act === 'pickStage') { initAudio(); selectStage(parseInt(t.getAttribute('data-stage'), 10)); return; }
     if (act === 'pickSkin') { initAudio(); selectSkin(t.getAttribute('data-id')); return; }
+    if (act === 'startBossRush') { initAudio(); startBossRushFromMenu(); return; }
+  });
+  on(UI.hangarPanel, 'input', function (e) {
+    const t = e.target;
+    if (t && t.id === 'volSlider') setVol(t.value);
+  });
+  on(UI.hangarPanel, 'change', function (e) {
+    const t = e.target;
+    if (t && t.id === 'volSlider') { initAudio(); setVol(t.value); if (!muted && sfxVol > 0) sfx('item'); }
   });
   click(UI.btnShare, function () { shareScore(); });
   click(UI.btnRank, function () {
@@ -6088,6 +6298,10 @@ function boot() {
   loadDaily();
   loadSkin();
   loadStage();
+  /* 15차(v12): TOP 5 보드·보스 러시 최고기록·효과음 볼륨 로드(손상 값 자동 복구) */
+  loadTop5();
+  loadRush();
+  loadVol();
   const canvas = UI.game;
   if (canvas && canvas.getContext) {
     ctx = canvas.getContext('2d');
@@ -6102,6 +6316,7 @@ function boot() {
   resetAttract();
   syncToggles();
   syncSensUI();
+  refreshVolUI();
   renderBoard();
   if (recordsRepaired) showToast('손상된 랭킹 기록을 정리했어요');
   if (UI.titleHigh) UI.titleHigh.textContent = fmt(highScore);

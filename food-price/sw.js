@@ -3,10 +3,10 @@
  * · 설치 시 앱 셸(HTML·매니페스트·아이콘)을 캐시해 인터넷 없이도 비교 표를 볼 수 있습니다.
  * · 페이지(index.html)는 "네트워크 우선 → 실패 시 캐시"라서 새 버전이 올라오면 바로 반영됩니다.
  * · 아이콘 같은 정적 파일은 "캐시 우선 + 뒤에서 갱신"입니다.
- * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v9-playstore — 10차 스마트 정렬·월간 예산 목표·물가 요약 PNG/표 복사 포함)
+ * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v10-playstore — 11차 단골 동네 3곳 비교·가족 인원 환산·물가 데이터 CSV/요약 내보내기 포함)
  */
 const CACHE_PREFIX = 'food-price-';
-const CACHE_VERSION = 'v9-playstore';
+const CACHE_VERSION = 'v10-playstore';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const APP_SHELL = [

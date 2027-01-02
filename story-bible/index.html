@@ -692,6 +692,102 @@ html[data-theme="dark"] .line-seg button.on { background: var(--gold); color: #1
   .r-fs button { min-width: 40px; padding: 0 6px; font-size: 12px; }
   .line-seg button { min-width: 46px; padding: 0 7px; font-size: 12px; }
 }
+
+/* ── 12차(v11): 아침·저녁 묵상 루틴 · 성경 66권 퀴즈 · 메모/책갈피 JSON 백업 ── */
+:root { --q-ok:#1F6B4A; --q-ok-bg:#E1F2E8; --q-bad:#9B2C1E; --q-bad-bg:#FBE7E2; }
+html[data-theme="dark"] { --q-ok:#7FE0B0; --q-ok-bg:#1C3A2C; --q-bad:#FFA48E; --q-bad-bg:#3A211C; }
+html[data-theme="sepia"] { --q-ok:#1E5C3F; --q-ok-bg:#DFEEDF; --q-bad:#8E2B1C; --q-bad-bg:#F6E0D6; }
+
+.rt-wrap, .qz-wrap, .bk-wrap { padding: 14px 20px 0; }
+.rt-card, .qz-card, .bk-card { padding: 14px 14px 12px; }
+.rt-streak { flex: none; display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 10px; border-radius: 99px; background: var(--gold-bg); border: 1px solid var(--gold-l); color: var(--gold-d); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.rt-streak.on { background: #E9C877; background-image: linear-gradient(135deg, #F7E7B8, #E9C877); color: #3A2604; }
+html[data-theme="dark"] .rt-streak.on { background-color: #4A3A17; background-image: linear-gradient(135deg, #5C4718, #4A3A17); color: #F7E7B8; }
+.rt-seg { display: flex; gap: 4px; margin-top: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 3px; }
+.rt-tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.rt-tab.on { background: var(--navy); color: #FBF3E2; font-weight: 800; box-shadow: 0 3px 10px rgba(34,48,74,.22); }
+html[data-theme="dark"] .rt-tab.on { background: var(--gold); color: #1A1D24; }
+.rt-list { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.rt-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 54px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-align: left; box-shadow: var(--sh-1, var(--shadow)); transition: transform 110ms ease-out; }
+.rt-item:active { transform: scale(.99); }
+.rt-check { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1.6px solid var(--muted); color: #FBF3E2; font-size: 14px; font-weight: 800; line-height: 1; }
+.rt-item.on { border-color: var(--gold-l); background: var(--gold-bg); }
+.rt-item.on .rt-sub { color: var(--ink); }
+.rt-item.on .rt-check { background: var(--gold-d); border-color: var(--gold-d); }
+html[data-theme="dark"] .rt-item.on .rt-check { background: var(--gold); border-color: var(--gold); color: #1A1D24; }
+.rt-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rt-label { font-size: 13.5px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+.rt-sub { font-size: 11.5px; color: var(--muted); line-height: 1.35; }
+.rt-thanks-label { display: block; margin-top: 10px; font-size: 11.5px; font-weight: 800; color: var(--gold-d); letter-spacing: .01em; }
+.rt-thanks-row { display: flex; align-items: stretch; gap: 6px; margin-top: 4px; }
+.rt-thanks { flex: 1 1 auto; min-width: 0; min-height: 44px; padding: 0 11px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 14px; box-shadow: var(--inset-field, none); }
+.rt-thanks::placeholder { color: var(--muted); }
+.rt-thanks:focus { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+.rt-thanks-save { flex: none; min-width: 56px; min-height: 44px; padding: 0 12px; border-radius: 11px; background: var(--navy); color: #FBF3E2; font-size: 12.5px; font-weight: 800; }
+html[data-theme="dark"] .rt-thanks-save { background: var(--gold); color: #1A1D24; }
+.rt-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
+.rt-note { flex: 1 1 auto; min-width: 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.rt-pct { flex: none; font-size: 12px; font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+
+/* 성경 66권 퀴즈 */
+.qz-best { flex: none; display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border-radius: 99px; background: var(--gold-bg); border: 1px solid var(--gold-l); color: var(--gold-d); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.qz-body { margin-top: 10px; }
+.qz-intro { margin: 0; font-size: 13px; color: var(--ink); line-height: 1.55; }
+.qz-intro b { color: var(--navy); }
+.qz-start, .qz-next, .qz-retry { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 18px; margin-top: 10px; border-radius: 99px; background: var(--navy); color: #FBF3E2; font-size: 13.5px; font-weight: 800; box-shadow: var(--sh-1, var(--shadow)); }
+html[data-theme="dark"] .qz-start, html[data-theme="dark"] .qz-next, html[data-theme="dark"] .qz-retry { background: var(--gold); color: #1A1D24; }
+.qz-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.qz-progress { font-size: 12px; font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+.qz-score-now { font-size: 12px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.qz-q { margin: 8px 0 0; font-family: var(--serif); font-size: 16.5px; font-weight: 700; color: var(--navy); line-height: 1.45; word-break: keep-all; }
+.qz-opts { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.qz-opt { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 50px; padding: 8px 11px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); color: var(--ink); font-size: 13.5px; font-weight: 600; text-align: left; line-height: 1.4; transition: transform 110ms ease-out; }
+.qz-opt:active { transform: scale(.99); }
+.qz-opt-no { flex: none; width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; border: 1px solid var(--line); background: var(--card); color: var(--navy); font-size: 12px; font-weight: 800; }
+.qz-opt.ok { border-color: var(--q-ok); background: var(--q-ok-bg); color: var(--q-ok); font-weight: 800; }
+.qz-opt.bad { border-color: var(--q-bad); background: var(--q-bad-bg); color: var(--q-bad); font-weight: 800; }
+.qz-opt.ok .qz-opt-no, .qz-opt.bad .qz-opt-no { border-color: currentColor; background: transparent; color: inherit; }
+.qz-opt.dim { opacity: .72; }
+.qz-exp { margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 12.5px; line-height: 1.55; color: var(--ink); word-break: keep-all; }
+.qz-exp.ok { background: var(--q-ok-bg); border: 1px solid var(--q-ok); }
+.qz-exp.bad { background: var(--q-bad-bg); border: 1px solid var(--q-bad); }
+.qz-exp-head { display: block; font-size: 13px; font-weight: 800; margin-bottom: 2px; }
+.qz-exp.ok .qz-exp-head { color: var(--q-ok); }
+.qz-exp.bad .qz-exp-head { color: var(--q-bad); }
+.qz-exp-ref { display: block; margin-top: 4px; font-size: 11.5px; font-weight: 800; color: var(--gold-d); }
+.qz-result { text-align: center; padding: 4px 0 0; }
+.qz-result-score { font-family: var(--title); font-size: 30px; font-weight: 400; color: var(--navy); line-height: 1.2; }
+.qz-result-msg { margin: 6px 0 0; font-size: 13px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.qz-result-sub { margin: 4px 0 0; font-size: 11.5px; color: var(--muted); }
+.qz-review { margin-top: 12px; text-align: left; }
+.qz-review-title { font-size: 12px; font-weight: 800; color: var(--gold-d); letter-spacing: .02em; }
+.qz-review-list { display: flex; flex-direction: column; gap: 8px; margin-top: 6px; }
+.qz-review-item { padding: 10px 12px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.qz-review-q { display: block; font-size: 13px; font-weight: 800; color: var(--navy); line-height: 1.45; word-break: keep-all; }
+.qz-review-row { display: block; margin-top: 4px; font-size: 12px; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+.qz-review-row.mine { color: var(--q-bad); font-weight: 700; }
+.qz-review-row.right { color: var(--q-ok); font-weight: 800; }
+.qz-acts { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.qz-acts .qz-next, .qz-acts .qz-retry { margin-top: 10px; }
+.qz-note { margin: 8px 0 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+/* 메모 · 책갈피 JSON 백업 */
+.bk-note { margin: 8px 0 0; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.bk-text { display: block; width: 100%; min-height: 92px; margin-top: 8px; padding: 10px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; resize: vertical; box-shadow: var(--inset-field, none); }
+.bk-text::placeholder { color: var(--muted); font-family: var(--sans); }
+.bk-text:focus { outline: none; box-shadow: 0 0 0 2px var(--gold); }
+.bk-acts { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.bk-btn { flex: 1 1 auto; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); color: var(--navy); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.bk-btn.primary { background: var(--navy); border-color: var(--navy); color: #FBF3E2; }
+html[data-theme="dark"] .bk-btn.primary { background: var(--gold); border-color: var(--gold); color: #1A1D24; }
+.bk-status { margin: 8px 0 0; min-height: 1.2em; font-size: 11.5px; font-weight: 700; color: var(--gold-d); line-height: 1.45; word-break: keep-all; }
+@media (max-width: 359px) {
+  .rt-tab { font-size: 12px; }
+  .qz-q { font-size: 15.5px; }
+  .qz-opt { font-size: 13px; }
+  .qz-result-score { font-size: 26px; }
+  .bk-btn { font-size: 12px; padding: 0 9px; }
+}
 </style>
 </head>
 <body>
@@ -792,6 +888,52 @@ html[data-theme="dark"] .line-seg button.on { background: var(--gold); color: #1
         <div class="plan-today" id="planToday"></div>
         <div class="plan-days" id="planDays" role="group" aria-label="일별 읽기 체크"></div>
         <div class="plan-foot"><span class="plan-note" id="planNote">하루 분량을 읽고 체크하면 진행률이 쌓여요</span><button type="button" class="plan-reset" id="planReset" hidden>플랜 체크 초기화</button></div>
+      </div>
+    </div>
+
+    <div class="rt-wrap" id="routineWrap">
+      <div class="plan-card rt-card" id="routineCard" aria-labelledby="routineTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">아침·저녁 묵상 루틴</span><h2 class="plan-title" id="routineTitle">오늘의 묵상 루틴 체크</h2></div>
+          <span class="rt-streak" id="routineStreak" role="status" aria-live="polite">🔥 0일 연속</span>
+        </div>
+        <div class="rt-seg" id="routineSeg" role="group" aria-label="묵상 루틴 시간 선택">
+          <button type="button" class="rt-tab on" data-routine="morning" aria-pressed="true">아침 묵상</button>
+          <button type="button" class="rt-tab" data-routine="evening" aria-pressed="false">저녁 묵상</button>
+        </div>
+        <div class="rt-list" id="routineList" role="group" aria-label="오늘의 묵상 루틴 체크리스트"></div>
+        <label class="rt-thanks-label" for="routineThanks">오늘의 감사 한 줄</label>
+        <div class="rt-thanks-row">
+          <input id="routineThanks" class="rt-thanks" type="text" maxlength="60" placeholder="감사한 일을 한 줄로 적어 보세요 (최대 60자)" autocomplete="off">
+          <button type="button" class="rt-thanks-save" id="routineThanksSave">저장</button>
+        </div>
+        <div class="rt-foot"><span class="rt-note" id="routineNote">세 항목을 모두 체크하면 오늘의 루틴 완료!</span><span class="rt-pct" id="routinePct">0 / 3</span></div>
+      </div>
+    </div>
+
+    <div class="qz-wrap" id="quizWrap">
+      <div class="plan-card qz-card" id="quizCard" aria-labelledby="quizTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">성경 66권 퀴즈</span><h2 class="plan-title" id="quizTitle">성경 상식 미니게임</h2></div>
+          <span class="qz-best" id="quizBest">최고 0 / 15</span>
+        </div>
+        <div class="qz-body" id="quizBody"></div>
+        <p class="qz-note" id="quizNote" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <div class="bk-wrap" id="backupWrap">
+      <div class="plan-card bk-card" id="backupCard" aria-labelledby="backupTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">메모 · 책갈피 백업</span><h2 class="plan-title" id="backupTitle">책별 메모와 책갈피를 JSON으로 옮겨요</h2></div>
+        </div>
+        <p class="bk-note">이 기기에 저장된 나의 읽기 메모와 책갈피를 JSON으로 내보내거나, 다른 기기에서 내보낸 JSON을 불러와 합칠 수 있어요.</p>
+        <textarea id="bkText" class="bk-text" rows="3" spellcheck="false" aria-label="메모·책갈피 JSON 내보내기·불러오기 상자" placeholder='JSON을 여기에 붙여넣고 [JSON 불러오기]를 누르세요 (예: {"bookmarks":[1],"memos":{"1":"창조의 시작"}})'></textarea>
+        <div class="bk-acts">
+          <button type="button" class="bk-btn primary" id="btnIoExport">JSON 내보내기</button>
+          <button type="button" class="bk-btn" id="btnIoImport">JSON 불러오기</button>
+        </div>
+        <p class="bk-status" id="bkStatus" role="status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -3472,6 +3614,385 @@ $('#snipList').addEventListener('click', e => {
   if (row) openBook(Number(row.dataset.snipOpen));
 });
 
+
+/* ── 12차(v11): 아침·저녁 묵상 루틴 (sb:routine · 오늘의 말씀/기도/감사 한 줄 + 스트릭) ── */
+const ROUTINE_MODES = ['morning', 'evening'];
+const ROUTINE_MODE_LABEL = { morning: '아침 묵상', evening: '저녁 묵상' };
+const ROUTINE_ITEMS = [
+  { id: 'word', label: '오늘의 말씀 읽기', sub: '오늘의 구절이나 한 권을 읽어요' },
+  { id: 'pray', label: '기도하기', sub: '감사와 소원을 하나님께 아뢰어요' },
+  { id: 'thanks', label: '감사 한 줄 적기', sub: '오늘 감사한 일을 한 줄로 남겨요' }
+];
+const ROUTINE_ITEM_IDS = ROUTINE_ITEMS.map(x => x.id);
+function emptyRoutineDay(){ return { morning: [], evening: [], thanks: { morning: '', evening: '' } }; }
+function sanitizeRoutine(v){
+  const out = { mode: 'morning', days: {} };
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+  if (ROUTINE_MODES.indexOf(v.mode) >= 0) out.mode = v.mode;
+  const today = localDateKey(new Date());
+  const src = (v.days && typeof v.days === 'object' && !Array.isArray(v.days)) ? v.days : {};
+  Object.keys(src).forEach(k => {
+    if (!parseDateKey(k) || k > today) return;
+    const raw = src[k];
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return;
+    const day = emptyRoutineDay();
+    ROUTINE_MODES.forEach(m => {
+      const arr = Array.isArray(raw[m]) ? raw[m] : [];
+      for (let i = 0; i < arr.length; i++) {
+        const id = arr[i];
+        if (typeof id === 'string' && ROUTINE_ITEM_IDS.indexOf(id) >= 0 && day[m].indexOf(id) < 0) day[m].push(id);
+      }
+      day[m] = ROUTINE_ITEM_IDS.filter(x => day[m].indexOf(x) >= 0);
+      const t = (raw.thanks && typeof raw.thanks === 'object' && !Array.isArray(raw.thanks)) ? raw.thanks[m] : '';
+      if (typeof t === 'string') day.thanks[m] = t.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+    });
+    if (day.morning.length || day.evening.length || day.thanks.morning || day.thanks.evening) out.days[k] = day;
+  });
+  const keys = Object.keys(out.days).sort();
+  if (keys.length > 120) keys.slice(0, keys.length - 120).forEach(k => { delete out.days[k]; });
+  return out;
+}
+let routineState = sanitizeRoutine(LS.get('sb:routine', null));
+(function(){
+  if (JSON.stringify(LS.get('sb:routine', null)) !== JSON.stringify(routineState)) LS.set('sb:routine', routineState);
+})();
+function saveRoutine(){ LS.set('sb:routine', routineState); }
+function routineGetDay(create){
+  const t = localDateKey(new Date());
+  if (!routineState.days[t]) {
+    if (!create) return emptyRoutineDay();
+    routineState.days[t] = emptyRoutineDay();
+  }
+  return routineState.days[t];
+}
+function routineDayEmpty(day){
+  return !day || (!day.morning.length && !day.evening.length && !day.thanks.morning && !day.thanks.evening);
+}
+function routinePruneToday(){
+  const t = localDateKey(new Date());
+  if (routineState.days[t] && routineDayEmpty(routineState.days[t])) delete routineState.days[t];
+}
+function routineComplete(day, mode){ return !!day && ROUTINE_ITEM_IDS.every(id => Array.isArray(day[mode]) && day[mode].indexOf(id) >= 0); }
+function routineStreak(){
+  const now = new Date();
+  const today = localDateKey(now);
+  const yestDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1);
+  const yest = localDateKey(yestDate);
+  function doneOn(k){ const d = routineState.days[k]; return routineComplete(d, 'morning') || routineComplete(d, 'evening'); }
+  let cursor;
+  if (doneOn(today)) cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  else if (doneOn(yest)) cursor = yestDate;
+  else return 0;
+  let count = 0;
+  while (doneOn(localDateKey(cursor))) {
+    count++;
+    cursor = new Date(cursor.getFullYear(), cursor.getMonth(), cursor.getDate() - 1);
+  }
+  return count;
+}
+function renderRoutine(){
+  if (!$('#routineCard')) return;
+  const day = routineGetDay(false);
+  const mode = routineState.mode;
+  document.querySelectorAll('#routineSeg .rt-tab').forEach(b => {
+    const on = b.dataset.routine === mode;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const list = $('#routineList');
+  if (list) {
+    let html = '';
+    ROUTINE_ITEMS.forEach(it => {
+      const on = day[mode].indexOf(it.id) >= 0;
+      html += '<button type="button" class="rt-item' + (on ? ' on' : '') + '" data-routine-item="' + it.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(it.label + (on ? ' 완료 취소' : ' 완료 체크')) + '">' +
+        '<span class="rt-check" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+        '<span class="rt-body"><span class="rt-label">' + esc(it.label) + '</span><span class="rt-sub">' + esc(it.sub) + '</span></span></button>';
+    });
+    list.innerHTML = html;
+  }
+  const cnt = day[mode].length;
+  const pct = $('#routinePct'); if (pct) pct.textContent = cnt + ' / 3';
+  const note = $('#routineNote');
+  if (note) note.textContent = cnt === 3 ? (ROUTINE_MODE_LABEL[mode] + ' 오늘의 루틴 완료! 내일도 이어 보세요') : (cnt === 0 ? '세 항목을 모두 체크하면 오늘의 루틴 완료!' : ROUTINE_MODE_LABEL[mode] + ' 루틴 ' + (3 - cnt) + '개 남았어요');
+  const thanksInput = $('#routineThanks');
+  if (thanksInput && document.activeElement !== thanksInput) thanksInput.value = day.thanks[mode] || '';
+  const sb = $('#routineStreak');
+  if (sb) { const n = routineStreak(); sb.textContent = '🔥 ' + n + '일 연속'; sb.classList.toggle('on', n > 0); sb.setAttribute('aria-label', '묵상 루틴 연속 ' + n + '일'); }
+}
+function toggleRoutineItem(id){
+  if (ROUTINE_ITEM_IDS.indexOf(id) < 0) return;
+  const day = routineGetDay(true);
+  const mode = routineState.mode;
+  const arr = day[mode].slice();
+  const i = arr.indexOf(id);
+  let added = false;
+  if (i >= 0) arr.splice(i, 1); else { arr.push(id); added = true; }
+  day[mode] = ROUTINE_ITEM_IDS.filter(x => arr.indexOf(x) >= 0);
+  routinePruneToday();
+  saveRoutine(); renderRoutine();
+  const item = ROUTINE_ITEMS.filter(x => x.id === id)[0];
+  const label = item ? item.label : '루틴';
+  if (added && routineComplete(day, mode)) showToastSafe(ROUTINE_MODE_LABEL[mode] + ' 루틴 완료! 🔥 ' + routineStreak() + '일 연속');
+  else if (added) showToastSafe(label + ' 체크!');
+  else showToastSafe(label + ' 체크를 해제했어요');
+}
+function saveRoutineThanks(){
+  const input = $('#routineThanks'); if (!input) return;
+  const mode = routineState.mode;
+  const val = input.value.replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 60);
+  let day = routineGetDay(true);
+  input.value = val;
+  day.thanks[mode] = val;
+  const arr = day[mode].slice();
+  const has = arr.indexOf('thanks') >= 0;
+  if (val && !has) arr.push('thanks');
+  if (!val && has) arr.splice(arr.indexOf('thanks'), 1);
+  day[mode] = ROUTINE_ITEM_IDS.filter(x => arr.indexOf(x) >= 0);
+  routinePruneToday();
+  saveRoutine(); renderRoutine();
+  showToastSafe(val ? '오늘의 감사 한 줄을 저장했어요' : '감사 한 줄을 비웠어요');
+}
+$('#routineSeg').addEventListener('click', e => {
+  const b = e.target.closest('.rt-tab'); if (!b) return;
+  const m = b.dataset.routine;
+  if (ROUTINE_MODES.indexOf(m) < 0 || routineState.mode === m) return;
+  routineState.mode = m; saveRoutine(); renderRoutine();
+});
+$('#routineList').addEventListener('click', e => {
+  const b = e.target.closest('[data-routine-item]');
+  if (b) toggleRoutineItem(b.dataset.routineItem);
+});
+$('#routineThanksSave').addEventListener('click', saveRoutineThanks);
+$('#routineThanks').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); saveRoutineThanks(); } });
+
+/* ── 12차(v11): 성경 66권 퀴즈 미니게임 (핵심 질문 15문항 내장 · 즉시 해설 · 점수/오답 복습 · sb:quiz) ── */
+const QUIZ_BANK = [
+  { q: '성경은 모두 몇 권일까요?', opts: ['39권', '66권', '27권', '73권'], ans: 1, ref: '구약 39권 + 신약 27권', exp: '성경은 구약 39권과 신약 27권을 합쳐 모두 66권이에요.' },
+  { q: '창세기에서 하나님이 노아에게 만들게 하신 것은 무엇일까요?', opts: ['성막', '방주', '성전', '탑'], ans: 1, ref: '창세기 6:14', exp: '노아는 하나님의 말씀대로 큰 배, 곧 방주를 만들어 가족과 동물들을 홍수에서 구했어요.' },
+  { q: '이스라엘 백성을 이집트에서 이끌어 낸 지도자는 누구일까요?', opts: ['아브라함', '다윗', '모세', '여호수아'], ans: 2, ref: '출애굽기 3:10', exp: '하나님은 모세를 불러 이스라엘을 이집트에서 이끌어 내라고 하셨어요.' },
+  { q: '홍해가 갈라지고 백성이 마른 땅으로 건너는 이야기가 나오는 책은?', opts: ['창세기', '민수기', '여호수아', '출애굽기'], ans: 3, ref: '출애굽기 14:21-22', exp: '출애굽기 14장에서 하나님이 홍해를 갈라 이스라엘 백성이 바다를 건너게 하셨어요.' },
+  { q: '골리앗을 쓰러뜨린 소년은 누구일까요?', opts: ['삼손', '요나단', '다윗', '솔로몬'], ans: 2, ref: '사무엘상 17:49', exp: '소년 다윗은 물매와 돌로 거인 골리앗을 쓰러뜨렸어요.' },
+  { q: '사자굴에 던져졌지만 하나님이 지켜 주셔서 해를 입지 않은 사람은?', opts: ['다니엘', '요셉', '에스더', '엘리야'], ans: 0, ref: '다니엘 6:22', exp: '다니엘은 날마다 기도하던 이유로 사자굴에 들어갔지만 하나님이 사자들의 입을 막아 주셨어요.' },
+  { q: '큰 물고기 배 속에서 기도한 뒤 니느웨로 간 선지자는 누구일까요?', opts: ['엘리야', '요나', '아모스', '호세아'], ans: 1, ref: '요나 1:17', exp: '도망치던 요나는 큰 물고기 배 속에서 회개하고 기도한 뒤 니느웨로 가서 말씀을 전했어요.' },
+  { q: '예수님이 태어나신 곳은 어디일까요?', opts: ['나사렛', '예루살렘', '가버나움', '베들레헴'], ans: 3, ref: '누가복음 2:4-7', exp: '예수님은 유대 베들레헴에서 태어나 구유에 누이셨어요.' },
+  { q: '예수님이 행하신 첫 번째 기적은 무엇일까요?', opts: ['물을 포도주로 바꾼 일', '바다를 잠잠하게 한 일', '오천 명을 먹인 일', '나사로를 살린 일'], ans: 0, ref: '요한복음 2:1-11', exp: '가나 혼인잔치에서 예수님은 물을 포도주로 바꾸셨어요. 요한복음이 기록한 첫 기적이에요.' },
+  { q: '산상수훈과 팔복이 가장 길게 기록된 복음서는?', opts: ['마가복음', '누가복음', '마태복음', '요한복음'], ans: 2, ref: '마태복음 5-7장', exp: '마태복음 5장부터 7장에 산상수훈이 길게 기록되어 있고, 그 시작이 팔복이에요.' },
+  { q: '예수님의 열두 제자 중 하나로, 예수님을 세 번 부인한 사람은?', opts: ['요한', '베드로', '도마', '유다'], ans: 1, ref: '누가복음 22:54-62', exp: '베드로는 예수님이 잡히신 밤에 세 번 예수님을 모른다고 말했지만, 뒤에 회개하고 다시 사도가 되었어요.' },
+  { q: '“사랑은 오래 참고 사랑은 온유하며”라는 말씀이 나오는 책은?', opts: ['로마서', '고린도전서', '빌립보서', '야고보서'], ans: 1, ref: '고린도전서 13:4', exp: '사도 바울이 고린도 교회에 보낸 편지, 고린도전서 13장의 사랑의 노래예요.' },
+  { q: '성령의 열매 아홉 가지 중 첫 번째는 무엇일까요?', opts: ['기쁨', '평화', '사랑', '오래 참음'], ans: 2, ref: '갈라디아서 5:22', exp: '성령의 열매는 사랑, 기쁨, 평화, 오래 참음으로 시작해요. 그중 첫 번째가 사랑이에요.' },
+  { q: '구약에서 가장 짧은 예언서는 무엇일까요?', opts: ['오바댜', '학개', '나훔', '말라기'], ans: 0, ref: '오바댜 1장', exp: '오바댜는 한 장, 21절로 된 구약에서 가장 짧은 예언서예요.' },
+  { q: '성경의 마지막 책은 무엇일까요?', opts: ['유다서', '요한계시록', '말라기', '히브리서'], ans: 1, ref: '요한계시록 22:21', exp: '성경의 마지막 책은 사도 요한이 쓴 요한계시록이에요.' }
+];
+const QUIZ_TOTAL = QUIZ_BANK.length;
+function sanitizeQuiz(v){
+  const out = { best: 0, plays: 0 };
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+  const b = Number(v.best), p = Number(v.plays);
+  if (Number.isInteger(b) && b >= 0 && b <= QUIZ_TOTAL) out.best = b;
+  if (Number.isInteger(p) && p >= 0 && p <= 9999) out.plays = p;
+  return out;
+}
+let quizState = sanitizeQuiz(LS.get('sb:quiz', null));
+(function(){
+  if (JSON.stringify(LS.get('sb:quiz', null)) !== JSON.stringify(quizState)) LS.set('sb:quiz', quizState);
+})();
+let quizRun = null;
+function quizStart(ids){
+  const list = (Array.isArray(ids) && ids.length) ? ids.slice() : QUIZ_BANK.map((_, i) => i);
+  quizRun = { ids: list, idx: 0, answers: [], done: false, correct: 0, wrong: [] };
+  renderQuiz();
+  try { const el = $('#quizCard'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {}
+}
+function quizAnswer(opt){
+  if (!quizRun || quizRun.done) return;
+  if (quizRun.answers[quizRun.idx] !== undefined) return;
+  const q = QUIZ_BANK[quizRun.ids[quizRun.idx]];
+  if (!(opt >= 0 && opt < q.opts.length)) return;
+  quizRun.answers[quizRun.idx] = opt;
+  renderQuiz();
+}
+function quizNext(){
+  if (!quizRun || quizRun.done) return;
+  if (quizRun.answers[quizRun.idx] === undefined) return;
+  if (quizRun.idx < quizRun.ids.length - 1) { quizRun.idx++; renderQuiz(); }
+  else quizFinish();
+}
+function quizFinish(){
+  if (!quizRun || quizRun.done) return;
+  let correct = 0; const wrong = [];
+  quizRun.ids.forEach((qi, i) => {
+    if (quizRun.answers[i] === QUIZ_BANK[qi].ans) correct++;
+    else wrong.push(i);
+  });
+  quizRun.done = true; quizRun.correct = correct; quizRun.wrong = wrong;
+  let newBest = false;
+  if (quizRun.ids.length === QUIZ_TOTAL) {
+    quizState.plays = Math.min(9999, quizState.plays + 1);
+    if (correct > quizState.best) { quizState.best = correct; newBest = true; }
+    LS.set('sb:quiz', quizState);
+  }
+  renderQuiz();
+  showToastSafe('퀴즈 완료! ' + correct + ' / ' + quizRun.ids.length + '점' + (newBest ? ' · 최고 기록!' : ''));
+}
+function quizReviewHTML(list, titleTxt){
+  let h = '<div class="qz-review"><div class="qz-review-title">' + esc(titleTxt) + '</div><div class="qz-review-list">';
+  list.forEach(i => {
+    const q = QUIZ_BANK[quizRun.ids[i]];
+    const mine = quizRun.answers[i];
+    h += '<div class="qz-review-item">' +
+      '<span class="qz-review-q">' + esc(q.q) + '</span>' +
+      (mine === undefined ? '<span class="qz-review-row mine">내 답 · 고르지 않음</span>' : '<span class="qz-review-row mine">내 답 · ' + esc(q.opts[mine]) + '</span>') +
+      '<span class="qz-review-row right">정답 · ' + esc(q.opts[q.ans]) + '</span>' +
+      '<span class="qz-review-row">' + esc(q.exp) + '</span>' +
+      '<span class="qz-review-row">' + esc(q.ref) + '</span></div>';
+  });
+  h += '</div></div>';
+  return h;
+}
+function renderQuiz(){
+  if (!$('#quizCard')) return;
+  const body = $('#quizBody'), best = $('#quizBest'), note = $('#quizNote');
+  if (best) best.textContent = '최고 ' + quizState.best + ' / ' + QUIZ_TOTAL;
+  if (!body) return;
+  if (!quizRun) {
+    if (note) note.textContent = quizState.plays > 0 ? ('지금까지 ' + quizState.plays + '번 풀었어요 · 최고 ' + quizState.best + '점') : '핵심 질문 15문항 · 오프라인에서도 풀 수 있어요';
+    body.innerHTML = '<p class="qz-intro">성경 66권에서 꼭 알아 둘 <b>핵심 질문 15문항</b>이에요. 보기를 고르면 바로 정답과 해설을 보여 주고, 마지막에는 점수와 오답 복습까지 할 수 있어요.</p>' +
+      '<button type="button" class="qz-start" id="quizStart">퀴즈 시작</button>';
+    return;
+  }
+  if (quizRun.done) {
+    const total = quizRun.ids.length, correct = quizRun.correct;
+    const pct = Math.round(correct / total * 100);
+    let msg;
+    if (correct === total) msg = '만점이에요! 성경 66권 박사님! 🏆';
+    else if (pct >= 80) msg = '아주 훌륭해요! 조금만 더 하면 만점이에요.';
+    else if (pct >= 60) msg = '잘 풀었어요! 오답을 복습해 볼까요?';
+    else msg = '오답을 하나씩 다시 보면 금방 익숙해져요.';
+    if (note) note.textContent = quizRun.ids.length === QUIZ_TOTAL ? '다시 풀면 최고 기록에 도전할 수 있어요' : '오답만 다시 푼 결과예요';
+    let html = '<div class="qz-result"><div class="qz-result-score">' + correct + ' / ' + total + '점</div>' +
+      '<p class="qz-result-msg">' + esc(msg) + '</p>' +
+      '<p class="qz-result-sub">정답률 ' + pct + '% · 최고 기록 ' + quizState.best + ' / ' + QUIZ_TOTAL + '</p></div>';
+    if (quizRun.wrong.length) html += quizReviewHTML(quizRun.wrong, '오답 복습 · ' + quizRun.wrong.length + '문항');
+    else html += '<div class="qz-review"><div class="qz-review-title">틀린 문제가 없어요 · 전부 맞혔어요! 🎉</div></div>';
+    html += '<div class="qz-acts">' +
+      (quizRun.wrong.length ? '<button type="button" class="qz-retry" id="quizWrongRetry">오답만 다시 풀기</button>' : '') +
+      '<button type="button" class="qz-retry" id="quizRetry">전체 다시 풀기</button></div>';
+    body.innerHTML = html;
+    return;
+  }
+  const qIdx = quizRun.ids[quizRun.idx];
+  const q = QUIZ_BANK[qIdx];
+  const answered = quizRun.answers[quizRun.idx] !== undefined;
+  const mine = quizRun.answers[quizRun.idx];
+  const total = quizRun.ids.length;
+  let solved = 0;
+  for (let i = 0; i < total; i++) { if (quizRun.answers[i] === QUIZ_BANK[quizRun.ids[i]].ans) solved++; }
+  if (note) note.textContent = '보기를 고르면 정답 해설이 바로 나와요';
+  let html = '<div class="qz-top"><span class="qz-progress">문제 ' + (quizRun.idx + 1) + ' / ' + total + '</span><span class="qz-score-now">맞힌 문제 ' + solved + '</span></div>' +
+    '<h3 class="qz-q" id="quizQ">' + esc(q.q) + '</h3><div class="qz-opts" id="quizOpts" role="group" aria-label="보기 선택">';
+  q.opts.forEach((o, i) => {
+    let cls = 'qz-opt';
+    if (answered) {
+      if (i === q.ans) cls += ' ok';
+      else if (i === mine) cls += ' bad';
+      else cls += ' dim';
+    }
+    html += '<button type="button" class="' + cls + '" data-quiz-opt="' + i + '"' + (answered ? ' disabled' : '') + ' aria-label="' + esc((i + 1) + '번 보기 ' + o) + '">' +
+      '<span class="qz-opt-no" aria-hidden="true">' + (i + 1) + '</span><span class="qz-opt-txt">' + esc(o) + '</span></button>';
+  });
+  html += '</div>';
+  if (answered) {
+    const ok = mine === q.ans;
+    html += '<div class="qz-exp ' + (ok ? 'ok' : 'bad') + '" id="quizExp" role="status" aria-live="polite">' +
+      '<span class="qz-exp-head">' + (ok ? '정답이에요! ✓' : ('앗, 오답이에요 · 정답은 ' + esc(q.opts[q.ans]))) + '</span>' +
+      esc(q.exp) + '<span class="qz-exp-ref">' + esc(q.ref) + '</span></div>' +
+      '<button type="button" class="qz-next" id="quizNext">' + (quizRun.idx < total - 1 ? '다음 문제' : '결과 보기') + '</button>';
+  }
+  body.innerHTML = html;
+}
+$('#quizBody').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.id === 'quizStart') { quizStart(null); return; }
+  if (b.id === 'quizNext') { quizNext(); return; }
+  if (b.id === 'quizRetry') { quizStart(null); return; }
+  if (b.id === 'quizWrongRetry') { if (quizRun && quizRun.wrong && quizRun.wrong.length) quizStart(quizRun.wrong.map(i => quizRun.ids[i])); return; }
+  const opt = e.target.closest('[data-quiz-opt]');
+  if (opt) quizAnswer(Number(opt.dataset.quizOpt));
+});
+
+/* ── 12차(v11): 책별 메모/책갈피 JSON 내보내기·불러오기 (손상 값 안전 정규화) ── */
+function buildBackupPayload(){
+  const memos = {};
+  Object.keys(memoMap).map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 66).sort((a, b) => a - b).forEach(n => { memos[n] = memoMap[n]; });
+  return {
+    app: 'story-bible-66',
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    bookmarks: [...bmSet].sort((a, b) => a - b),
+    memos: memos
+  };
+}
+function exportBackupJSON(){
+  const payload = buildBackupPayload();
+  const text = JSON.stringify(payload, null, 2);
+  const ta = $('#bkText'); if (ta) ta.value = text;
+  const bmN = payload.bookmarks.length, memoN = Object.keys(payload.memos).length;
+  const st = $('#bkStatus');
+  copyText(text).then(ok => {
+    if (st) st.textContent = ok ? ('메모 ' + memoN + '개 · 책갈피 ' + bmN + '개를 JSON으로 내보냈어요 (클립보드에 복사됨)') : ('메모 ' + memoN + '개 · 책갈피 ' + bmN + '개를 JSON으로 만들었어요 · 아래 상자에서 복사해 주세요');
+    showToastSafe(ok ? '메모·책갈피 JSON을 클립보드에 복사했어요' : '메모·책갈피 JSON을 만들었어요');
+  });
+}
+function importBackupJSON(){
+  const ta = $('#bkText'); const st = $('#bkStatus');
+  const raw = ta ? ta.value.trim() : '';
+  if (!raw) {
+    if (st) st.textContent = '불러올 JSON을 먼저 붙여넣어 주세요.';
+    showToastSafe('붙여넣은 JSON이 없어요');
+    return;
+  }
+  let data = null;
+  try { data = JSON.parse(raw); } catch (e) { data = null; }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    if (st) st.textContent = 'JSON을 읽지 못했어요. [JSON 내보내기]로 만든 형식을 그대로 붙여넣어 주세요.';
+    showToastSafe('JSON 형식이 올바르지 않아요');
+    return;
+  }
+  const hasBm = Object.prototype.hasOwnProperty.call(data, 'bookmarks');
+  const hasMemo = Object.prototype.hasOwnProperty.call(data, 'memos');
+  if (!hasBm && !hasMemo) {
+    if (st) st.textContent = '책갈피(bookmarks)나 메모(memos) 항목이 없어요.';
+    showToastSafe('불러올 책갈피·메모가 없어요');
+    return;
+  }
+  const bmIn = toReadList(data.bookmarks);
+  const memoIn = toMemoMap(data.memos);
+  let bmAdded = 0, memoAdded = 0, memoUpd = 0;
+  bmIn.forEach(n => { if (!bmSet.has(n)) { bmSet.add(n); bmAdded++; } });
+  Object.keys(memoIn).forEach(k => {
+    const n = Number(k);
+    if (!(Number.isInteger(n) && n >= 1 && n <= 66)) return;
+    if (memoMap[n] === memoIn[k]) return;
+    if (memoMap[n] === undefined) memoAdded++; else memoUpd++;
+    memoMap[n] = memoIn[k];
+  });
+  LS.set('sb:bookmarks', [...bmSet].sort((a, b) => a - b));
+  LS.set('sb:memos', memoMap);
+  renderBmCount();
+  renderList();
+  const changed = bmAdded + memoAdded + memoUpd;
+  if (st) {
+    st.textContent = changed
+      ? ('불러왔어요 · 책갈피 ' + bmAdded + '개 추가 · 메모 ' + memoAdded + '개 추가' + (memoUpd ? (' · ' + memoUpd + '개 업데이트') : '') + ' (총 책갈피 ' + bmSet.size + ' · 메모 ' + Object.keys(memoMap).length + ')')
+      : '새로 추가된 책갈피·메모가 없어요 (이미 같은 내용이 있어요)';
+  }
+  showToastSafe(changed ? '메모·책갈피 JSON을 불러왔어요' : '새로 불러올 내용이 없어요');
+}
+$('#btnIoExport').addEventListener('click', exportBackupJSON);
+$('#btnIoImport').addEventListener('click', importBackupJSON);
+window.__sbQuiz = { bank: QUIZ_BANK };
+
 window.__appBack = function(){
   if (!$('#bmSheet').hidden) { closeBmSheet(); return true; }
   if ($('#cardSheet') && !$('#cardSheet').hidden) { closeCardSheet(); return true; }
@@ -3490,6 +4011,8 @@ window.__appBack = function(){
 applyTheme();
 applyFont();
 renderPlan();
+renderRoutine();
+renderQuiz();
 renderStreak();
 renderRec();
 renderList();

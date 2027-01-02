@@ -1609,6 +1609,65 @@ button { font-family: inherit; color: inherit; }
 .result-rec b { color: #fff3d6; }
 .result-rec em { font-style: normal; color: #8dffc0; font-weight: 700; }
 /* ===== 14차(v11) END ===== */
+/* ===== 15차(v12) 한수 · 정통 바둑 — 명국 따라 두기 · 초읽기 · 사활 필터 ===== */
+.mg-card { padding: 11px 12px 12px; }
+.mg-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 2px; }
+.mg-title { margin: 0; font-family: "Galmuri11", monospace; font-size: 14px; font-weight: 400; color: #ffe2bd; }
+.mg-sub { font-size: 10.5px; color: #a99b84; white-space: nowrap; }
+.mg-row { display: flex; align-items: center; gap: 9px; width: 100%; padding: 9px 10px; margin-top: 6px; text-align: left; border-radius: 12px; border: 1px solid rgba(233, 201, 140, .3); background: linear-gradient(180deg, rgba(30, 26, 22, .92), rgba(12, 10, 9, .94)); color: #f4ecda; }
+.mg-row:active { transform: translateY(1px); }
+.mg-row.done { border-color: rgba(125, 255, 176, .45); }
+.mg-ico { flex: 0 0 auto; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; font-size: 17px; color: #2a1602; background: linear-gradient(180deg, #ffe98a, #d9a94e); }
+.mg-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.mg-txt b { font-size: 13px; color: #fff3d6; }
+.mg-txt .mg-done { font-style: normal; font-size: 10.5px; font-weight: 700; color: #8dffc0; }
+.mg-txt small { font-size: 11px; color: #cdbfae; line-height: 1.35; }
+.mg-txt em { font-style: normal; font-size: 10.5px; color: #a99b84; }
+.mg-go { flex: 0 0 auto; font-size: 11.5px; font-weight: 700; color: #ffe2a6; white-space: nowrap; }
+.mg-note { margin: 8px 0 0; font-size: 10.5px; line-height: 1.45; color: #a99b84; }
+
+.mg-play .mg-info { display: flex; flex-direction: column; align-items: center; gap: 2px; text-align: center; margin: 2px 2px 6px; }
+.mg-kicker { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #e9c98c; }
+.mg-name { font-family: "Hahmlet", "Noto Serif KR", serif; font-size: 20px; font-weight: 800; color: #f8e3b6; }
+.mg-info small { font-size: 11.5px; color: #cdbfae; }
+.mg-progress { margin: 8px 2px 6px; }
+.mg-prog-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; color: #d6cbb4; margin-bottom: 4px; }
+.mg-prog-head b { font-family: "JetBrains Mono", monospace; color: #ffe2a6; }
+.mg-bar { height: 6px; border-radius: 4px; background: #100d0a; border: 1px solid rgba(233, 201, 140, .28); overflow: hidden; }
+.mg-bar i { display: block; height: 100%; background: linear-gradient(90deg, #b98f4d, #ffe08a); }
+.mg-desc-card { padding: 10px 12px 11px; margin-bottom: 8px; }
+.mg-desc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 4px; font-size: 11px; font-weight: 700; color: #ffe2a6; }
+.mg-desc-mv { font-family: "JetBrains Mono", monospace; color: #f4ecda; font-weight: 700; }
+.mg-desc { margin: 0; font-size: 13px; line-height: 1.55; color: #f4ecda; }
+.mg-hint { margin-bottom: 8px; padding: 9px 11px; border-radius: 12px; border: 1px solid rgba(98, 212, 176, .55); background: rgba(14, 40, 34, .78); font-size: 12.5px; line-height: 1.5; color: #c9f5e6; }
+.mg-hint b { display: block; font-size: 11px; color: #8ae8c9; margin-bottom: 2px; }
+.mg-hint span { color: #e8fbf4; }
+.mg-lesson { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(233, 201, 140, .26); background: rgba(233, 201, 140, .1); font-size: 12px; line-height: 1.5; color: #f1dfb8; }
+.mg-complete { margin-bottom: 8px; padding: 9px 11px; border-radius: 12px; text-align: center; font-size: 13px; font-weight: 700; color: #a8ffd0; border: 1px solid rgba(125, 255, 176, .5); background: rgba(14, 40, 28, .78); }
+.mg-complete small { display: block; margin-top: 4px; font-weight: 400; font-size: 11.5px; color: #d7f5e2; }
+.mg-dock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.25fr); gap: 7px; }
+.mg-btn { min-height: 46px; padding: 4px 6px; border-radius: 13px; border: 1px solid rgba(233, 201, 140, .32); background: linear-gradient(180deg, #232632, #14161d); color: #f4ecda; font-family: "Galmuri11", monospace; font-size: 12px; }
+.mg-btn:disabled { opacity: .45; }
+.mg-btn:active:not(:disabled) { transform: translateY(1px); }
+.mg-btn.hint { color: #ffe9bd; border-color: rgba(233, 201, 140, .5); }
+.mg-btn.hint[aria-pressed="true"] { color: #2a1602; font-weight: 700; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.mg-btn.primary { color: #2a1602; font-weight: 700; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.mg-dock2 { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 7px; }
+.mg-subbtn { min-height: 40px; border-radius: 12px; border: 1px solid rgba(233, 201, 140, .24); background: #17131c; color: #e6d4b8; font-family: "Galmuri11", monospace; font-size: 11.5px; }
+.mg-subbtn:disabled { opacity: .45; }
+
+.byo-chip { display: inline-block; margin-left: 7px; padding: 1px 7px; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 800; color: #2a1602; background: linear-gradient(180deg, #ffe98a, #e2a83a); vertical-align: middle; white-space: nowrap; }
+.byo-chip.low { color: #ffffff; background: #9c3a2e; border: 1px solid #ff8a78; }
+.byo-note { margin: -4px 2px 12px; font-size: 12px; line-height: 1.5; color: #f1dfb8; background: rgba(233, 201, 140, .1); border: 1px solid rgba(233, 201, 140, .26); padding: 8px 10px; border-radius: 10px; }
+
+.pz-filter { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 2px 0 6px; }
+.pz-fchip { min-height: 38px; padding: 3px 2px; border-radius: 11px; border: 1px solid rgba(233, 201, 140, .24); background: #17131c; color: #e6d4b8; font-family: "Galmuri11", monospace; font-size: 12px; white-space: nowrap; }
+.pz-fchip b { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #ffe2a6; }
+.pz-fchip.on { color: #2a1602; font-weight: 700; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.pz-fchip.on b { color: #2a1602; }
+.pz-fchip:active { transform: translateY(1px); }
+.pz-random { width: 100%; min-height: 42px; margin-bottom: 9px; border-radius: 12px; border: 1px solid rgba(98, 212, 176, .5); background: rgba(20, 52, 44, .85); color: #c9f5e6; font-family: "Galmuri11", monospace; font-size: 12.5px; font-weight: 700; }
+.pz-random:active { transform: translateY(1px); }
 </style>
 </head>
 <body>
@@ -2449,12 +2508,15 @@ button { font-family: inherit; color: inherit; }
     settings: 'hs:settings', wallet: 'hs:wallet', save: 'hs:save',
     games: 'hs:games', puzzles: 'hs:puzzles', stats: 'hs:stats', favs: 'hs:favs',
     /* 14차(v11): 오늘의 사활 챌린지 스트릭 */
-    challenge: 'hs:challenge'
+    challenge: 'hs:challenge',
+    /* 15차(v12): 명국 따라 두기 완주 기록 */
+    meiguk: 'hs:meiguk'
   };
 
   function defaultSettings() {
     /* 13차(v10): recent = 최근 3수 순서 강조 토글 (기존 키는 그대로) */
-    return { sound: true, coords: true, confirm: true, numbers: false, recent: true, trend: false, autoLevel: true, boardSkin: 'kaya', stoneSkin: 'classic' };
+    /* 15차(v12): byo = 초읽기(0 없음 | 30 | 60초) · pzLevel = 사활 난이도 필터(all|1|2|3) */
+    return { sound: true, coords: true, confirm: true, numbers: false, recent: true, trend: false, autoLevel: true, boardSkin: 'kaya', stoneSkin: 'classic', byo: 0, pzLevel: 'all' };
   }
 
   function defaultWallet() {
@@ -2670,6 +2732,10 @@ button { font-family: inherit; color: inherit; }
     var okS = false, c;
     for (c = 0; c < STONES.length; c++) if (STONES[c].id === s.stoneSkin) okS = true;
     if (!okS) s.stoneSkin = d.stoneSkin;
+    /* 15차(v12): 초읽기·사활 필터 손상 값 복구 */
+    var byoN = Number(s.byo);
+    s.byo = (byoN === 30 || byoN === 60) ? byoN : 0;
+    if (s.pzLevel !== '1' && s.pzLevel !== '2' && s.pzLevel !== '3') s.pzLevel = 'all';
     return s;
   }
   function saveSettings(s) { return writeJSON(KEYS.settings, s); }
@@ -2986,6 +3052,25 @@ button { font-family: inherit; color: inherit; }
       reason: '아직 표본이 2판 미만이라 기본 ' + lvD.short + '(' + lvD.name + ')부터 추천합니다' };
   }
 
+  /* 15차(v12): 명국 따라 두기 완주 기록 (hs:meiguk) */
+  function loadMeigukDone() {
+    var out = {};
+    var a = readJSON(KEYS.meiguk, null);
+    var list = (global.HS && global.HS.MEIGUK) || [];
+    if (Array.isArray(a)) {
+      for (var i = 0; i < a.length; i++) {
+        for (var j = 0; j < list.length; j++) if (a[i] === list[j].id) out[a[i]] = true;
+      }
+    }
+    return out;
+  }
+  function saveMeigukDone(o) {
+    var list = (global.HS && global.HS.MEIGUK) || [];
+    var ids = [];
+    for (var i = 0; i < list.length; i++) if (o && o[list[i].id]) ids.push(list[i].id);
+    return writeJSON(KEYS.meiguk, ids);
+  }
+
   // ─────────────────────────────── 내보내기
   global.HS = {
     LETTERS: LETTERS,
@@ -3051,6 +3136,8 @@ button { font-family: inherit; color: inherit; }
     challengeStatus: challengeStatus,
     recordChallengeSolve: recordChallengeSolve,
     recommendDifficulty: recommendDifficulty,
+    loadMeigukDone: loadMeigukDone,
+    saveMeigukDone: saveMeigukDone,
     readJSON: readJSON,
     writeJSON: writeJSON,
     removeKey: removeKey
@@ -3190,6 +3277,64 @@ button { font-family: inherit; color: inherit; }
   HS.parseSetup = parseSetup;
   HS.findPuzzle = findPuzzle;
   HS.PuzzleSession = PuzzleSession;
+})(typeof window !== 'undefined' ? window : globalThis);
+
+/* ═══════════════════════════════════════════════════════════════
+   한수 · 정통 바둑 — 15차(v12): 명국 따라 두기 프리셋 3선 (오프라인 내장)
+   · 공개 기보(SGF) 3국을 규칙 엔진으로 검증해 수순을 내장했다.
+     ① 이세돌 vs 알파고 4국(2016, 신의 한 수 백 78수) ② 슈사쿠 vs 겐난(1846, 이적의 한 수 흑 127수)
+     ③ 이세돌 vs 홍장식(2003, 깨진 축)
+   ═══════════════════════════════════════════════════════════════ */
+(function (global) {
+  'use strict';
+  var HS = global.HS;
+  var MEIGUK = [{"id": "mg_alphago", "title": "이세돌 vs 알파고 4국", "sub": "신의 한 수 · 백 78수", "event": "딥마인드 챌린지 매치 4국", "date": "2016.03.13", "black": "알파고 9단", "white": "이세돌 9단", "result": "백 불계승", "komi": 7.5, "desc": "2016년 3월 13일 서울에서 열린 딥마인드 챌린지 매치 4국. 이세돌 9단이 백으로 알파고를 꺾고 시리즈 첫 승(1승 3패)을 거둔, \"인류의 마지막 승리\"로 불리는 대국입니다.", "lesson": "교훈: 형세가 어려워도 상대의 이음새를 노리는 절단 한 수가 판을 뒤집을 수 있습니다.", "moves": ["Q16", "D4", "C16", "R4", "P4", "P3", "O3", "Q3", "C6", "F3", "N4", "Q5", "J3", "E17", "H16", "C13", "E16", "C10", "D17", "B4", "O17", "R11", "E4", "E5", "D9", "F4", "C9", "D10", "E10", "E11", "F11", "E12", "F12", "B10", "F9", "F13", "G13", "F14", "G14", "N17", "N16", "M17", "O18", "J16", "H17", "K13", "Q10", "Q11", "P10", "P11", "O11", "O12", "N12", "O13", "N13", "N11", "O10", "N14", "M11", "O15", "O16", "N10", "M14", "N9", "N15", "O14", "M12", "R10", "L9", "J9", "K11", "G12", "H10", "G15", "H15", "F16", "F17", "L11", "K10", "M10", "L12", "K12", "N8", "O9", "P8", "P9", "Q9", "Q8", "R9", "O8", "L10", "J11", "S9", "P7", "Q13", "R8", "C4", "C5", "P15", "S8", "T9", "S10", "H13", "J10", "L7", "G11", "F10", "K8", "L8", "G8", "F8", "G7", "C12", "E15", "E18", "B13", "D13", "E13", "E6", "F5", "D14", "D12", "J7", "H9", "B6", "J14", "G16", "F15", "H14", "J12", "B12", "C11", "H5", "G5", "P2", "S13", "D6", "C3", "Q2", "R2", "S14", "R13", "R14", "K17", "G2", "T14", "T15", "T13", "S16", "B8", "B9", "A9", "C8", "H6", "J6", "H4", "F2", "E2", "E1", "D1", "A12", "A11", "L16", "J15", "L17", "L18", "G9", "J18", "R12", "S12", "R1", "S1", "P12", "T8", "P14", "T10", "O11", "O10", "P5", "K4"], "notes": {"1": "알파고가 우상귀 화점으로 시작합니다. 4국은 2국과 같은 초반 흐름으로 출발했습니다.", "78": "이세돌 9단의 \"신의 한 수\". 흑 진영의 이음새를 가르는 절단(웨지)으로, 열세였던 판을 뒤집은 명수로 꼽힙니다.", "180": "알파고가 불계를 선언하며 대국이 끝났습니다. 이세돌 9단의 값진 1승으로 남았습니다."}}, {"id": "mg_shusaku", "title": "혼인보 슈사쿠 vs 겐난 인세키", "sub": "이적의 한 수 · 흑 127수까지", "event": "에도 시대 명국", "date": "1846.07.21", "black": "구와하라 슈사쿠 4단", "white": "이노우에 겐난 인세키 8단", "result": "흑 3집승", "komi": 0, "desc": "1846년의 명국. 구와하라 슈사쿠(흑)가 \"이적의 한 수\"로 유명한 127수를 두어 이노우에 겐난 인세키(백)를 꺾었습니다. 이 화면에는 127수까지 수록했습니다.", "lesson": "교훈: 큰 곳보다 상대의 허를 찌르는 한 수가 전체의 흐름을 바꿉니다.", "moves": ["R16", "D17", "Q3", "P17", "C4", "C14", "E4", "R5", "Q15", "O4", "Q5", "Q4", "P4", "R4", "P3", "P5", "Q6", "R3", "O3", "P6", "Q7", "P7", "Q8", "N4", "N3", "P8", "Q9", "M3", "M2", "L2", "M4", "L3", "R2", "S2", "S1", "N2", "O2", "Q2", "Q1", "R1", "O5", "N5", "R2", "S7", "S8", "R1", "M5", "N6", "R2", "R7", "P2", "R8", "R10", "S10", "S11", "S9", "M6", "N7", "R11", "S3", "K6", "M1", "O1", "G3", "G5", "C9", "L17", "J17", "Q17", "O10", "L15", "P13", "P12", "Q18", "R18", "O13", "N11", "N10", "O16", "Q12", "R13", "Q13", "H3", "H2", "J2", "J3", "H4", "K2", "F17", "M17", "M16", "N17", "M18", "N18", "N16", "R14", "Q14", "R12", "S13", "S12", "T12", "S14", "T13", "Q10", "Q11", "P11", "P10", "O11", "R9", "P9", "R15", "L18", "K18", "L19", "K17", "P18", "K19", "M19", "D18", "C17", "F15", "C6", "G2", "J1", "F3", "J5", "K11"], "notes": {"1": "슈사쿠가 우상귀 소목으로 대국을 시작합니다.", "127": "\"이적의 한 수(耳赤의 한 수)\". 천원 바로 옆에 두어 흑의 형세를 흔들고 판을 뒤집은 명수로, 관전하던 이노우에의 귀가 빨개졌다는 일화가 전합니다."}}, {"id": "mg_ladder", "title": "이세돌 vs 홍장식 — 깨진 축", "sub": "2003 KAT컵 · 흑 211수 불계승", "event": "제3회 한국 KAT컵 준결승", "date": "2003.04.23", "black": "이세돌 6단", "white": "홍장식 4단", "result": "흑 불계승", "komi": 6.5, "desc": "2003년 4월 23일 제3회 한국 KAT컵 준결승. 이세돌 6단(흑)이 성립하지 않는 축을 일부러 몰아(67~97수) 우하귀 백 대마를 잡은 \"깨진 축의 명국\"입니다. 흑 211수 불계승.", "lesson": "교훈: 축이 성립하는지만이 아니라, 그 과정에서 얻는 이득을 함께 계산하는 힘이 중요합니다.", "moves": ["Q16", "D16", "Q3", "Q5", "Q8", "N4", "P5", "P6", "O5", "Q4", "O3", "O6", "N5", "R3", "P3", "R2", "Q6", "Q7", "R6", "R7", "S5", "R5", "S6", "S7", "S4", "R4", "P7", "S9", "R9", "S8", "S3", "S2", "T2", "T6", "T7", "T8", "S10", "T5", "T3", "S1", "F16", "P8", "D14", "D18", "O7", "N6", "M5", "N7", "O8", "D3", "P9", "L7", "J3", "C5", "O17", "C14", "E17", "D15", "D17", "C17", "C18", "B18", "C13", "D13", "E14", "C15", "D12", "E13", "F13", "E12", "E11", "F12", "M7", "N8", "G12", "F11", "F10", "G11", "H11", "G10", "G9", "H10", "J10", "H9", "H8", "J9", "K9", "J8", "J7", "K8", "L8", "K7", "K6", "L6", "M6", "L5", "N9", "L9", "M9", "C8", "L10", "L4", "D8", "C7", "E3", "E4", "F4", "F3", "E2", "G4", "F5", "G3", "G5", "D2", "D6", "E5", "C6", "E6", "D7", "C10", "D5", "D4", "C9", "B9", "D9", "B8", "C4", "D11", "B5", "B3", "C3", "B2", "C2", "C1", "B4", "B6", "E7", "F6", "A6", "B7", "B1", "A1", "G6", "F7", "F8", "G7", "H7", "H5", "H6", "F2", "G8", "E1", "J5", "E9", "E10", "H4", "L3", "K4", "J4", "K3", "K2", "L2", "H2", "M3", "D10", "C11", "A3", "G1", "A4", "D1", "G2", "K1", "J2", "R17", "R16", "S16", "S15", "S18", "T16", "T17", "S17", "T1", "M8", "S16", "B10", "B11", "S17", "P6", "O6", "S16", "T15", "Q17", "P17", "H16", "E18", "C19", "K16", "R15", "S17", "K17", "T18", "L16", "J17", "J16", "K15", "H17", "L17", "J18", "L18", "H13", "K13"], "notes": {"1": "이세돌이 우상귀 화점으로 시작한 제3회 KAT컵 대국입니다.", "67": "성립하지 않는 축(깨진 축)을 일부러 몰기 시작하는 유명한 장면입니다. 축 자체는 실패해도 가는 길목마다 선수와 이득을 챙기는 계산이었습니다.", "97": "깨진 축 순회의 끝. 이 과정에서 챙긴 이득을 발판으로 흑은 우하귀 백 대마를 잡고 역전했고, 홍장식은 211수에서 불계를 선언했습니다."}}];
+
+  var _recCache = {};
+  function findMeiguk(id) {
+    for (var i = 0; i < MEIGUK.length; i++) if (MEIGUK[i].id === id) return MEIGUK[i];
+    return null;
+  }
+  function meigukRec(m) {
+    if (_recCache[m.id]) return _recCache[m.id];
+    var moves = [];
+    for (var i = 0; i < m.moves.length; i++) moves.push([(i % 2 === 0 ? 1 : 2), HS.labelToIndex(19, m.moves[i])]);
+    _recCache[m.id] = { id: m.id, size: 19, komi: m.komi || 0, mode: 'local', difficulty: 3, humanColor: 1, handicap: 0, moves: moves };
+    return _recCache[m.id];
+  }
+  function regionOfLabel(lab) {
+    var p = HS.labelToIndex(19, lab);
+    if (p < 0) return { name: '판 위', kind: 'center' };
+    var x = p % 19, y = Math.floor(p / 19);
+    if (x === 9 && y === 9) return { name: '천원', kind: 'star' };
+    var star = (x === 3 || x === 9 || x === 15) && (y === 3 || y === 9 || y === 15);
+    if (star) return { name: '화점', kind: 'star' };
+    var horiz = x <= 3 ? '좌' : (x >= 15 ? '우' : '');
+    var vert = y <= 3 ? '상' : (y >= 15 ? '하' : '');
+    if (horiz && vert) return { name: horiz + vert + '귀', kind: 'corner' };
+    if (vert) return { name: vert + '변', kind: 'side' };
+    if (horiz) return { name: horiz + '변', kind: 'side' };
+    return { name: '중앙', kind: 'center' };
+  }
+  /* idx(1부터) 수의 설명 — 특별히 적어 둔 명수는 notes, 나머지는 자리(화점·귀·변·중앙)로 설명 */
+  function meigukNote(m, idx) {
+    if (m && m.notes && m.notes[String(idx)]) return m.notes[String(idx)];
+    if (!m || !m.moves || !m.moves[idx - 1]) return '';
+    var lab = m.moves[idx - 1];
+    var r = regionOfLabel(lab);
+    var col = (idx % 2 === 1) ? '흑' : '백';
+    var tail = r.kind === 'star' ? ' 귀와 변을 함께 노리는 화점 자리입니다.' :
+      r.kind === 'corner' ? ' 귀의 실리와 근거를 다지는 자리입니다.' :
+      r.kind === 'side' ? ' 변의 세력을 넓히거나 견제하는 자리입니다.' :
+      ' 중앙의 세력과 형태를 살피는 자리입니다.';
+    return idx + '수 ' + col + ' ' + lab + ' — ' + r.name + '.' + tail;
+  }
+
+  HS.MEIGUK = MEIGUK;
+  HS.findMeiguk = findMeiguk;
+  HS.meigukRec = meigukRec;
+  HS.meigukNote = meigukNote;
+  HS.meigukRegion = regionOfLabel;
 })(typeof window !== 'undefined' ? window : globalThis);
 
 /* ═══════════════════════════════════════════════════════════════
@@ -4355,7 +4500,14 @@ button { font-family: inherit; color: inherit; }
     challenge: null,
     dailySolved: null,
     trend: [],
-    lastRec: null
+    lastRec: null,
+    /* 15차(v12): 명국 따라 두기 · 초읽기 시계 */
+    mg: null,
+    meigukDone: {},
+    gameByo: 0,
+    turnLeftMs: 0,
+    turnDeadline: 0,
+    clockTimer: null
   };
 
   function now() { return Date.now(); }
@@ -4406,6 +4558,8 @@ button { font-family: inherit; color: inherit; }
     state.savedGame = HS.loadSavedGame();
     state.challenge = HS.loadChallenge();
     state.trend = [];
+    /* 15차(v12): 명국 따라 두기 완주 기록 */
+    state.meigukDone = HS.loadMeigukDone();
     SFX.setEnabled(state.settings.sound);
   }
 
@@ -4413,9 +4567,12 @@ button { font-family: inherit; color: inherit; }
   function renderHeader() {
     var s = state.screen;
     var soundBtn = '<button class="icon-btn" data-act="toggle-sound" aria-label="' + (state.settings.sound ? '효과음 끄기' : '효과음 켜기') + '">' + (state.settings.sound ? ICON.soundOn : ICON.soundOff) + '</button>';
-    if (s === 'game' || s === 'puzzle' || s === 'replay') {
+    if (s === 'game' || s === 'puzzle' || s === 'replay' || s === 'meiguk') {
       var title, back;
-      if (s === 'game') {
+      if (s === 'meiguk') {
+        title = '명국 따라 두기';
+        back = 'go-home';
+      } else if (s === 'game') {
         var g = state.game;
         title = (g.mode === 'ai' ? 'AI 대국' : '2인 맞대국') + ' · ' + g.size + '줄';
         back = 'go-home';
@@ -4445,7 +4602,7 @@ button { font-family: inherit; color: inherit; }
 
   function renderTabbar() {
     var s = state.screen;
-    if (s === 'game' || s === 'puzzle' || s === 'replay') return '';
+    if (s === 'game' || s === 'puzzle' || s === 'replay' || s === 'meiguk') return '';
     var active = s === 'puzzleList' ? 'puzzleList' : s === 'shop' ? 'shop' : s === 'records' ? 'records' : 'home';
     var h = '<nav class="tabbar" aria-label="주요 화면">';
     for (var i = 0; i < TABS.length; i++) {
@@ -4726,6 +4883,19 @@ button { font-family: inherit; color: inherit; }
       h += '<p class="note-line">흑을 잡은 AI가 먼저 둡니다. 백에게는 덤 ' + st.komi + '집이 주어집니다.</p>';
     }
 
+    /* 15차(v12): 대국 시간 제한/초읽기 선택 (없음 · 30초 · 60초) */
+    h += '<div class="field"><div class="field-label">대국 시간 · 초읽기</div><div class="seg seg-3" id="byoSeg" role="group" aria-label="대국 시간 제한">';
+    var byos = [[0, '없음', '제한 없음'], [30, '30초', '초읽기'], [60, '60초', '초읽기']];
+    for (var bi = 0; bi < byos.length; bi++) {
+      var bOn = (state.settings.byo || 0) === byos[bi][0];
+      h += '<button class="seg-btn' + (bOn ? ' on' : '') + '" type="button" data-act="byo" data-v="' + byos[bi][0] + '" id="byo_' + byos[bi][0] + '" aria-pressed="' + (bOn ? 'true' : 'false') + '">' +
+        '<b>' + byos[bi][1] + '</b><small>' + byos[bi][2] + '</small></button>';
+    }
+    h += '</div></div>';
+    if ((state.settings.byo || 0) > 0) {
+      h += '<p class="byo-note">⏱ ' + state.settings.byo + '초 초읽기 — 자기 차례마다 ' + state.settings.byo + '초 안에 착수(또는 한 수 쉼)해야 합니다. 시간을 넘기면 그 차례의 대국자가 시간 초과로 패배합니다.</p>';
+    }
+
     h += '<button class="btn-primary btn-lg btn-block" data-act="start">대국 시작</button>';
     h += '</div>';
 
@@ -4738,6 +4908,7 @@ button { font-family: inherit; color: inherit; }
       '</div>';
 
     /* 14차(v11): 입문자 바둑 규칙·용어 가이드 (활로·단수·패·집 계산 4탭 시각화) */
+    h += renderMeigukCard();
     h += renderGuideCard();
 
     // 환경 설정
@@ -4842,7 +5013,8 @@ button { font-family: inherit; color: inherit; }
     else statusText = '계가 단계 · 죽은 돌을 눌러 사석으로 표시하세요';
     var ntype = state.notice ? state.notice.type : 'info';
     if (g.phase === 'play' || g.phase === 'scoring') {
-      h += '<div class="status-line ' + ntype + '">' + esc(statusText) + '</div>';
+      h += '<div class="status-line ' + ntype + '">' + esc(statusText) +
+        ((g.phase === 'play' && state.gameByo > 0) ? '<span class="byo-chip" id="byoChip">⏱ ' + byoLeftSec() + '초</span>' : '') + '</div>';
       /* 8차: 실시간 형세 판단 바 (금박 테두리·광택 막대) */
       var bp;
       if (g.phase === 'scoring' && sc) {
@@ -4914,6 +5086,66 @@ button { font-family: inherit; color: inherit; }
     return h;
   }
 
+  /* ─────────────────────────────── 15차(v12): 명국 따라 두기 */
+  function renderMeigukCard() {
+    var list = HS.MEIGUK || [];
+    if (!list.length) return '';
+    var done = state.meigukDone || {};
+    var h = '<div class="card mg-card" id="meigukCard" aria-label="명국 따라 두기">' +
+      '<div class="mg-head"><h2 class="mg-title">🏛 명국 따라 두기</h2><span class="mg-sub">유명 수순 3선</span></div>';
+    for (var i = 0; i < list.length; i++) {
+      var m = list[i];
+      var ok = !!done[m.id];
+      h += '<button class="mg-row' + (ok ? ' done' : '') + '" type="button" data-act="open-meiguk" data-id="' + m.id + '" id="mgOpen_' + m.id + '">' +
+        '<span class="mg-ico" aria-hidden="true">♟</span>' +
+        '<span class="mg-txt"><b>' + esc(m.title) + (ok ? ' <em class="mg-done">✓ 완주</em>' : '') + '</b>' +
+        '<small>' + esc(m.sub) + ' · 흑 ' + esc(m.black) + ' · 백 ' + esc(m.white) + '</small>' +
+        '<em>' + esc(m.date) + ' · ' + esc(m.result) + ' · ' + m.moves.length + '수</em></span>' +
+        '<span class="mg-go">따라 두기 ›</span></button>';
+    }
+    h += '<p class="mg-note">오프라인에 내장된 명국 수순을 한 수씩 따라 두며, 다음 수 힌트와 설명을 볼 수 있습니다. 실제 기보를 규칙 엔진으로 검증해 수록했습니다.</p></div>';
+    return h;
+  }
+
+  function renderMeigukPlay() {
+    var mg = state.mg;
+    var m = mg ? HS.findMeiguk(mg.id) : null;
+    if (!m) return renderHome();
+    var total = m.moves.length;
+    var step = Math.max(0, Math.min(total, mg.step || 0));
+    var pct = total ? Math.round(step / total * 100) : 0;
+    var h = '<section class="mg-play">';
+    h += '<div class="mg-info"><span class="mg-kicker">' + esc(m.event) + ' · ' + esc(m.date) + '</span>' +
+      '<b class="mg-name">' + esc(m.title) + '</b>' +
+      '<small>흑 ' + esc(m.black) + ' · 백 ' + esc(m.white) + ' · ' + esc(m.result) + (m.komi ? ' (덤 ' + m.komi + ')' : '') + '</small></div>';
+    h += '<div class="board-wrap"><canvas id="board" aria-label="명국 따라 두기 바둑판"></canvas></div>';
+    h += '<div class="mg-progress" id="mgProgress"><div class="mg-prog-head"><span id="mgStepTxt">' + step + ' / ' + total + '수</span><b id="mgPct">' + pct + '%</b></div>' +
+      '<div class="mg-bar" role="progressbar" aria-label="명국 수순 진행" aria-valuemin="0" aria-valuemax="' + total + '" aria-valuenow="' + step + '"><i id="mgFill" style="width:' + pct + '%"></i></div></div>';
+    var desc = step <= 0 ? m.desc : HS.meigukNote(m, step);
+    h += '<div class="card mg-desc-card" id="mgDescCard"><div class="mg-desc-head"><span>' + (step <= 0 ? '시작 안내' : (step + '수 설명')) + '</span>' +
+      '<span class="mg-desc-mv" id="mgDescMv">' + (step > 0 ? ((step % 2 === 1 ? '흑 ' : '백 ') + esc(m.moves[step - 1])) : '시작 국면') + '</span></div>' +
+      '<p class="mg-desc" id="mgDesc">' + esc(desc) + '</p></div>';
+    if (step >= total) {
+      h += '<div class="mg-complete" id="mgComplete">🏛 명국 재현 완료! ' + total + '수까지 모두 따라 두었습니다.<br><small>' + esc(m.lesson) + '</small></div>';
+    } else if (mg.hint) {
+      var nx = m.moves[step];
+      h += '<div class="mg-hint on" id="mgHint"><b>다음 수 힌트</b><span id="mgHintTxt">' + (step % 2 === 0 ? '흑 ' : '백 ') + esc(nx) + ' — ' + esc(HS.meigukNote(m, step + 1)) + '</span></div>';
+    } else if (step <= 0) {
+      h += '<p class="mg-lesson" id="mgLesson">' + esc(m.lesson) + '</p>';
+    }
+    h += '<div class="mg-dock">' +
+      '<button class="mg-btn" type="button" data-act="mg-prev" id="mgPrev"' + (step <= 0 ? ' disabled' : '') + '>◀ 이전 수</button>' +
+      '<button class="mg-btn hint" type="button" data-act="mg-hint" id="mgHintBtn"' + (step >= total ? ' disabled' : '') + ' aria-pressed="' + (mg.hint ? 'true' : 'false') + '">' + (mg.hint ? '힌트 숨기기' : '다음 수 힌트') + '</button>' +
+      '<button class="mg-btn primary" type="button" data-act="mg-next" id="mgNext"' + (step >= total ? ' disabled' : '') + '>다음 수 두기 ▶</button>' +
+      '</div>';
+    h += '<div class="mg-dock2">' +
+      '<button class="mg-subbtn" type="button" data-act="mg-reset" id="mgReset"' + (step <= 0 ? ' disabled' : '') + '>처음부터</button>' +
+      '<button class="mg-subbtn" type="button" data-act="mg-list" id="mgList">명국 목록으로</button>' +
+      '</div>';
+    h += '</section>';
+    return h;
+  }
+
   // ─────────────────────────────── 사활 목록
   function stars(level) {
     var s = '';
@@ -4938,6 +5170,18 @@ button { font-family: inherit; color: inherit; }
     h += '<div class="fav-bar" id="favBar">' +
       '<button class="fav-toggle' + (state.favOnly ? ' on' : '') + '" id="favFilter" type="button" data-act="pz-fav-filter" aria-pressed="' + (state.favOnly ? 'true' : 'false') + '">★ 즐겨찾기만 <b id="favN">' + favs.length + '</b></button>' +
       '<span class="fav-hint">문제 오른쪽 ☆ 별을 눌러 모아 보세요</span></div>';
+    /* 15차(v12): 사활 난이도 필터(전체/입문/초급/중급) + 랜덤 문제 도전 */
+    var lvFilter = (state.settings.pzLevel === '1' || state.settings.pzLevel === '2' || state.settings.pzLevel === '3') ? state.settings.pzLevel : 'all';
+    h += '<div class="pz-filter" id="pzFilter" role="group" aria-label="사활 난이도 필터">';
+    var lvOpts = [['all', '전체'], ['1', '입문'], ['2', '초급'], ['3', '중급']];
+    for (var li = 0; li < lvOpts.length; li++) {
+      var lvKey = lvOpts[li][0], lvCnt = 0;
+      for (var lj = 0; lj < HS.PUZZLES.length; lj++) if (lvKey === 'all' || String(HS.PUZZLES[lj].level) === lvKey) lvCnt++;
+      var lvOn = (lvFilter === lvKey);
+      h += '<button class="pz-fchip' + (lvOn ? ' on' : '') + '" type="button" data-act="pz-level" data-v="' + lvKey + '" id="pzLv_' + lvKey + '" aria-pressed="' + (lvOn ? 'true' : 'false') + '">' + lvOpts[li][1] + ' <b>' + lvCnt + '</b></button>';
+    }
+    h += '</div>';
+    h += '<button class="pz-random" type="button" data-act="pz-random" id="pzRandomBtn">🎲 랜덤 문제 도전</button>';
     /* 11차: 사활 완주율 트로피 진행 바 + 퍼펙트 클리어(힌트 0·오답 0) 카운트 */
     var perfect = 0;
     var pfm = state.puzzles.perfect || {};
@@ -4959,6 +5203,7 @@ button { font-family: inherit; color: inherit; }
       var ok = !!solved[p.id];
       var fav = favs.indexOf(p.id) >= 0;
       if (state.favOnly && !fav) continue;
+      if (lvFilter !== 'all' && String(p.level) !== lvFilter) continue;
       shownPz++;
       h += '<div class="pz-card' + (ok ? ' done' : '') + (fav ? ' fav' : '') + '" role="button" tabindex="0" data-act="open-puzzle" data-id="' + p.id + '">' +
         '<span class="pz-top"><span class="pz-num">' + pad2(p.num) + '</span><span class="pz-pills"><span class="theme-pill theme-' + p.theme + '">' + esc(p.theme) + '</span>' +
@@ -4969,8 +5214,13 @@ button { font-family: inherit; color: inherit; }
     }
     h += '</div>';
     if (!shownPz) {
-      h += '<div class="empty-card fav-empty" id="favEmpty"><b>즐겨찾기한 사활이 없습니다</b><p>문제 카드의 ☆ 별을 누르면 즐겨찾기에 담기고, 여기에서 모아 볼 수 있습니다.</p>' +
-        '<button class="btn-primary btn-block" data-act="pz-fav-filter">전체 사활 보기</button></div>';
+      if (state.favOnly) {
+        h += '<div class="empty-card fav-empty" id="favEmpty"><b>즐겨찾기한 사활이 없습니다</b><p>문제 카드의 ☆ 별을 누르면 즐겨찾기에 담기고, 여기에서 모아 볼 수 있습니다.</p>' +
+          '<button class="btn-primary btn-block" data-act="pz-fav-filter">전체 사활 보기</button></div>';
+      } else {
+        h += '<div class="empty-card fav-empty" id="pzFilterEmpty"><b>이 난이도의 사활이 없습니다</b><p>다른 난이도 필터를 골라 보세요.</p>' +
+          '<button class="btn-primary btn-block" data-act="pz-level" data-v="all">전체 사활 보기</button></div>';
+      }
     }
     h += '</section>';
     return h;
@@ -5363,7 +5613,8 @@ button { font-family: inherit; color: inherit; }
       var rec = sh.rec, res = rec.result || {};
       var sub = (rec.mode === 'ai' ? 'AI ' + HS.aiLevel(rec.difficulty).name + ' · 내가 ' + colorName(rec.humanColor) : '2인 맞대국') +
         ' · ' + rec.size + '줄' + (rec.handicap ? ' · 접' + rec.handicap + '점' : '') + ' · ' + rec.totalMoves + '수';
-      var detail = res.reason === 'score' ? ('흑 ' + fmtScore(res.black) + '집 · 백 ' + fmtScore(res.white) + '집 (덤 ' + fmtScore(rec.komi) + ' 포함)') : '돌을 거두어 대국을 마쳤습니다.';
+      var detail = res.reason === 'score' ? ('흑 ' + fmtScore(res.black) + '집 · 백 ' + fmtScore(res.white) + '집 (덤 ' + fmtScore(rec.komi) + ' 포함)') :
+        (res.reason === 'timeout' ? '시간 초과로 대국이 끝났습니다.' : '돌을 거두어 대국을 마쳤습니다.');
       var isWin = !!(res.winner && res.winner !== 0 && (rec.mode === 'ai' ? res.winner === rec.humanColor : true));
       /* 11차: 결과 시트 안 미니 복기 바 — ◀ 이전 / 다음 ▶ 로 마지막 대국 수순을 1수씩 되감기 */
       var mTotal = rec.moves.length;
@@ -5444,6 +5695,7 @@ button { font-family: inherit; color: inherit; }
       case 'puzzle': return renderPuzzle();
       case 'records': return renderRecords();
       case 'replay': return renderReplay();
+      case 'meiguk': return renderMeigukPlay();
       case 'shop': return renderShop();
       case 'home':
       default: return renderHome();
@@ -5453,11 +5705,11 @@ button { font-family: inherit; color: inherit; }
   function render() {
     var app = $('app');
     if (!app) return;
-    var key = state.screen + '|' + (state.puzzleId || '') + '|' + (state.replay ? state.replay.rec.id : '');
+    var key = state.screen + '|' + (state.puzzleId || '') + '|' + (state.replay ? state.replay.rec.id : '') + '|' + (state.mg ? state.mg.id : '');
     var screenChanged = key !== state.screenKey;
     var sy = (!screenChanged && typeof global.scrollY === 'number') ? global.scrollY : 0;
     state.screenKey = key;
-    var noTabs = state.screen === 'game' || state.screen === 'puzzle' || state.screen === 'replay';
+    var noTabs = state.screen === 'game' || state.screen === 'puzzle' || state.screen === 'replay' || state.screen === 'meiguk';
     app.innerHTML = renderHeader() + '<main class="screen-wrap' + (noTabs ? ' no-tabs' : '') + '">' + renderScreen() + '</main>' + renderTabbar() + renderSheets() +
       '<div id="toast" class="toast' + (state.toast ? ' show' : '') + '"><span id="toastText">' + esc(state.toast || '') + '</span></div>';
     afterRender();
@@ -5535,6 +5787,25 @@ button { font-family: inherit; color: inherit; }
         capture: state.captureFx || null, wrong: state.pzWrong || null
       };
     }
+    if (state.screen === 'meiguk' && state.mg) {
+      var mg = state.mg;
+      var mdef = HS.findMeiguk(mg.id);
+      if (mdef) {
+        var mrec = HS.meigukRec(mdef);
+        var mstep = Math.max(0, Math.min(mrec.moves.length, mg.step || 0));
+        var mpos = HS.replayPosition(mrec, mstep);
+        var mLast = mstep > 0 ? mrec.moves[mstep - 1][1] : -1;
+        var mNext = mstep < mrec.moves.length ? mrec.moves[mstep][1] : -1;
+        return {
+          size: 19, board: mpos.board, lastMove: mLast, pending: -1, turnColor: mpos.turn,
+          hint: (mg.hint && mNext >= 0) ? mNext : -1,
+          showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
+          numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(mrec.moves.slice(0, mstep)) : null,
+          recent: { on: !!st.recent, list: st.recent ? recentThree(mrec.moves.slice(0, mstep), mpos.board) : [] },
+          capture: state.captureFx || null
+        };
+      }
+    }
     if (state.screen === 'replay' && state.replay) {
       var rp = state.replay;
       var lastMove = rp.step > 0 ? rp.rec.moves[rp.step - 1][1] : -1;
@@ -5599,6 +5870,53 @@ button { font-family: inherit; color: inherit; }
   // ─────────────────────────────── 대국 진행
   function setNotice(type, text) { state.notice = text ? { type: type, text: text } : null; }
 
+  /* 15차(v12): 대국 시간 제한/초읽기 (없음/30초/60초) — 차례마다 제한 시간 리셋, 초과 시 시간승 */
+  function byoLeftMs() {
+    if (!state.gameByo) return 0;
+    var left = state.turnDeadline ? (state.turnDeadline - now()) : state.turnLeftMs;
+    return Math.max(0, left);
+  }
+  function byoLeftSec() { return Math.ceil(byoLeftMs() / 1000); }
+  function stopClock() {
+    if (state.clockTimer) { global.clearInterval(state.clockTimer); state.clockTimer = null; }
+  }
+  function updateClockUI() {
+    var chip = $('byoChip');
+    if (!chip) return;
+    var sec = byoLeftSec();
+    chip.textContent = '⏱ ' + sec + '초';
+    if (chip.classList) chip.classList.toggle('low', sec <= 10);
+  }
+  function resetTurnClock() {
+    var g = state.game;
+    if (!state.gameByo || !g || g.phase !== 'play' || state.screen !== 'game') { stopClock(); return; }
+    state.turnLeftMs = state.gameByo * 1000;
+    state.turnDeadline = now() + state.turnLeftMs;
+    if (!state.clockTimer) state.clockTimer = global.setInterval(clockTick, 200);
+    updateClockUI();
+  }
+  function clockTick() {
+    var g = state.game;
+    if (!g || state.screen !== 'game' || g.phase !== 'play' || !state.gameByo) { stopClock(); return; }
+    var left = state.turnDeadline - now();
+    state.turnLeftMs = Math.max(0, left);
+    if (left <= 0) { onTimeout(g.turn); return; }
+    updateClockUI();
+  }
+  function onTimeout(color) {
+    var g = state.game;
+    if (!g || g.phase !== 'play') { stopClock(); return; }
+    stopClock();
+    state.aiThinking = false;
+    if (state.aiTimer) { global.clearTimeout(state.aiTimer); state.aiTimer = null; }
+    g.resign(color);
+    if (g.result) { g.result.reason = 'timeout'; g.result.label = colorName(3 - color) + ' 시간승'; }
+    var rec = HS.archiveGame(g, now());
+    state.sheet = null;
+    finishGame(rec);
+    toast(colorName(color) + ' 시간 초과 — ' + colorName(3 - color) + ' 시간승');
+  }
+
   function startGame() {
     var st = state.setup;
     var humanColor = st.color === 'black' ? 1 : st.color === 'white' ? 2 : (Math.random() < 0.5 ? 1 : 2);
@@ -5617,6 +5935,11 @@ button { font-family: inherit; color: inherit; }
     state.screen = 'game';
     state.captureFx = null;
     state.capPop = null;
+    /* 15차(v12): 초읽기 시계 초기화 (없음이면 0) */
+    stopClock();
+    state.gameByo = (state.settings.byo === 30 || state.settings.byo === 60) ? state.settings.byo : 0;
+    state.turnLeftMs = state.gameByo * 1000;
+    state.turnDeadline = now() + state.turnLeftMs;
     /* 11차: 새 판 — 무료 추천 수 1회·황금 링·미니 복기 초기화 */
     state.freeUsed = false;
     state.goldMove = -1;
@@ -5633,6 +5956,7 @@ button { font-family: inherit; color: inherit; }
     saveCurrentGame();
     SFX.start();
     render();
+    resetTurnClock();
     maybeAI();
   }
 
@@ -5653,8 +5977,13 @@ button { font-family: inherit; color: inherit; }
     state.goldWhy = '';
     state.dailySolved = null;
     rebuildTrend(g);
+    stopClock();
+    state.gameByo = (state.settings.byo === 30 || state.settings.byo === 60) ? state.settings.byo : 0;
+    state.turnLeftMs = state.gameByo * 1000;
+    state.turnDeadline = now() + state.turnLeftMs;
     setNotice('info', g.phase === 'scoring' ? '계가 중이던 대국입니다. 죽은 돌을 확인하세요.' : '두던 대국을 이어갑니다.');
     render();
+    resetTurnClock();
     maybeAI();
   }
 
@@ -5671,6 +6000,7 @@ button { font-family: inherit; color: inherit; }
       state.aiThinking = false;
       var cur = state.game;
       if (!cur || cur !== myGame || state.screen !== 'game' || cur.phase !== 'play' || cur.turn === cur.humanColor) {
+        resetTurnClock();
         render();
         return;
       }
@@ -5709,6 +6039,8 @@ button { font-family: inherit; color: inherit; }
       }
       pushTrend(cur);
       saveCurrentGame();
+      /* 15차(v12): AI 착수 후 사람 차례 초읽기 리셋 */
+      resetTurnClock();
       render();
     }, 380);
   }
@@ -5753,6 +6085,7 @@ button { font-family: inherit; color: inherit; }
     pushTrend(g);
     saveCurrentGame();
     render();
+    resetTurnClock();
     if (g.mode === 'ai' && g.turn !== g.humanColor) maybeAI();
   }
 
@@ -5780,12 +6113,14 @@ button { font-family: inherit; color: inherit; }
     pushTrend(g);
     saveCurrentGame();
     render();
+    resetTurnClock();
     if (g.mode === 'ai' && g.turn !== g.humanColor) maybeAI();
   }
 
   function enterScoring() {
     var g = state.game;
     if (!g) return;
+    stopClock();
     if (g.phase !== 'scoring') g.beginScoring();
     g.refreshScore();
     state.pending = -1;
@@ -5801,6 +6136,7 @@ button { font-family: inherit; color: inherit; }
   }
 
   function finishGame(rec) {
+    stopClock();
     clearSavedGame();
     state.games = HS.loadGames();
     state.stats = HS.loadStats();
@@ -5867,6 +6203,7 @@ button { font-family: inherit; color: inherit; }
     rebuildTrend(g);
     saveCurrentGame();
     render();
+    resetTurnClock();
     if (g.mode === 'ai' && g.phase === 'play' && g.turn !== g.humanColor) maybeAI();
   }
 
@@ -6106,6 +6443,7 @@ button { font-family: inherit; color: inherit; }
 
   // ─────────────────────────────── 동작 처리
   function tab(v) {
+    stopClock();
     if (state.game && state.screen === 'game' && state.game.phase !== 'ended') saveCurrentGame();
     if (state.screen === 'replay') stopReplayTimer();
     state.sheet = null;
@@ -6128,6 +6466,7 @@ button { font-family: inherit; color: inherit; }
         tab(ds.v);
         return;
       case 'go-home':
+        stopClock();
         if (state.game && state.game.phase !== 'ended') saveCurrentGame();
         else if (state.game && state.game.phase === 'ended') clearSavedGame();
         state.sheet = null;
@@ -6179,6 +6518,106 @@ button { font-family: inherit; color: inherit; }
         render();
         return;
       }
+      case 'byo': {
+        var byoV = parseInt(ds.v, 10);
+        state.settings.byo = (byoV === 30 || byoV === 60) ? byoV : 0;
+        HS.saveSettings(state.settings);
+        SFX.tick();
+        render();
+        return;
+      }
+      /* 15차(v12): 사활 난이도 필터 · 랜덤 문제 도전 */
+      case 'pz-level': {
+        var lvV = ds.v;
+        if (lvV !== 'all' && lvV !== '1' && lvV !== '2' && lvV !== '3') return;
+        state.settings.pzLevel = lvV;
+        HS.saveSettings(state.settings);
+        SFX.tick();
+        render();
+        return;
+      }
+      case 'pz-random': {
+        var lvF = (state.settings.pzLevel === '1' || state.settings.pzLevel === '2' || state.settings.pzLevel === '3') ? state.settings.pzLevel : 'all';
+        var pool = [], unsolved = [];
+        for (var ri = 0; ri < HS.PUZZLES.length; ri++) {
+          var rp = HS.PUZZLES[ri];
+          if (lvF !== 'all' && String(rp.level) !== lvF) continue;
+          pool.push(rp.id);
+          if (!state.puzzles.solved[rp.id]) unsolved.push(rp.id);
+        }
+        var from = unsolved.length ? unsolved : pool;
+        if (!from.length) { toast('고를 수 있는 사활이 없습니다.'); return; }
+        var rid = from[Math.floor(Math.random() * from.length)];
+        var rdef = HS.findPuzzle(rid);
+        openPuzzle(rid);
+        toast('🎲 랜덤 사활 도전 · ' + (rdef ? rdef.title : rid));
+        return;
+      }
+      /* 15차(v12): 명국 따라 두기 진행 */
+      case 'open-meiguk': {
+        var mid = ds.id;
+        if (!HS.findMeiguk(mid)) return;
+        state.mg = { id: mid, step: 0, hint: false };
+        state.sheet = null;
+        state.screen = 'meiguk';
+        SFX.tick();
+        render();
+        return;
+      }
+      case 'mg-next': {
+        var mg1 = state.mg;
+        if (!mg1) return;
+        var md1 = HS.findMeiguk(mg1.id);
+        if (!md1) return;
+        if (mg1.step < md1.moves.length) {
+          mg1.step += 1;
+          mg1.hint = false;
+          var mvCol = (mg1.step % 2 === 1) ? 1 : 2;
+          if (mg1.step >= md1.moves.length) {
+            if (state.meigukDone && !state.meigukDone[md1.id]) {
+              state.meigukDone[md1.id] = true;
+              HS.saveMeigukDone(state.meigukDone);
+            }
+            SFX.win();
+            toast('🏛 명국 완주 · ' + md1.title);
+          } else {
+            SFX.place(mvCol);
+          }
+        }
+        render();
+        return;
+      }
+      case 'mg-prev': {
+        var mg2 = state.mg;
+        if (!mg2) return;
+        mg2.step = Math.max(0, (mg2.step || 0) - 1);
+        mg2.hint = false;
+        SFX.tick();
+        render();
+        return;
+      }
+      case 'mg-hint': {
+        var mg3 = state.mg;
+        if (!mg3) return;
+        mg3.hint = !mg3.hint;
+        SFX.hint();
+        render();
+        return;
+      }
+      case 'mg-reset': {
+        var mg4 = state.mg;
+        if (!mg4) return;
+        mg4.step = 0; mg4.hint = false;
+        SFX.undo();
+        render();
+        return;
+      }
+      case 'mg-list':
+        state.mg = null;
+        state.screen = 'home';
+        SFX.tick();
+        render();
+        return;
       case 'size': state.setup.size = parseInt(ds.v, 10); render(); return;
       case 'mode': state.setup.mode = ds.v; render(); return;
       case 'difficulty': state.setup.difficulty = parseInt(ds.v, 10); render(); return;
@@ -6564,6 +7003,7 @@ button { font-family: inherit; color: inherit; }
     try {
       if (state.sheet) { state.sheet = null; render(); return true; }
       if (state.pending >= 0) { state.pending = -1; render(); return true; }
+      if (state.screen === 'meiguk') { action('mg-list'); return true; }
       if (state.screen !== 'home') { action('go-home'); return true; }
     } catch (e) { /* ignore */ }
     return false;

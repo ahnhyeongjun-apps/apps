@@ -1444,6 +1444,41 @@ a { color: inherit; }
 .bk-msg.ok { color: #9fe6ff; }
 @media (prefers-reduced-motion: reduce) { .lock-bar, .hist-chip { transition: none; } }
 /* ===== 14차(v15) END ===== */
+/* ===== 15차(v16) — 대장간 업적 6종 · 목표 강화 계산기 · 연속 출석 스트릭 ===== */
+.fach-card { padding: 9px 11px 10px; }
+.fach-list { display: flex; flex-direction: column; gap: 6px; }
+.fach-row { display: flex; align-items: center; gap: 9px; padding: 7px 9px; border-radius: 12px; background: rgba(8, 5, 12, .5); border: 1px solid rgba(255, 255, 255, .06); }
+.fach-ico { flex: 0 0 auto; width: 30px; height: 30px; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; border-radius: 9px; background: rgba(255, 170, 90, .12); border: 1px solid rgba(255, 190, 120, .22); }
+.fach-main { flex: 1 1 auto; min-width: 0; }
+.fach-row .ach-name { font-size: 12.5px; }
+.fach-row .ach-bar { margin-top: 4px; }
+.fach-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+.fach-note b { color: #ffd9a8; font-weight: 600; }
+.fach-row.is-claimable { border-color: rgba(255, 205, 120, .5); background: linear-gradient(180deg, rgba(56, 38, 10, .62), rgba(16, 11, 4, .62)); }
+
+.calc-card { padding: 9px 11px 10px; }
+.calc-target-row { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto auto; align-items: center; gap: 5px; }
+.calc-step { min-width: 38px; min-height: 36px; padding: 0 6px; border-radius: 10px; font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 800; color: #ffe1b0; background: #1c1524; border: 1px solid rgba(233, 201, 140, .34); }
+.calc-step:active { transform: translateY(1px); }
+.calc-target-val { text-align: center; font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
+.calc-chip-row { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.calc-chip { min-height: 32px; padding: 0 9px; border-radius: 999px; font-family: "Galmuri11", monospace; font-size: 11.5px; color: #e6d4b8; background: #1a1520; border: 1px solid rgba(233, 201, 140, .26); }
+.calc-chip.is-on { color: #2a1600; font-weight: 700; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.calc-chip:active { transform: translateY(1px); }
+.calc-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-top: 8px; }
+.calc-cell { min-width: 0; padding: 6px 4px 7px; border-radius: 10px; text-align: center; background: rgba(8, 5, 12, .55); border: 1px solid rgba(255, 210, 130, .22); }
+.calc-cell span { display: block; font-size: 9.5px; font-weight: 700; color: #b6a48c; margin-bottom: 2px; white-space: nowrap; }
+.calc-cell b { display: block; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
+.calc-cell.gold b { color: #ffd23f; }
+.calc-cell.warn b { color: #ffb08a; }
+.calc-foot { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+.calc-foot b { color: #ffe9bd; font-weight: 700; }
+.calc-max { padding: 8px 4px; text-align: center; font-size: 12px; color: #ffe08a; }
+.checkin-card .supply-row { margin-top: 2px; }
+.checkin-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+@media (max-width: 360px) {
+  .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -1644,6 +1679,34 @@ a { color: inherit; }
         <p class="sim-foot" id="simFoot">현재 확률표와 보호석 동작을 마르코프 기대값으로 계산한 값입니다. 실제 결과는 확률에 따라 달라집니다.</p>
       </div>
 
+      <!-- 15차(v16): 대장간 업적 6종 + 보상 수령 (wf:ach) -->
+      <div class="card fach-card" id="forgeAchCard" aria-label="대장간 업적">
+        <div class="card-head"><span>🔨 대장간 업적</span><span class="costline" id="fachCount">0 / 6 수령</span></div>
+        <div class="fach-list" id="forgeAchBody"></div>
+        <p class="fach-note" id="fachNote">조건을 달성하면 <b>보상 받기</b> 버튼으로 직접 수령합니다. 한 번 받은 보상은 중복 수령되지 않습니다.</p>
+      </div>
+
+      <!-- 15차(v16): 목표 강화 비용·기대 소모 계산기 (현재 → 목표) -->
+      <div class="card calc-card" id="calcCard" aria-label="목표 강화 계산기">
+        <div class="card-head"><span>🎯 목표 강화 계산기</span><span class="costline" id="calcNow">현재 +0</span></div>
+        <div class="calc-target-row">
+          <button class="calc-step" type="button" data-act="calcStep" data-d="-5" aria-label="목표 5단계 낮추기">−5</button>
+          <button class="calc-step" type="button" data-act="calcStep" data-d="-1" aria-label="목표 1단계 낮추기">−1</button>
+          <span class="calc-target-val" id="calcTargetVal">목표 +10</span>
+          <button class="calc-step" type="button" data-act="calcStep" data-d="1" aria-label="목표 1단계 높이기">+1</button>
+          <button class="calc-step" type="button" data-act="calcStep" data-d="5" aria-label="목표 5단계 높이기">+5</button>
+        </div>
+        <div class="calc-chip-row" id="calcPresets">
+          <button class="calc-chip" type="button" data-act="calcPreset" data-v="5">+5</button>
+          <button class="calc-chip" type="button" data-act="calcPreset" data-v="10">+10</button>
+          <button class="calc-chip" type="button" data-act="calcPreset" data-v="20">+20</button>
+          <button class="calc-chip" type="button" data-act="calcPreset" data-v="ms">다음 마일스톤</button>
+          <button class="calc-chip calc-prot" type="button" data-act="calcProt" id="calcProt" aria-pressed="false">🛡 보호석 OFF</button>
+        </div>
+        <div class="calc-grid" id="calcGrid"></div>
+        <p class="calc-foot" id="calcFoot"></p>
+      </div>
+
       <!-- 9차: 최근 강화 기록 로그 (최대 8줄) -->
       <div class="card log-card" id="forgeLogCard">
         <div class="card-head"><span>최근 강화 기록</span><span class="costline" id="logCount">최근 0줄</span></div>
@@ -1744,7 +1807,9 @@ var K = {
   lvPrefix: 'wf:lv:', unlocked: 'wf:unlocked', best: 'wf:best', stats: 'wf:stats',
   quests: 'wf:quests', muted: 'wf:muted', log: 'wf:log', dex: 'wf:dex',
   /* 14차(v15): 장비 잠금 · 행운 게이지 · 강화 이력 */
-  luck: 'wf:luck', lock: 'wf:lock', hist: 'wf:hist'
+  luck: 'wf:luck', lock: 'wf:lock', hist: 'wf:hist',
+  /* 15차(v16): 대장간 업적 · 연속 출석 보너스 스트릭 */
+  ach: 'wf:ach', checkin: 'wf:checkin'
 };
 var LUCK_MAX = 5;        /* 연속 실패 1회 = 성공 확률 +1%p · 최대 +5%p */
 var HIST_CAP = 60;       /* 강화 이력 보관 줄 수 */
@@ -2135,6 +2200,125 @@ function achClaim(s, id) {
   return { ok: false, msg: '없는 업적입니다.' };
 }
 
+/* ============================================================
+   15차(v16): 대장간 업적 6종 (wf:ach) — 기존 업적(wf:quests.claimed)과 별개 저장 키
+   ============================================================ */
+var FORGE_ACH = [
+  { id: 'fa_success', icon: '🔨', name: '불꽃의 시작', desc: '강화에 1회 성공한다', goal: 1, reward: { gold: 3000 }, val: function (s) { return s.stats.success; } },
+  { id: 'fa_comeback', icon: '💪', name: '칠전팔기', desc: '연속 5회 실패 뒤 성공으로 극복한다', goal: 1, reward: { gold: 5000, protect: 1 }, val: function (s) { return (s.ach && s.ach.comebacks) || 0; } },
+  { id: 'fa_lv10', icon: '⚔', name: '+10 달성', desc: '아무 무기나 +10을 달성한다', goal: 10, reward: { gem: 5 }, val: function (s) { return s.best.overall; } },
+  { id: 'fa_lv30', icon: '🔥', name: '+30 달성', desc: '아무 무기나 +30을 달성한다', goal: 30, reward: { gem: 15 }, val: function (s) { return s.best.overall; } },
+  { id: 'fa_lv50', icon: '👑', name: '+50 달성', desc: '아무 무기나 +50을 달성한다', goal: 50, reward: { gold: 100000, gem: 40 }, val: function (s) { return s.best.overall; } },
+  { id: 'fa_dex', icon: '📖', name: '도감 수집가', desc: '무기 도감에 10종을 등록한다', goal: 10, reward: { gem: 10 }, val: function (s) { return dexTally(s, s.dex).got; } }
+];
+function defaultForgeAch() { return { claimed: {}, failStreak: 0, comebacks: 0 }; }
+function sanitizeForgeAch(raw) {
+  var d = defaultForgeAch();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  var cl = raw.claimed;
+  if (cl && typeof cl === 'object' && !Array.isArray(cl)) {
+    for (var i = 0; i < FORGE_ACH.length; i++) if (cl[FORGE_ACH[i].id] === true) d.claimed[FORGE_ACH[i].id] = true;
+  }
+  d.failStreak = clamp(Math.floor(pnum(raw.failStreak, 0)), 0, 100000);
+  d.comebacks = clamp(Math.floor(pnum(raw.comebacks, 0)), 0, 100000);
+  return d;
+}
+function forgeAchList(s) {
+  var out = [];
+  for (var i = 0; i < FORGE_ACH.length; i++) {
+    var a = FORGE_ACH[i], raw = 0;
+    try { raw = a.val(s) || 0; } catch (e) { raw = 0; }
+    var claimed = !!(s.ach && s.ach.claimed && s.ach.claimed[a.id]);
+    out.push({
+      id: a.id, icon: a.icon, name: a.name, desc: a.desc, goal: a.goal,
+      val: Math.min(a.goal, raw), raw: raw, claimed: claimed,
+      claimable: !claimed && raw >= a.goal, reward: a.reward
+    });
+  }
+  return out;
+}
+function forgeAchClaimableCount(s) {
+  var list = forgeAchList(s), n = 0;
+  for (var i = 0; i < list.length; i++) if (list[i].claimable) n++;
+  return n;
+}
+function forgeAchClaim(s, id) {
+  var list = forgeAchList(s);
+  for (var i = 0; i < list.length; i++) {
+    var a = list[i];
+    if (a.id !== id) continue;
+    if (a.claimed) return { ok: false, msg: '이미 받은 대장간 업적 보상입니다.' };
+    if (!a.claimable) return { ok: false, msg: '아직 대장간 업적 조건을 달성하지 못했습니다.' };
+    if (!s.ach || typeof s.ach !== 'object') s.ach = defaultForgeAch();
+    if (!s.ach.claimed || typeof s.ach.claimed !== 'object') s.ach.claimed = {};
+    s.ach.claimed[id] = true;
+    var g = a.reward || {};
+    if (g.gold) s.gold += g.gold;
+    if (g.gem) s.gem += g.gem;
+    if (g.protect) s.protect += g.protect;
+    if (g.bless) s.bless += g.bless;
+    return { ok: true, msg: '대장간 업적 보상 수령: ' + a.name, reward: g };
+  }
+  return { ok: false, msg: '없는 대장간 업적입니다.' };
+}
+/* 강화 결과 훅: 연속 실패(유지·하락·파괴·보호) 횟수를 세고, 5회 이상 실패 뒤 성공하면 극복 1회로 기록 */
+function forgeAchOnResult(s, res) {
+  if (!s.ach || typeof s.ach !== 'object') s.ach = defaultForgeAch();
+  if (!s.ach.claimed || typeof s.ach.claimed !== 'object') s.ach.claimed = {};
+  var fs = (typeof s.ach.failStreak === 'number' && isFinite(s.ach.failStreak)) ? Math.max(0, Math.floor(s.ach.failStreak)) : 0;
+  if (res.outcome === 'great' || res.outcome === 'success') {
+    if (fs >= 5) s.ach.comebacks = Math.min(100000, ((s.ach.comebacks || 0) + 1));
+    s.ach.failStreak = 0;
+  } else {
+    s.ach.failStreak = Math.min(100000, fs + 1);
+  }
+}
+
+/* ============================================================
+   15차(v16): 연속 출석 보너스 스트릭 (wf:checkin) — 기존 일일 출석(wf:quests)과 별개
+   ============================================================ */
+var CHECKIN_BASE_GOLD = 1000, CHECKIN_STEP_GOLD = 500, CHECKIN_CAP_DAY = 7;
+function defaultCheckin() { return { last: '', streak: 0, best: 0, total: 0 }; }
+function sanitizeCheckin(raw) {
+  var d = defaultCheckin();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  d.last = (typeof raw.last === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.last)) ? raw.last : '';
+  d.streak = clamp(Math.floor(pnum(raw.streak, 0)), 0, 100000);
+  d.best = clamp(Math.floor(pnum(raw.best, 0)), 0, 100000);
+  d.total = clamp(Math.floor(pnum(raw.total, 0)), 0, 1000000);
+  if (d.best < d.streak) d.best = d.streak;
+  return d;
+}
+function checkinReward(streak) {
+  var st = Math.max(1, Math.min(100000, Math.floor(Number(streak) || 1)));
+  return { gold: CHECKIN_BASE_GOLD + CHECKIN_STEP_GOLD * Math.min(st, CHECKIN_CAP_DAY), gem: (st % 7 === 0) ? 2 : 1 };
+}
+function checkinStatus(ci, now) {
+  var today = todayKey(now), yesterday = todayKey(now - 86400000);
+  var c = ci || defaultCheckin();
+  var claimable = c.last !== today;
+  var dispStreak;
+  if (!claimable) dispStreak = c.streak || 1;
+  else dispStreak = (c.last === yesterday) ? ((c.streak || 0) + 1) : 1;
+  return {
+    claimable: claimable, today: today, yesterday: yesterday,
+    streak: dispStreak, nextStreak: dispStreak,
+    best: c.best || 0, total: c.total || 0, reward: checkinReward(dispStreak)
+  };
+}
+function claimCheckin(s, now) {
+  var st = checkinStatus(s.checkin, now);
+  if (!st.claimable) return { ok: false, msg: '오늘의 연속 출석 보너스는 이미 받았습니다.' };
+  if (!s.checkin || typeof s.checkin !== 'object') s.checkin = defaultCheckin();
+  s.checkin.last = st.today;
+  s.checkin.streak = st.nextStreak;
+  s.checkin.best = Math.max(s.checkin.best || 0, st.nextStreak);
+  s.checkin.total = Math.min(1000000, (s.checkin.total || 0) + 1);
+  s.gold += st.reward.gold;
+  s.gem += st.reward.gem;
+  return { ok: true, gold: st.reward.gold, gem: st.reward.gem, streak: st.nextStreak, reward: st.reward };
+}
+
 /* ---------------- state & persistence ---------------- */
 function defaultState() {
   /* Play Store 부분유료 빌드: 첫 설치 시작 자산은 균형 잡힌 소량이다.
@@ -2158,7 +2342,10 @@ function defaultState() {
     /* 14차(v15): 행운 게이지 · 장비 잠금 · 강화 이력 (기존 키는 그대로) */
     luck: 0,
     lock: { sword: false, greatsword: false, spear: false },
-    hist: []
+    hist: [],
+    /* 15차(v16): 대장간 업적(wf:ach) · 연속 출석 보너스 스트릭(wf:checkin) */
+    ach: defaultForgeAch(),
+    checkin: defaultCheckin()
   };
 }
 
@@ -2345,6 +2532,14 @@ function loadState() {
   s.hist = sanitizeHist(pjson(v, null));
   if (v === null) storageSet(K.hist, '[]');
 
+  /* 15차(v16): 대장간 업적(wf:ach) · 연속 출석 스트릭(wf:checkin) — 손상 값 자동 복구 */
+  v = storageGet(K.ach);
+  s.ach = sanitizeForgeAch(pjson(v, null));
+  if (v === null || JSON.stringify(s.ach) !== v) storageSet(K.ach, JSON.stringify(s.ach));
+  v = storageGet(K.checkin);
+  s.checkin = sanitizeCheckin(pjson(v, null));
+  if (v === null || JSON.stringify(s.checkin) !== v) storageSet(K.checkin, JSON.stringify(s.checkin));
+
   if (!s.unlocked[s.weapon]) s.weapon = 'sword';
   return s;
 }
@@ -2474,6 +2669,8 @@ function persist(names) {
     else if (n === 'luck') storageSet(K.luck, String(sanitizeLuck(S.luck)));
     else if (n === 'lock') storageSet(K.lock, JSON.stringify(fillBoolMap(WEAPON_ORDER, S.lock)));
     else if (n === 'hist') storageSet(K.hist, JSON.stringify(Array.isArray(S.hist) ? S.hist.slice(0, HIST_CAP) : []));
+    else if (n === 'ach') storageSet(K.ach, JSON.stringify(sanitizeForgeAch(S.ach)));
+    else if (n === 'checkin') storageSet(K.checkin, JSON.stringify(sanitizeCheckin(S.checkin)));
     else if (n.indexOf('lv:') === 0) storageSet(K.lvPrefix + n.slice(3), S.lv[n.slice(3)]);
   }
 }
@@ -6041,7 +6238,8 @@ var UI = {
   trialTarget: 'dummy', auto: true,
   trial: null, lastTrial: null, busy: false,
   autoRun: { active: false, mode: '', remaining: 0, goal: 0, attempts: 0, success: 0, destroyed: 0, spent: 0, stop: false, reason: '' },
-  autoGoal: 10
+  autoGoal: 10,
+  calcTarget: null, calcProtect: null
 };
 var rng = Math.random;   /* replaceable in tests */
 var _toastTimer = 0, _stampTimer = 0, _lastTick = 0, _lastTs = 0;
@@ -6271,6 +6469,12 @@ function onClick(ev) {
   if (act === 'bkCopy') { copyBackupText(); return; }
   if (act === 'bkRestore') { doBackupRestore(); return; }
   if (act === 'sheetClose') { closeSheet(); return; }
+  /* 15차(v16): 대장간 업적 · 목표 계산기 · 연속 출석 스트릭 */
+  if (act === 'fach') { doClaimForgeAch(node.dataset.id); return; }
+  if (act === 'checkin') { doCheckin(); return; }
+  if (act === 'calcStep') { calcStep(parseInt(node.dataset.d, 10) || 0); return; }
+  if (act === 'calcPreset') { calcPreset(node.dataset.v); return; }
+  if (act === 'calcProt') { toggleCalcProtect(); return; }
 }
 
 function onStageDown(ev) {
@@ -6668,7 +6872,9 @@ function resolveCharge() {
   recordEnhanceLog(res, w, msHit);
   recordEnhanceHist(res, w, tierUp);
   dexRegister(S, S.dex);
-  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex', 'luck', 'hist']);
+  /* 15차(v16): 대장간 업적 — 연속 실패/극복 스트릭 갱신 후 저장 */
+  forgeAchOnResult(S, res);
+  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex', 'luck', 'hist', 'ach']);
   UI.busy = false;
   if (S.protect <= 0) UI.protectOn = false;
   if (S.bless <= 0) UI.blessOn = false;
@@ -7397,6 +7603,15 @@ function renderShop() {
     '</span></div><button class="claim-btn" id="btnFree" data-act="free"' + (fr.ready ? '' : ' disabled') + '>' + (fr.ready ? '받기' : '<span id="freeCdBtn">' + mmss(fr.left) + '</span>') + '</button></div>';
   html += '</div>';
 
+  /* ---------- 15차(v16): 연속 출석 보너스 스트릭 (wf:checkin) ---------- */
+  var ci = checkinStatus(S.checkin, now);
+  html += '<div class="card riveted shop-sec checkin-card" id="checkinCard" aria-label="연속 출석 보너스 스트릭">';
+  html += '<div class="card-head"><span>🔥 연속 출석 스트릭</span><span class="sec-sub">' + (ci.claimable ? '오늘 받을 수 있어요' : '오늘 완료') + '</span></div>';
+  html += '<div class="supply-row"><span class="sr-ico" aria-hidden="true">🔥</span><div class="sr-txt"><b>' + (ci.claimable ? ('오늘 받으면 연속 ' + fmt(ci.streak) + '일차!') : ('연속 ' + fmt(ci.streak) + '일차 완료 · 내일 ' + fmt(ci.streak + 1) + '일차 예정')) + '</b><span>오늘 보상: <em>' + fmt(ci.reward.gold) + ' G + ' + fmt(ci.reward.gem) + ' 💎</em> · 최고 ' + fmt(ci.best) + '일 · 누적 ' + fmt(ci.total) + '일</span></div>' +
+    '<button class="claim-btn" id="btnCheckin" data-act="checkin"' + (ci.claimable ? '' : ' disabled') + '>' + (ci.claimable ? '받기' : '완료') + '</button></div>';
+  html += '<p class="checkin-note">하루 한 번, 연속 일수에 따라 보상이 커집니다(1일 1,500 G → 7일 4,500 G, 7일마다 💎+1). 하루를 건너뛰면 1일차부터 다시 시작합니다.</p>';
+  html += '</div>';
+
   /* ---------- achievements ---------- */
   html += '<div class="card riveted shop-sec">';
   html += '<div class="card-head"><span>업적 보상</span><span class="sec-sub">달성 후 직접 수령</span></div>';
@@ -7460,7 +7675,9 @@ function buildBackup() {
     best: S.best, stats: S.stats, quests: S.quests, muted: !!S.muted,
     log: S.log, dex: dexToJSON(S.dex), luck: sanitizeLuck(S.luck || 0),
     lock: { sword: !!(S.lock && S.lock.sword), greatsword: !!(S.lock && S.lock.greatsword), spear: !!(S.lock && S.lock.spear) },
-    hist: Array.isArray(S.hist) ? S.hist.slice(0, HIST_CAP) : []
+    hist: Array.isArray(S.hist) ? S.hist.slice(0, HIST_CAP) : [],
+    ach: sanitizeForgeAch(S.ach),
+    checkin: sanitizeCheckin(S.checkin)
   };
   return JSON.stringify(data);
 }
@@ -7516,8 +7733,10 @@ function restoreBackup(txt) {
   ns.luck = sanitizeLuck(d.luck);
   ns.lock = fillBoolMap(WEAPON_ORDER, d.lock);
   ns.hist = sanitizeHist(d.hist);
+  ns.ach = sanitizeForgeAch(d.ach);
+  ns.checkin = sanitizeCheckin(d.checkin);
   S = ns;
-  persist(['gold', 'gem', 'protect', 'bless', 'weapon', 'unlocked', 'best', 'stats', 'quests', 'muted', 'log', 'dex', 'luck', 'lock', 'hist', 'lv:sword', 'lv:greatsword', 'lv:spear']);
+  persist(['gold', 'gem', 'protect', 'bless', 'weapon', 'unlocked', 'best', 'stats', 'quests', 'muted', 'log', 'dex', 'luck', 'lock', 'hist', 'ach', 'checkin', 'lv:sword', 'lv:greatsword', 'lv:spear']);
   UI.protectOn = S.protect > 0;
   UI.blessOn = false;
   UI.autoGoal = defaultAutoGoal(S.lv[S.weapon]);
@@ -7627,6 +7846,26 @@ function doClaimAch(id) {
   updateUI();
   renderShop();
 }
+/* 15차(v16): 대장간 업적 보상 수령 (wf:ach · 중복 수령 차단) */
+function doClaimForgeAch(id) {
+  var res = forgeAchClaim(S, id);
+  if (!res.ok) { toast(res.msg); Sfx.deny(); return; }
+  persist(['gold', 'gem', 'protect', 'bless', 'ach']);
+  Sfx.buy();
+  toast(res.msg + ' · ' + rewardText(res.reward));
+  updateUI();
+  if (UI.tab === 'shop') renderShop();
+}
+/* 15차(v16): 연속 출석 보너스 스트릭 수령 (wf:checkin) */
+function doCheckin() {
+  var res = claimCheckin(S, Date.now());
+  if (!res.ok) { toast(res.msg); Sfx.deny(); return; }
+  persist(['gold', 'gem', 'checkin']);
+  Sfx.sell();
+  toast('연속 출석 보너스! +' + fmt(res.gold) + ' G · +' + res.gem + ' 💎 (연속 ' + res.streak + '일차)');
+  updateUI();
+  renderShop();
+}
 
 /* ---------- codex ---------- */
 function renderCodex() {
@@ -7713,7 +7952,7 @@ function renderCodex() {
 function updateDots() {
   var now = Date.now();
   var dl = dailyStatus(S, now), fr = freeStatus(S, now);
-  var show = dl.claimable || fr.ready || achClaimableCount(S) > 0;
+  var show = dl.claimable || fr.ready || achClaimableCount(S) > 0 || forgeAchClaimableCount(S) > 0 || checkinStatus(S.checkin, now).claimable;
   var ds = el('dotShop'); if (ds) ds.classList.toggle('show', show);
   var dt = el('dotTrial'); if (dt) dt.classList.toggle('show', false);
 }
@@ -7747,6 +7986,108 @@ function fitStatText(id) {
       b.style.fontSize = fs.toFixed(1) + 'px';
     }
   } catch (e) { /* 측정 불가한 환경은 기본 크기 유지 */ }
+}
+
+/* ---------- 15차(v16): 목표 강화 계산기 (현재 → 목표 기대 시도·골드·보호석) ---------- */
+function defaultCalcTarget(lv) {
+  if (lv >= MAX_LV) return MAX_LV;
+  var nm = nextMilestone(lv);
+  var t = lv + 10;
+  if (nm !== null && nm < t) t = nm;
+  return Math.min(MAX_LV, t);
+}
+function clampCalcTarget(v, lv) {
+  v = Math.round(Number(v) || 0);
+  if (!(v > lv)) v = lv + 1;
+  return Math.max(1, Math.min(MAX_LV, v));
+}
+function calcTarget(lv) {
+  var base = (UI.calcTarget === null || UI.calcTarget === undefined) ? defaultCalcTarget(lv) : UI.calcTarget;
+  return clampCalcTarget(base, lv);
+}
+function calcProtOn() {
+  if (UI.calcProtect === null || UI.calcProtect === undefined) return !!(UI.protectOn && S.protect > 0);
+  return !!UI.calcProtect;
+}
+function setCalcTarget(v) {
+  var lv = S.lv[S.weapon];
+  UI.calcTarget = clampCalcTarget(v, lv);
+  Sfx.click();
+  updateUI();
+}
+function calcStep(delta) { setCalcTarget(calcTarget(S.lv[S.weapon]) + delta); }
+function calcPreset(kind) {
+  var lv = S.lv[S.weapon];
+  if (kind === 'ms') {
+    var nm = nextMilestone(lv);
+    setCalcTarget(nm === null ? MAX_LV : nm);
+    return;
+  }
+  setCalcTarget(lv + (parseInt(kind, 10) || 0));
+}
+function toggleCalcProtect() {
+  UI.calcProtect = !calcProtOn();
+  Sfx.click();
+  updateUI();
+}
+function renderCalcCard() {
+  var host = el('calcGrid');
+  if (!host) return;
+  var w = S.weapon, lv = S.lv[w];
+  setText('calcNow', '현재 +' + lv + ' · ' + WEAPONS[w].name);
+  var tg = calcTarget(lv);
+  var protOn = calcProtOn();
+  var tv = el('calcTargetVal');
+  if (tv) tv.textContent = (lv >= MAX_LV) ? 'MAX 달성' : ('목표 +' + tg + ' · ' + (tg - lv) + '단계');
+  var pb = el('calcProt');
+  if (pb) {
+    pb.textContent = protOn ? '🛡 보호석 포함 ON' : '🛡 보호석 OFF';
+    pb.setAttribute('aria-pressed', protOn ? 'true' : 'false');
+    pb.classList.toggle('is-on', protOn);
+  }
+  var foot = el('calcFoot');
+  if (lv >= MAX_LV) {
+    host.innerHTML = '<div class="calc-max" style="grid-column:1/-1">+100 최고 강화 단계에 도달했습니다.</div>';
+    if (foot) foot.textContent = '더 강화할 단계가 없습니다.';
+    return;
+  }
+  var sim = simulateEnhance(lv, tg, protOn);
+  var alt = simulateEnhance(lv, tg, !protOn);
+  var shortGoldNeed = sim.gold - S.gold;
+  var cells = '<div class="calc-cell"><span>예상 시도</span><b>' + shortTry(sim.attempts) + '</b></div>' +
+    '<div class="calc-cell gold"><span>예상 골드</span><b>' + shortGold(sim.gold) + '</b></div>' +
+    '<div class="calc-cell"><span>예상 보호석</span><b>' + (protOn ? (Math.round(sim.stones * 10) / 10) + '개' : '0개') + '</b></div>' +
+    '<div class="calc-cell' + (shortGoldNeed > 0 ? ' warn' : '') + '"><span>' + (shortGoldNeed > 0 ? '골드 부족' : '보유 골드') + '</span><b>' + (shortGoldNeed > 0 ? ('-' + shortGold(shortGoldNeed)) : shortGold(S.gold)) + '</b></div>';
+  host.innerHTML = cells;
+  if (foot) {
+    foot.innerHTML = '현재 +' + lv + ' → 목표 +' + tg + ' (' + (tg - lv) + '단계) · ' + (protOn ? ('보호석 포함(보유 ' + fmt(S.protect) + '개)') : '보호석 미포함') +
+      ' · ' + (shortGoldNeed > 0 ? ('보유 골드가 <b>' + shortGold(shortGoldNeed) + '</b> 부족합니다. ') : '보유 골드로 충분합니다. ') +
+      '보호석 ' + (protOn ? '없이' : '포함') + ': 기대 ' + shortTry(alt.attempts) + ' · ' + shortGold(alt.gold) + (protOn ? '' : (' · 🛡' + (Math.round(alt.stones * 10) / 10) + '개')) +
+      ' — 현재 확률표 기준 기대값(행운 게이지 제외)입니다.';
+  }
+}
+
+/* ---------- 15차(v16): 대장간 업적 카드 렌더 ---------- */
+function renderForgeAchCard() {
+  var host = el('forgeAchBody');
+  if (!host) return;
+  var list = forgeAchList(S);
+  var claimedN = 0, html = '';
+  for (var i = 0; i < list.length; i++) {
+    var a = list[i];
+    if (a.claimed) claimedN++;
+    var frac = a.goal > 0 ? Math.min(1, a.val / a.goal) : 1;
+    html += '<div class="fach-row' + (a.claimed ? ' is-claimed' : '') + (a.claimable ? ' is-claimable' : '') + '" data-fa="' + a.id + '">' +
+      '<span class="fach-ico" aria-hidden="true">' + a.icon + '</span>' +
+      '<div class="fach-main"><div class="ach-name">' + a.name + ' <em>' + rewardText(a.reward) + '</em></div>' +
+      '<div class="ach-desc">' + a.desc + '</div>' +
+      '<div class="ach-bar"><i style="width:' + Math.round(frac * 100) + '%"></i></div></div>' +
+      '<span class="ach-prog">' + fmt(a.val) + '/' + fmt(a.goal) + '</span>' +
+      '<button class="claim-btn" type="button" data-act="fach" data-id="' + a.id + '"' + (a.claimable ? '' : ' disabled') + '>' + (a.claimed ? '완료' : a.claimable ? '보상 받기' : '진행 중') + '</button>' +
+      '</div>';
+  }
+  host.innerHTML = html;
+  setText('fachCount', claimedN + ' / ' + FORGE_ACH.length + ' 수령');
 }
 
 function renderForge() {
@@ -7895,6 +8236,9 @@ function renderForge() {
   renderStatsCard();
   /* 13차(v14): 구간별 기대 시도·기대 골드 시뮬레이션 표 */
   renderSimCard();
+  /* 15차(v16): 대장간 업적 6종 · 목표 강화 계산기 */
+  renderForgeAchCard();
+  renderCalcCard();
 }
 
 /* 11차: 최고 강화 마일스톤(+10/30/50/70/90/100) 진행 바 + 무기 도감 수집률 카드 */
@@ -7939,6 +8283,10 @@ function tickTimers(force) {
     if (dailyStatus(S, now).claimable) {
       var bd = el('btnDaily');
       if (bd && bd.disabled) renderShop();           /* midnight rollover */
+    }
+    if (checkinStatus(S.checkin, now).claimable) {
+      var bc = el('btnCheckin');
+      if (bc && bc.disabled) renderShop();           /* midnight rollover (check-in streak) */
     }
   }
   if (UI.tab !== 'shop') updateDots();

@@ -1643,6 +1643,34 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   .gs-total { font-size: 22px; }
   .sp-cols { grid-template-columns: 1fr; }
 }
+
+/* ── 11차(v10): 생필품 템플릿 6종 · 카드 할인/적립 실체감가(lp:benefit) · 비교 결과 한 장 요약 ── */
+.template-card, .benefit-card, .sheet-sum-card { padding: 16px 18px 15px; }
+.tpl-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.tpl-chip { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 46px; padding: 0 6px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 13px; font-weight: 800; white-space: nowrap; box-shadow: var(--sh-1), var(--hi); transition: transform 110ms ease-out; }
+.tpl-chip:active { transform: scale(.96); }
+.tpl-ico { font-size: 14px; line-height: 1; }
+.tpl-note { margin: 8px 0 0; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.5; }
+.bf-inputs { display: flex; align-items: flex-end; gap: 8px; margin-top: 10px; }
+.bf-field { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.bf-field-cap { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.bf-field input { width: 100%; min-width: 0; min-height: 44px; }
+.bf-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+.bf-chip { min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.bf-chip:active { transform: scale(.97); }
+.bf-line { margin: 9px 0 0; font-size: 12.5px; font-weight: 600; color: var(--text); line-height: 1.5; }
+.bf-line.on { font-weight: 800; }
+.bf-note { margin: 6px 0 0; }
+.ck-progress.off { background: var(--fill); color: var(--text); }
+.offer-benefit { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 800; color: var(--save-ink); line-height: 1.4; }
+.ss-text { margin: 10px 0 0; max-height: 248px; overflow-y: auto; -webkit-overflow-scrolling: touch; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; background: var(--fill); border-radius: 12px; padding: 10px 12px; font-family: inherit; font-size: 12.5px; line-height: 1.55; color: var(--text); }
+.sheet-sum-card .ck-foot { margin-top: 10px; }
+.hero-benefit-pill { background: rgba(255, 255, 255, 0.28); color: #FFFFFF; }
+@media (max-width: 359px) {
+  .tpl-chip { font-size: 12px; padding: 0 4px; }
+  .bf-chip { padding: 0 10px; font-size: 12px; }
+  .ss-text { font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -1707,6 +1735,23 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         <div id="heroContent"></div>
       </section>
 
+      <!-- 11차(v10): 자주 사는 생필품 템플릿 6종 (원탭 불러오기) -->
+      <section class="card template-card" id="templateCard" aria-labelledby="templateTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">자주 사는 생필품 템플릿 6종</span><h2 class="ck-title" id="templateTitle">원탭으로 상품을 불러와 바로 비교해요</h2></div>
+          <span class="ck-progress" id="templateTag">6종</span>
+        </div>
+        <div class="tpl-chips" id="templateChips" role="group" aria-label="생필품 템플릿 원탭 불러오기">
+          <button type="button" class="tpl-chip" data-template="water" aria-label="생수 템플릿 불러오기"><span class="tpl-ico" aria-hidden="true">💧</span>생수</button>
+          <button type="button" class="tpl-chip" data-template="tissue" aria-label="화장지 템플릿 불러오기"><span class="tpl-ico" aria-hidden="true">🧻</span>화장지</button>
+          <button type="button" class="tpl-chip" data-template="detergent" aria-label="세제 템플릿 불러오기"><span class="tpl-ico" aria-hidden="true">🧴</span>세제</button>
+          <button type="button" class="tpl-chip" data-template="coffee" aria-label="커피 템플릿 불러오기"><span class="tpl-ico" aria-hidden="true">☕</span>커피</button>
+          <button type="button" class="tpl-chip" data-template="rice" aria-label="쌀 템플릿 불러오기"><span class="tpl-ico" aria-hidden="true">🍚</span>쌀</button>
+          <button type="button" class="tpl-chip" data-template="wipes" aria-label="물티슈 템플릿 불러오기"><span class="tpl-ico" aria-hidden="true">🧼</span>물티슈</button>
+        </div>
+        <p class="tpl-note" id="templateNote">템플릿을 누르면 상품 이름과 구성 단위(병·롤·L·개·kg·팩)가 채워진 새 비교표가 만들어져요. 가격은 직접 입력하는 참고 값이에요.</p>
+      </section>
+
       <section class="card target-card hidden" id="targetCard" aria-labelledby="targetTitle">
         <div class="tg-head">
           <div><span class="tg-cap">목표가 설정</span><h2 class="tg-title" id="targetTitle">이 가격 이하이면 목표가 달성!</h2></div>
@@ -1719,6 +1764,29 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           <button type="button" class="tg-clear" id="targetClear" aria-label="목표가 해제">해제</button>
         </div>
         <p class="tg-line" id="targetLine">목표 총액을 입력하면 목표 이하 판매처에 🎯 목표가 달성! 배지, 초과한 곳에는 +N원 초과를 표시해요.</p>
+      </section>
+
+      <!-- 11차(v10): 카드 할인 % · 적립금 실체감가 계산 옵션 -->
+      <section class="card benefit-card hidden" id="benefitCard" aria-labelledby="benefitTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">카드 할인 · 적립금 실체감가</span><h2 class="ck-title" id="benefitTitle">카드 혜택까지 넣은 실제 결제가로 줄 세워요</h2></div>
+          <span class="ck-progress off" id="benefitBadge">혜택 없음</span>
+        </div>
+        <div class="bf-inputs">
+          <label class="bf-field"><span class="bf-field-cap">카드 할인율 (%)</span>
+            <input type="number" id="benefitCardPct" class="input" inputmode="decimal" min="0" max="30" step="0.5" placeholder="예: 5" aria-label="카드 할인율 (%)" autocomplete="off"></label>
+          <label class="bf-field"><span class="bf-field-cap">적립률 (%)</span>
+            <input type="number" id="benefitPointPct" class="input" inputmode="decimal" min="0" max="30" step="0.5" placeholder="예: 2" aria-label="적립금 적립률 (%)" autocomplete="off"></label>
+          <button type="button" class="tg-clear" id="benefitClear" aria-label="카드 할인·적립 지우기" disabled>해제</button>
+        </div>
+        <div class="bf-presets" id="benefitPresets" role="group" aria-label="카드 혜택 빠른 선택">
+          <button type="button" class="bf-chip" data-benefit-card="5" aria-label="카드 할인율 5%로 설정">카드 5%</button>
+          <button type="button" class="bf-chip" data-benefit-card="10" aria-label="카드 할인율 10%로 설정">카드 10%</button>
+          <button type="button" class="bf-chip" data-benefit-point="1" aria-label="적립률 1%로 설정">적립 1%</button>
+          <button type="button" class="bf-chip" data-benefit-point="2" aria-label="적립률 2%로 설정">적립 2%</button>
+        </div>
+        <p class="bf-line" id="benefitLine">카드 할인율과 적립률을 넣으면 판매처 순위가 실제 결제가 기준으로 바로 바뀌어요.</p>
+        <p class="un-note bf-note">카드 할인은 배송비를 뺀 상품 금액에, 적립금은 카드 할인 후 결제 예정 금액에 적용돼요 · 카드사·적립 조건에 따라 실제와 다를 수 있어요.</p>
       </section>
 
       <section class="card saving-card hidden" id="savingCard" aria-label="연간 절약 추정">
@@ -1828,6 +1896,19 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         </span>
         <span class="share-cta" id="summaryCta">요약 복사</span>
       </button>
+
+      <!-- 11차(v10): 비교 결과 한 장 요약 텍스트 복사 -->
+      <section class="card sheet-sum-card hidden" id="sheetSummaryCard" aria-labelledby="sheetSummaryTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">비교 결과 한 장 요약</span><h2 class="ck-title" id="sheetSummaryTitle">비교 결과를 한 장 텍스트로 복사해요</h2></div>
+          <span class="ck-progress" id="sheetSummaryTag">-</span>
+        </div>
+        <pre class="ss-text" id="sheetSummaryText" aria-live="polite"></pre>
+        <div class="ck-foot">
+          <p class="un-note" id="sheetSummaryNote">1위부터 전체 순위·혜택 반영 실결제가·절약액까지 한 번에 복사해요.</p>
+          <button type="button" class="ck-copy" id="btnCopySheet" aria-label="비교 결과 한 장 요약 텍스트 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>한 장 요약 복사</button>
+        </div>
+      </section>
 
       <section class="card quick-copy hidden" id="quickCopy" aria-label="판매처 빠른 복사">
         <div class="qc-head"><span class="qc-title">판매처 빠른 복사</span><span class="qc-sub">한 곳만 골라 카톡에 바로 붙여넣기</span></div>
@@ -3527,7 +3608,9 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     const extraIsland = island ? Math.max(0, Number(offer.islandShip) || 0) : 0;
     const totalShip = effectiveBaseShip + extraIsland;
     const discount = Math.max(0, Number(offer.discount) || 0);
-    const total = Math.max(0, itemSubtotal + totalShip - discount);
+    const baseTotal = Math.max(0, itemSubtotal + totalShip - discount);
+    const bf = benefitOn(itemSubtotal, baseTotal);
+    const total = bf.realTotal;
     const unitCount = Number(offer.unitCount) > 0 ? Number(offer.unitCount) * q : 0;
     const perUnit = unitCount > 0 ? total / unitCount : null;
     const needForFree = (freeMin > 0 && baseShip > 0 && !condFreeApplied) ? (freeMin - itemSubtotal) : 0;
@@ -3538,6 +3621,10 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       extraIsland: extraIsland,
       totalShip: totalShip,
       discount: discount,
+      baseTotal: baseTotal,
+      cardAmt: bf.cardAmt,
+      pointAmt: bf.pointAmt,
+      benefitSave: bf.benefitSave,
       total: total,
       perUnit: perUnit,
       unitLabel: offer.unitLabel || '개',
@@ -3564,6 +3651,10 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     }
     if (calc.discount > 0) {
       parts.push('할인 −' + fmtWon(calc.discount));
+    }
+    if (calc.benefitSave > 0) {
+      if (calc.cardAmt > 0) parts.push('카드 −' + fmtWon(calc.cardAmt));
+      if (calc.pointAmt > 0) parts.push('적립 −' + fmtWon(calc.pointAmt));
     }
     return parts.join(' · ');
   }
@@ -3650,6 +3741,10 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     if (quickCopyBox) quickCopyBox.classList.add('hidden');
     const savingBox = document.getElementById('savingCard');
     if (savingBox) savingBox.classList.add('hidden');
+    const benefitBox0 = document.getElementById('benefitCard');
+    if (benefitBox0) benefitBox0.classList.add('hidden');
+    const sheetSumBox0 = document.getElementById('sheetSummaryCard');
+    if (sheetSumBox0) sheetSumBox0.classList.add('hidden');
     const summarySubEl = document.getElementById('summarySub');
     if (summarySubEl) summarySubEl.textContent = '1위 판매처·총액·단가·2위 대비 절약액을 카톡에 바로 붙여넣어요.';
 
@@ -3683,6 +3778,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       renderGoalSummary(null, null);
       renderCalc(null, null);
       renderSplit(null, null);
+      renderBenefit(null, null);
+      renderSheetSummary(null, null);
       document.getElementById('btnShare').classList.add('hidden');
       document.getElementById('btnSaveShared').classList.add('hidden');
       document.getElementById('btnAddOffer').classList.remove('hidden');
@@ -3739,6 +3836,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     renderGoalSummary(prod, enriched);
     renderCalc(prod, enriched);
     renderSplit(prod, enriched);
+    renderBenefit(prod, enriched);
+    renderSheetSummary(prod, enriched);
 
     if (enriched.length === 0) {
       if (isPreview) {
@@ -3766,12 +3865,15 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     if (savedVsWorst > 0) {
       metaPills.push('<span class="hero-pill">최고가보다 ' + fmtWon(savedVsWorst) + '원 절약</span>');
     }
+    if (benefitActive() && best.calc.benefitSave > 0) {
+      metaPills.push('<span class="hero-pill hero-benefit-pill">카드·적립 −' + fmtWon(best.calc.benefitSave) + '원</span>');
+    }
     if (best.calc.perUnit !== null) {
       metaPills.push('<span class="hero-pill">' + best.calc.unitLabel + '당 ' + fmtWon(best.calc.perUnit) + '원</span>');
     }
 
     heroContent.innerHTML =
-      '<p class="hero-label">배송비·할인 포함 실질 최저가</p>' +
+      '<p class="hero-label">' + (benefitActive() ? '카드 할인·적립 반영 실결제가' : '배송비·할인 포함 실질 최저가') + '</p>' +
       '<p class="hero-price">' + fmtWon(best.calc.total) + '<span class="unit">원</span></p>' +
       '<div class="hero-meta">' + metaPills.join('') + '</div>';
 
@@ -3865,6 +3967,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           '</div>' +
           '<span class="offer-tags">' + shipChip + targetHtml + '</span>' +
           '<span class="offer-breakdown">' + escapeHtml(buildBreakdown(o, c, prod.qty)) + '</span>' +
+          (c.benefitSave > 0 ? '<span class="offer-benefit">실결제가 기준 · 혜택 전 ' + fmtWon(c.baseTotal) + '원 → 카드·적립 −' + fmtWon(c.benefitSave) + '원</span>' : '') +
           memoHtml +
           vizHtml +
         '</div>' +
@@ -4084,8 +4187,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       document.getElementById('inputIslandShip').value = '';
       // Copy unit setup from first existing offer if present
       const ref = prod.offers[0];
-      document.getElementById('inputUnitCount').value = ref && ref.unitCount ? String(ref.unitCount) : '';
-      document.getElementById('inputUnitLabel').value = ref && ref.unitLabel ? ref.unitLabel : '개';
+      document.getElementById('inputUnitCount').value = ref && ref.unitCount ? String(ref.unitCount) : (prod.unitCount ? String(prod.unitCount) : '');
+      document.getElementById('inputUnitLabel').value = ref && ref.unitLabel ? ref.unitLabel : (prod.unitLabel || '개');
       document.getElementById('inputMemo').value = '';
       document.getElementById('inputUrl').value = '';
     }
@@ -4587,6 +4690,232 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     }
   }
   window.__lpSplit = { splitCalc: splitCalc, calcFigures: calcFigures };
+
+
+  /* =========================================================
+     11차(v10): 자주 사는 생필품 템플릿 6종 · 카드 할인/적립금 실체감가(lp:benefit) · 비교 결과 한 장 요약
+     ========================================================= */
+  const PRODUCT_TEMPLATES = [
+    { id: 'water', label: '생수', name: '생수 (2L×6병)', unitLabel: '병', unitCount: 6 },
+    { id: 'tissue', label: '화장지', name: '화장지 (30m×30롤)', unitLabel: '롤', unitCount: 30 },
+    { id: 'detergent', label: '세제', name: '세탁세제 (1L 리필)', unitLabel: 'L', unitCount: 1 },
+    { id: 'coffee', label: '커피', name: '커피믹스 (100개입)', unitLabel: '개', unitCount: 100 },
+    { id: 'rice', label: '쌀', name: '쌀 (10kg)', unitLabel: 'kg', unitCount: 10 },
+    { id: 'wipes', label: '물티슈', name: '물티슈 (100매×10팩)', unitLabel: '팩', unitCount: 10 }
+  ];
+
+  function applyProductTemplate(id) {
+    const tpl = PRODUCT_TEMPLATES.filter(function(t) { return t.id === id; })[0];
+    if (!tpl) return;
+    if (!canAddMoreProducts()) {
+      openAppInfo('free_limit');
+      showToast('무료 버전은 비교 목록을 3개까지 만들 수 있어요');
+      return;
+    }
+    const newProd = {
+      id: uid('p'),
+      name: tpl.name,
+      isExample: false,
+      qty: 1,
+      island: false,
+      sort: 'total',
+      offers: [],
+      template: tpl.id,
+      unitLabel: tpl.unitLabel,
+      unitCount: tpl.unitCount
+    };
+    products.unshift(newProd);
+    viewingShared = false;
+    setActiveId(newProd.id);
+    const saved = saveProduct(newProd);
+    render();
+    showToast(saved ? (tpl.label + ' 템플릿을 불러왔어요 · [판매처 가격 추가]로 가격을 넣어 보세요') : '저장 공간을 쓸 수 없어 이번 화면에만 반영했어요');
+  }
+
+  const BENEFIT_MAX_PCT = 30;
+  let benefitSel = { card: 0, point: 0 };
+
+  function sanitizeBenefit(v) {
+    const out = { card: 0, point: 0 };
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    function pct(x) {
+      const n = Number(x);
+      if (!isFinite(n) || n < 0) return 0;
+      return Math.round(Math.min(BENEFIT_MAX_PCT, n) * 10) / 10;
+    }
+    out.card = pct(v.card);
+    out.point = pct(v.point);
+    return out;
+  }
+
+  function loadBenefit() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:benefit'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    benefitSel = sanitizeBenefit(parsed);
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(benefitSel); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:benefit', JSON.stringify(benefitSel)); } catch (e) {} }
+  }
+
+  function saveBenefit() {
+    try { localStorage.setItem('lp:benefit', JSON.stringify(sanitizeBenefit(benefitSel))); } catch (e) {}
+  }
+
+  function benefitActive() {
+    return benefitSel.card > 0 || benefitSel.point > 0;
+  }
+
+  /* 카드 할인은 상품 금액(배송비 제외)에, 적립금은 카드 할인 후 결제 예정 금액에 적용한다.
+     배송비 구성이 다른 판매처끼리는 실결제가 순위가 바뀔 수 있다. */
+  function benefitOn(itemSubtotal, baseTotal) {
+    const sub = Math.max(0, Number(itemSubtotal) || 0);
+    const base = Math.max(0, Number(baseTotal) || 0);
+    const cardAmt = Math.min(base, Math.round(sub * benefitSel.card / 100));
+    const afterCard = Math.max(0, base - cardAmt);
+    const pointAmt = Math.min(afterCard, Math.round(afterCard * benefitSel.point / 100));
+    const save = Math.min(base, cardAmt + pointAmt);
+    return { cardAmt: cardAmt, pointAmt: pointAmt, benefitSave: save, realTotal: Math.max(0, base - save) };
+  }
+
+  function readPctInput(el) {
+    if (!el) return 0;
+    const raw = String(el.value == null ? '' : el.value).trim();
+    if (raw === '') return 0;
+    const n = Number(raw);
+    if (!isFinite(n) || n < 0) return 0;
+    return Math.round(Math.min(BENEFIT_MAX_PCT, n) * 10) / 10;
+  }
+
+  function onBenefitInput(e) {
+    const id = e && e.target ? e.target.id : '';
+    if (id === 'benefitCardPct') benefitSel.card = readPctInput(e.target);
+    else if (id === 'benefitPointPct') benefitSel.point = readPctInput(e.target);
+    else return;
+    saveBenefit();
+    render();
+  }
+
+  function onBenefitChange(e) {
+    const id = e && e.target ? e.target.id : '';
+    if (id === 'benefitCardPct') e.target.value = benefitSel.card ? String(benefitSel.card) : '';
+    else if (id === 'benefitPointPct') e.target.value = benefitSel.point ? String(benefitSel.point) : '';
+  }
+
+  function renderBenefit(prod, enriched) {
+    const card = document.getElementById('benefitCard');
+    if (!card) return;
+    if (!prod) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const ci = document.getElementById('benefitCardPct'), pi = document.getElementById('benefitPointPct');
+    if (ci && document.activeElement !== ci) ci.value = benefitSel.card ? String(benefitSel.card) : '';
+    if (pi && document.activeElement !== pi) pi.value = benefitSel.point ? String(benefitSel.point) : '';
+    const active = benefitActive();
+    const badge = document.getElementById('benefitBadge');
+    if (badge) {
+      badge.textContent = active ? ('카드 ' + benefitSel.card + '% · 적립 ' + benefitSel.point + '%') : '혜택 없음';
+      badge.classList.toggle('off', !active);
+    }
+    const clearBtn = document.getElementById('benefitClear');
+    if (clearBtn) clearBtn.disabled = !active;
+    const line = document.getElementById('benefitLine');
+    if (line) {
+      if (!enriched || !enriched.length) {
+        line.textContent = '판매처를 추가하면 카드 할인·적립금을 반영한 실결제가로 순위를 다시 매겨 드려요.';
+        line.classList.remove('on');
+      } else if (active) {
+        const best = enriched[0];
+        line.innerHTML = '카드 ' + benefitSel.card + '% + 적립 ' + benefitSel.point + '% 적용 중 · 1위 ' + escapeHtml(best.offer.mall || '판매처') + ' 혜택 전 ' + fmtWon(best.calc.baseTotal) + '원 → <b>실결제 ' + fmtWon(best.calc.total) + '원</b> (' + fmtWon(best.calc.benefitSave) + '원 절감) · 순위를 실결제가 기준으로 다시 매겼어요';
+        line.classList.add('on');
+      } else {
+        line.textContent = '카드 할인율과 적립률을 넣으면 판매처 순위가 실제 결제가 기준으로 바로 바뀌어요.';
+        line.classList.remove('on');
+      }
+    }
+  }
+
+  function buildSheetSummary(prod, enriched) {
+    if (!prod || !enriched || !enriched.length) return '';
+    const bfOn = benefitActive();
+    const best = enriched[0];
+    const lines = [];
+    lines.push('[최저가 배송비 비교 · 비교 결과 한 장 요약]');
+    lines.push('상품: ' + prod.name + ' · 수량 ' + prod.qty + '개' + (prod.island ? ' · 제주·도서산간 포함' : ' · 제주·도서산간 제외'));
+    if (bfOn) lines.push('혜택: 카드 할인 ' + benefitSel.card + '% + 적립 ' + benefitSel.point + '% 반영 (실결제가 기준 순위)');
+    lines.push('판매처 ' + enriched.length + '곳 · ' + (bfOn ? '실결제가순' : (prod.sort === 'unit' ? '단가순' : '총 결제금액순')));
+    lines.push('────────────');
+    enriched.forEach(function(item, i) {
+      const o = item.offer, c = item.calc;
+      let s = (i + 1) + '위 ' + (o.mall || '판매처') + ' · ' + fmtWon(c.total) + '원';
+      if (bfOn) s += ' (혜택 전 ' + fmtWon(c.baseTotal) + '원 · 카드·적립 −' + fmtWon(c.benefitSave) + '원)';
+      else s += ' (' + buildBreakdown(o, c, prod.qty) + ')';
+      if (c.perUnit !== null) s += ' · ' + c.unitLabel + '당 ' + fmtWon(c.perUnit) + '원';
+      if (i > 0) s += ' · 1위 대비 +' + fmtWon(c.total - best.calc.total) + '원';
+      lines.push(s);
+    });
+    lines.push('────────────');
+    if (enriched.length >= 2) {
+      let worst = best;
+      for (let i = 1; i < enriched.length; i++) { if (enriched[i].calc.total > worst.calc.total) worst = enriched[i]; }
+      const saveWorst = worst.calc.total - best.calc.total;
+      if (saveWorst > 0) lines.push('· 1위 ' + (best.offer.mall || '판매처') + '가 최고가 ' + (worst.offer.mall || '판매처') + '보다 ' + fmtWon(saveWorst) + '원 절약');
+      const d2 = enriched[1].calc.total - best.calc.total;
+      lines.push('· 2위 ' + (enriched[1].offer.mall || '판매처') + ' 대비 ' + (d2 > 0 ? (fmtWon(d2) + '원 절약') : '동일 금액'));
+    }
+    lines.push('· 1위 ' + (best.offer.mall || '판매처') + ' ' + fmtWon(best.calc.total) + '원이 가장 저렴해요');
+    lines.push('출처: 사용자가 직접 입력한 가격 · 기준일 ' + todayStr() + ' · 실제 결제 금액과 다를 수 있어요');
+    return lines.join('\n');
+  }
+
+  function renderSheetSummary(prod, enriched) {
+    const card = document.getElementById('sheetSummaryCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const text = buildSheetSummary(prod, enriched);
+    const pre = document.getElementById('sheetSummaryText');
+    if (pre) pre.textContent = text;
+    const tag = document.getElementById('sheetSummaryTag');
+    if (tag) tag.textContent = enriched.length + '곳 · ' + (benefitActive() ? '실결제가 기준' : (prod.sort === 'unit' ? '단가순' : '총액순'));
+  }
+
+  function handleCopySheetSummary() {
+    const prod = getViewProduct();
+    if (!prod) { showToast('먼저 비교할 상품을 추가해 주세요'); return; }
+    const enriched = sortedOffers(prod);
+    if (!enriched.length) { showToast('복사할 비교 결과가 없어요'); return; }
+    const text = buildSheetSummary(prod, enriched);
+    copyText(text).then(function(ok) {
+      showToast(ok ? '비교 결과 한 장 요약을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+    });
+  }
+
+  document.getElementById('templateChips').addEventListener('click', function(e) {
+    const b = e.target.closest('[data-template]');
+    if (b) applyProductTemplate(b.getAttribute('data-template'));
+  });
+  document.getElementById('benefitCardPct').addEventListener('input', onBenefitInput);
+  document.getElementById('benefitPointPct').addEventListener('input', onBenefitInput);
+  document.getElementById('benefitCardPct').addEventListener('change', onBenefitChange);
+  document.getElementById('benefitPointPct').addEventListener('change', onBenefitChange);
+  document.getElementById('benefitPresets').addEventListener('click', function(e) {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-benefit-card')) benefitSel.card = Number(b.getAttribute('data-benefit-card'));
+    else if (b.hasAttribute('data-benefit-point')) benefitSel.point = Number(b.getAttribute('data-benefit-point'));
+    else return;
+    saveBenefit();
+    render();
+  });
+  document.getElementById('benefitClear').addEventListener('click', function() {
+    benefitSel = { card: 0, point: 0 };
+    saveBenefit();
+    render();
+    showToast('카드 할인·적립 혜택을 지웠어요');
+  });
+  document.getElementById('btnCopySheet').addEventListener('click', handleCopySheetSummary);
+
+  window.__lpV10 = { PRODUCT_TEMPLATES: PRODUCT_TEMPLATES, sanitizeBenefit: sanitizeBenefit, benefitOn: benefitOn, buildSheetSummary: buildSheetSummary };
 
   function bindEvents() {
     setupMallChips();
@@ -5325,6 +5654,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
 
   loadState();
   loadSavingPref();
+  loadBenefit();
   loadCheck();
   loadTarget();
   loadBundle();

@@ -1204,6 +1204,45 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   .goal-stat b { font-size: 15.5px; }
   .goal-clear { padding: 0 11px; }
 }
+
+/* ── 11차(v10): 단골 동네 3곳 비교(fp:favcmp) · 가족 인원 환산 토글(fp:hh) · 물가 데이터 CSV/요약 내보내기 ── */
+.favcmp-card, .hh-card, .px-card { padding: 16px 18px 15px; }
+.fc-sel-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.fc-sel { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fc-sel select { width: 100%; min-width: 0; padding: 0 6px; }
+.fc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.fc-col { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 8px; border-radius: 14px; background: var(--fill); }
+.fc-col.best { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--key); }
+.fc-slot { display: block; width: 100%; font-size: 10.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
+.fc-col.best .fc-slot { color: var(--good); }
+.fc-region { font-size: 15px; font-weight: 800; color: var(--text); white-space: nowrap; line-height: 1.25; }
+.fc-price { font-size: 16.5px; font-weight: 800; letter-spacing: -.02em; color: var(--text); white-space: nowrap; line-height: 1.25; }
+.fc-price .unit { font-size: 11px; font-weight: 700; margin-left: 1px; }
+.fc-diff { display: flex; flex-direction: column; gap: 0; font-size: 11px; line-height: 1.3; font-weight: 700; }
+.fc-dcap { color: var(--quiet); font-weight: 600; font-size: 10.5px; }
+.fc-diff b { font-size: 12px; font-weight: 800; white-space: nowrap; }
+.fc-diff.cheap b { color: var(--cheap); }
+.fc-diff.mid b { color: var(--mid); }
+.fc-diff.pricey b { color: var(--pricey); }
+.fc-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+.fc-fill { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.fc-fill:active { transform: scale(.97); }
+.fc-note { margin: 8px 0 0; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+.hh-seg { margin-top: 12px; width: 100%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.hh-seg .rm-chip { width: 100%; padding: 0 4px; }
+.hh-line { margin: 10px 0 0; font-size: 13px; font-weight: 600; color: var(--text); line-height: 1.5; }
+.hh-line b { font-weight: 800; }
+.row-fam { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+.row-fam b { font-size: 12.5px; font-weight: 800; color: var(--text); }
+.px-note { margin: 8px 0 0; font-size: 12.5px; color: var(--text); line-height: 1.5; }
+.px-msg { margin: 6px 0 0; min-height: 1.2em; }
+@media (max-width: 359px) {
+  .fc-price { font-size: 14.5px; }
+  .fc-region { font-size: 13.5px; }
+  .fc-diff b { font-size: 11px; }
+  .fc-col { padding: 9px 6px; }
+  .fc-fill { padding: 0 11px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -1268,6 +1307,18 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       <div class="cmp-result" id="cmpResult" aria-live="polite"></div>
       <p class="cmp-note">연간 차액은 ‘주 1회 × 52주’ 단순 곱셈으로 계산한 추정치예요. 실제 소비·가격 변동에 따라 달라질 수 있어요.</p>
     </section>
+    <!-- 11차(v10): 내 단골 동네 즐겨찾기 3곳 나란히 비교 -->
+    <section class="card favcmp-card" id="favcmpCard" aria-labelledby="favcmpTitle">
+      <div class="rc-head"><div><span class="rc-cap">내 단골 동네 즐겨찾기 3곳</span><h2 class="rc-title" id="favcmpTitle">단골 동네 대표 메뉴 값 나란히 비교</h2></div><span class="tag" id="favcmpTag">8품목 평균 · 2026.11</span></div>
+      <div class="fc-sel-row">
+        <label class="fc-sel"><span class="cmp-sel-cap">단골 1</span><select id="favcmp0" class="input" aria-label="단골 동네 1 선택"></select></label>
+        <label class="fc-sel"><span class="cmp-sel-cap">단골 2</span><select id="favcmp1" class="input" aria-label="단골 동네 2 선택"></select></label>
+        <label class="fc-sel"><span class="cmp-sel-cap">단골 3</span><select id="favcmp2" class="input" aria-label="단골 동네 3 선택"></select></label>
+      </div>
+      <div class="fc-grid" id="favcmpGrid" aria-live="polite"></div>
+      <div class="fc-acts"><button type="button" class="fc-fill" id="favcmpFillFav">★ 즐겨찾기 지역에서 불러오기</button></div>
+      <p class="fc-note" id="favcmpNote"></p>
+    </section>
     <!-- 9차(v8): 지역 외식 물가 리포트 + 품목별 물가 지수 히트 뷰 -->
     <section class="card report-card" id="reportCard" aria-labelledby="reportTitle">
       <div class="rc-head"><div><span class="rc-cap">지역 외식 물가 리포트</span><h2 class="rc-title" id="reportTitle">지역 외식 물가 리포트</h2></div><span class="tag" id="reportTag"></span></div>
@@ -1303,6 +1354,17 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       <div class="rc-head"><div><span class="rc-cap">지역별 Top 3 · 탭하면 바로 비교</span><h2 class="rc-title" id="rankTitle">저렴·비싼 지역 Top 3</h2></div><span class="tag" id="rankTag"></span></div>
       <div class="rank-cols" id="rankBoard"></div>
       <p class="rank-note">지역을 누르면 ‘지역 A vs 지역 B’ 비교의 지역 A로 바로 이동해요. (단위: 원)</p>
+    </section>
+    <!-- 11차(v10): 1인 / 2인 / 4인 가족 외식비 자동 환산 토글 -->
+    <section class="card hh-card" id="hhCard" aria-labelledby="hhTitle">
+      <div class="rc-head"><div><span class="rc-cap">가족 외식 비용 자동 환산</span><h2 class="rc-title" id="hhTitle">1인 · 2인 · 4인 기준으로 한 번에 바꿔요</h2></div><span class="tag" id="hhTag">2인 기준</span></div>
+      <div class="report-mode hh-seg" id="hhSeg" role="group" aria-label="가족 인원 선택">
+        <button type="button" class="rm-chip" data-hh="1" aria-pressed="false">1인</button>
+        <button type="button" class="rm-chip" data-hh="2" aria-pressed="true">2인</button>
+        <button type="button" class="rm-chip" data-hh="4" aria-pressed="false">4인</button>
+      </div>
+      <p class="hh-line" id="hhLine"></p>
+      <p class="rchart-note">고른 인원이 월간 외식비 시뮬레이터와 16개 시도 가격 비교표에 바로 반영돼요.</p>
     </section>
     <section class="card sim-card" id="simCard" aria-labelledby="simTitle">
       <div class="rc-head"><div><span class="rc-cap">월간 외식비 시뮬레이터</span><h2 class="rc-title" id="simTitle">한 달 외식비, 얼마나 될까요?</h2></div><span class="tag" id="simTag"></span></div>
@@ -1349,6 +1411,16 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       <div class="goal-body" id="goalBody" aria-live="polite"></div>
       <div class="goal-tips-wrap"><div class="goal-tips-head">절약 팁 요약</div><ul class="goal-tips" id="goalTips"></ul></div>
       <div class="goal-foot"><button type="button" class="budget-copy goal-copy" id="btnCopyGoal" aria-label="월간 예산·절약 팁 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>예산 요약 복사</button></div>
+    </section>
+    <!-- 11차(v10): 물가 데이터 CSV · 요약 텍스트 복사 내보내기 -->
+    <section class="card px-card" id="priceExportCard" aria-labelledby="pxTitle">
+      <div class="rc-head"><div><span class="rc-cap">물가 데이터 내보내기</span><h2 class="rc-title" id="pxTitle">CSV · 요약 텍스트로 복사해요</h2></div><span class="tag" id="pxTag">외식 8품목 · 16개 시도</span></div>
+      <p class="px-note" id="pxNote">8개 외식 품목의 16개 시도 가격(128개 값)을 CSV로, 품목별 평균·최저·최고를 요약 텍스트로 복사할 수 있어요.</p>
+      <div class="report-acts">
+        <button type="button" class="budget-copy report-act" id="btnCopyPriceCsv" aria-label="물가 데이터 CSV 클립보드 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>물가 CSV 복사</button>
+        <button type="button" class="budget-copy report-act" id="btnCopyPriceSummary" aria-label="물가 데이터 요약 텍스트 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>요약 텍스트 복사</button>
+      </div>
+      <p class="rchart-note px-msg" id="pxMsg" role="status" aria-live="polite"></p>
     </section>
     <div class="card list" id="food-list"></div>
     <p class="note">출처: <a href="https://www.price.go.kr/tprice/portal/servicepriceinfo/dineoutprice/dineOutPriceList.do" target="_blank" rel="noopener">한국소비자원 참가격 외식비</a>(행정안전부 지방물가정보) · 2026년 11월 공표 기준 · 16개 시도(세종 제외) · 조사 업소 평균 잠정치 · 삼겹살은 200g 환산 · *전국 평균은 16개 시도 값의 단순평균(계산값)이에요. 지역·시점마다 조사 업소가 달라 단순 비교에 주의하세요.</p>
@@ -2166,6 +2238,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         row(' best', '최저 지역', f.minRegion, f.min) +
         '<p class="sim-line">' + line + '</p>';
     }
+    renderHh();
   }
 
   /* =========================================================
@@ -2764,6 +2837,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         '<span class="row-price">' + fmt(row.price) + '<span class="unit">원</span></span></span>' +
         '<span class="row-diff ' + dCls + '">' + dTxt + '</span>' +
         '<span class="bar"><span class="bar-fill" style="width:' + pct + '%"></span></span>' +
+        (simSel.people > 1 ? '<span class="row-fam">' + simSel.people + '인 기준 <b>' + fmt(row.price * simSel.people) + '원</b></span>' : '') +
         '</button>';
     }
     $('food-list').innerHTML = listHTML;
@@ -2777,6 +2851,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     renderReport();
     renderHeat();
     renderGoal();
+    renderFavcmp();
+    renderHh();
   }
 
   function renderCafe() {
@@ -3632,6 +3708,274 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   }
   window.__fpSummary = { buildRegionTableText: buildRegionTableText, buildSummaryCanvas: buildSummaryCanvas, goalFigures: goalFigures };
 
+
+  /* =========================================================
+     11차(v10): 단골 동네 3곳 비교(fp:favcmp) · 가족 인원 환산(fp:hh) · 물가 데이터 CSV/요약 내보내기
+     ========================================================= */
+
+  function regionRepAvg(region) {
+    var idx = REGIONS.indexOf(region);
+    if (idx < 0) return 0;
+    var sum = 0;
+    for (var i = 0; i < FOOD_ITEMS.length; i++) sum += FOOD_ITEMS[i].vals[idx];
+    return sum / FOOD_ITEMS.length;
+  }
+
+  function nationalRepAvg() {
+    var sum = 0;
+    for (var r = 0; r < REGIONS.length; r++) sum += regionRepAvg(REGIONS[r]);
+    return sum / REGIONS.length;
+  }
+
+  var FAVCMP_DEFAULT = ['서울', '부산', '제주'];
+  var favcmpSel = FAVCMP_DEFAULT.slice();
+
+  function sanitizeFavcmp(v) {
+    var list = [];
+    var src = (v && typeof v === 'object' && !Array.isArray(v) && Array.isArray(v.regions)) ? v.regions : [];
+    for (var i = 0; i < src.length && list.length < 3; i++) {
+      var r = src[i];
+      if (typeof r === 'string' && REGIONS.indexOf(r) >= 0 && list.indexOf(r) < 0) list.push(r);
+    }
+    for (var d = 0; list.length < 3 && d < FAVCMP_DEFAULT.length; d++) {
+      if (list.indexOf(FAVCMP_DEFAULT[d]) < 0) list.push(FAVCMP_DEFAULT[d]);
+    }
+    return list;
+  }
+
+  function loadFavcmp() {
+    var raw = null, parsed = null;
+    try { raw = localStorage.getItem('fp:favcmp'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    favcmpSel = sanitizeFavcmp(parsed);
+    var canon = { regions: favcmpSel.slice() };
+    var same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(canon); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('fp:favcmp', JSON.stringify(canon)); } catch (e) { /* ignore */ } }
+  }
+
+  function saveFavcmp() {
+    try { localStorage.setItem('fp:favcmp', JSON.stringify({ regions: favcmpSel.slice() })); } catch (e) { /* ignore */ }
+  }
+
+  function fillFavcmpSelects() {
+    for (var k = 0; k < 3; k++) {
+      var sel = $('favcmp' + k);
+      if (!sel) continue;
+      if (!sel.options.length) {
+        var opts = '';
+        for (var i = 0; i < REGIONS.length; i++) opts += '<option value="' + esc(REGIONS[i]) + '">' + esc(REGIONS[i]) + '</option>';
+        sel.innerHTML = opts;
+      }
+      sel.value = favcmpSel[k];
+    }
+  }
+
+  function renderFavcmp() {
+    var card = $('favcmpCard');
+    if (!card) return;
+    fillFavcmpSelects();
+    var natRaw = nationalRepAvg();
+    var info = favcmpSel.map(function(r) {
+      var raw = regionRepAvg(r);
+      return { region: r, avg: Math.round(raw), diff: Math.round(raw - natRaw), level: priceLevel(raw, natRaw) };
+    });
+    var minAvg = Math.min.apply(null, info.map(function(x) { return x.avg; }));
+    var html = '';
+    for (var i = 0; i < info.length; i++) {
+      var x = info[i];
+      var isBest = x.avg === minAvg;
+      var diffTxt = x.diff === 0 ? '0원' : ((x.diff > 0 ? '+' : '-') + fmt(Math.abs(x.diff)) + '원');
+      html += '<div class="fc-col' + (isBest ? ' best' : '') + '" data-favcmp-col="' + i + '">' +
+        '<span class="fc-slot">단골 ' + (i + 1) + (isBest ? ' · 가장 저렴' : '') + '</span>' +
+        '<span class="fc-region">' + esc(x.region) + '</span>' +
+        '<span class="fc-price">' + fmt(x.avg) + '<span class="unit">원</span></span>' +
+        '<span class="fc-diff ' + x.level + '"><span class="fc-dcap">전국 대비</span><b>' + diffTxt + '</b></span>' +
+        '</div>';
+    }
+    $('favcmpGrid').innerHTML = html;
+    var tag = $('favcmpTag');
+    if (tag) tag.textContent = '8품목 평균 · ' + SURVEY.month;
+    var note = $('favcmpNote');
+    if (note) note.textContent = '대표 메뉴 8품목(김밥·자장면·칼국수·냉면·삼겹살·삼계탕·비빔밥·김치찌개 백반)의 시도 평균을 낸 값이에요 · 전국 평균 ' + fmt(Math.round(natRaw)) + '원(16개 시도 단순평균) · ' + SURVEY.month;
+  }
+
+  function setFavcmpSlot(slot, region) {
+    if (!(slot >= 0 && slot < 3)) return;
+    if (REGIONS.indexOf(region) < 0) return;
+    var other = favcmpSel.indexOf(region);
+    if (other === slot) return;
+    if (other >= 0) favcmpSel[other] = favcmpSel[slot];
+    favcmpSel[slot] = region;
+    saveFavcmp();
+    renderFavcmp();
+  }
+
+  /* 가족 인원 환산 토글 — 인원수는 시뮬레이터 인원(simSel.people)과 같은 값을 쓰고 fp:hh에도 저장한다. */
+  var HH_OPTIONS = [1, 2, 4];
+  var hhSel = { count: SIM_DEFAULT.people };
+
+  function sanitizeHh(v) {
+    var out = { count: 0 };
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    var n = Number(v.count);
+    if (Number.isInteger(n) && n >= SIM_PEOPLE_MIN && n <= SIM_PEOPLE_MAX) out.count = n;
+    return out;
+  }
+
+  function loadHh() {
+    var raw = null, parsed = null;
+    try { raw = localStorage.getItem('fp:hh'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    var hh = sanitizeHh(parsed);
+    var count;
+    if (hh.count) count = hh.count;
+    else if (simSel.people >= SIM_PEOPLE_MIN && simSel.people <= SIM_PEOPLE_MAX) count = simSel.people;
+    else count = SIM_DEFAULT.people;
+    hhSel.count = count;
+    if (simSel.people !== count) { simSel.people = count; saveSim(); }
+    var canon = { count: count };
+    var same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(canon); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('fp:hh', JSON.stringify(canon)); } catch (e) { /* ignore */ } }
+  }
+
+  function saveHh() {
+    try { localStorage.setItem('fp:hh', JSON.stringify({ count: hhSel.count })); } catch (e) { /* ignore */ }
+  }
+
+  function syncHhFromSim() {
+    var n = Math.round(Number(simSel.people));
+    if (!isFinite(n) || n < SIM_PEOPLE_MIN || n > SIM_PEOPLE_MAX) return;
+    if (hhSel.count === n) return;
+    hhSel.count = n;
+    saveHh();
+  }
+
+  function setHh(n) {
+    n = Math.round(Number(n));
+    if (!isFinite(n) || n < SIM_PEOPLE_MIN || n > SIM_PEOPLE_MAX) return;
+    hhSel.count = n;
+    simSel.people = n;
+    saveHh();
+    saveSim();
+    renderFood();
+    showToast(n + '인 기준으로 바꿨어요');
+  }
+
+  function renderHh() {
+    var card = $('hhCard');
+    if (!card) return;
+    var active = Math.round(Number(simSel.people)) || 1;
+    var seg = $('hhSeg');
+    if (seg) {
+      var btns = seg.querySelectorAll('[data-hh]');
+      for (var i = 0; i < btns.length; i++) {
+        var on = Number(btns[i].getAttribute('data-hh')) === active;
+        btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+        btns[i].classList.toggle('rm-chip-on', on);
+      }
+    }
+    var tag = $('hhTag');
+    if (tag) tag.textContent = active + '인 기준';
+    var item = findFood(state.foodItem);
+    var line = $('hhLine');
+    if (line && item) {
+      var idx = REGIONS.indexOf(simSel.region);
+      var per = idx >= 0 ? item.vals[idx] : foodStats(item).avg;
+      var total = per * active;
+      line.innerHTML = '지금은 <b>' + active + '인 기준</b>이에요 · ' + esc(simSel.region) + ' <b>' + esc(item.name) + '</b> 1인 ' + fmt(per) + '원 → ' + active + '인 <b>' + fmt(total) + '원</b> (' + item.unit + ' 기준)';
+    }
+  }
+
+  function buildPriceCsv() {
+    var rows = [];
+    rows.push(['품목', '단위', '지역', '가격(원)', '품목 평균(원)', '평균 대비(원)']);
+    for (var i = 0; i < FOOD_ITEMS.length; i++) {
+      var it = FOOD_ITEMS[i];
+      var st = foodStats(it);
+      for (var r = 0; r < REGIONS.length; r++) {
+        rows.push([it.name, it.unit, REGIONS[r], it.vals[r], st.avg, it.vals[r] - st.avg]);
+      }
+    }
+    rows.push([]);
+    rows.push(['출처', SURVEY.source + ' · ' + SURVEY.month + ' 공표 · 16개 시도 단순평균(계산값) · 내보낸 날짜 ' + new Date().toISOString().slice(0, 10)]);
+    return '\uFEFF' + rows.map(function (r) { return r.map(csvCell).join(','); }).join('\r\n') + '\r\n';
+  }
+
+  function buildPriceSummary() {
+    var lines = ['[전국 음식가격 비교 · 물가 데이터 요약] ' + SURVEY.month + ' · 외식 ' + FOOD_ITEMS.length + '품목 · 16개 시도'];
+    for (var i = 0; i < FOOD_ITEMS.length; i++) {
+      var it = FOOD_ITEMS[i], st = foodStats(it);
+      lines.push('· ' + it.name + '(' + it.unit + '): 평균 ' + fmt(st.avg) + '원 · 최저 ' + st.min.region + ' ' + fmt(st.min.price) + '원 · 최고 ' + st.max.region + ' ' + fmt(st.max.price) + '원');
+    }
+    var natRaw = nationalRepAvg();
+    var cheapest = null, priciest = null;
+    for (var r = 0; r < REGIONS.length; r++) {
+      var v = regionRepAvg(REGIONS[r]);
+      if (!cheapest || v < cheapest.v) cheapest = { region: REGIONS[r], v: v };
+      if (!priciest || v > priciest.v) priciest = { region: REGIONS[r], v: v };
+    }
+    lines.push('· 8품목 대표 메뉴 평균이 가장 싼 곳: ' + cheapest.region + ' ' + fmt(Math.round(cheapest.v)) + '원 · 가장 비싼 곳: ' + priciest.region + ' ' + fmt(Math.round(priciest.v)) + '원 (전국 평균 ' + fmt(Math.round(natRaw)) + '원)');
+    lines.push('출처: ' + SURVEY.source + '(행정안전부 지방물가정보) · 전국 음식가격 비교 ' + PUBLIC_SHARE_URL);
+    return lines.join('\n');
+  }
+
+  function handleCopyPriceCsv() {
+    var csv = buildPriceCsv();
+    copyText(csv).then(function (ok) {
+      var m = $('pxMsg');
+      if (m) m.textContent = ok ? '물가 데이터 CSV(8품목 × 16개 시도 = 128개 값)를 클립보드에 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요';
+      showToast(ok ? '물가 데이터 CSV를 복사했어요' : '복사가 안 돼요');
+    });
+  }
+
+  function handleCopyPriceSummary() {
+    var txt = buildPriceSummary();
+    copyText(txt).then(function (ok) {
+      var m = $('pxMsg');
+      if (m) m.textContent = ok ? '물가 데이터 요약 텍스트를 클립보드에 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요';
+      showToast(ok ? '물가 데이터 요약을 복사했어요' : '복사가 안 돼요');
+    });
+  }
+
+  $('favcmpGrid').addEventListener('click', function () {});
+  for (var fcK = 0; fcK < 3; fcK++) {
+    (function (slot) {
+      var sel = $('favcmp' + slot);
+      if (!sel) return;
+      sel.addEventListener('change', function (e) { setFavcmpSlot(slot, e.target.value); });
+    })(fcK);
+  }
+  $('favcmpFillFav').addEventListener('click', function () {
+    var src = (favs && Array.isArray(favs.regions)) ? favs.regions : [];
+    if (!src.length) { showToast('즐겨찾기 지역이 없어요 · ★ 버튼으로 지역을 먼저 즐겨찾기에 담아 주세요'); return; }
+    var next = [];
+    for (var i = 0; i < src.length && next.length < 3; i++) {
+      if (REGIONS.indexOf(src[i]) >= 0 && next.indexOf(src[i]) < 0) next.push(src[i]);
+    }
+    for (var k = 0; next.length < 3; k++) {
+      var cand = favcmpSel[k];
+      if (next.indexOf(cand) < 0) next.push(cand);
+      else { for (var d = 0; d < FAVCMP_DEFAULT.length && next.length < 3; d++) { if (next.indexOf(FAVCMP_DEFAULT[d]) < 0) next.push(FAVCMP_DEFAULT[d]); } }
+      if (k > 6) break;
+    }
+    favcmpSel = next.slice(0, 3);
+    while (favcmpSel.length < 3) { var pad = FAVCMP_DEFAULT.filter(function (x) { return favcmpSel.indexOf(x) < 0; })[0]; favcmpSel.push(pad || '서울'); }
+    saveFavcmp();
+    renderFavcmp();
+    showToast('즐겨찾기 지역 ' + src.length + '곳을 단골 동네 비교에 채웠어요');
+  });
+
+  $('hhSeg').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-hh]');
+    if (!b) return;
+    setHh(Number(b.getAttribute('data-hh')));
+  });
+
+  $('btnCopyPriceCsv').addEventListener('click', handleCopyPriceCsv);
+  $('btnCopyPriceSummary').addEventListener('click', handleCopyPriceSummary);
+
   function bindEvents() {
     var tablist = document.querySelector('.tabs');
     tablist.addEventListener('click', function (e) {
@@ -3694,7 +4038,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       else if (b.id === 'simPeoplePlus') simSel.people = Math.min(SIM_PEOPLE_MAX, simSel.people + 1);
       else return;
       saveSim();
-      renderSim();
+      if (b.id === 'simPeopleMinus' || b.id === 'simPeoplePlus') { syncHhFromSim(); renderFood(); }
+      else renderSim();
     });
     $('simRegion').addEventListener('change', function (e) {
       var v = e.target.value;
@@ -3715,7 +4060,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       if (!isFinite(n)) return;
       simSel.people = Math.max(SIM_PEOPLE_MIN, Math.min(SIM_PEOPLE_MAX, n));
       saveSim();
-      renderSim();
+      syncHhFromSim();
+      renderFood();
     });
 
     /* 9차(v8): 지역 외식 물가 리포트 · 품목별 물가 지수 히트 뷰 */
@@ -4241,7 +4587,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
 
   function csvCell(v) {
     var str = (v === null || v === undefined) ? '' : String(v);
-    if (/^[=+\-@]/.test(str)) str = "'" + str; /* CSV 수식 주입 방지 */
+    if (typeof v === 'string' && /^[=+\-@]/.test(str)) str = "'" + str; /* CSV 수식 주입 방지 (숫자는 그대로) */
     if (/[",\r\n]/.test(str)) return '"' + str.replace(/"/g, '""') + '"';
     return str;
   }
@@ -4310,6 +4656,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     updatePbModeBadge();
   }
 
+  window.__fpV10 = { regionRepAvg: regionRepAvg, nationalRepAvg: nationalRepAvg, buildPriceCsv: buildPriceCsv, buildPriceSummary: buildPriceSummary, sanitizeFavcmp: sanitizeFavcmp, sanitizeHh: sanitizeHh };
+
   window.__appBack = function () {
     var open = document.querySelectorAll('.sheet:not([hidden])');
     if (open.length) { closeAllSheets(); return true; }
@@ -4329,6 +4677,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     loadReport();
     loadFoodSort();
     loadGoal();
+    loadFavcmp();
+    loadHh();
     $('mine-q').value = state.mineQ;
     $('mine-q-clr').hidden = !state.mineQ;
     renderFood();
