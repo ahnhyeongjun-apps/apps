@@ -1711,6 +1711,56 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   .sub-card, .fs-card { padding: 14px 14px 13px; }
   .sub-chip { min-width: 60px; padding: 0 8px; }
 }
+
+/* ── 13차(v12): 정기구매 주기 캘린더(lp:cycle) · 할인/쿠폰 비교 계산기(lp:disc) · 장바구니 최종 체크 요약 PNG ── */
+.cy-card, .ds-card, .ctc-card { padding: 16px 18px 15px; display: flex; flex-direction: column; gap: 10px; }
+.cy-presets, .ds-presets { display: flex; flex-wrap: wrap; gap: 6px; }
+.cy-chip { min-height: 40px; padding: 0 12px; border: 1px solid rgba(17,18,20,.14); border-radius: var(--radius-pill); background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.cy-chip:active { transform: scale(.97); }
+@media (prefers-color-scheme: dark) { .cy-chip { border-color: rgba(255,255,255,.2); } }
+.cy-form, .ds-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.cy-field, .ds-field { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.cy-field.cy-wide, .ds-field.ds-wide { grid-column: 1 / -1; }
+.cy-field .input, .ds-field .input { min-height: 44px; padding: 0 12px; font-size: 15px; }
+.cy-add, .ds-clear { grid-column: 1 / -1; min-height: 46px; border: 0; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 14px; font-weight: 800; }
+.cy-add:active, .ds-clear:active { transform: scale(.98); }
+.cy-err { margin: 0; min-height: 1.2em; font-size: 12px; font-weight: 700; color: var(--red); }
+.cy-list { display: flex; flex-direction: column; gap: 6px; }
+.cy-row { display: flex; align-items: center; gap: 8px; min-height: 52px; padding: 8px 8px 8px 11px; border-radius: 12px; background: var(--fill); }
+.cy-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cy-row-name { font-size: 13.5px; font-weight: 800; color: var(--text); line-height: 1.3; }
+.cy-row-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.4; word-break: keep-all; }
+.cy-row-next { flex: none; text-align: right; display: flex; flex-direction: column; gap: 1px; }
+.cy-row-next b { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.cy-row-next span { font-size: 11px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.cy-del { flex: none; min-width: 44px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 10px; background: var(--card); color: var(--red); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.cy-empty { padding: 12px; border-radius: 12px; background: var(--fill); font-size: 12.5px; color: var(--quiet); line-height: 1.5; text-align: center; }
+.cy-cal { display: flex; flex-direction: column; gap: 5px; }
+.cy-cal-row { display: flex; align-items: baseline; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--fill); font-size: 12.5px; color: var(--text); line-height: 1.4; }
+.cy-cal-date { flex: none; font-weight: 800; color: var(--text); white-space: nowrap; }
+.cy-cal-dday { flex: none; display: inline-flex; align-items: center; min-height: 22px; padding: 0 7px; border-radius: var(--radius-pill); background: var(--green-bg); color: #08603D; font-size: 11px; font-weight: 800; white-space: nowrap; }
+@media (prefers-color-scheme: dark) { .cy-cal-dday { color: #6EE7B7; } }
+.cy-cal-name { flex: 1 1 auto; min-width: 0; font-weight: 700; color: var(--text); }
+.cy-foot, .ds-foot, .ctc-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cy-msg, .ds-msg, .ctc-msg { margin: 0; min-height: 1.2em; font-size: 11.5px; color: var(--quiet); line-height: 1.45; }
+.ds-result { display: flex; flex-direction: column; gap: 7px; }
+.ds-row { display: flex; flex-direction: column; gap: 2px; padding: 10px 11px; border-radius: 12px; background: var(--fill); border: 1px solid transparent; }
+.ds-row.best { border-color: var(--green); background: var(--green-bg); }
+.ds-row-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.ds-row-cap { font-size: 12.5px; font-weight: 800; color: var(--text); }
+.ds-row-total { font-size: 17px; font-weight: 800; color: var(--text); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ds-row-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+.ds-row-bound { font-size: 11.5px; font-weight: 700; color: var(--text); line-height: 1.45; }
+.ds-row-bound.save { color: #08603D; }
+.ds-row-bound.lose { color: var(--red); }
+@media (prefers-color-scheme: dark) { .ds-row-bound.save { color: #6EE7B7; } }
+.ds-verdict { padding: 10px 11px; border-radius: 12px; background: var(--fill); font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.45; }
+.ds-verdict.empty { color: var(--quiet); font-weight: 600; }
+.ctc-text { margin: 0; padding: 10px 11px; border-radius: 12px; background: var(--fill); font-size: 11.5px; font-weight: 600; color: var(--text); line-height: 1.55; white-space: pre-wrap; word-break: break-word; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+@media (max-width: 359px) {
+  .cy-card, .ds-card, .ctc-card { padding: 14px 14px 13px; }
+  .cy-form, .ds-form { grid-template-columns: minmax(0, 1fr); }
+}
 </style>
 </head>
 <body>
@@ -2032,6 +2082,22 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           <button type="button" class="ck-copy" id="btnCopyChecklist" aria-label="선택 항목 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>선택 항목 요약 복사</button>
         </div>
       </section>
+      <!-- 13차(v12): 장바구니 최종 체크 요약 PNG 저장/복사 -->
+      <section class="card ctc-card hidden" id="cartCheckCard" aria-labelledby="cartCheckTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">장바구니 최종 체크 요약</span><h2 class="ck-title" id="cartCheckTitle">결제 전 마지막 확인을 한 장으로</h2></div>
+          <span class="ck-progress off" id="cartCheckBadge">체크 0/5</span>
+        </div>
+        <pre class="ctc-text" id="cartCheckText"></pre>
+        <div class="ck-foot">
+          <p class="un-note">1위 판매처·최종 결제액·절약액·목표가·체크리스트를 오프라인 캔버스 카드로 저장해요.</p>
+          <div class="cy-presets">
+            <button type="button" class="ck-copy" id="btnCartCheckCopy" aria-label="최종 체크 요약 텍스트 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>요약 복사</button>
+            <button type="button" class="ck-copy" id="btnCartCheckPng" aria-label="최종 체크 요약 PNG 저장"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>PNG 저장</button>
+          </div>
+        </div>
+        <p class="ctc-msg" id="cartCheckMsg" role="status" aria-live="polite"></p>
+      </section>
       <section class="card bundle-card hidden" id="bundleCard" aria-labelledby="bundleTitle">
         <div class="ck-head">
           <div><span class="ck-cap">장바구니 묶음 합산</span><h2 class="ck-title" id="bundleTitle">담을 판매처를 체크하면 합계를 계산해요</h2></div>
@@ -2063,6 +2129,64 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           <p class="un-note" id="splitNote">배송비·조건부 무료배송·쿠폰·도서산간 추가비를 모두 합산한 실제 결제 총액이에요 · 쿠폰은 판매처당 1회 적용 기준이에요.</p>
           <button type="button" class="ck-copy" id="btnCopySplit" aria-label="최적 분할 구매 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>분할 비교 복사</button>
         </div>
+      </section>
+      <!-- 13차(v12): 정기구매 주기 알림 미리보기 · 캘린더 복사 (lp:cycle · 생수 3주·세제 8주 등) -->
+      <section class="card cy-card" id="cycleCard" aria-labelledby="cycleTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">정기구매 주기 캘린더</span><h2 class="ck-title" id="cycleTitle">생수 3주 · 세제 8주, 다음 구매일을 미리 봐요</h2></div>
+          <span class="ck-progress off" id="cycleBadge">주기 미설정</span>
+        </div>
+        <div class="cy-presets" id="cyPresets" role="group" aria-label="정기구매 주기 빠른 추가">
+          <button type="button" class="cy-chip" data-cy-preset="water" aria-label="생수 3주 주기로 추가">💧 생수 3주</button>
+          <button type="button" class="cy-chip" data-cy-preset="detergent" aria-label="세제 8주 주기로 추가">🧴 세제 8주</button>
+          <button type="button" class="cy-chip" data-cy-preset="tissue" aria-label="화장지 4주 주기로 추가">🧻 화장지 4주</button>
+          <button type="button" class="cy-chip" data-cy-preset="coffee" aria-label="커피 2주 주기로 추가">☕ 커피 2주</button>
+          <button type="button" class="cy-chip" data-cy-preset="rice" aria-label="쌀 4주 주기로 추가">🍚 쌀 4주</button>
+        </div>
+        <div class="cy-form">
+          <label class="cy-field"><span class="ds-row-cap">품목 이름</span>
+            <input type="text" id="cyName" class="input" maxlength="20" placeholder="예: 생수" aria-label="정기구매 품목 이름" autocomplete="off"></label>
+          <label class="cy-field"><span class="ds-row-cap">주기 (주)</span>
+            <input type="number" id="cyWeeks" class="input" inputmode="numeric" min="1" max="52" step="1" placeholder="예: 3" aria-label="정기구매 주기 (주 단위 1~52)" autocomplete="off"></label>
+          <label class="cy-field cy-wide"><span class="ds-row-cap">마지막 구매일 (기준일)</span>
+            <input type="date" id="cyStart" class="input" aria-label="정기구매 기준일 (마지막 구매일)"></label>
+          <button type="button" class="cy-add" id="cyAdd">정기구매 주기 추가</button>
+        </div>
+        <p class="cy-err" id="cyErr" role="alert"></p>
+        <div class="cy-list" id="cyList" role="list" aria-label="정기구매 품목 목록"></div>
+        <div class="cy-cal" id="cyCal" role="group" aria-label="앞으로 8주 정기구매 일정 미리보기"></div>
+        <div class="cy-foot">
+          <p class="un-note" id="cyNote">기준일에 주기를 더해 다음 구매일을 계산해요 · 알림은 보내지 않고 미리보기·캘린더 복사만 해요 · 이 기기에만 저장됩니다.</p>
+          <button type="button" class="ck-copy" id="btnCopyCycle" aria-label="정기구매 캘린더 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>캘린더 복사</button>
+        </div>
+        <p class="cy-msg" id="cyMsg" role="status" aria-live="polite"></p>
+      </section>
+
+      <!-- 13차(v12): 할인율/쿠폰 적용 비교 계산기 (정액 vs 정률 + 무료배송 경계 자동 판정 · lp:disc) -->
+      <section class="card ds-card" id="discCard" aria-labelledby="discTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">할인·쿠폰 비교 계산기</span><h2 class="ck-title" id="discTitle">정액 쿠폰 vs 정률 쿠폰, 어느 쪽이 유리할까요?</h2></div>
+          <span class="ck-progress off" id="discBadge">대기</span>
+        </div>
+        <div class="ds-form">
+          <label class="ds-field ds-wide"><span class="ds-row-cap">상품 금액 (원)</span>
+            <input type="number" id="dsPrice" class="input" inputmode="numeric" min="0" step="100" placeholder="예: 30000" aria-label="상품 금액 (원)" autocomplete="off"></label>
+          <label class="ds-field"><span class="ds-row-cap">정액 쿠폰 (원)</span>
+            <input type="number" id="dsFixed" class="input" inputmode="numeric" min="0" step="100" placeholder="예: 3000" aria-label="정액 쿠폰 할인 금액 (원)" autocomplete="off"></label>
+          <label class="ds-field"><span class="ds-row-cap">정률 쿠폰 (%)</span>
+            <input type="number" id="dsPct" class="input" inputmode="decimal" min="0" max="100" step="1" placeholder="예: 10" aria-label="정률 쿠폰 할인율 (%)" autocomplete="off"></label>
+          <label class="ds-field"><span class="ds-row-cap">정률 최대 할인 (원 · 0=없음)</span>
+            <input type="number" id="dsCap" class="input" inputmode="numeric" min="0" step="500" placeholder="예: 5000" aria-label="정률 쿠폰 최대 할인 금액 (원)" autocomplete="off"></label>
+          <label class="ds-field"><span class="ds-row-cap">배송비 (원)</span>
+            <input type="number" id="dsShip" class="input" inputmode="numeric" min="0" step="100" placeholder="예: 3000" aria-label="배송비 (원)" autocomplete="off"></label>
+          <label class="ds-field ds-wide"><span class="ds-row-cap">무료배송 기준 금액 (원 · 0=없음)</span>
+            <input type="number" id="dsFreeMin" class="input" inputmode="numeric" min="0" step="1000" placeholder="예: 20000" aria-label="무료배송 기준 금액 (원)" autocomplete="off"></label>
+          <button type="button" class="ds-clear" id="dsClear">입력 지우기</button>
+        </div>
+        <div class="ds-result" id="dsResult" aria-live="polite"></div>
+        <p class="ds-verdict empty" id="dsVerdict"></p>
+        <p class="un-note">정률 할인은 원 단위 아래를 버리고 최대 할인 한도를 적용해요 · 무료배송은 할인 후 상품 금액이 기준 이상일 때 적용돼요 · 실제 쇼핑몰 조건과 다를 수 있어요.</p>
+        <p class="ds-msg" id="dsMsg" role="status" aria-live="polite"></p>
       </section>
     </div>
   </main>
@@ -3791,6 +3915,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
 
   function render() {
     renderTabs();
+    renderCycle();
+    renderDisc();
     const isPreview = isPreviewView();
     const notice = document.getElementById('exampleNotice');
     if (usingExampleOnly && !isPreview) {
@@ -3848,6 +3974,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       renderSheetSummary(null, null);
       renderSub(null, null);
       renderFreeship(null, null);
+      renderCartCheck(null, null);
       document.getElementById('btnShare').classList.add('hidden');
       document.getElementById('btnSaveShared').classList.add('hidden');
       document.getElementById('btnAddOffer').classList.remove('hidden');
@@ -3908,6 +4035,7 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     renderSheetSummary(prod, enriched);
     renderSub(prod, enriched);
     renderFreeship(prod, enriched);
+    renderCartCheck(prod, enriched);
 
     if (enriched.length === 0) {
       if (isPreview) {
@@ -5908,6 +6036,552 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     });
   });
 
+
+  /* ═════════════════════════════════════════════════════════════
+     13차(v12): 정기구매 주기 캘린더(lp:cycle) · 할인/쿠폰 비교 계산기(lp:disc) ·
+               장바구니 최종 체크 요약 PNG 저장/복사
+     ═════════════════════════════════════════════════════════════ */
+
+  /* ── 1) 정기구매 주기 알림 미리보기 · 캘린더 복사 (lp:cycle) ── */
+  const CYCLE_MAX_ITEMS = 20;
+  const CYCLE_WEEKS_MIN = 1, CYCLE_WEEKS_MAX = 52;
+  const CYCLE_HORIZON_DAYS = 56;
+  const CYCLE_PRESETS = {
+    water: { name: '생수', weeks: 3 },
+    detergent: { name: '세제', weeks: 8 },
+    tissue: { name: '화장지', weeks: 4 },
+    coffee: { name: '커피', weeks: 2 },
+    rice: { name: '쌀', weeks: 4 }
+  };
+  let cycleState = { items: [] };
+
+  function cyPad2(n) { return n < 10 ? '0' + n : '' + n; }
+  function cyKey(d) { return d.getFullYear() + '-' + cyPad2(d.getMonth() + 1) + '-' + cyPad2(d.getDate()); }
+  function cyParse(s) {
+    if (typeof s !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(s)) return null;
+    const p = s.split('-').map(Number);
+    const d = new Date(p[0], p[1] - 1, p[2]);
+    if (d.getFullYear() !== p[0] || d.getMonth() !== p[1] - 1 || d.getDate() !== p[2]) return null;
+    return d;
+  }
+  function cyAddDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function cyToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function cyDow(d) { return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()]; }
+  function cyDateLabel(d) { return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + cyDow(d) + ')'; }
+  function sanitizeCycle(v) {
+    const out = { items: [] };
+    const src = (v && typeof v === 'object' && !Array.isArray(v) && Array.isArray(v.items)) ? v.items : [];
+    const seen = {};
+    for (let i = 0; i < src.length && out.items.length < CYCLE_MAX_ITEMS; i++) {
+      const e = src[i];
+      if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+      const name = typeof e.name === 'string' ? e.name.replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+      if (!name) continue;
+      const weeks = Math.round(Number(e.weeks));
+      if (!isFinite(weeks) || weeks < CYCLE_WEEKS_MIN || weeks > CYCLE_WEEKS_MAX) continue;
+      const startD = cyParse(e.start);
+      const start = startD ? cyKey(startD) : cyKey(cyToday());
+      let id = (typeof e.id === 'string' && /^[A-Za-z0-9_-]{1,32}$/.test(e.id) && !seen[e.id]) ? e.id : ('cy' + (i + 1));
+      while (seen[id]) id += 'x';
+      seen[id] = 1;
+      out.items.push({ id: id, name: name, weeks: weeks, start: start });
+    }
+    return out;
+  }
+  function loadCycle() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:cycle'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    cycleState = sanitizeCycle(parsed);
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(cycleState); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:cycle', JSON.stringify(cycleState)); } catch (e4) { /* ignore */ } }
+  }
+  function saveCycle() {
+    try { localStorage.setItem('lp:cycle', JSON.stringify(cycleState)); } catch (e) { /* ignore */ }
+  }
+  function cycleOccurrences(item, today, horizonDays) {
+    const start = cyParse(item.start) || today;
+    const step = item.weeks * 7;
+    let cur = new Date(start.getFullYear(), start.getMonth(), start.getDate());
+    let guard = 0;
+    while (cur <= today && guard < 6000) { cur = cyAddDays(cur, step); guard++; }
+    const out = [];
+    const limit = cyAddDays(today, horizonDays);
+    let k = 0;
+    while (cur <= limit && k < 16) { out.push(cur); cur = cyAddDays(cur, step); k++; }
+    return out;
+  }
+  function cycleFigures() {
+    const today = cyToday();
+    const rows = [];
+    const timeline = [];
+    for (let i = 0; i < cycleState.items.length; i++) {
+      const it = cycleState.items[i];
+      const occ = cycleOccurrences(it, today, CYCLE_HORIZON_DAYS);
+      const next = occ[0] || null;
+      const daysUntil = next ? Math.round((next.getTime() - today.getTime()) / 86400000) : -1;
+      const upcoming = occ.map(cyKey);
+      rows.push({ id: it.id, name: it.name, weeks: it.weeks, start: it.start, next: next ? cyKey(next) : '', nextLabel: next ? cyDateLabel(next) : '', daysUntil: daysUntil, upcoming: upcoming });
+      for (let j = 0; j < occ.length; j++) {
+        timeline.push({ date: cyKey(occ[j]), dateLabel: cyDateLabel(occ[j]), daysUntil: Math.round((occ[j].getTime() - today.getTime()) / 86400000), name: it.name, id: it.id });
+      }
+    }
+    rows.sort(function (a, b) {
+      if (a.next && b.next && a.next !== b.next) return a.next < b.next ? -1 : 1;
+      if (!a.next && b.next) return 1;
+      if (a.next && !b.next) return -1;
+      return a.name.localeCompare(b.name, 'ko');
+    });
+    timeline.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+      return a.name.localeCompare(b.name, 'ko');
+    });
+    return { today: cyKey(today), rows: rows, timeline: timeline, count: cycleState.items.length };
+  }
+  function cySetErr(msg) { const el = document.getElementById('cyErr'); if (el) el.textContent = msg || ''; }
+  function cySetMsg(msg) { const el = document.getElementById('cyMsg'); if (el) el.textContent = msg || ''; }
+  function renderCycle() {
+    const card = document.getElementById('cycleCard');
+    if (!card) return;
+    const startEl = document.getElementById('cyStart');
+    if (startEl && !startEl.value) startEl.value = cyKey(cyToday());
+    const f = cycleFigures();
+    const badge = document.getElementById('cycleBadge');
+    if (badge) {
+      if (!f.count) badge.textContent = '주기 미설정';
+      else { badge.textContent = f.count + '개 품목'; badge.classList.remove('off'); }
+    }
+    const list = document.getElementById('cyList');
+    if (list) {
+      if (!f.rows.length) {
+        list.innerHTML = '<div class="cy-empty">아직 정기구매 품목이 없어요.<br>위의 [💧 생수 3주] 같은 빠른 추가를 누르거나 이름·주기를 넣어 추가해 보세요.</div>';
+      } else {
+        list.innerHTML = f.rows.map(function (r) {
+          const ahead = r.upcoming.length > 1 ? ('이후 ' + r.upcoming.slice(1, 3).map(function (k) { return k.slice(5).replace('-', '/'); }).join(' · ')) : '다음 구매일을 계산했어요';
+          const dday = r.daysUntil === 0 ? '오늘' : (r.daysUntil > 0 ? ('D-' + r.daysUntil) : '');
+          return '<div class="cy-row" role="listitem" data-cy-row="' + escapeHtml(r.id) + '">' +
+            '<span class="cy-row-body"><span class="cy-row-name">' + escapeHtml(r.name) + ' · ' + r.weeks + '주마다</span>' +
+            '<span class="cy-row-sub">기준일 ' + escapeHtml(r.start) + ' · ' + escapeHtml(ahead) + '</span></span>' +
+            '<span class="cy-row-next"><b>' + escapeHtml(r.next || '계산 불가') + '</b><span>' + escapeHtml(dday) + '</span></span>' +
+            '<button type="button" class="cy-del" data-cy-del="' + escapeHtml(r.id) + '" aria-label="' + escapeHtml(r.name + ' 정기구매 주기 삭제') + '">삭제</button></div>';
+        }).join('');
+      }
+    }
+    const cal = document.getElementById('cyCal');
+    if (cal) {
+      if (!f.timeline.length) {
+        cal.innerHTML = '<div class="cy-empty">앞으로 8주 안에 예정된 구매가 없어요.</div>';
+      } else {
+        cal.innerHTML = f.timeline.map(function (t) {
+          const d = t.daysUntil === 0 ? '오늘' : ('D-' + t.daysUntil);
+          return '<div class="cy-cal-row" data-cy-cal="' + escapeHtml(t.date) + '">' +
+            '<span class="cy-cal-date">' + escapeHtml(t.dateLabel) + '</span>' +
+            '<span class="cy-cal-dday">' + escapeHtml(d) + '</span>' +
+            '<span class="cy-cal-name">' + escapeHtml(t.name) + '</span></div>';
+        }).join('');
+      }
+    }
+  }
+  function cycleAdd(nameRaw, weeksRaw, startRaw) {
+    const name = String(nameRaw == null ? '' : nameRaw).replace(/\s+/g, ' ').trim().slice(0, 20);
+    const weeks = Math.round(Number(weeksRaw));
+    const startD = cyParse(String(startRaw || '').trim()) || cyToday();
+    if (!name) { cySetErr('품목 이름을 입력해 주세요 (예: 생수).'); return false; }
+    if (!isFinite(weeks) || weeks < CYCLE_WEEKS_MIN || weeks > CYCLE_WEEKS_MAX) { cySetErr('주기는 1~52 사이 숫자로 입력해 주세요.'); return false; }
+    if (cycleState.items.length >= CYCLE_MAX_ITEMS) { cySetErr('정기구매 품목은 ' + CYCLE_MAX_ITEMS + '개까지 저장돼요.'); return false; }
+    let id = 'cy' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 100000).toString(36);
+    while (cycleState.items.some(function (x) { return x.id === id; })) id += 'x';
+    cycleState.items.push({ id: id, name: name, weeks: weeks, start: cyKey(startD) });
+    saveCycle();
+    cySetErr('');
+    cySetMsg('');
+    renderCycle();
+    showToast(name + ' · ' + weeks + '주마다 정기구매를 추가했어요');
+    return true;
+  }
+  function cycleDelete(id) {
+    const i = cycleState.items.findIndex(function (x) { return x.id === id; });
+    if (i < 0) return;
+    const it = cycleState.items.splice(i, 1)[0];
+    saveCycle();
+    cySetErr('');
+    renderCycle();
+    showToast(it.name + ' 정기구매 주기를 삭제했어요');
+  }
+  function buildCycleSummary() {
+    const f = cycleFigures();
+    const lines = ['[최저가 배송비 비교 · 정기구매 캘린더] ' + f.today + ' 기준'];
+    if (!f.rows.length) {
+      lines.push('· 아직 등록한 정기구매 품목이 없어요.');
+      return lines.join('\n');
+    }
+    f.rows.forEach(function (r) {
+      lines.push('· ' + r.name + ' — ' + r.weeks + '주마다 · 다음 ' + r.next + ' (' + r.nextLabel + ')' + (r.upcoming.length > 1 ? (' · 이후 ' + r.upcoming.slice(1, 4).join(', ')) : ''));
+    });
+    lines.push('────────────');
+    lines.push('[앞으로 8주 구매 일정]');
+    if (!f.timeline.length) lines.push('· 예정된 구매 없음');
+    f.timeline.forEach(function (t) {
+      lines.push('· ' + t.date + ' (' + t.dateLabel.replace(/^.*\(|\).*$/g, '') + '요일) ' + t.name + (t.daysUntil === 0 ? ' · 오늘' : (' · D-' + t.daysUntil)));
+    });
+    lines.push('※ 알림은 보내지 않는 미리보기 캘린더예요 · 실제 배송 일정과 다를 수 있어요');
+    return lines.join('\n');
+  }
+  function handleCopyCycle() {
+    copyText(buildCycleSummary()).then(function (ok) {
+      const m = document.getElementById('cyMsg');
+      if (m) m.textContent = ok ? '정기구매 캘린더를 클립보드에 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요';
+      showToast(ok ? '정기구매 캘린더를 복사했어요' : '복사가 안 돼요');
+    });
+  }
+  document.getElementById('cyPresets').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-cy-preset]');
+    if (!b) return;
+    const p = CYCLE_PRESETS[b.getAttribute('data-cy-preset')];
+    if (p) cycleAdd(p.name, p.weeks, cyKey(cyToday()));
+  });
+  document.getElementById('cyAdd').addEventListener('click', function () {
+    const nameEl = document.getElementById('cyName'), weeksEl = document.getElementById('cyWeeks'), startEl = document.getElementById('cyStart');
+    const ok = cycleAdd(nameEl ? nameEl.value : '', weeksEl ? weeksEl.value : '', startEl ? startEl.value : '');
+    if (ok) {
+      if (nameEl) nameEl.value = '';
+      if (weeksEl) weeksEl.value = '';
+    }
+  });
+  document.getElementById('cyWeeks').addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('cyAdd').click(); } });
+  document.getElementById('cyList').addEventListener('click', function (e) {
+    const b = e.target.closest('[data-cy-del]');
+    if (b) cycleDelete(b.getAttribute('data-cy-del'));
+  });
+  document.getElementById('btnCopyCycle').addEventListener('click', handleCopyCycle);
+
+  /* ── 2) 할인율/쿠폰 적용 비교 계산기 (정액 vs 정률 + 무료배송 경계 자동 판정 · lp:disc) ── */
+  const DISC_MAX = 100000000;
+  const DISC_DEFAULT = { price: 0, fixed: 0, pct: 0, cap: 0, ship: 0, freeMin: 0 };
+  let discState = { price: 0, fixed: 0, pct: 0, cap: 0, ship: 0, freeMin: 0 };
+
+  function sanitizeDisc(v) {
+    const out = { price: 0, fixed: 0, pct: 0, cap: 0, ship: 0, freeMin: 0 };
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    function num(k, max, dec) {
+      let n = Number(v[k]);
+      if (!isFinite(n) || n < 0) return 0;
+      n = Math.min(max, n);
+      return dec ? Math.round(n * 10) / 10 : Math.round(n);
+    }
+    out.price = num('price', DISC_MAX, false);
+    out.fixed = num('fixed', DISC_MAX, false);
+    out.pct = num('pct', 100, true);
+    out.cap = num('cap', DISC_MAX, false);
+    out.ship = num('ship', 1000000, false);
+    out.freeMin = num('freeMin', DISC_MAX, false);
+    return out;
+  }
+  function loadDisc() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:disc'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    discState = sanitizeDisc(parsed);
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(discState); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:disc', JSON.stringify(discState)); } catch (e4) { /* ignore */ } }
+  }
+  function saveDisc() {
+    try { localStorage.setItem('lp:disc', JSON.stringify(discState)); } catch (e) { /* ignore */ }
+  }
+  function discFigures(st) {
+    const s = sanitizeDisc(st || discState);
+    const price = s.price, ship = s.ship, freeMin = s.freeMin, pct = s.pct, cap = s.cap, fixed = s.fixed;
+    function option(disc) {
+      const good = Math.max(0, price - disc);
+      const freeApplied = freeMin > 0 && ship > 0 && good >= freeMin;
+      const shipPay = (ship > 0 && !freeApplied) ? ship : 0;
+      const total = good + shipPay;
+      const needFree = (freeMin > 0 && ship > 0 && !freeApplied) ? Math.ceil(freeMin - good) : 0;
+      let net = 0, verdict = 'none';
+      if (needFree > 0) {
+        net = needFree - shipPay;
+        verdict = net < 0 ? 'save' : (net === 0 ? 'same' : 'lose');
+      }
+      return { disc: disc, good: good, shipPay: shipPay, total: total, freeApplied: freeApplied, needFree: needFree, net: net, verdict: verdict };
+    }
+    const pctRaw = price * pct / 100;
+    let pctDisc = Math.floor(pctRaw);
+    if (cap > 0) pctDisc = Math.min(pctDisc, cap);
+    pctDisc = Math.max(0, Math.min(price, pctDisc));
+    const fixedDisc = Math.max(0, Math.min(price, fixed));
+    const optFixed = option(fixedDisc);
+    const optPct = option(pctDisc);
+    let winner = 'none', diff = 0;
+    if (price > 0 && (fixed > 0 || pct > 0)) {
+      if (optFixed.total < optPct.total) { winner = 'fixed'; diff = optPct.total - optFixed.total; }
+      else if (optPct.total < optFixed.total) { winner = 'pct'; diff = optFixed.total - optPct.total; }
+      else { winner = 'tie'; diff = 0; }
+    }
+    return { price: price, ship: ship, freeMin: freeMin, pct: pct, cap: cap, fixed: fixed,
+      pctDisc: pctDisc, fixedDisc: fixedDisc, optFixed: optFixed, optPct: optPct, winner: winner, diff: diff };
+  }
+  function dsBoundText(opt, f) {
+    if (f.ship <= 0) return '무료배송 상품 · 배송비 0원';
+    if (f.freeMin <= 0) return '무료배송 조건 없음 · 배송비 ' + fmtWon(opt.shipPay) + '원';
+    if (opt.freeApplied) return '무료배송 기준 ' + fmtWon(f.freeMin) + '원 충족 · 배송비 0원';
+    let tail;
+    if (opt.verdict === 'save') tail = fmtWon(opt.net < 0 ? -opt.net : 0) + '원 절약';
+    else if (opt.verdict === 'same') tail = '총액 그대로';
+    else tail = '총액 +' + fmtWon(opt.net) + '원';
+    return '무료배송까지 ' + fmtWon(opt.needFree) + '원 남음 · ' + fmtWon(opt.needFree) + '원 더 담으면 ' + tail;
+  }
+  function renderDisc() {
+    const card = document.getElementById('discCard');
+    if (!card) return;
+    const fields = [['dsPrice', 'price'], ['dsFixed', 'fixed'], ['dsPct', 'pct'], ['dsCap', 'cap'], ['dsShip', 'ship'], ['dsFreeMin', 'freeMin']];
+    fields.forEach(function (pair) {
+      const el = document.getElementById(pair[0]);
+      if (!el) return;
+      if (document.activeElement !== el) el.value = discState[pair[1]] > 0 ? String(discState[pair[1]]) : '';
+    });
+    const f = discFigures(discState);
+    const badge = document.getElementById('discBadge');
+    if (badge) {
+      badge.classList.toggle('off', f.winner === 'none');
+      if (f.winner === 'fixed') badge.textContent = '정액 유리';
+      else if (f.winner === 'pct') badge.textContent = '정률 유리';
+      else if (f.winner === 'tie') badge.textContent = '두 쿠폰 동일';
+      else badge.textContent = '대기';
+    }
+    const res = document.getElementById('dsResult');
+    if (res) {
+      if (!(f.price > 0)) {
+        res.innerHTML = '<div class="cy-empty">상품 금액을 입력하면 정액 쿠폰과 정률 쿠폰의 최종 결제액을 나란히 비교해 드려요.</div>';
+      } else {
+        function row(kind, label, opt) {
+          const on = f.winner === kind;
+          const sub = '상품 ' + fmtWon(f.price) + ' − ' + fmtWon(opt.disc) + '원' + (opt.shipPay > 0 ? (' + 배송 ' + fmtWon(opt.shipPay) + '원') : ' + 무료배송');
+          const bcls = opt.verdict === 'save' ? ' save' : (opt.verdict === 'lose' ? ' lose' : '');
+          return '<div class="ds-row' + (on ? ' best' : '') + '" data-disc-row="' + kind + '">' +
+            '<div class="ds-row-top"><span class="ds-row-cap">' + label + (on ? ' ✓' : '') + '</span><b class="ds-row-total">' + fmtWon(opt.total) + '원</b></div>' +
+            '<span class="ds-row-sub">' + sub + '</span>' +
+            '<span class="ds-row-bound' + bcls + '">' + dsBoundText(opt, f) + '</span></div>';
+        }
+        res.innerHTML = row('fixed', '정액 쿠폰 ' + fmtWon(f.fixed) + '원 할인', f.optFixed) + row('pct', '정률 쿠폰 ' + f.pct + '% 할인' + (f.cap > 0 ? (' · 최대 ' + fmtWon(f.cap) + '원') : ''), f.optPct);
+      }
+    }
+    const verdict = document.getElementById('dsVerdict');
+    if (verdict) {
+      verdict.classList.toggle('empty', f.winner === 'none');
+      if (f.winner === 'fixed') verdict.textContent = '정액 쿠폰이 ' + fmtWon(f.diff) + '원 더 유리해요 (' + fmtWon(f.optFixed.total) + '원 vs ' + fmtWon(f.optPct.total) + '원)';
+      else if (f.winner === 'pct') verdict.textContent = '정률 쿠폰이 ' + fmtWon(f.diff) + '원 더 유리해요 (' + fmtWon(f.optPct.total) + '원 vs ' + fmtWon(f.optFixed.total) + '원)';
+      else if (f.winner === 'tie') verdict.textContent = '두 쿠폰의 최종 결제액이 같아요 (' + fmtWon(f.optFixed.total) + '원)';
+      else verdict.textContent = '상품 금액과 쿠폰을 입력하면 어느 쿠폰이 유리한지 알려드려요';
+    }
+  }
+  function onDiscInput(e) {
+    const map = { dsPrice: 'price', dsFixed: 'fixed', dsPct: 'pct', dsCap: 'cap', dsShip: 'ship', dsFreeMin: 'freeMin' };
+    const key = map[e.target.id];
+    if (!key) return;
+    const raw = String(e.target.value == null ? '' : e.target.value).replace(/,/g, '');
+    let n = Number(raw);
+    if (!isFinite(n) || n < 0) n = 0;
+    discState[key] = n;
+    discState = sanitizeDisc(discState);
+    saveDisc();
+    renderDisc();
+  }
+  ['dsPrice', 'dsFixed', 'dsPct', 'dsCap', 'dsShip', 'dsFreeMin'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) { el.addEventListener('input', onDiscInput); el.addEventListener('change', onDiscInput); }
+  });
+  document.getElementById('dsClear').addEventListener('click', function () {
+    discState = { price: 0, fixed: 0, pct: 0, cap: 0, ship: 0, freeMin: 0 };
+    saveDisc();
+    renderDisc();
+    showToast('할인·쿠폰 입력을 지웠어요');
+  });
+
+  /* ── 3) 장바구니 최종 체크 요약 PNG 저장/복사 ── */
+  function cartCheckFigures(prod, enriched) {
+    if (!prod || !enriched || !enriched.length) return null;
+    const best = enriched[0];
+    let worst = enriched[0];
+    for (let i = 1; i < enriched.length; i++) if (enriched[i].calc.total > worst.calc.total) worst = enriched[i];
+    const saveWorst = worst.calc.total - best.calc.total;
+    const gap2 = enriched.length > 1 ? enriched[1].calc.total - best.calc.total : 0;
+    const checked = checkState[prod.id] || [];
+    const done = [];
+    for (let c = 0; c < CHECK_ITEMS.length; c++) if (checked.indexOf(CHECK_ITEMS[c].id) >= 0) done.push(CHECK_ITEMS[c].label);
+    return { prod: prod, best: best, worst: worst, saveWorst: saveWorst, gap2: gap2, count: enriched.length,
+      checked: done.length, totalChecks: CHECK_ITEMS.length, doneLabels: done,
+      target: targetAmount, targetHit: targetAmount > 0 ? (best.calc.total <= targetAmount) : null,
+      left: targetAmount > 0 ? (best.calc.total - targetAmount) : 0 };
+  }
+  function buildCartCheckText(prod, enriched) {
+    const f = cartCheckFigures(prod, enriched);
+    if (!f) return '';
+    const bc = f.best.calc, bo = f.best.offer;
+    const lines = [];
+    lines.push('[최저가 배송비 비교 · 장바구니 최종 체크 요약] ' + todayStr());
+    lines.push('상품: ' + prod.name + ' · 수량 ' + prod.qty + '개' + (prod.island ? ' · 제주·도서산간 포함' : ' · 제주·도서산간 제외') + ' · 판매처 ' + f.count + '곳');
+    lines.push('1위 ' + (bo.mall || '판매처') + ' · 최종 결제 ' + fmtWon(bc.total) + '원 (' + buildBreakdown(bo, bc, prod.qty) + ')');
+    if (bc.perUnit !== null) lines.push('· ' + bc.unitLabel + '당 ' + fmtWon(bc.perUnit) + '원');
+    if (f.count > 1) {
+      lines.push('2위 ' + (enriched[1].offer.mall || '판매처') + ' 대비 ' + (f.gap2 > 0 ? (fmtWon(f.gap2) + '원 절약') : '동일 금액'));
+      if (f.saveWorst > 0) lines.push('최고가 ' + (f.worst.offer.mall || '판매처') + '보다 ' + fmtWon(f.saveWorst) + '원 절약');
+    }
+    if (f.target > 0) lines.push('목표가 ' + fmtWon(f.target) + '원 → ' + (f.targetHit ? '목표가 달성!' : ('+' + fmtWon(f.left) + '원 초과')));
+    lines.push('구매 체크리스트 ' + f.checked + '/' + f.totalChecks + (f.doneLabels.length ? (' · ' + f.doneLabels.map(function (x) { return '✓ ' + x; }).join(' / ')) : ' · 아직 체크한 항목이 없어요'));
+    lines.push('출처: 사용자가 직접 입력한 가격 · 실제 결제 금액과 다를 수 있어요');
+    return lines.join('\n');
+  }
+  function renderCartCheck(prod, enriched) {
+    const card = document.getElementById('cartCheckCard');
+    if (!card) return;
+    const f = cartCheckFigures(prod, enriched);
+    if (!f) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const pre = document.getElementById('cartCheckText');
+    if (pre) pre.textContent = buildCartCheckText(prod, enriched);
+    const badge = document.getElementById('cartCheckBadge');
+    if (badge) {
+      badge.textContent = '체크 ' + f.checked + '/' + f.totalChecks;
+      badge.classList.toggle('off', f.checked < f.totalChecks);
+      badge.classList.toggle('on', f.checked >= f.totalChecks);
+    }
+  }
+  function cartCheckPngName() { return 'lowest-price-cart-check-' + todayStr() + '.png'; }
+  function renderCartCheckCanvas(prod, enriched) {
+    const f = cartCheckFigures(prod, enriched);
+    if (!f) return null;
+    const W = 1080, H = 1500;
+    const cv = document.createElement('canvas');
+    cv.width = W; cv.height = H;
+    let ctx = null;
+    try { ctx = cv.getContext && cv.getContext('2d'); } catch (e) { ctx = null; }
+    if (!ctx) return null;
+    const sans = 'Pretendard,"Noto Sans KR",system-ui,sans-serif';
+    function rr(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, '#FFFFFF'); g.addColorStop(0.55, '#F4F6F9'); g.addColorStop(1, '#E9EDF3');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#111214'; rr(44, 44, W - 88, 150, 30); ctx.fill();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = '#FFFFFF'; ctx.font = '800 46px ' + sans;
+    ctx.fillText('장바구니 최종 체크 요약', 92, 128);
+    ctx.fillStyle = '#C9CED8'; ctx.font = '600 26px ' + sans;
+    ctx.textAlign = 'right'; ctx.fillText(todayStr(), W - 92, 128);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#111214'; ctx.font = '800 52px ' + sans;
+    ctx.fillText(f.prod.name.slice(0, 18), 84, 290);
+    ctx.fillStyle = '#5A606B'; ctx.font = '600 30px ' + sans;
+    ctx.fillText('수량 ' + f.prod.qty + '개 · 판매처 ' + f.count + '곳' + (f.prod.island ? ' · 도서산간 포함' : ''), 84, 342);
+    /* 1위 카드 */
+    ctx.fillStyle = '#FFFFFF'; ctx.strokeStyle = '#0B875B'; ctx.lineWidth = 4;
+    rr(70, 392, W - 140, 300, 28); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#0B875B'; ctx.font = '800 30px ' + sans;
+    ctx.fillText('★ 1위 최저가 · ' + (f.best.offer.mall || '판매처'), 110, 452);
+    ctx.fillStyle = '#111214'; ctx.font = '800 96px ' + sans;
+    ctx.fillText(fmtWon(f.best.calc.total) + '원', 110, 566);
+    ctx.fillStyle = '#5A606B'; ctx.font = '600 27px ' + sans;
+    const bd = buildBreakdown(f.best.offer, f.best.calc, f.prod.qty);
+    ctx.fillText(bd.length > 52 ? bd.slice(0, 50) + '…' : bd, 110, 620);
+    if (f.best.calc.perUnit !== null) ctx.fillText(f.best.calc.unitLabel + '당 ' + fmtWon(f.best.calc.perUnit) + '원', 110, 662);
+    /* 요약 줄 */
+    const rows = [];
+    if (f.count > 1) {
+      rows.push(['2위 대비', f.gap2 > 0 ? (fmtWon(f.gap2) + '원 절약') : '동일 금액']);
+      rows.push(['최고가 대비', f.saveWorst > 0 ? (fmtWon(f.saveWorst) + '원 절약') : '동일 금액']);
+    }
+    rows.push(['목표가', f.target > 0 ? (fmtWon(f.target) + '원 · ' + (f.targetHit ? '달성!' : ('+' + fmtWon(f.left) + '원 초과'))) : '미설정']);
+    rows.push(['구매 체크리스트', f.checked + ' / ' + f.totalChecks + ' 완료']);
+    let ry = 770;
+    for (let i = 0; i < rows.length; i++) {
+      ctx.fillStyle = '#5A606B'; ctx.font = '600 30px ' + sans; ctx.textAlign = 'left';
+      ctx.fillText(rows[i][0], 90, ry);
+      ctx.fillStyle = '#111214'; ctx.font = '800 32px ' + sans; ctx.textAlign = 'right';
+      ctx.fillText(rows[i][1], W - 90, ry);
+      ctx.strokeStyle = '#D7DCE4'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(90, ry + 22); ctx.lineTo(W - 90, ry + 22); ctx.stroke();
+      ry += 84;
+    }
+    /* 체크리스트 */
+    ctx.textAlign = 'left'; ctx.fillStyle = '#111214'; ctx.font = '800 32px ' + sans;
+    ctx.fillText('구매 전 체크리스트', 90, ry + 28);
+    ry += 70;
+    for (let c = 0; c < CHECK_ITEMS.length; c++) {
+      const done = f.doneLabels.indexOf(CHECK_ITEMS[c].label) >= 0;
+      ctx.fillStyle = done ? '#0B875B' : '#B9BFC9'; ctx.font = '800 28px ' + sans;
+      ctx.fillText(done ? '✓' : '○', 94, ry);
+      ctx.fillStyle = '#111214'; ctx.font = '600 27px ' + sans;
+      ctx.fillText(CHECK_ITEMS[c].label, 140, ry);
+      ry += 48;
+    }
+    ctx.fillStyle = '#6B7078'; ctx.font = '600 24px ' + sans; ctx.textAlign = 'center';
+    ctx.fillText('사용자가 직접 입력한 가격 기준 · 실제 결제 금액과 다를 수 있어요 · 최저가 배송비 비교', W / 2, H - 60);
+    return cv;
+  }
+  function ctcSetMsg(msg) { const el = document.getElementById('cartCheckMsg'); if (el) el.textContent = msg || ''; }
+  function saveCartCheckPng() {
+    const prod = getViewProduct();
+    if (!prod) { showToast('먼저 비교할 상품을 추가해 주세요'); return; }
+    const enriched = sortedOffers(prod);
+    if (!enriched.length) { showToast('저장할 체크 요약이 없어요'); return; }
+    function fallbackCopy() {
+      copyText(buildCartCheckText(prod, enriched)).then(function (ok) {
+        ctcSetMsg(ok ? '이 기기에서는 이미지 저장이 안 돼 요약을 대신 복사했어요' : '이미지 저장과 복사가 모두 어려워요. 화면을 길게 눌러 복사해 주세요');
+        showToast(ok ? 'PNG 저장 대신 요약을 복사했어요' : '이 기기에서는 PNG 저장을 지원하지 않아요');
+      });
+    }
+    try {
+      const cv = renderCartCheckCanvas(prod, enriched);
+      if (!cv || typeof cv.toBlob !== 'function') { fallbackCopy(); return; }
+      cv.toBlob(function (blob) {
+        if (!blob) { fallbackCopy(); return; }
+        try {
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url; a.download = cartCheckPngName();
+          document.body.appendChild(a); a.click(); document.body.removeChild(a);
+          setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+          ctcSetMsg('PNG 이미지를 저장했어요 · ' + cartCheckPngName() + ' (다운로드 폴더)');
+          showToast('장바구니 최종 체크 요약 PNG를 저장했어요');
+        } catch (e) { fallbackCopy(); }
+      }, 'image/png');
+    } catch (e) { fallbackCopy(); }
+  }
+  function copyCartCheck() {
+    const prod = getViewProduct();
+    if (!prod) { showToast('먼저 비교할 상품을 추가해 주세요'); return; }
+    const enriched = sortedOffers(prod);
+    if (!enriched.length) { showToast('복사할 체크 요약이 없어요'); return; }
+    copyText(buildCartCheckText(prod, enriched)).then(function (ok) {
+      ctcSetMsg(ok ? '장바구니 최종 체크 요약을 클립보드에 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+      showToast(ok ? '최종 체크 요약을 복사했어요' : '복사가 안 돼요');
+    });
+  }
+  document.getElementById('btnCartCheckPng').addEventListener('click', saveCartCheckPng);
+  document.getElementById('btnCartCheckCopy').addEventListener('click', copyCartCheck);
+
+  window.__lpV12 = {
+    cycleFigures: cycleFigures,
+    cycleSummary: buildCycleSummary,
+    cyclePresets: CYCLE_PRESETS,
+    getCycle: function () { return JSON.parse(JSON.stringify(cycleState)); },
+    discFigures: discFigures,
+    sanitizeDisc: sanitizeDisc,
+    getDisc: function () { return JSON.parse(JSON.stringify(discState)); },
+    cartCheckText: buildCartCheckText,
+    cartCheckFigures: cartCheckFigures,
+    cartCheckPngName: cartCheckPngName
+  };
+
   window.__appBack = function() {
     const scrim = document.getElementById('scrim');
     if (scrim && scrim.classList.contains('open')) { closeAllSheets(); return true; }
@@ -5916,6 +6590,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   };
 
   loadState();
+  loadCycle();
+  loadDisc();
   loadSavingPref();
   loadBenefit();
   loadSub();

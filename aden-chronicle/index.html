@@ -95,7 +95,9 @@ var SAVE_KEYS = {
   /* v18: 몬스터·보스 도감 · 업적 칭호 */
   dex: 'ac:dex', titles: 'ac:titles',
   /* v19: AI 용병 동료 · 레이드 타임어택 · 7일 출석 · 스킬 우선순위 매크로 */
-  merc: 'ac:merc', raid: 'ac:raid', checkin: 'ac:checkin', macro: 'ac:macro'
+  merc: 'ac:merc', raid: 'ac:raid', checkin: 'ac:checkin', macro: 'ac:macro',
+  /* v20: 월드 보스 주간 랭킹/보상 시뮬레이션 보드 (오프라인 로컬 기록) */
+  wboard: 'ac:wboard'
 };
 var MAX_ENH = 10;          /* 7차: 최고 강화 +10 */
 var MAX_BAG = 30;
@@ -607,16 +609,22 @@ function dismantleItem(uid) {
   pushLog('분해: ' + nm + ' → 재료 ' + y.matTotal + '개 · 조각 +' + y.shard, '#9fd6ff');
   return { ok: true, name: nm, key: it.k, grade: y.grade, mats: y.mats, matTotal: y.matTotal, shard: y.shard };
 }
-function exchangeScrollShard(kind) {
+function shardExchangeMax() {
+  return Math.floor(ensureBagShard() / SHARD_EXCHANGE_NEED);
+}
+/* v20: qty 장 일괄 교환(기본 1장 — 기존 호출과 100% 호환). 부족하면 canQty 로 최대 교환 가능 수를 알려준다 */
+function exchangeScrollShard(kind, qty) {
   var want = kind || SHARD_EXCHANGE_KIND;
   if (!hasOwnKey(SCROLLS, want)) return { ok: false, reason: 'kind' };
-  var have = ensureBagShard();
-  if (have < SHARD_EXCHANGE_NEED) return { ok: false, reason: 'shard', have: have, need: SHARD_EXCHANGE_NEED };
-  S.bag.shard = have - SHARD_EXCHANGE_NEED;
-  S.bag.scroll[want] = (S.bag.scroll[want] || 0) + 1;
+  var q = Math.floor(Number(qty));
+  if (!isFinite(q) || q < 1) q = 1;
+  var need = SHARD_EXCHANGE_NEED * q, have = ensureBagShard();
+  if (have < need) return { ok: false, reason: 'shard', have: have, need: need, qty: q, canQty: Math.floor(have / SHARD_EXCHANGE_NEED) };
+  S.bag.shard = have - need;
+  S.bag.scroll[want] = (S.bag.scroll[want] || 0) + q;
   saveAll();
-  pushLog('주문서 조각 ' + SHARD_EXCHANGE_NEED + '개 → ' + SCROLLS[want].short + ' 1장', '#9fd6ff');
-  return { ok: true, kind: want, shard: S.bag.shard };
+  pushLog('주문서 조각 ' + need + '개 → ' + SCROLLS[want].short + ' ' + q + '장', '#9fd6ff');
+  return { ok: true, kind: want, qty: q, need: need, shard: S.bag.shard, scroll: S.bag.scroll[want] };
 }
 
 /* v18: 사냥 효율(DPS/수급) 미니 위젯 — 초당 버킷으로 최근 60초 · 세션 누적 집계 (휘발성 G.eff) */
@@ -978,6 +986,7 @@ function raidOnBossKill(zoneId) {
   var newRecord = (prev === null || secs < prev);
   if (newRecord) r.best[zid] = secs;
   r.clears[zid] = (r.clears[zid] | 0) + 1;
+  wboardTouch();   /* v20: 보스 최단 클리어를 주간 보드에 반영 */
   saveAll();
   var bname = raidBossName(zid);
   var recTxt = newRecord ? '신기록!' : ('최고 ' + raidBestText(r.best[zid]));
@@ -1081,6 +1090,7 @@ function checkinClaim() {
   var day = (cont && st.day >= 1 && st.day < 7) ? st.day + 1 : 1;
   st.day = day; st.last = today; st.total = (st.total | 0) + 1;
   var rw = checkinGrant(day);
+  wboardTouch();   /* v20: 연속 출석을 주간 보드에 반영 */
   saveAll();
   toastMsg('출석 ' + day + '일차 보상 — ' + rw.desc + ' (연속 ' + st.streak + '일)', '#ffd76a');
   tickerPush('의뢰', '7일 출석 ' + day + '일차 보상 수령 — ' + rw.desc, '#ffd76a');
@@ -1213,6 +1223,373 @@ function autoSkillCast(tgt, d, nearN) {
   }
   return false;
 }
+/* ============================================================
+   v20: 장비 세트 효과 · 월드 보스 주간 보드(ac:wboard) · 강화/제작 시뮬레이터 · 주문서 조각 일괄 교환
+   ============================================================ */
+
+/* ---------- v20 ① 장비 세트 효과 — 같은 티어(등급) 2/4부위 + 같은 계열 2부위 ---------- */
+var SET_TIER_ORDER = ['common', 'rare', 'epic', 'legend', 'mythic'];
+var SET_TIER_NAME = { common: '일반', rare: '정예', epic: '영웅', legend: '전설', mythic: '신화' };
+var SET_TIER_BONUS = {
+  common: { 2: { atk: 0, def: 0, hp: 2 }, 4: { atk: 2, def: 0, hp: 4 } },
+  rare:   { 2: { atk: 2, def: 2, hp: 0 }, 4: { atk: 4, def: 4, hp: 4 } },
+  epic:   { 2: { atk: 3, def: 0, hp: 3 }, 4: { atk: 5, def: 5, hp: 5 } },
+  legend: { 2: { atk: 4, def: 0, hp: 4 }, 4: { atk: 7, def: 7, hp: 7 } },
+  mythic: { 2: { atk: 5, def: 3, hp: 5 }, 4: { atk: 8, def: 8, hp: 8 } }
+};
+var SET_FAMILIES = {
+  guardian: { id: 'guardian', name: '수호자', color: '#9fd6ff', keys: ['guardian_blade', 'guardian_bow', 'guardian_staff', 'guardian_plate', 'guardian_helm'], need: 2, bonus: { atk: 0, def: 4, hp: 2 } },
+  abyss:    { id: 'abyss', name: '심연', color: '#c77dff', keys: ['abyss_blade', 'abyss_bow', 'abyss_staff', 'abyss_armor', 'craft_helm_myth'], need: 2, bonus: { atk: 4, def: 2, hp: 0 } },
+  aden:     { id: 'aden', name: '아덴', color: '#ffd76a', keys: ['crown_adena', 'aden_ring', 'craft_sword_myth', 'craft_bow_myth', 'craft_staff_myth', 'craft_armor_myth', 'craft_ring_myth'], need: 2, bonus: { atk: 3, def: 0, hp: 3 } }
+};
+var SET_BONUS_CAP = 20;   /* 세트 보너스 합산 상한(%) */
+function itemTierOf(key) {
+  var d = ITEMS[key];
+  return (d && hasOwnKey(SET_TIER_BONUS, d.grade)) ? d.grade : null;
+}
+function itemFamilyOf(key) {
+  for (var id in SET_FAMILIES) if (hasOwnKey(SET_FAMILIES, id) && SET_FAMILIES[id].keys.indexOf(key) >= 0) return id;
+  return null;
+}
+function bonusTextOf(b) {
+  var parts = [];
+  if (!b) return '';
+  if (b.atk) parts.push('ATK +' + b.atk + '%');
+  if (b.def) parts.push('DEF +' + b.def + '%');
+  if (b.hp) parts.push('HP +' + b.hp + '%');
+  return parts.join(' · ');
+}
+/* 장착 4부위를 검사해 티어 세트(2/4부위)·계열 세트(2부위) 보너스를 계산한다. S·G 를 바꾸지 않는 순수 함수 */
+function equipSetInfo(st) {
+  var s = st || (typeof S !== 'undefined' ? S : null);
+  var m = (s && s.meta && typeof s.meta === 'object') ? s.meta : null;
+  var eq = (s && s.equip && typeof s.equip === 'object') ? s.equip : null;
+  var tiers = [], fams = [], i;
+  for (i = 0; i < SET_TIER_ORDER.length; i++) {
+    var tid0 = SET_TIER_ORDER[i];
+    tiers.push({ id: tid0, name: SET_TIER_NAME[tid0] + ' 세트', color: GRADE[tid0].color, count: 0, step: 0, bonus: { atk: 0, def: 0, hp: 0 }, keys: [] });
+  }
+  for (var fid in SET_FAMILIES) if (hasOwnKey(SET_FAMILIES, fid)) {
+    var fd = SET_FAMILIES[fid];
+    fams.push({ id: fd.id, name: fd.name + ' 세트', color: fd.color, count: 0, need: fd.need, active: false, bonus: { atk: 0, def: 0, hp: 0 }, keys: [] });
+  }
+  if (eq && m && hasOwnKey(CLASSES, m.cls) && CLASSES[m.cls]) {
+    for (i = 0; i < SLOTS.length; i++) {
+      var it = eq[SLOTS[i]];
+      if (!it || typeof it !== 'object' || typeof it.k !== 'string' || !hasOwnKey(ITEMS, it.k)) continue;
+      var d = ITEMS[it.k];
+      if (!d || d.slot !== SLOTS[i]) continue;
+      if (d.cls && d.cls !== m.cls) continue;
+      var tid = itemTierOf(it.k);
+      if (tid) for (var t = 0; t < tiers.length; t++) if (tiers[t].id === tid) { tiers[t].count++; tiers[t].keys.push(it.k); }
+      var fam = itemFamilyOf(it.k);
+      if (fam) for (var f = 0; f < fams.length; f++) if (fams[f].id === fam) { fams[f].count++; fams[f].keys.push(it.k); }
+    }
+  }
+  var total = { atk: 0, def: 0, hp: 0 }, active = [];
+  for (i = 0; i < tiers.length; i++) {
+    var tr = tiers[i];
+    tr.step = tr.count >= 4 ? 4 : (tr.count >= 2 ? 2 : 0);
+    if (tr.step) {
+      var b = SET_TIER_BONUS[tr.id][tr.step];
+      tr.bonus = { atk: b.atk, def: b.def, hp: b.hp };
+      total.atk += b.atk; total.def += b.def; total.hp += b.hp;
+      active.push({ key: 'tier:' + tr.id + ':' + tr.step, type: 'tier', id: tr.id, name: tr.name, step: tr.step, count: tr.count, color: tr.color, bonus: tr.bonus, text: bonusTextOf(tr.bonus) });
+    }
+  }
+  for (i = 0; i < fams.length; i++) {
+    var fm = fams[i];
+    if (fm.count >= fm.need) {
+      fm.active = true;
+      var fb = SET_FAMILIES[fm.id].bonus;
+      fm.bonus = { atk: fb.atk, def: fb.def, hp: fb.hp };
+      total.atk += fb.atk; total.def += fb.def; total.hp += fb.hp;
+      active.push({ key: 'fam:' + fm.id, type: 'family', id: fm.id, name: fm.name, step: fm.count, count: fm.count, color: fm.color, bonus: fm.bonus, text: bonusTextOf(fm.bonus) });
+    }
+  }
+  total.atk = Math.min(SET_BONUS_CAP, total.atk); total.def = Math.min(SET_BONUS_CAP, total.def); total.hp = Math.min(SET_BONUS_CAP, total.hp);
+  return { levels: tiers, families: fams, total: total, active: active, text: bonusTextOf(total) };
+}
+/* 실제 스탯(computeStats)·전투력(calcCP)이 함께 쓰는 세트 보너스(%) */
+function setBonusPct(st) {
+  var si = equipSetInfo(st);
+  return { atk: si.total.atk, def: si.total.def, hp: si.total.hp };
+}
+function setActiveKeys(st) {
+  var si = equipSetInfo(st), out = [];
+  for (var i = 0; i < si.active.length; i++) out.push(si.active[i].key);
+  return out;
+}
+function setActiveNameText(st) {
+  var si = equipSetInfo(st), names = [];
+  for (var i = 0; i < si.active.length; i++) names.push(si.active[i].name + ' ' + si.active[i].step + '부위');
+  return names.join(' · ');
+}
+/* 세트 발동 알림 — 장착/해제로 새로 켜진 세트만 토스트·티커로 알린다 */
+function setNotifyNew(beforeKeys) {
+  var prev = beforeKeys || [], si = equipSetInfo(S), got = [];
+  for (var i = 0; i < si.active.length; i++) {
+    if (prev.indexOf(si.active[i].key) < 0) got.push(si.active[i]);
+  }
+  if (!got.length) return got;
+  for (var j = 0; j < got.length; j++) {
+    toastMsg('세트 효과 발동: ' + got[j].name + ' ' + got[j].step + '부위 — ' + got[j].text, '#ffd76a');
+    tickerPush('전체', '세트 효과 발동 — ' + got[j].name + ' ' + got[j].step + '부위 (' + got[j].text + ')', '#ffd76a');
+  }
+  pushLog('세트 효과: ' + setActiveNameText(S) + ' → ' + si.text, '#ffd76a');
+  if (G.player) fxFloat(G.player.x, G.player.y - 70, '세트 효과 발동!', '#ffd76a', 14, true);
+  return got;
+}
+
+/* ---------- v20 ② 월드 보스 주간 랭킹/보상 시뮬레이션 보드 — ac:wboard (오프라인 로컬 기록 전용) ---------- */
+var WBOARD_CP_DIV = 20;             /* CP 20당 1점 */
+var WBOARD_BOSS_PTS = { plain: 60, forest: 90, graveyard: 130, lair: 180, tower: 260 };
+var WBOARD_STREAK_PTS = 10;         /* 연속 출석 1일당 10점 (최대 7일 = 70점) */
+var WBOARD_RIVALS = 60;             /* 가상 경쟁자 수 — 오프라인 랭킹 시뮬레이션 */
+var WBOARD_HISTORY_MAX = 8;
+var WBOARD_TIERS = [
+  { id: 'bronze', name: '브론즈', min: 0, color: '#e0b48a', reward: { adena: 500 }, text: '아데나 500' },
+  { id: 'silver', name: '실버', min: 250, color: '#d7deea', reward: { adena: 1200, shard: 2 }, text: '아데나 1,200 · 조각 2' },
+  { id: 'gold', name: '골드', min: 600, color: '#ffd76a', reward: { adena: 3000, shard: 5, scroll: { weapon: 1 } }, text: '아데나 3,000 · 조각 5 · 데이 1' },
+  { id: 'plat', name: '플래티넘', min: 1000, color: '#8fd0ff', reward: { adena: 6000, shard: 10, scroll: { blessW: 1 } }, text: '아데나 6,000 · 조각 10 · 축데이 1' },
+  { id: 'dia', name: '다이아', min: 1600, color: '#c9a4ff', reward: { adena: 12000, shard: 20, scroll: { blessW: 1, blessA: 1 } }, text: '아데나 12,000 · 조각 20 · 축데이·축젤 각 1' },
+  { id: 'master', name: '마스터', min: 2400, color: '#ff8fc7', reward: { adena: 25000, shard: 30, scroll: { blessW: 2, blessA: 2 } }, text: '아데나 25,000 · 조각 30 · 축데이·축젤 각 2' }
+];
+function wboardWeekKey(ts) {
+  var d = (ts === undefined || ts === null) ? new Date() : new Date(ts);
+  if (isNaN(d.getTime())) d = new Date();
+  var t = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  var day = (t.getDay() + 6) % 7;            /* 월=0 */
+  t.setDate(t.getDate() - day + 3);          /* 이 주의 목요일 */
+  var firstThu = new Date(t.getFullYear(), 0, 4);
+  var fday = (firstThu.getDay() + 6) % 7;
+  firstThu.setDate(firstThu.getDate() - fday + 3);
+  var week = 1 + Math.round((t - firstThu) / (7 * 86400000));
+  return t.getFullYear() + '-W' + (week < 10 ? '0' : '') + week;
+}
+function makeWboardState() {
+  return { week: '', bestCP: 0, bossBest: {}, streakBest: 0, claimed: false, points: 0, total: 0, history: [] };
+}
+function normalizeWboard(w) {
+  var st = makeWboardState();
+  if (!w || typeof w !== 'object' || Object.prototype.toString.call(w) === '[object Array]') return st;
+  st.week = (typeof w.week === 'string' && /^\d{4}-W\d{2}$/.test(w.week)) ? w.week : '';
+  st.bestCP = safeInt(w.bestCP, 0, 0, 9999999);
+  st.streakBest = safeInt(w.streakBest, 0, 0, 999);
+  st.claimed = w.claimed === true;
+  st.points = safeInt(w.points, 0, 0, 9999999);
+  st.total = safeInt(w.total, 0, 0, 9999999);
+  if (w.bossBest && typeof w.bossBest === 'object' && !Array.isArray(w.bossBest)) {
+    for (var i = 0; i < RAID_ORDER.length; i++) {
+      var zid = RAID_ORDER[i], v = Number(w.bossBest[zid]);
+      if (isFinite(v) && v > 0) st.bossBest[zid] = Math.round(clamp(v, 0.1, 3600) * 10) / 10;
+    }
+  }
+  if (Array.isArray(w.history)) {
+    for (var h = 0; h < w.history.length && st.history.length < WBOARD_HISTORY_MAX; h++) {
+      var e = w.history[h];
+      if (!e || typeof e !== 'object') continue;
+      st.history.push({
+        week: (typeof e.week === 'string') ? e.week.slice(0, 12) : '',
+        bestCP: safeInt(e.bestCP, 0, 0, 9999999), points: safeInt(e.points, 0, 0, 9999999),
+        claimed: e.claimed === true, streakBest: safeInt(e.streakBest, 0, 0, 999), bossCount: safeInt(e.bossCount, 0, 0, 5)
+      });
+    }
+  }
+  return st;
+}
+function ensureWboardState() {
+  if (!S.wboard || typeof S.wboard !== 'object' || Object.prototype.toString.call(S.wboard) === '[object Array]') S.wboard = makeWboardState();
+  if (!S.wboard.bossBest || typeof S.wboard.bossBest !== 'object') S.wboard.bossBest = {};
+  if (!Array.isArray(S.wboard.history)) S.wboard.history = [];
+  if (typeof S.wboard.week !== 'string') S.wboard.week = '';
+  return S.wboard;
+}
+/* 주가 바뀌면 지난 주 요약을 history 에 남기고 이번 주 기록을 초기화한다 */
+function wboardRollWeek(nowKey) {
+  var wb = ensureWboardState(), wk = nowKey || wboardWeekKey();
+  if (!wb.week) { wb.week = wk; return false; }
+  if (wb.week === wk) return false;
+  var had = (wb.bestCP | 0) > 0 || (wb.points | 0) > 0 || wb.claimed === true;
+  if (had) {
+    var bc = 0;
+    for (var i = 0; i < RAID_ORDER.length; i++) if (wb.bossBest[RAID_ORDER[i]] > 0) bc++;
+    wb.history.unshift({ week: wb.week, bestCP: wb.bestCP | 0, points: wb.points | 0, claimed: wb.claimed === true, streakBest: wb.streakBest | 0, bossCount: bc });
+    if (wb.history.length > WBOARD_HISTORY_MAX) wb.history.length = WBOARD_HISTORY_MAX;
+  }
+  wb.week = wk; wb.bestCP = 0; wb.bossBest = {}; wb.streakBest = 0; wb.claimed = false; wb.points = 0;
+  return true;
+}
+function wboardScoreFrom(wb) {
+  var w = wb || {};
+  var cpPts = Math.floor(safeInt(w.bestCP, 0, 0, 9999999) / WBOARD_CP_DIV);
+  var bossPts = 0;
+  for (var i = 0; i < RAID_ORDER.length; i++) if (w.bossBest && w.bossBest[RAID_ORDER[i]] > 0) bossPts += (WBOARD_BOSS_PTS[RAID_ORDER[i]] || 0);
+  var streakPts = Math.min(7, safeInt(w.streakBest, 0, 0, 999)) * WBOARD_STREAK_PTS;
+  return cpPts + bossPts + streakPts;
+}
+function wboardTierOf(score) {
+  var s = Number(score) || 0, tier = WBOARD_TIERS[0];
+  for (var i = 0; i < WBOARD_TIERS.length; i++) if (s >= WBOARD_TIERS[i].min) tier = WBOARD_TIERS[i];
+  return tier;
+}
+/* 이번 주 로컬 기록을 읽어 최고 CP·보스 최단 기록·연속 출석을 주간 보드에 반영한다 */
+function wboardTouch() {
+  if (!S.meta) return null;
+  var wb = ensureWboardState();
+  wboardRollWeek();
+  var cp = calcCP(S, {});
+  if (cp > (wb.bestCP | 0)) wb.bestCP = cp;
+  for (var i = 0; i < RAID_ORDER.length; i++) {
+    var zid = RAID_ORDER[i], b = (S.raid && S.raid.best) ? S.raid.best[zid] : 0;
+    if (b > 0 && (!(wb.bossBest[zid] > 0) || b < wb.bossBest[zid])) wb.bossBest[zid] = Math.round(b * 10) / 10;
+  }
+  var stk = checkinStreakNow();
+  if (stk > (wb.streakBest | 0)) wb.streakBest = stk;
+  wb.points = wboardScoreFrom(wb);
+  return wb;
+}
+/* 오프라인 랭킹 시뮬레이션 — 주차 문자열로 고정된 가상 경쟁자 60명과 비교한 예상 순위(같은 주엔 항상 같은 결과) */
+function wboardRankSim(week, score) {
+  var wk = week || wboardWeekKey();
+  var rng = mulberry32(hashStr('wboard-rival:' + wk));
+  var above = 0, sc = Number(score) || 0;
+  for (var i = 0; i < WBOARD_RIVALS; i++) {
+    var r = rng();
+    var rival = Math.round(40 + Math.pow(r, 2.1) * 2600);
+    if (rival > sc) above++;
+  }
+  var rank = above + 1, total = WBOARD_RIVALS + 1;
+  return { rank: rank, total: total, pct: Math.min(100, Math.max(1, Math.ceil(rank / total * 100))), rivals: WBOARD_RIVALS, seed: wk };
+}
+function wboardInfo() {
+  var wb = ensureWboardState();
+  var cp = wb.bestCP | 0;
+  var cpPts = Math.floor(cp / WBOARD_CP_DIV);
+  var bossPts = 0, cleared = 0, bestSec = 0, bestZone = '';
+  for (var i = 0; i < RAID_ORDER.length; i++) {
+    var zid = RAID_ORDER[i], b = wb.bossBest[zid];
+    if (b > 0) {
+      cleared++; bossPts += (WBOARD_BOSS_PTS[zid] || 0);
+      if (!bestSec || b < bestSec) { bestSec = b; bestZone = zid; }
+    }
+  }
+  var streak = wb.streakBest | 0;
+  var streakPts = Math.min(7, streak) * WBOARD_STREAK_PTS;
+  var score = cpPts + bossPts + streakPts;
+  wb.points = score;
+  var tier = wboardTierOf(score), next = null;
+  for (var t = 0; t < WBOARD_TIERS.length; t++) if (WBOARD_TIERS[t].min > score) { next = WBOARD_TIERS[t]; break; }
+  var rank = wboardRankSim(wb.week, score);
+  var lastHist = wb.history.length ? wb.history[0] : null;
+  return {
+    wb: wb, week: wb.week || wboardWeekKey(), cp: cp, cpPts: cpPts, bossPts: bossPts, cleared: cleared, bestSec: bestSec, bestZone: bestZone,
+    streak: streak, streakPts: streakPts, score: score, tier: tier, next: next, rank: rank, claimed: wb.claimed === true,
+    checkinTotal: (S.checkin && S.checkin.total) | 0, lastHist: lastHist, total: wb.total | 0
+  };
+}
+function wboardClaim() {
+  if (!S.meta) return { ok: false, reason: 'none' };
+  wboardTouch();
+  var wb = ensureWboardState();
+  var info = wboardInfo();
+  if (wb.claimed === true) return { ok: false, reason: 'claimed', tier: info.tier, score: info.score, week: wb.week };
+  var rw = info.tier.reward || {}, parts = [];
+  if (rw.adena) { S.wallet.adena += rw.adena; parts.push('아데나 ' + fmt(rw.adena)); }
+  if (rw.shard) { S.bag.shard = ensureBagShard() + rw.shard; parts.push(SHARD_NAME + ' ×' + rw.shard); }
+  if (rw.scroll) for (var k in rw.scroll) if (hasOwnKey(rw.scroll, k)) { S.bag.scroll[k] = (S.bag.scroll[k] || 0) + rw.scroll[k]; parts.push(SCROLLS[k].short + ' ×' + rw.scroll[k]); }
+  wb.claimed = true; wb.total = (wb.total | 0) + 1;
+  saveAll(true);
+  toastMsg('주간 보드 ' + info.tier.name + ' 보상 — ' + parts.join(' · ') + ' (로컬 시뮬레이션 보상)', '#ffd76a');
+  tickerPush('의뢰', '주간 월드 보스 보드 ' + info.tier.name + ' 보상 수령 — ' + parts.join(' · '), '#ffd76a');
+  pushLog('주간 보드 보상: ' + info.tier.name + ' — ' + parts.join(' · '), '#ffd76a');
+  return { ok: true, tier: info.tier, parts: parts, score: info.score, week: wb.week, total: wb.total, adena: rw.adena || 0, shard: rw.shard || 0 };
+}
+
+/* ---------- v20 ③ 강화/제작 시뮬레이터 — 실제 장비·주문서·재료를 소모하지 않는 계산 전용 ---------- */
+var SIM_SCROLL_KINDS = ['weapon', 'armor', 'blessW', 'blessA'];
+var SIM_TRIALS = 1000;
+function simScrollOk(k) { return typeof k === 'string' && hasOwnKey(SCROLLS, k) && SIM_SCROLL_KINDS.indexOf(k) >= 0; }
+function simStepChance(e) {
+  e = Math.floor(Number(e) || 0);
+  if (e >= MAX_ENH) return 0;
+  if (e < SAFE_ENH) return 1;
+  var idx = e - SAFE_ENH;
+  return (idx >= 0 && idx < ENH_RISK.length) ? ENH_RISK[idx] : 0;
+}
+function simNextOutcome(e0, scrollKind) {
+  var e = clamp(Math.floor(Number(e0) || 0), 0, MAX_ENH);
+  var sc = SCROLLS[simScrollOk(scrollKind) ? scrollKind : 'weapon'];
+  if (e >= MAX_ENH) return { from: e, to: e, maxed: true, safe: false, chance: 0, successPct: 0, destroyPct: 0, stayPct: 0, mode: sc.mode };
+  var ch = simStepChance(e), safe = e < SAFE_ENH;
+  var destroy = safe ? 0 : (1 - ch), stay = safe ? (1 - ch) : 0;
+  return { from: e, to: Math.min(MAX_ENH, e + 1), maxed: false, safe: safe, chance: ch, successPct: Math.round(ch * 100), destroyPct: Math.round(destroy * 100), stayPct: Math.round(stay * 100), mode: sc.mode };
+}
+function simRateTable() {
+  var rows = [];
+  for (var e = SAFE_ENH; e < MAX_ENH; e++) {
+    var ch = simStepChance(e);
+    rows.push({ from: e, to: e + 1, chance: ch, successPct: Math.round(ch * 100), destroyPct: Math.round((1 - ch) * 100) });
+  }
+  return rows;
+}
+/* 시드 고정 몬테카를로 — 1회 시도(주문서 1장) 기준 성공/파괴/유지 확률을 실제 확률표로 체험 */
+function simEnhance(s, trials) {
+  s = s || {};
+  var kind = simScrollOk(s.scroll) ? s.scroll : 'weapon';
+  var sc = SCROLLS[kind], mode = sc.mode;
+  var e0 = clamp(Math.floor(Number(s.e0) || 0), 0, MAX_ENH - 1);
+  var n = clamp(Math.floor(Number(trials) || SIM_TRIALS), 1, 20000);
+  var out = simNextOutcome(e0, kind);
+  var rng = mulberry32(hashStr('enhsim:' + kind + ':' + e0 + ':' + n));
+  var success = 0, destroy = 0, stay = 0, gainSum = 0;
+  for (var t = 0; t < n; t++) {
+    var roll = rng();
+    if (roll < out.chance) {
+      var gain = 1;
+      if (mode === 'bless') {
+        var r = rng();
+        gain = r < 0.55 ? 1 : (r < 0.85 ? 2 : 3);
+        if (e0 + gain > MAX_ENH) gain = MAX_ENH - e0;
+      }
+      success++; gainSum += gain;
+    } else if (out.safe) stay++;
+    else destroy++;
+  }
+  var pct = function (c) { return Math.round(c / n * 1000) / 10; };
+  return {
+    kind: kind, name: sc.short, fullName: sc.name, mode: mode, price: sc.price, e0: e0, to: out.to, safe: out.safe,
+    trials: n, chance: out.chance, success: success, destroy: destroy, stay: stay,
+    successPct: pct(success), destroyPct: pct(destroy), stayPct: pct(stay),
+    avgGain: success ? Math.round(gainSum / success * 100) / 100 : 0,
+    expectedCost: out.chance > 0 ? Math.ceil(sc.price / out.chance) : 0,
+    table: simRateTable(), out: out
+  };
+}
+/* 제작 시뮬레이터 — 레시피 1종의 재료/아데나 보유량·최대 제작 가능 횟수 (제작은 100% 성공) */
+function simCraft(recipeId) {
+  var rc = (typeof recipeId === 'string') ? recipeById(recipeId) : recipeId;
+  if (!rc || !ITEMS[rc.result]) return null;
+  var stt = craftStatus(rc), mats = [], maxN = 999999, i;
+  var bagFree = Math.max(0, MAX_BAG - ((S.bag && S.bag.items) ? S.bag.items.length : 0));
+  for (i = 0; i < stt.mats.length; i++) {
+    mats.push(stt.mats[i]);
+    if (stt.mats[i].need > 0) maxN = Math.min(maxN, Math.floor(stt.mats[i].have / stt.mats[i].need));
+  }
+  if (stt.adena.need > 0) maxN = Math.min(maxN, Math.floor(stt.adena.have / stt.adena.need));
+  if (maxN > 999999 || maxN < 0) maxN = 0;
+  var def = ITEMS[rc.result];
+  return {
+    id: rc.id, key: rc.result, def: def, grade: def.grade, gradeName: GRADE[def.grade].name, gradeColor: GRADE[def.grade].color,
+    mats: mats, adena: stt.adena, status: stt, canNow: stt.ok, maxCount: Math.min(maxN, bagFree), matMax: maxN, bagFree: bagFree,
+    successPct: 100, statLine: itemStatLine({ k: rc.result, e: 0 }), slotName: SLOT_NAMES[def.slot]
+  };
+}
+function simCraftAt(idx, dir) {
+  var n = CRAFT_RECIPES.length;
+  return (((Math.floor(Number(idx) || 0) + (dir || 0)) % n) + n) % n;
+}
+
 var STAT_PRESETS = {
   knight: { keys: ['str', 'con'], label: 'STR · CON', desc: '근접 공격력과 체력' },
   elf:    { keys: ['dex', 'wis'], label: 'DEX · WIS', desc: '원거리 공격력과 마나' },
@@ -1455,7 +1832,9 @@ var S = {
   quest: null,
   dex: null, titles: null,
   /* v19: 용병 동료(ac:merc) · 레이드 타임어택(ac:raid) · 7일 출석(ac:checkin) · 스킬 매크로(ac:macro) */
-  merc: null, raid: null, checkin: null, macro: null
+  merc: null, raid: null, checkin: null, macro: null,
+  /* v20: 월드 보스 주간 보드(ac:wboard) */
+  wboard: null
 };
 
 var G = {
@@ -1536,6 +1915,7 @@ function cpFloat(d, reason) {
 /* CP가 바뀐 이유(장비·강화·레벨·스탯·버프)마다 호출 — 달라졌을 때만 팝업과 로그를 남긴다 */
 function cpSync(reason) {
   if (!S || !S.meta) return 0;
+  wboardTouch();   /* v20: CP 변화를 주간 보드 최고 CP 에 반영 */
   var now = cpNow();
   if (G.cpLast === undefined || G.cpLast === null) { G.cpLast = now; return 0; }
   var d = now - G.cpLast;
@@ -1702,7 +2082,9 @@ function saveBackupNow() {
       settings: S.settings, best: S.best, warehouse: S.warehouse, quest: S.quest,
       dex: S.dex || makeDexState(), titles: S.titles || makeTitlesState(),
       /* v19: 용병·레이드·출석·매크로도 통짜 백업에 포함 */
-      merc: S.merc || makeMercState(), raid: S.raid || makeRaidState(), checkin: S.checkin || makeCheckinState(), macro: S.macro || makeMacroState() };
+      merc: S.merc || makeMercState(), raid: S.raid || makeRaidState(), checkin: S.checkin || makeCheckinState(), macro: S.macro || makeMacroState(),
+      /* v20: 월드 보스 주간 보드 */
+      wboard: S.wboard || makeWboardState() };
     localStorage.setItem(SAVE_BAK_KEY, JSON.stringify(snap));
     _bakT = Date.now();
     return true;
@@ -1759,6 +2141,8 @@ function saveAll(forceBak) {
   ok = saveKey('raid', S.raid || makeRaidState()) && ok;
   ok = saveKey('checkin', S.checkin || makeCheckinState()) && ok;
   ok = saveKey('macro', S.macro || makeMacroState()) && ok;
+  /* v20: 월드 보스 주간 보드(ac:wboard) */
+  ok = saveKey('wboard', S.wboard || makeWboardState()) && ok;
   /* 14차: 15초에 한 번(또는 강제 시) 통짜 백업 갱신 — 한 조각이 깨져도 직전 상태로 되돌릴 수 있다 */
   var nowT = Date.now();
   if (ok && (forceBak === true || !_bakT || nowT - _bakT > 15000)) saveBackupNow();
@@ -1902,6 +2286,8 @@ function loadAll() {
   S.raid = normalizeRaid(partOf('raid'));
   S.checkin = normalizeCheckin(partOf('checkin'));
   S.macro = normalizeMacro(partOf('macro'));
+  /* v20: 월드 보스 주간 보드 복원 — 옛 세이브에는 없으므로 빈 보드로 시작하고 주차를 맞춘다 */
+  S.wboard = normalizeWboard(partOf('wboard'));
   /* 9차: 개인창고 복원 — 없거나 손상된 옛 세이브는 빈 창고로 시작하고, warehouseInit이 false면 기본 보급품을 딱 1회 지급 */
   var wh = partOf('warehouse');
   S.warehouse = makeEmptyWarehouse();
@@ -1952,6 +2338,7 @@ function loadAll() {
   if (S.meta.mp > G.stats.maxMP) S.meta.mp = G.stats.maxMP;
   if (S.meta.hp <= 0) S.meta.hp = Math.round(G.stats.maxHP * 0.5);
   cpBaseline();
+  wboardTouch();   /* v20: 이번 주 최고 CP·보스 최단 기록·연속 출석을 주간 보드에 반영 */
   return true;
 }
 
@@ -1996,6 +2383,8 @@ function newGame(cls) {
   G.eff = makeEffState();
   /* v19: 용병·레이드·출석·매크로 새 상태 + 휘발성 용병/타임어택 초기화 */
   S.merc = makeMercState(); S.raid = makeRaidState(); S.checkin = makeCheckinState(); S.macro = makeMacroState();
+  /* v20: 월드 보스 주간 보드 새 상태 */
+  S.wboard = makeWboardState(); S.wboard.week = wboardWeekKey(); wboardTouch();
   G.merc = null; G.raidT0 = 0; G.raidZone = '';
   if (G.player) { G.player.skillCd = [0, 0, 0]; G.player.shieldHp = 0; G.player.shieldMax = 0; G.player.shieldT = 0; G.player.shieldColor = null; }
   enterZone('town', true);
@@ -2100,12 +2489,13 @@ function computeStats() {
   if (arm) def += ITEMS[arm.k].def + arm.e * 2;
   if (hel) def += ITEMS[hel.k].def + hel.e * 1.5;
   def += ringDef + m.con * 0.3 + m.lv * 0.5;
-  /* v18: 도감 수집·장착 칭호의 영구 보너스(%)를 실제 전투 스탯에 반영 */
-  var mb = metaBonusPct(S);
-  if (mb.atk || mb.def || mb.hp) {
-    atk *= (1 + mb.atk / 100);
-    def *= (1 + mb.def / 100);
-    maxHP *= (1 + mb.hp / 100);
+  /* v18: 도감 수집·장착 칭호의 영구 보너스(%) · v20: 장비 세트 보너스까지 실제 전투 스탯에 반영 */
+  var mb = metaBonusPct(S), sb = setBonusPct(S);
+  var bp = { atk: mb.atk + sb.atk, def: mb.def + sb.def, hp: mb.hp + sb.hp };
+  if (bp.atk || bp.def || bp.hp) {
+    atk *= (1 + bp.atk / 100);
+    def *= (1 + bp.def / 100);
+    maxHP *= (1 + bp.hp / 100);
   }
   var crit = c.critBase + m.dex * 0.35;
   var atkInterval = c.atkSpd * (1 - clamp(m.dex * 0.003, 0, 0.30));
@@ -2188,12 +2578,13 @@ function calcCP(st, buffs) {
     if (arm) def += ITEMS[arm.k].def + arm.e * 2;
     if (hel) def += ITEMS[hel.k].def + hel.e * 1.5;
     def += ringDef + con * 0.3 + lv * 0.5;
-    /* v18: 도감 수집·장착 칭호의 영구 보너스(%) — computeStats() 와 똑같이 적용해 CP 와 실제 스탯이 어긋나지 않는다 */
-    var mb = metaBonusPct(st);
-    if (mb.atk || mb.def || mb.hp) {
-      atk *= (1 + mb.atk / 100);
-      def *= (1 + mb.def / 100);
-      maxHP *= (1 + mb.hp / 100);
+    /* v18: 도감 수집·장착 칭호의 영구 보너스(%) · v20: 장비 세트 보너스 — computeStats() 와 똑같이 적용해 CP 와 실제 스탯이 어긋나지 않는다 */
+    var mb = metaBonusPct(st), sb = setBonusPct(st);
+    var bp = { atk: mb.atk + sb.atk, def: mb.def + sb.def, hp: mb.hp + sb.hp };
+    if (bp.atk || bp.def || bp.hp) {
+      atk *= (1 + bp.atk / 100);
+      def *= (1 + bp.def / 100);
+      maxHP *= (1 + bp.hp / 100);
     }
     var crit = c.critBase + dex * 0.35;
     var enh = (wep ? wep.e : 0) + (arm ? arm.e : 0) + (hel ? hel.e : 0) + (ring ? ring.e : 0);
@@ -2457,6 +2848,7 @@ function equipItem(uid) {
   if (S.meta.lv < def.lv) { toastMsg('Lv.' + def.lv + ' 이상 착용할 수 있습니다', '#ff8a6a'); return false; }
   if (def.cls && def.cls !== S.meta.cls) { toastMsg('다른 직업 전용 무기입니다', '#ff8a6a'); return false; }
   var old = S.equip[def.slot];
+  var beforeSets = setActiveKeys(S);   /* v20: 세트 발동 비교용 */
   S.bag.items.splice(idx, 1);
   S.equip[def.slot] = it;
   if (old) S.bag.items.push(old);
@@ -2464,8 +2856,10 @@ function equipItem(uid) {
   saveAll();
   SFX.play('equip');
   cpSync('장비 장착');
+  _lastEquipSets = setNotifyNew(beforeSets);
   return true;
 }
+var _lastEquipSets = [];
 function unequipSlot(slot) {
   var it = S.equip[slot];
   if (!it) return false;
@@ -3042,6 +3436,11 @@ function invScrollSelf(kind) {
 function invRows(cat) {
   var rows = [], i, it, def, pn, sn, mn;
   if (cat === undefined || cat === null) cat = 0;
+  if (cat === INV_CAT_ALL) {
+    /* v20: 장비 세트 효과가 발동 중이면 목록 맨 위에 세트 배지 행을 넣는다 */
+    var si0 = equipSetInfo(S);
+    if (si0.active.length) rows.push({ kind: 'set', sets: si0, action: 'info' });
+  }
   if (cat === INV_CAT_ALL || cat === INV_CAT_WEAPON || cat === INV_CAT_ARMOR) {
     for (i = 0; i < SLOTS.length; i++) {
       var slot = SLOTS[i];
@@ -10390,6 +10789,7 @@ function paintOverlay(ctx) {
   else if (t === 'enhance') paintEnhance(ctx);
   else if (t === 'slam') paintSlam(ctx);
   else if (t === 'craft') paintCraft(ctx);
+  else if (t === 'sim') paintSim(ctx);
   else if (t === 'dead') paintDead(ctx);
   else if (t === 'bossinfo') paintBossInfo(ctx);
   else if (t === 'zonecard') paintZoneCard(ctx);
@@ -10855,21 +11255,22 @@ function paintMenu(ctx) {
       txt(ctx, String(derived[i][1]), dx + (pw - 52) / 2 - 16, dyy, dVFS, COL.goldHi, { align: 'right', weight: 700 });
     }
   } else if (ov.tab === MENU_TAB_RECORD) {
-    /* v18: 모험 기록 탭을 3개 하위 보기로 — 기록 / 도감 / 칭호 */
+    /* v18: 모험 기록 탭을 3개 하위 보기로 — 기록 / 도감 / 칭호 · v20: 월드보스 보드(4번째) 추가 */
     if (ov.recView === undefined || ov.recView === null) ov.recView = 0;
-    if (ov.recView < 0 || ov.recView > 2) ov.recView = 0;
+    if (ov.recView < 0 || ov.recView > 3) ov.recView = 0;
     var rv = ov.recView;
-    var rvLabels = ['기록', '도감 ' + dexCount(S) + '/20', '칭호 ' + titleUnlockedCount(S) + '/6'];
-    var rvW = (pw - 24 - 2 * 5) / 3, rvY = cy, rvH = 28;
-    for (i = 0; i < 3; i++) {
+    var rvLabels = ['기록', '도감 ' + dexCount(S) + '/20', '칭호 ' + titleUnlockedCount(S) + '/6', '월드보스'];
+    var rvW = (pw - 24 - 3 * 5) / 4, rvY = cy, rvH = 28;
+    for (i = 0; i < 4; i++) {
       (function (ii) {
-        UI.addBtn('rec:view:' + ii, px + 12 + ii * (rvW + 5), rvY, rvW, rvH, function () { UI.recView(ii); }, { kind: rv === ii ? 'tabOn' : 'tab', label: rvLabels[ii], fs: rvW < 92 ? 9.8 : 11.2, r: 8 });
+        UI.addBtn('rec:view:' + ii, px + 12 + ii * (rvW + 5), rvY, rvW, rvH, function () { UI.recView(ii); }, { kind: rv === ii ? 'tabOn' : 'tab', label: rvLabels[ii], fs: rvW < 74 ? 9.2 : (rvW < 92 ? 9.8 : 11), r: 8 });
       })(i);
     }
     var cy3 = cy + rvH + 6;
     if (rv === 0) paintRecordView(ctx, px, pw, py, ph, cy3, ov);
     else if (rv === 1) paintDexView(ctx, px, pw, py, ph, cy3, ov);
-    else paintTitleView(ctx, px, pw, py, ph, cy3, ov);
+    else if (rv === 2) paintTitleView(ctx, px, pw, py, ph, cy3, ov);
+    else paintRecordWboard(ctx, px, pw, py, ph, cy3, ov);
   } else if (ov.tab === MENU_TAB_SCROLL) {
     /* 9차: 주문서 탭 — 보유 목록 + [지르기] 대상 선택 */
     paintScrollTab(ctx, px, pw, py, ph, cy, ov);
@@ -11183,6 +11584,268 @@ function paintTitleView(ctx, px, pw, py, ph, cy, ov) {
     }
   }
 }
+
+/* ============================================================
+   v20: 월드 보스 주간 보드(기록 탭 하위 보기) · 강화/제작 시뮬레이터 오버레이
+   ============================================================ */
+/* ---------- 하위 보기 3: 월드 보스 주간 랭킹/보상 시뮬레이션 보드 (ac:wboard · 오프라인 로컬 기록 기반) ---------- */
+function paintRecordWboard(ctx, px, pw, py, ph, cy, ov) {
+  var info = wboardInfo();
+  var bottom = py + ph - 64;
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 300 ? 1 : 2);
+  var x0 = px + 12, w0 = pw - 24, i;
+  /* 1) 헤더 — 주차 · 등급 · 점수 */
+  var headH = [46, 40, 34][bone];
+  fillRR(ctx, x0, cy, w0, headH, 9, 'rgba(70,50,16,0.55)', rgba(info.tier.color, 0.78), 1.2);
+  glow(ctx, x0 + w0 - 34, cy + headH / 2, 32, info.tier.color, 0.16);
+  txtClip(ctx, info.week + '  ·  ' + info.tier.name + ' 등급', x0 + 12, cy + headH * 0.33, [13, 12, 10.6][bone], '#ffe6b0', w0 - 88, { weight: 800 });
+  txtClip(ctx, info.claimed ? '이번 주 보상 수령 완료' : '주간 보상 수령 가능', x0 + 12, cy + headH * 0.73, [9.4, 8.8, 8.2][bone], info.claimed ? '#8ff0b0' : '#f2d38c', w0 - 88, { weight: 700 });
+  txt(ctx, fmt(info.score) + '점', x0 + w0 - 12, cy + headH / 2 + 0.5, [15, 13.5, 12][bone], info.tier.color, { align: 'right', weight: 800 });
+  /* 2) 오프라인 고지 — 서버 랭킹이 아님을 명확히 표기 */
+  var y = cy + headH + [4, 3, 3][bone];
+  var offH = [20, 17, 15][bone];
+  fillRR(ctx, x0, y, w0, offH, 7, 'rgba(16,34,54,0.95)', 'rgba(120,190,255,0.6)', 1);
+  txtClip(ctx, '오프라인 로컬 기록 기반 시뮬레이션 · 서버 랭킹/실시간 대전 아님', x0 + 8, y + offH / 2 + 0.5, [8.6, 8.0, 7.2][bone], '#a8d8ff', w0 - 14, { weight: 800 });
+  /* 3) 요약 카드 3종 — 최고 CP · 보스 최단 클리어 · 연속 출석 */
+  y += offH + [6, 4, 3][bone];
+  var cardH = [78, 62, 50][bone], cgap = [5, 4, 3][bone], cw = (w0 - cgap * 2) / 3;
+  var cards = [
+    { label: '최고 CP', value: fmt(info.cp), sub: 'CP÷20 = ' + info.cpPts + '점', color: '#ffd76a' },
+    { label: '보스 최단', value: info.cleared + '/5', sub: info.bestSec > 0 ? raidBestText(info.bestSec) : '기록 없음', color: '#8fd0ff' },
+    { label: '연속 출석', value: info.streak + '일', sub: '누적 ' + info.checkinTotal + '일', color: '#8ff0b0' }
+  ];
+  for (i = 0; i < 3; i++) {
+    var cx0 = x0 + i * (cw + cgap), cd = cards[i];
+    fillRR(ctx, cx0, y, cw, cardH, 9, 'rgba(255,255,255,0.04)', rgba(cd.color, 0.42), 1);
+    txtClip(ctx, cd.label, cx0 + cw / 2, y + [20, 16, 13][bone], [9.4, 8.8, 7.6][bone], COL.muted, cw - 6, { align: 'center', weight: 700 });
+    txtClip(ctx, cd.value, cx0 + cw / 2, y + cardH * 0.52, [18, 15, 12.6][bone], cd.color, cw - 6, { align: 'center', weight: 800 });
+    txtClip(ctx, cd.sub, cx0 + cw / 2, y + cardH - [14, 11, 9][bone], [8.4, 7.8, 6.8][bone], '#d6c9b0', cw - 4, { align: 'center', weight: 600 });
+  }
+  /* 4) 점수 구성 */
+  y += cardH + [6, 4, 3][bone];
+  var brH = [34, 28, 22][bone];
+  fillRR(ctx, x0, y, w0, brH, 8, 'rgba(0,0,0,0.3)', 'rgba(201,164,92,0.24)', 1);
+  txtClip(ctx, '점수 구성  CP ' + info.cpPts + ' + 보스 ' + info.bossPts + ' + 출석 ' + info.streakPts + ' = ' + fmt(info.score) + '점', x0 + 10, y + brH / 2 + 0.5, [10.2, 9.4, 8.2][bone], '#f2e2bd', w0 - 20, { weight: 700 });
+  /* 5) 가상 랭킹 시뮬레이션 */
+  y += brH + [6, 4, 3][bone];
+  var rkH = [46, 40, 32][bone];
+  fillRR(ctx, x0, y, w0, rkH, 8, 'rgba(18,24,48,0.72)', 'rgba(140,160,255,0.42)', 1);
+  txtClip(ctx, '가상 랭킹 시뮬레이션  ·  ' + info.rank.total + '명 중 ' + info.rank.rank + '위 (상위 ' + info.rank.pct + '%)', x0 + 10, y + [15, 13, 11][bone], [10.2, 9.4, 8.2][bone], '#cfd8ff', w0 - 20, { weight: 800 });
+  var barX = x0 + 10, barH = [7, 6, 5][bone], barY = y + rkH - [16, 13, 10][bone], barW = w0 - 20;
+  fillRR(ctx, barX, barY, barW, barH, barH / 2, 'rgba(8,10,24,0.9)', 'rgba(140,160,255,0.35)', 0.8);
+  var fillW = Math.max(6, barW * (1 - (info.rank.rank - 1) / Math.max(1, info.rank.total)));
+  fillRR(ctx, barX, barY, fillW, barH, barH / 2, 'rgba(140,170,255,0.9)', null, 0);
+  /* 6) 주간 보상 카드 + [보상 받기] */
+  y += rkH + [6, 4, 3][bone];
+  var rwH = Math.max([58, 52, 46][bone], bottom - y);
+  fillRR(ctx, x0, y, w0, rwH, 9, 'rgba(64,46,16,0.5)', 'rgba(255,216,138,0.6)', 1);
+  var bw = [112, 100, 88][bone], bh = Math.min([36, 32, 28][bone], rwH - 10);
+  var bx = x0 + w0 - 8 - bw;
+  var tW = bx - 8 - (x0 + 12);
+  txtClip(ctx, '주간 보상 · ' + info.tier.name + ' 등급', x0 + 12, y + [22, 18, 15][bone], [12, 11, 9.8][bone], '#ffe6b0', tW, { weight: 800 });
+  txtClip(ctx, info.tier.text, x0 + 12, y + [40, 33, 27][bone], [9.6, 9.0, 8.0][bone], '#f2d38c', tW, { weight: 700 });
+  var subTxt;
+  if (info.claimed) subTxt = '이번 주 보상 수령 완료 · 다음 주에 다시';
+  else if (info.next) subTxt = '다음 등급 ' + info.next.name + '까지 ' + fmt(Math.max(0, info.next.min - info.score)) + '점';
+  else subTxt = '최고 등급 달성!';
+  if (bone <= 1) txtClip(ctx, subTxt, x0 + 12, y + [57, 46, 37][bone], [8.6, 8.2, 7.4][bone], COL.muted, tW, { weight: 600 });
+  if (info.claimed) UI.addBtn('wboard:claimed', bx, y + (rwH - bh) / 2, bw, bh, function () { UI.wboardClaim(); }, { kind: 'dark', label: '수령 완료', fs: [11, 10.4, 9.6][bone], r: 9, disabled: true });
+  else UI.addBtn('wboard:claim', bx, y + (rwH - bh) / 2, bw, bh, function () { UI.wboardClaim(); }, { kind: 'gold', label: '보상 받기', fs: [11, 10.4, 9.6][bone], r: 9 });
+}
+
+/* ---------- v20: 강화 · 제작 시뮬레이터 오버레이 ---------- */
+function paintSim(ctx) {
+  overlayScrim(ctx);
+  var W = V.W, H = V.H, ov = UI.overlay || {};
+  var px = 12, pw = W - 24, py = V.top + 20, ph = H - py - V.pad - 14;
+  panelBox(ctx, px, py, pw, ph);
+  panelTitle(ctx, px, py, pw, '강화 · 제작 시뮬레이터', null);
+  var tab = clamp(Math.floor(Number(ov.simTab) || 0), 0, 2);
+  var labels = ['강화 시뮬', '제작 시뮬', '조각 일괄'];
+  var tx0 = px + 12, tw = (pw - 24 - 2 * 5) / 3, ty = py + 60, th = 30;
+  for (var i = 0; i < 3; i++) {
+    (function (ii) {
+      UI.addBtn('sim:tab:' + ii, tx0 + ii * (tw + 5), ty, tw, th, function () { UI.simTab(ii); }, { kind: tab === ii ? 'tabOn' : 'tab', label: labels[ii], fs: tw < 92 ? 9.8 : 10.8, r: 8 });
+    })(i);
+  }
+  var cy0 = ty + th + 6;
+  var bottom = py + ph - 60;
+  if (tab === 0) paintSimEnhance(ctx, px, pw, cy0, bottom, ov);
+  else if (tab === 1) paintSimCraft(ctx, px, pw, cy0, bottom, ov);
+  else paintSimShard(ctx, px, pw, cy0, bottom, ov);
+  UI.addBtn('sim:close', (W - 150) / 2, py + ph - 54, 150, 42, function () { UI.closeSim(); }, { kind: 'dark', label: '닫기', fs: 14.5, r: 12 });
+}
+
+function paintSimEnhance(ctx, px, pw, cy, bottom, ov) {
+  var kind = simScrollOk(ov.simScroll) ? ov.simScroll : 'weapon';
+  var e0 = clamp(Math.floor(Number(ov.simE0) || 0), 0, MAX_ENH - 1);
+  var x0 = px + 12, w0 = pw - 24;
+  var res = simEnhance({ scroll: kind, e0: e0 }, SIM_TRIALS);
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 320 ? 1 : 2);
+  var y = cy, i;
+  /* 안내 */
+  var nH = [24, 21, 19][bone];
+  fillRR(ctx, x0, y, w0, nH, 7, 'rgba(16,34,54,0.95)', 'rgba(120,190,255,0.55)', 1);
+  txtClip(ctx, '계산 전용 — 실제 장비·주문서를 소모하지 않습니다', x0 + 8, y + nH / 2 + 0.5, [9.0, 8.4, 7.6][bone], '#a8d8ff', w0 - 14, { weight: 800 });
+  y += nH + [5, 4, 3][bone];
+  /* 주문서 선택 4칩 */
+  var chipH = [32, 29, 26][bone], cgap = 4, cw = (w0 - cgap * 3) / 4;
+  for (i = 0; i < SIM_SCROLL_KINDS.length; i++) {
+    (function (kk) {
+      var on = kind === kk, sc = SCROLLS[kk];
+      UI.addBtn('sim:scroll:' + kk, x0 + i * (cw + cgap), y, cw, chipH, function () { UI.simScroll(kk); }, { kind: on ? 'tabOn' : 'tab', label: sc.short, fs: [11.4, 10.6, 9.6][bone], r: 8 });
+    })(SIM_SCROLL_KINDS[i]);
+  }
+  y += chipH + [6, 5, 4][bone];
+  /* 시작 강화 단계 스테퍼 */
+  var stepH = [36, 32, 28][bone], sw = [46, 42, 38][bone];
+  UI.addBtn('sim:e:dec', x0, y, sw, stepH, function () { UI.simE(-1); }, { kind: e0 <= 0 ? 'dark' : 'ghost', label: '−', fs: [18, 16, 15][bone], r: 8, disabled: e0 <= 0 });
+  UI.addBtn('sim:e:inc', x0 + w0 - sw, y, sw, stepH, function () { UI.simE(1); }, { kind: e0 >= MAX_ENH - 1 ? 'dark' : 'ghost', label: '+', fs: [18, 16, 15][bone], r: 8, disabled: e0 >= MAX_ENH - 1 });
+  fillRR(ctx, x0 + sw + 4, y, w0 - sw * 2 - 8, stepH, 8, 'rgba(255,255,255,0.04)', 'rgba(201,164,92,0.34)', 1);
+  txtClip(ctx, '현재 +' + e0 + '  →  목표 +' + res.to + ((kind === 'blessW' || kind === 'blessA') ? '~+' + Math.min(MAX_ENH, e0 + 3) : ''), x0 + sw + 4 + (w0 - sw * 2 - 8) / 2, y + stepH / 2 + 0.5, [11.6, 10.8, 9.6][bone], '#ffe6b0', w0 - sw * 2 - 20, { align: 'center', weight: 800 });
+  y += stepH + [6, 5, 4][bone];
+  /* 결과 카드: 확률 + 1,000회 시뮬레이션 */
+  var rcH = [96, 84, 72][bone];
+  fillRR(ctx, x0, y, w0, rcH, 9, 'rgba(255,255,255,0.04)', 'rgba(201,164,92,0.34)', 1);
+  txtClip(ctx, '+' + e0 + ' → +' + res.to + '   성공 ' + res.out.successPct + '% · 파괴 ' + res.out.destroyPct + '% · 유지 ' + res.out.stayPct + '%', x0 + 10, y + [17, 15, 13][bone], [11.4, 10.6, 9.2][bone], '#ffe6b0', w0 - 20, { weight: 800 });
+  txtClip(ctx, '1,000회 시뮬  성공 ' + res.success + ' (' + res.successPct + '%) · 파괴 ' + res.destroy + ' (' + res.destroyPct + '%) · 유지 ' + res.stay + ' (' + res.stayPct + '%)', x0 + 10, y + [36, 32, 27][bone], [9.4, 8.8, 7.6][bone], '#c8ecd0', w0 - 20, { weight: 700 });
+  if (res.out.chance > 0) txtClip(ctx, SCROLLS[kind].short + ' 1장 ' + fmt(res.price) + 'G  ·  성공 1회 기대 비용 약 ' + fmt(res.expectedCost) + 'G' + (res.success && res.mode === 'bless' ? '  ·  평균 +' + res.avgGain : ''), x0 + 10, y + [54, 48, 40][bone], [9.2, 8.6, 7.4][bone], '#f2d38c', w0 - 20, { weight: 700 });
+  txtClip(ctx, res.safe ? '안전 구간(+0~+6): 실패해도 파괴 없음 (단계 유지)' : '위험 구간: 실패 시 확률 파괴 (+7 시도부터)', x0 + 10, y + [70, 62, 52][bone], [8.8, 8.2, 7.2][bone], res.safe ? '#8ff0b0' : '#ffb0a0', w0 - 20, { weight: 700 });
+  if (bone === 0) txtClip(ctx, (res.mode === 'bless' ? '축복 주문서: 성공 시 +1(55%) · +2(30%) · +3(15%)' : '일반 주문서: 성공 시 +1 강화') + ' · 확률표는 게임 실제 ENH_RISK 와 동일', x0 + 10, y + 86, 8.6, COL.dim, w0 - 20, { weight: 600 });
+  y += rcH + [6, 5, 4][bone];
+  /* 실제 강화 확률표 (+6 → +7 부터) */
+  txtClip(ctx, '실제 강화 확률표  ·  +6 → +7 부터 실패 시 파괴', x0 + 2, y + [10, 9, 8][bone], [9.8, 9.2, 8.4][bone], COL.goldHi, w0 - 4, { weight: 800 });
+  y += [17, 15, 13][bone];
+  var rows = res.table, rgap = [4, 3, 3][bone];
+  var rowH = Math.min([44, 38, 32][bone], Math.floor((bottom - y - rgap * (rows.length - 1)) / rows.length));
+  if (rowH < 22) rowH = 22;
+  for (i = 0; i < rows.length; i++) {
+    var rw = rows[i], ry = y + i * (rowH + rgap);
+    var hit = rw.from === e0;
+    fillRR(ctx, x0, ry, w0, rowH, 8, hit ? 'rgba(70,50,16,0.55)' : 'rgba(255,255,255,0.035)', hit ? 'rgba(255,216,138,0.85)' : 'rgba(201,164,92,0.22)', hit ? 1.4 : 1);
+    txt(ctx, '+' + rw.from + ' → +' + rw.to, x0 + 10, ry + rowH / 2 + 0.5, [11.4, 10.6, 9.6][bone], hit ? '#ffe6b0' : COL.text, { weight: 800 });
+    var bx0 = x0 + [82, 76, 68][bone], resv = [116, 108, 98][bone];
+    var barW = Math.max(16, w0 - (bx0 - x0) - resv), barY = ry + rowH / 2 - 3, barHh = 6;
+    fillRR(ctx, bx0, barY, barW, barHh, 3, 'rgba(8,10,24,0.9)', 'rgba(201,164,92,0.2)', 0.8);
+    fillRR(ctx, bx0, barY, Math.max(3, barW * rw.chance), barHh, 3, rw.chance >= 0.3 ? '#7fe0a0' : '#ff9a6a', null, 0);
+    txt(ctx, '성공 ' + rw.successPct + '% · 파괴 ' + rw.destroyPct + '%', x0 + w0 - 10, ry + rowH / 2 + 0.5, [9.6, 9.0, 8.0][bone], rw.chance >= 0.3 ? '#c8ecd0' : '#ffc4b0', { align: 'right', weight: 700 });
+  }
+}
+
+function paintSimCraft(ctx, px, pw, cy, bottom, ov) {
+  var idx = simCraftAt(ov.simRecipe || 0, 0);
+  var rc = CRAFT_RECIPES[idx], sim = simCraft(rc);
+  var x0 = px + 12, w0 = pw - 24;
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 320 ? 1 : 2);
+  var y = cy, i;
+  /* 안내 */
+  var nH = [24, 21, 19][bone];
+  fillRR(ctx, x0, y, w0, nH, 7, 'rgba(16,34,54,0.95)', 'rgba(120,190,255,0.55)', 1);
+  txtClip(ctx, '제작 성공 확률 100% · 실패 없음 · 실제 제작은 대장간 [제작] 탭에서', x0 + 8, y + nH / 2 + 0.5, [8.8, 8.2, 7.4][bone], '#a8d8ff', w0 - 14, { weight: 800 });
+  y += nH + [5, 4, 3][bone];
+  /* 레시피 선택 */
+  var selH = [40, 36, 32][bone], sbw = [40, 36, 32][bone];
+  UI.addBtn('sim:recipe:prev', x0, y, sbw, selH, function () { UI.simRecipe(-1); }, { kind: 'ghost', label: '◀', fs: [12, 11, 10][bone], r: 8 });
+  UI.addBtn('sim:recipe:next', x0 + w0 - sbw, y, sbw, selH, function () { UI.simRecipe(1); }, { kind: 'ghost', label: '▶', fs: [12, 11, 10][bone], r: 8 });
+  fillRR(ctx, x0 + sbw + 4, y, w0 - sbw * 2 - 8, selH, 8, 'rgba(255,255,255,0.04)', rgba(sim.gradeColor, 0.4), 1);
+  txtClip(ctx, sim.def.name + ' · ' + sim.gradeName + ' · ' + sim.slotName, x0 + sbw + 4 + (w0 - sbw * 2 - 8) / 2, y + selH * 0.36, [11.4, 10.6, 9.4][bone], sim.gradeColor, w0 - sbw * 2 - 18, { align: 'center', weight: 800 });
+  txtClip(ctx, '레시피 ' + (idx + 1) + ' / ' + CRAFT_RECIPES.length + '  ·  ' + sim.statLine, x0 + sbw + 4 + (w0 - sbw * 2 - 8) / 2, y + selH * 0.72, [8.6, 8.0, 7.2][bone], COL.muted, w0 - sbw * 2 - 18, { align: 'center', weight: 600 });
+  y += selH + [6, 5, 4][bone];
+  /* 완성품 카드 */
+  var icH = [60, 52, 44][bone];
+  fillRR(ctx, x0, y, w0, icH, 9, 'rgba(255,255,255,0.04)', rgba(sim.gradeColor, 0.42), 1);
+  var icoR = Math.min(22, icH / 2 - 4), icoX = x0 + 10 + icoR, icoY = y + icH / 2;
+  glow(ctx, icoX, icoY, icoR * 1.3, sim.gradeColor, 0.26);
+  circ(ctx, icoX, icoY, icoR, 'rgba(10,8,16,0.85)', rgba(sim.gradeColor, 0.75), 1.4);
+  drawItemIcon(ctx, sim.def.icon, icoX, icoY, icoR * 1.2, sim.gradeColor);
+  var itx = icoX + icoR + 8, itW = x0 + w0 - 10 - itx;
+  txtClip(ctx, sim.def.name, itx, y + icH * 0.36, [13, 12, 10.6][bone], sim.gradeColor, itW, { weight: 800 });
+  txtClip(ctx, sim.statLine + '  ·  성공 확률 ' + sim.successPct + '%', itx, y + icH * 0.72, [9.2, 8.6, 7.6][bone], COL.muted, itW, { weight: 600 });
+  y += icH + [6, 5, 4][bone];
+  /* 필요 재료 (보유 / 필요) */
+  var mRow = [26, 23, 21][bone], mPad = [8, 6, 5][bone];
+  var matsH = mPad + sim.mats.length * mRow + [26, 23, 21][bone] + mPad;
+  fillRR(ctx, x0, y, w0, matsH, 9, 'rgba(0,0,0,0.28)', 'rgba(201,164,92,0.24)', 1);
+  txtClip(ctx, '필요 재료  ·  보유 / 필요', x0 + 10, y + mPad + mRow * 0.5, [9.2, 8.6, 7.8][bone], COL.goldHi, w0 - 20, { weight: 800 });
+  for (i = 0; i < sim.mats.length; i++) {
+    var mm = sim.mats[i], md = MAT_DEFS[mm.key], my = y + mPad + (i + 1) * mRow;
+    circ(ctx, x0 + 14, my - 3, 3, mm.ok ? '#7fe0a0' : '#ff6a5a');
+    txtClip(ctx, md.name, x0 + 22, my, [10.6, 10.0, 9.2][bone], mm.ok ? COL.text : '#ffb0a0', w0 * 0.5, { weight: 700 });
+    txt(ctx, mm.have + ' / ' + mm.need + (mm.ok ? '  ✓' : '  부족'), x0 + w0 - 10, my, [10.4, 9.8, 9.0][bone], mm.ok ? '#c8ecd0' : '#ff8a7a', { align: 'right', weight: 800 });
+  }
+  var ay2 = y + mPad + (sim.mats.length + 1) * mRow;
+  circ(ctx, x0 + 14, ay2 - 3, 3, sim.adena.ok ? '#7fe0a0' : '#ff6a5a');
+  txtClip(ctx, '아데나', x0 + 22, ay2, [10.6, 10.0, 9.2][bone], sim.adena.ok ? COL.text : '#ffb0a0', w0 * 0.5, { weight: 700 });
+  txt(ctx, fmt(sim.adena.have) + ' / ' + fmt(sim.adena.need) + ' G' + (sim.adena.ok ? '  ✓' : '  부족'), x0 + w0 - 10, ay2, [10.4, 9.8, 9.0][bone], sim.adena.ok ? '#c8ecd0' : '#ff8a7a', { align: 'right', weight: 800 });
+  y += matsH + [6, 5, 4][bone];
+  /* 최대 제작 가능 횟수 */
+  var maxH = [38, 32, 28][bone];
+  var maxOk = sim.maxCount > 0;
+  fillRR(ctx, x0, y, w0, maxH, 8, maxOk ? 'rgba(70,50,16,0.5)' : 'rgba(0,0,0,0.26)', maxOk ? 'rgba(255,216,138,0.6)' : 'rgba(201,164,92,0.22)', 1);
+  var maxTxt = maxOk ? ('보유 재료 기준 최대 제작 ' + sim.maxCount + '회 가능  (가방 여유 ' + sim.bagFree + '칸)') : '재료·아데나 부족 — 지금은 제작할 수 없습니다';
+  txtClip(ctx, maxTxt, x0 + 10, y + maxH / 2 + 0.5, [10.2, 9.6, 8.6][bone], maxOk ? '#ffe6b0' : '#ffb0a0', w0 - 20, { weight: 800 });
+  y += maxH + [5, 4, 3][bone];
+  /* 월별 제작 비용(시장가) 요약 */
+  var noteTxt = '재료는 몬스터·보스 드랍 · 시뮬레이터에서는 재료가 소모되지 않습니다';
+  if (y + 12 < bottom) txtClip(ctx, noteTxt, x0 + 2, y + 10, [8.6, 8.0, 7.2][bone], COL.dim, w0 - 4, { weight: 600 });
+}
+
+function paintSimShard(ctx, px, pw, cy, bottom, ov) {
+  var kind = (ov.simShardKind === 'armor') ? 'armor' : 'weapon';
+  var have = ensureBagShard(), maxN = shardExchangeMax();
+  var q = ov.simQty === 'max' ? 'max' : clamp(Math.floor(Number(ov.simQty) || 1), 1, 999);
+  var wantQty = (q === 'max') ? Math.max(1, maxN) : q;
+  var effQty = Math.min(wantQty, maxN);
+  var needShard = SHARD_EXCHANGE_NEED * wantQty;
+  var curScroll = (S.bag.scroll && S.bag.scroll[kind]) | 0;
+  var x0 = px + 12, w0 = pw - 24;
+  var avail = bottom - cy;
+  var bone = avail >= 420 ? 0 : (avail >= 320 ? 1 : 2);
+  var y = cy, i;
+  /* 헤더 */
+  var hH = [46, 40, 34][bone];
+  fillRR(ctx, x0, y, w0, hH, 9, 'rgba(16,34,54,0.72)', 'rgba(120,190,255,0.55)', 1);
+  txtClip(ctx, '주문서 조각 ×' + have + ' 보유  ·  교환 가능 최대 ' + maxN + '회', x0 + 12, y + hH * 0.34, [12, 11, 9.6][bone], '#ffe6b0', w0 - 24, { weight: 800 });
+  txtClip(ctx, '데이(무기) / 젤(갑옷) — ' + SHARD_EXCHANGE_NEED + '개 → 1장 · 일괄 교환', x0 + 12, y + hH * 0.72, [9.2, 8.6, 7.6][bone], '#a8d8ff', w0 - 24, { weight: 700 });
+  y += hH + [6, 5, 4][bone];
+  /* 교환 대상 2칩: 데이 / 젤 */
+  var chipH = [38, 34, 30][bone], halfW = (w0 - 5) / 2;
+  UI.addBtn('sim:shardkind:weapon', x0, y, halfW, chipH, function () { UI.simShardKind('weapon'); }, { kind: kind === 'weapon' ? 'tabOn' : 'tab', label: '데이 (무기)  보유 ' + ((S.bag.scroll && S.bag.scroll.weapon) | 0) + '장', fs: [11, 10.2, 9.2][bone], r: 9 });
+  UI.addBtn('sim:shardkind:armor', x0 + halfW + 5, y, halfW, chipH, function () { UI.simShardKind('armor'); }, { kind: kind === 'armor' ? 'tabOn' : 'tab', label: '젤 (갑옷)  보유 ' + ((S.bag.scroll && S.bag.scroll.armor) | 0) + '장', fs: [11, 10.2, 9.2][bone], r: 9 });
+  y += chipH + [6, 5, 4][bone];
+  /* 수량 칩 4종: ×1 ×5 ×10 최대 */
+  var qH = [32, 29, 26][bone], qgap = 4, qw = (w0 - qgap * 3) / 4;
+  var qOpts = [[1, '×1'], [5, '×5'], [10, '×10'], ['max', '최대 ' + maxN]];
+  for (i = 0; i < qOpts.length; i++) {
+    (function (val, lb) {
+      var on = (q === val);
+      UI.addBtn('sim:qty:' + val, x0 + i * (qw + qgap), y, qw, qH, function () { UI.simQty(val); }, { kind: on ? 'tabOn' : 'tab', label: lb, fs: [11, 10.2, 9.2][bone], r: 8 });
+    })(qOpts[i][0], qOpts[i][1]);
+  }
+  y += qH + [6, 5, 4][bone];
+  /* 계산 카드 */
+  var calcH = [94, 82, 70][bone];
+  var enough = maxN >= 1 && effQty >= 1;
+  fillRR(ctx, x0, y, w0, calcH, 9, 'rgba(255,255,255,0.04)', enough ? 'rgba(255,216,138,0.55)' : 'rgba(201,164,92,0.22)', 1);
+  txtClip(ctx, '필요 조각 ' + (SHARD_EXCHANGE_NEED * wantQty) + '개  (보유 ' + have + '개)' + (have >= SHARD_EXCHANGE_NEED * wantQty ? '  ✓' : (maxN >= 1 ? '  → 최대 ' + maxN + '장 교환 가능' : '  부족')), x0 + 10, y + [18, 16, 14][bone], [10.2, 9.6, 8.6][bone], have >= SHARD_EXCHANGE_NEED * wantQty ? '#c8ecd0' : '#ffb0a0', w0 - 20, { weight: 800 });
+  txtClip(ctx, '결과  ' + SCROLLS[kind].short + ' +' + effQty + '장  ·  보유 ' + curScroll + '장 → ' + (curScroll + effQty) + '장', x0 + 10, y + [38, 34, 29][bone], [10.4, 9.8, 8.8][bone], '#ffe6b0', w0 - 20, { weight: 800 });
+  txtClip(ctx, '1장 = 조각 ' + SHARD_EXCHANGE_NEED + '개  ·  ' + SCROLLS[kind].name + ' (상점 ' + fmt(SCROLLS[kind].price) + 'G 상당)', x0 + 10, y + [57, 50, 42][bone], [9.0, 8.4, 7.4][bone], '#f2d38c', w0 - 20, { weight: 700 });
+  txtClip(ctx, '실제 보유 조각이 차감되고 즉시 저장됩니다 · 교환은 되돌릴 수 없습니다', x0 + 10, y + [76, 66, 55][bone], [8.6, 8.0, 7.2][bone], COL.muted, w0 - 20, { weight: 600 });
+  y += calcH + [6, 5, 4][bone];
+  /* 일괄 교환 버튼 */
+  var goH = [42, 38, 34][bone];
+  UI.addBtn('sim:shard:go', x0, y, w0, goH, function () { UI.simShardBatch(); }, { kind: enough ? 'gold' : 'dark', label: enough ? ('조각 ' + (SHARD_EXCHANGE_NEED * effQty) + '개 → ' + SCROLLS[kind].short + ' ' + effQty + '장 일괄 교환') : (SHARD_NAME + ' ' + SHARD_EXCHANGE_NEED + '개 필요'), fs: [12.4, 11.4, 10.2][bone], r: 10, disabled: !enough });
+  y += goH + [6, 5, 4][bone];
+  /* 마지막 교환 결과 */
+  if (ov.simLast && y + 16 < bottom) {
+    var lt = SCROLLS[ov.simLast.kind] ? SCROLLS[ov.simLast.kind].short : ov.simLast.kind;
+    txtClip(ctx, '마지막 일괄 교환: ' + lt + ' ×' + ov.simLast.qty + '  ·  남은 조각 ' + ov.simLast.shardLeft + '개', x0 + 4, y + 10, [9.4, 8.8, 8.0][bone], '#8ff0b0', w0 - 8, { weight: 800 });
+  }
+}
+
 
 /* ============================================================
    v19: 모험가 길드 탭 — 4개 하위 보기: 용병 · 레이드 타임어택 · 7일 출석 · 스킬 매크로
@@ -11703,6 +12366,16 @@ function paintInventoryTab(ctx, px, pw, py, ph, cy, ov) {
       txtClip(ctx, SHARD_EXCHANGE_NEED + '개 → ' + SCROLLS[SHARD_EXCHANGE_KIND].short + ' 1장 교환', extx, ry + rowH * 0.68, compact ? 8.1 : 8.7, COL.muted, extMax);
       var exDis = rw.n < SHARD_EXCHANGE_NEED;
       UI.addBtn('inv:shard:exchange', exx, ry + (rowH - exh) / 2, exw, exh, function () { UI.exchangeShard(); }, { kind: exDis ? 'dark' : 'gold', label: '교환', fs: 10.6, r: 8, disabled: exDis });
+    } else if (rw.kind === 'set') {
+      /* v20: 장비 세트 효과 배지 — 같은 티어 2/4부위 · 같은 계열 2부위 착용 시 발동 */
+      var sInfo = rw.sets, sParts = [];
+      for (var sj = 0; sj < sInfo.active.length; sj++) sParts.push(sInfo.active[sj].name + ' ' + sInfo.active[sj].step + '부위');
+      fillRR(ctx, rx, ry, rww, rowH, 9, 'rgba(70,50,16,0.5)', 'rgba(255,216,138,0.75)', 1.3);
+      glow(ctx, rx + rww - 30, ry + rowH / 2, 24, '#ffcf6a', 0.14);
+      drawItemIcon(ctx, 'token', rx + (compact ? 20 : 24), ry + rowH / 2, compact ? 18 : 22, '#ffd76a');
+      var setTx = rx + (compact ? 38 : 46), setMax = rww - (compact ? 46 : 56);
+      txtClip(ctx, '세트 효과 발동 · ' + sParts.join(' · '), setTx, ry + rowH * (rowH >= 60 ? 0.33 : 0.30), compact ? 10.2 : 11.6, '#ffe6b0', setMax, { weight: 800 });
+      txtClip(ctx, '보너스 ' + sInfo.text + '  (스탯·CP 즉시 반영)', setTx, ry + rowH * (rowH >= 60 ? 0.67 : 0.70), compact ? 8.2 : 9.2, '#8ff0b0', setMax, { weight: 700 });
     }
   }
   pager(ctx, px + 12, pagerY, pw - 24, ov.page, pages);
@@ -11714,12 +12387,14 @@ function paintCraftTab(ctx, px, pw, py, ph, cy, ov) {
   if (ov.craftFilter === undefined || ov.craftFilter === null) ov.craftFilter = 0;
   var filt = ov.craftFilter;
   var fLabels = ['전체', '무기', '방어구'];
-  var fw = (pw - 24 - 2 * 5) / 3, fy = cy, fh = 30;
+  var fw = (pw - 24 - 3 * 4) / 4, fy = cy, fh = 30;
   for (i = 0; i < 3; i++) {
     (function (ii) {
-      UI.addBtn('craft:filter:' + ii, px + 12 + ii * (fw + 5), fy, fw, fh, function () { UI.craftFilter(ii); }, { kind: filt === ii ? 'tabOn' : 'tab', label: fLabels[ii], fs: 11.4, r: 8 });
+      UI.addBtn('craft:filter:' + ii, px + 12 + ii * (fw + 4), fy, fw, fh, function () { UI.craftFilter(ii); }, { kind: filt === ii ? 'tabOn' : 'tab', label: fLabels[ii], fs: 11.2, r: 8 });
     })(i);
   }
+  /* v20: 강화·제작 시뮬레이터 · 주문서 조각 일괄 교환 진입 */
+  UI.addBtn('craft:sim', px + 12 + 3 * (fw + 4), fy, fw, fh, function () { UI.openSim(0); }, { kind: 'gold', label: '시뮬', fs: 11.2, r: 8 });
   var list = craftList(filt);
   var readyN = 0;
   for (i = 0; i < list.length; i++) if (craftStatus(list[i]).ok) readyN++;
@@ -13145,7 +13820,7 @@ UI.toggleLock = function (uid) {
 /* ---------- v18: 도감·칭호 탭 이동 · 칭호 장착 · 장비 분해 · 사냥 효율 위젯 ---------- */
 UI.recView = function (i) {
   if (!UI.overlay || UI.overlay.type !== 'menu') return;
-  i = clamp(Number(i) || 0, 0, 2);
+  i = clamp(Number(i) || 0, 0, 3);
   UI.overlay.recView = i; UI.overlay.page = 0;
   SFX.play('click');
 };
@@ -13264,6 +13939,67 @@ UI.macroReset = function () {
   var r = macroResetOrder(S.meta.cls);
   SFX.play('click');
   toastMsg('AUTO 스킬 순서를 기본값으로 되돌렸습니다', '#ffe6b0');
+  return r;
+};
+/* ---------- v20: 월드 보스 주간 보드 · 강화/제작 시뮬레이터 · 조각 일괄 교환 ---------- */
+UI.wboardClaim = function () {
+  var r = wboardClaim();
+  if (!r.ok) {
+    SFX.play('error');
+    toastMsg(r.reason === 'claimed' ? '이번 주 보상은 이미 받았습니다 — 다음 주에 다시 받을 수 있습니다' : '지금은 보상을 받을 수 없습니다', '#9d907f');
+    return r;
+  }
+  SFX.play('pickup');
+  return r;
+};
+UI.openSim = function (tab) {
+  SFX.play('click');
+  UI.openOverlay({ type: 'sim', simTab: clamp(Number(tab) || 0, 0, 2), simScroll: 'weapon', simE0: SAFE_ENH, simRecipe: 0, simShardKind: 'weapon', simQty: 1, simLast: null });
+  return UI.overlay;
+};
+UI.closeSim = function () { UI.overlay = null; SFX.play('click'); };
+UI.simTab = function (i) {
+  if (!UI.overlay || UI.overlay.type !== 'sim') return;
+  UI.overlay.simTab = clamp(Number(i) || 0, 0, 2);
+  SFX.play('click');
+};
+UI.simScroll = function (k) {
+  if (!UI.overlay || UI.overlay.type !== 'sim' || !simScrollOk(k)) return;
+  UI.overlay.simScroll = k;
+  SFX.play('click');
+};
+UI.simE = function (d) {
+  if (!UI.overlay || UI.overlay.type !== 'sim') return;
+  UI.overlay.simE0 = clamp(Math.floor(Number(UI.overlay.simE0) || 0) + (Number(d) || 0), 0, MAX_ENH - 1);
+  SFX.play('click');
+};
+UI.simRecipe = function (d) {
+  if (!UI.overlay || UI.overlay.type !== 'sim') return;
+  UI.overlay.simRecipe = simCraftAt(UI.overlay.simRecipe || 0, d);
+  SFX.play('click');
+};
+UI.simShardKind = function (k) {
+  if (!UI.overlay || UI.overlay.type !== 'sim' || (k !== 'weapon' && k !== 'armor')) return;
+  UI.overlay.simShardKind = k;
+  SFX.play('click');
+};
+UI.simQty = function (v) {
+  if (!UI.overlay || UI.overlay.type !== 'sim') return;
+  UI.overlay.simQty = (v === 'max' || v === 0) ? 'max' : clamp(Math.floor(Number(v) || 1), 1, 999);
+  SFX.play('click');
+};
+UI.simShardBatch = function () {
+  if (!UI.overlay || UI.overlay.type !== 'sim') return null;
+  var kind = UI.overlay.simShardKind === 'armor' ? 'armor' : 'weapon';
+  var maxN = shardExchangeMax();
+  if (maxN < 1) { SFX.play('error'); toastMsg(SHARD_NAME + ' ' + SHARD_EXCHANGE_NEED + '개가 필요합니다 (보유 ' + ensureBagShard() + '개)', '#9d907f'); return { ok: false, reason: 'shard' }; }
+  var q = UI.overlay.simQty;
+  var n = (q === 'max') ? maxN : clamp(Math.floor(Number(q) || 1), 1, maxN);
+  var r = exchangeScrollShard(kind, n);
+  if (!r.ok) { SFX.play('error'); return r; }
+  UI.overlay.simLast = { kind: kind, qty: r.qty, shardLeft: r.shard };
+  SFX.play('pickup');
+  toastMsg(SHARD_NAME + ' ' + (SHARD_EXCHANGE_NEED * r.qty) + '개 → ' + SCROLLS[kind].short + ' ' + r.qty + '장 일괄 교환!', '#9fd6ff');
   return r;
 };
 UI.openQuestFromCard = function () {
@@ -13548,7 +14284,11 @@ UI.travel = function (id) {
 UI.equipItem = function (uid) {
   var ref = findItemRef(uid);
   var nm = ref ? itemName(ref.item) : '';
-  if (equipItem(uid)) toastMsg(nm + ' 장착', '#ffe6b0');
+  _lastEquipSets = [];
+  if (equipItem(uid)) {
+    /* v20: 세트가 새로 발동하면 setNotifyNew 토스트를 유지하고, 아니면 기존 장착 토스트 */
+    if (!_lastEquipSets || !_lastEquipSets.length) toastMsg(nm + ' 장착', '#ffe6b0');
+  }
 };
 UI.unequip = function (slot) {
   if (unequipSlot(slot)) toastMsg(SLOT_NAMES[slot] + ' 해제', '#ffe6b0');

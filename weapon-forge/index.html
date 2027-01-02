@@ -1520,6 +1520,85 @@ a { color: inherit; }
 .dex-set-row em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 10px; color: #b6a48c; white-space: nowrap; }
 .dex-set-row.on em { color: #ffd98a; }
 .dex-set-total { margin-top: 6px; font-family: "Galmuri11", monospace; font-size: 11px; color: #ffe9bd; }
+/* ===== 17차 WEAPON FORGE v18 — 장비 비교 · 대장간 제작/분해(제련석·확정 강화 보호제) · 시즌 목표 퀘스트 ===== */
+.cmp-card, .dust-card, .season-card { padding: 9px 11px 10px; }
+.cmp-cols { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 6px; margin-top: 6px; }
+.cmp-col { min-width: 0; text-align: center; padding: 6px 4px 7px; border-radius: 10px; background: rgba(8, 5, 12, .6); border: 1px solid rgba(255, 210, 130, .24); }
+.cmp-col.b { border-color: rgba(140, 210, 255, .5); background: linear-gradient(180deg, rgba(14, 30, 48, .7), rgba(6, 12, 20, .72)); }
+.cmp-tag { display: block; font-size: 9.5px; font-weight: 700; color: #b6a48c; }
+.cmp-col.b .cmp-tag { color: #9fd0f0; }
+.cmp-col b { display: block; font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 800; color: #ffe08a; line-height: 1.2; }
+.cmp-col.b b { color: #d6f1ff; }
+.cmp-col small { display: block; font-size: 9.5px; color: #c8b89e; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cmp-vs { font-family: "Press Start 2P", monospace; font-size: 9px; color: #ffb86b; }
+.cmp-rows { display: flex; flex-direction: column; gap: 4px; margin-top: 7px; }
+.cmp-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) 12px minmax(0, 1fr) 66px; align-items: center; gap: 4px; padding: 5px 6px; border-radius: 8px; background: rgba(8, 5, 12, .5); border: 1px solid rgba(255, 255, 255, .07); font-family: "Galmuri11", monospace; font-size: 10.5px; color: #e6d8c4; }
+.cmp-lab { color: #b6a48c; font-weight: 700; white-space: nowrap; }
+.cmp-va, .cmp-vb { font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f4e8d4; }
+.cmp-arrow { color: #b6a48c; text-align: center; }
+.cmp-delta { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 800; white-space: nowrap; color: #b6a48c; }
+.cmp-delta.up { color: #7dffb0; }
+.cmp-delta.down { color: #ff9aa8; }
+.cmp-row.tone-good { border-color: rgba(125, 255, 176, .34); }
+.cmp-row.tone-bad { border-color: rgba(255, 120, 140, .34); }
+.cmp-row.tone-neutral .cmp-delta.up { color: #ffd98a; }
+.cmp-row.tone-neutral .cmp-delta.down { color: #cfe2fa; }
+.cmp-foot { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+.dust-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
+.dust-cell { min-width: 0; padding: 6px 4px 7px; border-radius: 10px; text-align: center; background: rgba(8, 5, 12, .55); border: 1px solid rgba(160, 210, 255, .26); }
+.dust-cell span { display: block; font-size: 9.5px; font-weight: 700; color: #a9c6e6; margin-bottom: 2px; white-space: nowrap; }
+.dust-cell b { display: block; font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 800; color: #bfe6ff; }
+.dust-cell small { display: block; margin-top: 2px; font-size: 9.5px; color: #b6a48c; }
+.gear-list { display: flex; flex-direction: column; gap: 5px; margin-top: 7px; }
+.gear-empty { margin: 0; padding: 8px 8px; border-radius: 9px; text-align: center; font-size: 10.5px; line-height: 1.5; color: #c8b89e; background: rgba(8, 5, 12, .45); border: 1px dashed rgba(255, 220, 160, .24); }
+.gear-empty b { color: #ffe9bd; }
+.gear-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 5px 6px; border-radius: 9px; background: rgba(8, 5, 12, .55); border: 1px solid rgba(255, 255, 255, .08); }
+.gear-row.rare { border-color: rgba(120, 190, 255, .42); }
+.gear-row.epic { border-color: rgba(255, 210, 110, .55); background: linear-gradient(180deg, rgba(48, 34, 10, .55), rgba(12, 9, 4, .6)); }
+.gear-row.locked { opacity: .68; border-style: dashed; }
+.gear-ico { text-align: center; font-size: 13px; line-height: 1; }
+.gear-tx { min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.gear-tx b { font-family: "Galmuri11", monospace; font-size: 10.5px; color: #f4e8d4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-tx small { font-size: 9.5px; color: #b6a48c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-btn { min-height: 34px; padding: 0 10px; border-radius: 9px; font-family: "Galmuri11", monospace; font-size: 11px; font-weight: 700; color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); border: 1px solid #ffe9a0; white-space: nowrap; }
+.gear-btn:active { transform: translateY(1px); }
+.gear-btn[disabled] { color: #8f8378; background: #241c2e; border-color: rgba(233, 201, 140, .24); }
+.dust-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 7px; }
+.dust-btn { min-height: 40px; padding: 4px 6px; border-radius: 10px; font-family: "Galmuri11", monospace; font-size: 11px; font-weight: 700; line-height: 1.3; color: #eaf6ff; background: linear-gradient(180deg, #2f6f9e, #173e63); border: 1px solid rgba(140, 210, 255, .6); }
+.dust-btn.gold { color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.dust-btn[disabled] { color: #8f8378; background: #241c2e; border-color: rgba(233, 201, 140, .24); }
+.dust-btn:active { transform: translateY(1px); }
+.ward-toggle { width: 100%; margin-top: 7px; grid-template-columns: 26px minmax(0, 1fr) auto; }
+.dust-foot { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+.dust-foot b { color: #ffe9bd; }
+.season-list { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+.season-row { padding: 6px 7px 7px; border-radius: 10px; background: rgba(8, 5, 12, .5); border: 1px solid rgba(255, 255, 255, .08); }
+.season-row.done { border-color: rgba(255, 210, 110, .58); background: linear-gradient(180deg, rgba(52, 36, 10, .58), rgba(14, 10, 4, .6)); }
+.season-row.claimed { opacity: .82; }
+.season-top { display: flex; align-items: center; gap: 5px; }
+.season-pill { flex: 0 0 auto; padding: 1px 6px; border-radius: 999px; font-family: "Galmuri11", monospace; font-size: 9.5px; font-weight: 700; }
+.season-pill.day { color: #04202c; background: linear-gradient(180deg, #d6fdff, #58d6f0); }
+.season-pill.week { color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); }
+.season-name { min-width: 0; flex: 1 1 auto; font-family: "Galmuri11", monospace; font-size: 11px; font-weight: 700; color: #f4e8d4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.season-prog { flex: 0 0 auto; font-family: "JetBrains Mono", monospace; font-size: 10px; font-style: normal; font-weight: 700; color: #9fd0f0; }
+.season-bar { height: 6px; margin-top: 5px; border-radius: 3px; background: rgba(2, 2, 8, .85); border: 1px solid rgba(255, 220, 160, .22); overflow: hidden; }
+.season-bar i { display: block; height: 100%; border-radius: 2px; background: linear-gradient(90deg, #2f6f9e, #7fd8ff); }
+.season-row.done .season-bar i { background: linear-gradient(90deg, #b9791a, #ffe066); }
+.season-bottom { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px; }
+.season-reward { min-width: 0; font-size: 10px; color: #cfe2fa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.season-btn { flex: 0 0 auto; min-height: 34px; padding: 0 10px; border-radius: 9px; font-family: "Galmuri11", monospace; font-size: 11px; font-weight: 700; color: #8f8378; background: #241c2e; border: 1px solid rgba(233, 201, 140, .24); white-space: nowrap; }
+.season-btn.ready { color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.season-btn:active { transform: translateY(1px); }
+.season-claimed { flex: 0 0 auto; font-family: "Galmuri11", monospace; font-size: 10.5px; font-weight: 700; color: #8dffc0; white-space: nowrap; }
+.season-all { width: 100%; min-height: 42px; margin-top: 7px; border-radius: 11px; font-family: "Galmuri11", monospace; font-size: 13px; font-weight: 700; color: #2a1600; background: linear-gradient(180deg, #ffe98a, #e2a83a); border: 1px solid #ffe9a0; box-shadow: 0 3px 0 #7c4a10; }
+.season-all[disabled] { color: #b9ac98; background: #241c2e; border-color: rgba(233, 201, 140, .24); box-shadow: none; }
+.season-all:active { transform: translateY(2px); box-shadow: none; }
+.season-foot { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #b3a394; }
+@media (max-width: 360px) {
+  .cmp-row { grid-template-columns: 56px minmax(0, 1fr) 10px minmax(0, 1fr) 58px; font-size: 10px; padding: 4px 5px; }
+  .dust-btn { font-size: 10.5px; }
+  .season-name { font-size: 10.5px; }
+}
 </style>
 </head>
 <body>
@@ -1763,6 +1842,39 @@ a { color: inherit; }
         <p class="rb-foot" id="rbFoot"></p>
       </div>
 
+      <!-- 17차(v18): 장비 비교 카드 (장착 중 vs 신규 강화 결과 ▲/▼ 능력치 변화) -->
+      <div class="card cmp-card" id="cmpCard" aria-label="장비 비교">
+        <div class="card-head"><span>⚖ 장비 비교</span><span class="costline" id="cmpMode">다음 강화 성공 미리보기</span></div>
+        <div class="cmp-cols" id="cmpCols"></div>
+        <div class="cmp-rows" id="cmpRows"></div>
+        <p class="cmp-foot" id="cmpFoot"></p>
+      </div>
+
+      <!-- 17차(v18): 대장간 제작·분해 (여분 장비 분해 → 제련석 → 확정 강화 보호제 · wf:dust) -->
+      <div class="card dust-card" id="dustCard" aria-label="대장간 제작·분해">
+        <div class="card-head"><span>⚒ 대장간 제작·분해</span><span class="costline" id="dustCount">제련석 0 · 보호제 0</span></div>
+        <div class="dust-grid" id="dustGrid"></div>
+        <div class="gear-list" id="gearList"></div>
+        <div class="dust-actions">
+          <button class="dust-btn" type="button" id="btnCraftGear" data-act="craftGear">⚒ 여분 장비 제작 · 800 G</button>
+          <button class="dust-btn gold" type="button" id="btnExchangeWard" data-act="exchangeWard">📜 보호제 교환 · 제련석 4</button>
+        </div>
+        <button class="toggle ward-toggle" id="tgWard" type="button" data-act="tgWard" aria-pressed="false">
+          <span class="tg-ico">📜</span>
+          <span class="tg-txt"><b>확정 강화 보호제</b><em>다음 강화 1회를 성공 이상으로 확정 (효과 발동 시 1개 소모)</em></span>
+          <span class="tg-cnt" id="cntWard">0</span>
+        </button>
+        <p class="dust-foot" id="dustFoot">여분 장비는 <b>중복·저등급</b>일 때 분해해 제련석을 얻고, 제련석 4개로 <b>확정 강화 보호제</b>를 교환합니다. 3중 보호: 🔒 잠금 · 🛡 보호석 · 📜 확정 강화 보호제.</p>
+      </div>
+
+      <!-- 17차(v18): 시즌 목표 퀘스트 3종 (일간 2 · 주간 1, 자정/월요일 리셋 · 원탭 수령 · wf:season) -->
+      <div class="card season-card" id="seasonCard" aria-label="시즌 목표 퀘스트">
+        <div class="card-head"><span>🎯 시즌 목표 퀘스트</span><span class="costline" id="seasonNote">일간 0/2 · 주간 0/1</span></div>
+        <div class="season-list" id="seasonList"></div>
+        <button class="season-all" type="button" id="btnSeasonAll" data-act="seasonAll">🎁 달성 보상 원탭 수령</button>
+        <p class="season-foot" id="seasonFoot">일간 퀘스트는 매일 자정, 주간 퀘스트는 매주 월요일 00:00에 새로 시작됩니다.</p>
+      </div>
+
       <!-- 9차: 최근 강화 기록 로그 (최대 8줄) -->
       <div class="card log-card" id="forgeLogCard">
         <div class="card-head"><span>최근 강화 기록</span><span class="costline" id="logCount">최근 0줄</span></div>
@@ -1867,7 +1979,9 @@ var K = {
   /* 15차(v16): 대장간 업적 · 연속 출석 보너스 스트릭 */
   ach: 'wf:ach', checkin: 'wf:checkin',
   /* 16차(v17): 룬 각인 · 대장장이 환생 */
-  runes: 'wf:runes', rebirth: 'wf:rebirth'
+  runes: 'wf:runes', rebirth: 'wf:rebirth',
+  /* 17차(v18): 대장간 제련석·여분 장비 · 시즌 목표 퀘스트 */
+  dust: 'wf:dust', season: 'wf:season'
 };
 var LUCK_MAX = 5;        /* 연속 실패 1회 = 성공 확률 +1%p · 최대 +5%p */
 var HIST_CAP = 60;       /* 강화 이력 보관 줄 수 */
@@ -2085,18 +2199,24 @@ function rollOutcome(lv, bless, r, luck) {
   return p.destroy > 0 ? 'destroy' : 'maintain';
 }
 
-/* Pure outcome resolution. protectAvail = a protect stone is toggled on AND owned. */
-function resolveEnhance(lv, blessUsed, protectAvail, r, luck) {
+/* Pure outcome resolution. protectAvail = a protect stone is toggled on AND owned.
+   17차(v18): wardAvail = 확정 강화 보호제가 켜져 있고 보유 중 — 성공 미만 결과를 '성공' 이상으로 확정(발동 시에만 소모).
+   우선순위: 확정 강화 보호제 > 보호석 > 원래 결과. (장비 잠금은 강화 진입 자체를 막는 1차 보호) */
+function resolveEnhance(lv, blessUsed, protectAvail, r, luck, wardAvail) {
   var roll = rollOutcome(lv, blessUsed, r, luck);
-  var res = { from: lv, to: lv, outcome: roll, preOutcome: roll, blessUsed: !!blessUsed, protectUsed: false };
+  var res = { from: lv, to: lv, outcome: roll, preOutcome: roll, blessUsed: !!blessUsed, protectUsed: false, wardUsed: false };
   if (roll === 'great') res.to = Math.min(MAX_LV, lv + 2);
   else if (roll === 'success') res.to = Math.min(MAX_LV, lv + 1);
   else if (roll === 'drop') {
-    if (protectAvail) { res.outcome = 'protected'; res.protectUsed = true; }
+    if (wardAvail) { res.outcome = 'success'; res.to = Math.min(MAX_LV, lv + 1); res.wardUsed = true; }
+    else if (protectAvail) { res.outcome = 'protected'; res.protectUsed = true; }
     else res.to = Math.max(0, lv - 1);
   } else if (roll === 'destroy') {
-    if (protectAvail) { res.outcome = 'protected'; res.protectUsed = true; }
+    if (wardAvail) { res.outcome = 'success'; res.to = Math.min(MAX_LV, lv + 1); res.wardUsed = true; }
+    else if (protectAvail) { res.outcome = 'protected'; res.protectUsed = true; }
     else res.to = 0;
+  } else if (roll === 'maintain') {
+    if (wardAvail) { res.outcome = 'success'; res.to = Math.min(MAX_LV, lv + 1); res.wardUsed = true; }
   }
   return res;
 }
@@ -2108,6 +2228,8 @@ function commitEnhance(s, w, res) {
   s.stats.spent += res.cost;
   if (res.blessUsed) s.bless = Math.max(0, s.bless - 1);
   if (res.protectUsed) s.protect = Math.max(0, s.protect - 1);
+  /* 17차(v18): 확정 강화 보호제 — 효과가 발동한 강화에서만 1개 소모 */
+  if (res.wardUsed && s.dust) s.dust.wards = Math.max(0, (s.dust.wards || 0) - 1);
   if (res.outcome === 'great') { s.stats.great++; s.stats.success++; s.stats.streak++; s.stats.destroyStreak = 0; }
   else if (res.outcome === 'success') { s.stats.success++; s.stats.streak++; s.stats.destroyStreak = 0; }
   else if (res.outcome === 'maintain') { s.stats.maintain++; s.stats.streak = 0; s.stats.destroyStreak = 0; }
@@ -2540,6 +2662,290 @@ function goldBonusMul() {
 }
 function dailyGoldReward() { return Math.round(DAILY_REWARD.gold * goldBonusMul()); }
 
+/* ============================================================
+   17차(v18): 대장간 제작·분해(wf:dust) · 확정 강화 보호제 · 장비 비교 · 시즌 목표 퀘스트(wf:season)
+   ============================================================ */
+var DUST_CRAFT_GOLD = 800;
+var DUST_WARD_COST = 4;
+var DUST_MAX = 99999;
+var WARD_MAX = 99;
+var GEAR_CAP = 12;
+var GEAR_GRADES = {
+  common: { name: '하급', dust: 1 },
+  rare: { name: '중급', dust: 2 },
+  epic: { name: '상급', dust: 3 }
+};
+var GRADE_ORDER = ['common', 'rare', 'epic'];
+
+function wfEsc(s) {
+  return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return c === '&' ? '&amp;' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c === '"' ? '&quot;' : '&#39;';
+  });
+}
+function defaultDust() { return { dust: 0, wards: 0, gears: [], crafted: 0, disassembled: 0, exchanged: 0, seq: 0 }; }
+/* 손상된 wf:dust 복구 — 수치 상한·등급/무기 검증·여분 장비 최대 12개·id 재부여 */
+function sanitizeDust(raw) {
+  var d = defaultDust();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  d.dust = clamp(Math.floor(pnum(raw.dust, 0)), 0, DUST_MAX);
+  d.wards = clamp(Math.floor(pnum(raw.wards, 0)), 0, WARD_MAX);
+  d.crafted = clamp(Math.floor(pnum(raw.crafted, 0)), 0, 999999);
+  d.disassembled = clamp(Math.floor(pnum(raw.disassembled, 0)), 0, 999999);
+  d.exchanged = clamp(Math.floor(pnum(raw.exchanged, 0)), 0, 999999);
+  if (Array.isArray(raw.gears)) {
+    for (var i = 0; i < raw.gears.length && d.gears.length < GEAR_CAP; i++) {
+      var g = raw.gears[i];
+      if (!g || typeof g !== 'object') continue;
+      if (WEAPON_ORDER.indexOf(g.w) < 0) continue;
+      d.gears.push({
+        id: 'g' + (d.gears.length + 1),
+        w: g.w,
+        lv: clamp(Math.floor(pnum(g.lv, 0)), 0, MAX_LV),
+        grade: GRADE_ORDER.indexOf(g.grade) >= 0 ? g.grade : 'common'
+      });
+    }
+  }
+  d.seq = Math.max(clamp(Math.floor(pnum(raw.seq, 0)), 0, 999999), d.gears.length);
+  return d;
+}
+function dustState() {
+  if (typeof S === 'undefined' || !S) return defaultDust();
+  if (!S.dust || typeof S.dust !== 'object') S.dust = defaultDust();
+  return S.dust;
+}
+function gearDustValue(gear) {
+  if (!gear) return 0;
+  var g = GEAR_GRADES[gear.grade] || GEAR_GRADES.common;
+  return Math.max(1, Math.min(50, g.dust + Math.floor((gear.lv || 0) / 12)));
+}
+/* 중복 여부 — 같은 무기·같은 등급의 다른 여분 장비가 있거나, 이미 보유한 최고 단계 이하인 복사본 */
+function gearIsDuplicate(gear, gears) {
+  if (!gear) return false;
+  var list = gears || dustState().gears;
+  for (var i = 0; i < list.length; i++) {
+    if (list[i].id !== gear.id && list[i].w === gear.w && list[i].grade === gear.grade) return true;
+  }
+  if (typeof S !== 'undefined' && S && S.unlocked && S.unlocked[gear.w] && (gear.lv || 0) <= (S.best.weapon[gear.w] || 0)) return true;
+  return false;
+}
+/* 분해 가능 조건 — 저등급(하급) 또는 중복 장비 */
+function gearDisassemblable(gear, gears) {
+  if (!gear) return false;
+  if (gear.grade === 'common') return true;
+  return gearIsDuplicate(gear, gears);
+}
+function craftGear() {
+  var d = dustState();
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중일 때는 제작할 수 없습니다.'); Sfx.deny(); return { ok: false, msg: 'busy' }; }
+  if (d.gears.length >= GEAR_CAP) { toast('여분 장비가 가득 찼습니다(' + GEAR_CAP + '개). 먼저 분해하세요.'); Sfx.deny(); return { ok: false, msg: 'full' }; }
+  if (S.gold < DUST_CRAFT_GOLD) { toast('골드가 부족합니다. 여분 장비 제작에는 ' + fmt(DUST_CRAFT_GOLD) + ' G가 필요합니다.'); Sfx.deny(); return { ok: false, msg: 'gold' }; }
+  S.gold -= DUST_CRAFT_GOLD;
+  var w = S.weapon, lv = S.lv[w];
+  var r = rng();
+  var grade = r < 0.55 ? 'common' : (r < 0.90 ? 'rare' : 'epic');
+  var glv = clamp(Math.round(lv * (0.35 + rng() * 0.55)), 0, MAX_LV);
+  d.seq = Math.max(d.seq || 0, d.gears.length) + 1;
+  var gear = { id: 'g' + d.seq, w: w, lv: glv, grade: grade };
+  d.gears.push(gear);
+  d.crafted = (d.crafted || 0) + 1;
+  persist(['gold', 'dust']);
+  Sfx.buy();
+  toast('⚒ 여분 장비 제작 · +' + glv + ' ' + tierName(w, glv) + ' (' + GEAR_GRADES[grade].name + ')');
+  updateUI();
+  return { ok: true, gear: gear, cost: DUST_CRAFT_GOLD };
+}
+function disassembleGear(id) {
+  var d = dustState();
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중일 때는 분해할 수 없습니다.'); Sfx.deny(); return { ok: false, msg: 'busy' }; }
+  var idx = -1;
+  for (var i = 0; i < d.gears.length; i++) if (d.gears[i].id === id) { idx = i; break; }
+  if (idx < 0) { toast('없는 여분 장비입니다.'); Sfx.deny(); return { ok: false, msg: 'missing' }; }
+  var gear = d.gears[idx];
+  if (!gearDisassemblable(gear, d.gears)) { toast('상위 등급 여분 장비는 중복일 때만 분해할 수 있습니다.'); Sfx.deny(); return { ok: false, msg: 'notdis' }; }
+  var val = gearDustValue(gear);
+  d.gears.splice(idx, 1);
+  d.dust = Math.min(DUST_MAX, (d.dust || 0) + val);
+  d.disassembled = (d.disassembled || 0) + 1;
+  seasonAdd('d_disasm', 1);
+  persist(['dust']);
+  Sfx.sell();
+  toast('♻ 여분 장비 분해 · 제련석 +' + val + ' (보유 ' + fmt(d.dust) + ')');
+  updateUI();
+  return { ok: true, dust: val, total: d.dust };
+}
+function exchangeWard() {
+  var d = dustState();
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중일 때는 교환할 수 없습니다.'); Sfx.deny(); return { ok: false, msg: 'busy' }; }
+  if (d.wards >= WARD_MAX) { toast('확정 강화 보호제가 이미 가득 찼습니다.'); Sfx.deny(); return { ok: false, msg: 'max' }; }
+  if ((d.dust || 0) < DUST_WARD_COST) { toast('제련석이 부족합니다 (' + fmt(d.dust || 0) + ' / ' + DUST_WARD_COST + '). 여분 장비를 분해해 모으세요.'); Sfx.deny(); return { ok: false, msg: 'dust' }; }
+  d.dust -= DUST_WARD_COST;
+  d.wards = Math.min(WARD_MAX, (d.wards || 0) + 1);
+  d.exchanged = (d.exchanged || 0) + 1;
+  persist(['dust']);
+  Sfx.buy();
+  toast('📜 확정 강화 보호제 1개 교환 · 보유 ' + d.wards + '개');
+  updateUI();
+  return { ok: true, wards: d.wards, dust: d.dust };
+}
+function toggleWard() {
+  var d = dustState();
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중일 때는 바꿀 수 없습니다.'); Sfx.deny(); return false; }
+  if (d.wards <= 0) { toast('확정 강화 보호제가 없습니다. 제련석 ' + DUST_WARD_COST + '개로 교환하세요.'); Sfx.deny(); return false; }
+  UI.wardOn = !UI.wardOn;
+  Sfx.click();
+  updateUI();
+  return UI.wardOn;
+}
+
+/* ---------------- 시즌 목표 퀘스트 (일간 2 · 주간 1) ---------------- */
+var SEASON_QUESTS = [
+  { id: 'd_attempt', period: '일간', name: '강화 5회 시도', goal: 5, reward: { gold: 1500, dust: 1 } },
+  { id: 'd_disasm', period: '일간', name: '여분 장비 2개 분해', goal: 2, reward: { dust: 3 } },
+  { id: 'w_success', period: '주간', name: '이번 주 강화 성공 10회', goal: 10, reward: { ward: 1, gem: 10 } }
+];
+function weekKeyOf(now) {
+  var d = new Date(now || Date.now());
+  var t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  var day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  var y = t.getUTCFullYear();
+  var y0 = new Date(Date.UTC(y, 0, 1));
+  var wk = Math.ceil((((t - y0) / 86400000) + 1) / 7);
+  return y + '-W' + (wk < 10 ? '0' + wk : wk);
+}
+function defaultSeason() { return { dailyDate: '', weekKey: '', prog: { d_attempt: 0, d_disasm: 0, w_success: 0 }, claimed: { d_attempt: false, d_disasm: false, w_success: false }, totalClaimed: 0 }; }
+function sanitizeSeason(raw) {
+  var s = defaultSeason();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return s;
+  s.dailyDate = (typeof raw.dailyDate === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.dailyDate)) ? raw.dailyDate : '';
+  s.weekKey = (typeof raw.weekKey === 'string' && /^\d{4}-W\d{2}$/.test(raw.weekKey)) ? raw.weekKey : '';
+  var ids = ['d_attempt', 'd_disasm', 'w_success'];
+  for (var i = 0; i < ids.length; i++) {
+    var id = ids[i];
+    s.prog[id] = clamp(Math.floor(pnum(raw.prog ? raw.prog[id] : 0, 0)), 0, 99999);
+    s.claimed[id] = !!(raw.claimed && raw.claimed[id]);
+  }
+  s.totalClaimed = clamp(Math.floor(pnum(raw.totalClaimed, 0)), 0, 99999);
+  return s;
+}
+function seasonState() {
+  if (typeof S === 'undefined' || !S) return defaultSeason();
+  if (!S.season || typeof S.season !== 'object') S.season = defaultSeason();
+  return S.season;
+}
+/* 일간(날짜)/주간(월요일 시작 주차) 리셋 동기화 */
+function seasonSync(now) {
+  var st = seasonState();
+  var today = todayKey(now || Date.now()), wk = weekKeyOf(now || Date.now());
+  var changed = false;
+  if (st.dailyDate !== today) { st.dailyDate = today; st.prog.d_attempt = 0; st.prog.d_disasm = 0; st.claimed.d_attempt = false; st.claimed.d_disasm = false; changed = true; }
+  if (st.weekKey !== wk) { st.weekKey = wk; st.prog.w_success = 0; st.claimed.w_success = false; changed = true; }
+  if (changed && typeof persist === 'function') persist(['season']);
+  return changed;
+}
+function seasonQuest(id) { for (var i = 0; i < SEASON_QUESTS.length; i++) if (SEASON_QUESTS[i].id === id) return SEASON_QUESTS[i]; return null; }
+function seasonAdd(id, n) {
+  var q = seasonQuest(id);
+  if (!q) return 0;
+  var st = seasonState();
+  seasonSync(Date.now());
+  st.prog[id] = Math.min(q.goal, (st.prog[id] || 0) + (Number(n) || 0));
+  persist(['season']);
+  return st.prog[id];
+}
+function seasonRewardText(q) {
+  var r = q.reward, parts = [];
+  if (r.gold) parts.push('골드 ' + fmt(r.gold));
+  if (r.gem) parts.push('크리스탈 ' + fmt(r.gem));
+  if (r.dust) parts.push('제련석 ' + fmt(r.dust));
+  if (r.ward) parts.push('확정 보호제 ' + fmt(r.ward));
+  return parts.join(' + ');
+}
+function seasonGrant(q) {
+  var r = q.reward, d = dustState();
+  if (r.gold) S.gold = Math.min(999999999999, (S.gold || 0) + r.gold);
+  if (r.gem) S.gem = Math.min(99999999, (S.gem || 0) + r.gem);
+  if (r.dust) d.dust = Math.min(DUST_MAX, (d.dust || 0) + r.dust);
+  if (r.ward) d.wards = Math.min(WARD_MAX, (d.wards || 0) + r.ward);
+}
+function claimSeason(id, now) {
+  var q = seasonQuest(id);
+  if (!q) return { ok: false, msg: '없는 퀘스트입니다.' };
+  var st = seasonState();
+  seasonSync(now || Date.now());
+  if (st.claimed[id]) return { ok: false, msg: '이미 수령한 보상입니다.' };
+  if ((st.prog[id] || 0) < q.goal) return { ok: false, msg: '아직 목표를 달성하지 못했습니다. (' + (st.prog[id] || 0) + '/' + q.goal + ')' };
+  st.claimed[id] = true;
+  st.totalClaimed = (st.totalClaimed || 0) + 1;
+  seasonGrant(q);
+  persist(['gold', 'gem', 'dust', 'season']);
+  return { ok: true, quest: q, text: seasonRewardText(q) };
+}
+function seasonClaimableCount(now) {
+  var st = seasonState();
+  seasonSync(now || Date.now());
+  var n = 0;
+  for (var i = 0; i < SEASON_QUESTS.length; i++) { var q = SEASON_QUESTS[i]; if (!st.claimed[q.id] && (st.prog[q.id] || 0) >= q.goal) n++; }
+  return n;
+}
+function claimAllSeason(now) {
+  var got = [], gold0 = S.gold, gem0 = S.gem, dust0 = dustState().dust, ward0 = dustState().wards;
+  for (var i = 0; i < SEASON_QUESTS.length; i++) {
+    var q = SEASON_QUESTS[i];
+    var r = claimSeason(q.id, now);
+    if (r.ok) got.push(q.name);
+  }
+  if (!got.length) return { ok: false, count: 0, msg: '수령할 보상이 없습니다.' };
+  var d = dustState();
+  return { ok: true, count: got.length, names: got, goldGain: S.gold - gold0, gemGain: S.gem - gem0, dustGain: d.dust - dust0, wardGain: d.wards - ward0 };
+}
+
+/* ---------------- 장비 비교 카드 (장착 중 vs 신규 강화 결과) ---------------- */
+function statSnap(w, lv) {
+  var r = ratesFor(lv, false, 0);
+  return {
+    lv: lv,
+    power: powerOf(w, lv),
+    sell: sellValue(w, lv),
+    tier: tierOf(lv) + 1,
+    tierName: tierName(w, lv),
+    nextRate: lv >= MAX_LV ? 0 : Math.round((r.great + r.success) * 10) / 10,
+    cost: lv >= MAX_LV ? 0 : costFor(lv)
+  };
+}
+function cmpPreview() {
+  var w = S.weapon, lv = S.lv[w];
+  var last = UI.lastCmp;
+  if (last && last.w === w && last.from !== undefined && last.to !== undefined) {
+    return { mode: 'result', w: w, a: statSnap(w, last.from), b: statSnap(w, last.to), outcome: last.outcome, from: last.from, to: last.to };
+  }
+  var nl = Math.min(MAX_LV, lv + 1);
+  return { mode: 'preview', w: w, a: statSnap(w, lv), b: statSnap(w, nl), outcome: '', from: lv, to: nl };
+}
+function cmpRows(c) {
+  var a = c.a, b = c.b;
+  function mkDir(x, y, unit, flip) {
+    var dir = x === y ? 'same' : (y > x ? 'up' : 'down');
+    var text = dir === 'same' ? '–' : ((dir === 'up' ? '▲ +' : '▼ -') + fmt(Math.abs(y - x)) + (unit || ''));
+    var tone = dir === 'same' ? 'same' : (flip ? 'neutral' : (dir === 'up' ? 'good' : 'bad'));
+    return { dir: dir, text: text, tone: tone };
+  }
+  var out = [];
+  var d1 = mkDir(a.power, b.power, '', false);
+  out.push({ key: 'power', label: '전투력', a: fmt(a.power), b: fmt(b.power), delta: d1, tone: d1.tone });
+  var d2 = mkDir(a.sell, b.sell, '', false);
+  out.push({ key: 'sell', label: '예상 판매가', a: fmt(a.sell) + ' G', b: fmt(b.sell) + ' G', delta: d2, tone: d2.tone });
+  var d3 = mkDir(a.tier, b.tier, '', false);
+  out.push({ key: 'tier', label: '진화 등급', a: 'T' + a.tier, b: 'T' + b.tier, delta: d3, tone: d3.tone });
+  var rateDir = Math.round((b.nextRate - a.nextRate) * 10) / 10;
+  var d4 = (a.lv >= MAX_LV || b.lv >= MAX_LV) ? { dir: 'same', text: '–', tone: 'same' } : { dir: rateDir === 0 ? 'same' : (rateDir > 0 ? 'up' : 'down'), text: rateDir === 0 ? '–' : ((rateDir > 0 ? '▲ +' : '▼ -') + Math.abs(rateDir) + '%p'), tone: rateDir === 0 ? 'same' : (rateDir > 0 ? 'good' : 'bad') };
+  out.push({ key: 'rate', label: '다음 성공률', a: a.lv >= MAX_LV ? 'MAX' : (a.nextRate + '%'), b: b.lv >= MAX_LV ? 'MAX' : (b.nextRate + '%'), delta: d4, tone: d4.tone });
+  var d5 = mkDir(a.cost, b.cost, ' G', true);
+  if (a.lv >= MAX_LV || b.lv >= MAX_LV) d5 = { dir: 'same', text: '–', tone: 'same' };
+  out.push({ key: 'cost', label: '강화 비용', a: a.lv >= MAX_LV ? 'MAX' : fmt(a.cost) + ' G', b: b.lv >= MAX_LV ? 'MAX' : fmt(b.cost) + ' G', delta: d5, tone: d5.tone });
+  return out;
+}
+
 /* ---------------- state & persistence ---------------- */
 function defaultState() {
   /* Play Store 부분유료 빌드: 첫 설치 시작 자산은 균형 잡힌 소량이다.
@@ -2569,7 +2975,10 @@ function defaultState() {
     checkin: defaultCheckin(),
     /* 16차(v17): 룬 각인(wf:runes) · 대장장이 환생(wf:rebirth) */
     runes: defaultRunes(),
-    rebirth: defaultRebirth()
+    rebirth: defaultRebirth(),
+    /* 17차(v18): 대장간 제련석·여분 장비(wf:dust) · 시즌 목표 퀘스트(wf:season) */
+    dust: defaultDust(),
+    season: defaultSeason()
   };
 }
 
@@ -2772,6 +3181,14 @@ function loadState() {
   s.rebirth = sanitizeRebirth(pjson(v, null));
   if (v === null || JSON.stringify(s.rebirth) !== v) storageSet(K.rebirth, JSON.stringify(s.rebirth));
 
+  /* 17차(v18): 제련석·여분 장비(wf:dust) · 시즌 목표 퀘스트(wf:season) — 손상 값 자동 복구 */
+  v = storageGet(K.dust);
+  s.dust = sanitizeDust(pjson(v, null));
+  if (v === null || JSON.stringify(s.dust) !== v) storageSet(K.dust, JSON.stringify(s.dust));
+  v = storageGet(K.season);
+  s.season = sanitizeSeason(pjson(v, null));
+  if (v === null || JSON.stringify(s.season) !== v) storageSet(K.season, JSON.stringify(s.season));
+
   if (!s.unlocked[s.weapon]) s.weapon = 'sword';
   return s;
 }
@@ -2905,6 +3322,8 @@ function persist(names) {
     else if (n === 'checkin') storageSet(K.checkin, JSON.stringify(sanitizeCheckin(S.checkin)));
     else if (n === 'runes') storageSet(K.runes, JSON.stringify(sanitizeRunes(S.runes)));
     else if (n === 'rebirth') storageSet(K.rebirth, JSON.stringify(sanitizeRebirth(S.rebirth)));
+    else if (n === 'dust') storageSet(K.dust, JSON.stringify(sanitizeDust(S.dust)));
+    else if (n === 'season') storageSet(K.season, JSON.stringify(sanitizeSeason(S.season)));
     else if (n.indexOf('lv:') === 0) storageSet(K.lvPrefix + n.slice(3), S.lv[n.slice(3)]);
   }
 }
@@ -6624,6 +7043,10 @@ function boot() {
   S = loadState();
   UI.protectOn = S.protect > 0;
   UI.blessOn = false;
+  /* 17차(v18): 확정 강화 보호제 토글 · 직전 강화 비교 초기화 · 시즌 퀘스트 일간/주간 리셋 동기화 */
+  UI.wardOn = !!(S.dust && S.dust.wards > 0);
+  UI.lastCmp = null;
+  seasonSync(Date.now());
   UI.tab = 'forge';
   UI.histFilter = 'all';
   UI.autoGoal = defaultAutoGoal(S.lv[S.weapon]);
@@ -6714,6 +7137,25 @@ function onClick(ev) {
   if (act === 'runeUp') { doRuneUp(node.dataset.id); return; }
   if (act === 'rebirthAsk') { askRebirth(); return; }
   if (act === 'rebirthGo') { confirmRebirth(); return; }
+  /* 17차(v18): 대장간 제작·분해 · 확정 강화 보호제 · 시즌 목표 퀘스트 · 장비 비교 초기화 */
+  if (act === 'craftGear') { craftGear(); return; }
+  if (act === 'disassemble') { disassembleGear(node.dataset.id); return; }
+  if (act === 'exchangeWard') { exchangeWard(); return; }
+  if (act === 'tgWard') { toggleWard(); return; }
+  if (act === 'seasonClaim') {
+    var scr = claimSeason(node.dataset.id, Date.now());
+    if (scr.ok) { Sfx.buy(); toast('🎁 시즌 보상 수령 · ' + scr.quest.name + ' → ' + scr.text); }
+    else { Sfx.deny(); toast(scr.msg); }
+    updateUI();
+    return;
+  }
+  if (act === 'seasonAll') {
+    var sar = claimAllSeason(Date.now());
+    if (sar.ok) { Sfx.buy(); toast('🎁 시즌 보상 ' + sar.count + '건 원탭 수령 완료!'); }
+    else { Sfx.deny(); toast(sar.msg); }
+    updateUI();
+    return;
+  }
 }
 
 function onStageDown(ev) {
@@ -7075,10 +7517,12 @@ function startEnhance() {
   }
   var blessOn = UI.blessOn && S.bless > 0;
   var protOn = UI.protectOn && S.protect > 0;
+  /* 17차(v18): 확정 강화 보호제(3중 보호) */
+  var wardOn = UI.wardOn && S.dust && S.dust.wards > 0;
   UI.busy = true;
   /* heavier charge for higher tiers: +30 / +60 / +90 feel weightier */
   var dur = lv >= 90 ? 1.55 : lv >= 60 ? 1.30 : lv >= 30 ? 1.05 : lv >= 15 ? 0.90 : lv >= 10 ? 0.78 : 0.62;
-  FX.charge = { active: true, t: 0, dur: dur, lv: lv, w: w, cost: cost, bless: blessOn, protect: protOn };
+  FX.charge = { active: true, t: 0, dur: dur, lv: lv, w: w, cost: cost, bless: blessOn, protect: protOn, ward: wardOn };
   FX.slash = { t: -1, dur: 0.32 };
   /* 8차: 강화 버튼 탭 → 모루 망치가 내려치며 스파크·불꽃·용광로 열기 펄스 */
   FX.hammer = { t: 0, dur: 0.52, struck: false };
@@ -7089,12 +7533,16 @@ function startEnhance() {
 function resolveCharge() {
   var c = FX.charge;
   if (!c || !c.w) return;
+  /* 17차(v18): 수동/자동 어느 경로로 불려도 한 번만 판정되도록 즉시 비활성화 */
+  FX.charge.active = false;
   var w = c.w, lv = c.lv;
   var blessUse = c.bless && S.bless > 0;
   var protUse = c.protect && S.protect > 0;
   /* 14차(v15): 현재 행운 게이지를 실제 확률 판정에 그대로 넘긴다 */
   var luckUse = S.luck || 0;
-  var res = resolveEnhance(lv, blessUse, protUse, rng(), luckUse);
+  /* 17차(v18): 확정 강화 보호제 — 켜져 있고 보유 중이면 성공 미만 결과를 성공 이상으로 확정 */
+  var wardUse = !!c.ward && !!(S.dust && S.dust.wards > 0);
+  var res = resolveEnhance(lv, blessUse, protUse, rng(), luckUse, wardUse);
   res.luckUsed = luckUse;
   res.cost = c.cost;
   res.w = w;
@@ -7113,10 +7561,15 @@ function resolveCharge() {
   dexRegister(S, S.dex);
   /* 15차(v16): 대장간 업적 — 연속 실패/극복 스트릭 갱신 후 저장 */
   forgeAchOnResult(S, res);
-  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex', 'luck', 'hist', 'ach']);
+  /* 17차(v18): 장비 비교 카드용 직전 결과 기록 · 시즌 목표 퀘스트 진행(시도/성공) */
+  UI.lastCmp = { w: w, from: lv, to: res.to, outcome: res.outcome };
+  seasonAdd('d_attempt', 1);
+  if (res.outcome === 'success' || res.outcome === 'great') seasonAdd('w_success', 1);
+  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex', 'luck', 'hist', 'ach', 'dust', 'season']);
   UI.busy = false;
   if (S.protect <= 0) UI.protectOn = false;
   if (S.bless <= 0) UI.blessOn = false;
+  if (!S.dust || S.dust.wards <= 0) UI.wardOn = false;
   playOutcomeFx(res, w, lv, prevBest, isRecord, msHit);
   if (newTier > tierOf(lv) && res.to >= 10) showTierCutin(w, newTier, res.to);
   updateUI();
@@ -8599,6 +9052,113 @@ function renderForge() {
   /* 16차(v17): 룬 각인 4종 · 대장장이 환생 */
   renderRuneCard();
   renderRebirthCard();
+  /* 17차(v18): 장비 비교 카드 · 대장간 제작/분해 · 시즌 목표 퀘스트 */
+  renderCompareCard();
+  renderDustCard();
+  renderSeasonCard();
+}
+
+/* ---------- 17차(v18): 장비 비교 카드 렌더 ---------- */
+function renderCompareCard() {
+  var cols = el('cmpCols'), rowsEl = el('cmpRows');
+  if (!cols || !rowsEl) return;
+  var c = cmpPreview();
+  setText('cmpMode', c.mode === 'result' ? '직전 강화 결과 비교' : '다음 강화 성공 미리보기');
+  cols.innerHTML = '<div class="cmp-col a"><span class="cmp-tag">장착 중</span><b id="cmpALv">+' + c.a.lv + '</b><small id="cmpAName">' + wfEsc(tierName(c.w, c.a.lv)) + '</small></div>' +
+    '<span class="cmp-vs" aria-hidden="true">VS</span>' +
+    '<div class="cmp-col b"><span class="cmp-tag">' + (c.mode === 'result' ? '신규 강화 결과' : '성공 시 예상') + '</span><b id="cmpBLv">+' + c.b.lv + '</b><small id="cmpBName">' + wfEsc(tierName(c.w, c.b.lv)) + '</small></div>';
+  var rows = cmpRows(c);
+  var html = '';
+  for (var i = 0; i < rows.length; i++) {
+    var r = rows[i];
+    html += '<div class="cmp-row tone-' + r.tone + '" data-k="' + r.key + '"><span class="cmp-lab">' + r.label + '</span>' +
+      '<span class="cmp-va">' + wfEsc(r.a) + '</span><span class="cmp-arrow" aria-hidden="true">→</span><span class="cmp-vb">' + wfEsc(r.b) + '</span>' +
+      '<span class="cmp-delta ' + r.delta.dir + '">' + wfEsc(r.delta.text) + '</span></div>';
+  }
+  rowsEl.innerHTML = html;
+  setText('cmpFoot', c.mode === 'result'
+    ? ('직전 강화: +' + c.from + ' → +' + c.to + ' (' + logOutcomeMeta(c.outcome).tag + ') · ' + WEAPONS[c.w].name + ' 기준 · 장착 중이던 수치와 결과를 비교합니다')
+    : ('+' + c.a.lv + ' ' + WEAPONS[c.w].name + ' 기준 · 다음 강화가 성공(+1)하면 이렇게 바뀝니다 (대성공은 +2)'));
+}
+
+/* ---------- 17차(v18): 대장간 제작·분해 카드 렌더 ---------- */
+function renderDustCard() {
+  var host = el('dustGrid');
+  if (!host) return;
+  var d = dustState();
+  setText('dustCount', '제련석 ' + fmt(d.dust) + ' · 보호제 ' + fmt(d.wards));
+  setText('cntWard', String(d.wards));
+  var tw = el('tgWard');
+  if (tw) {
+    var won = !!(UI.wardOn && d.wards > 0);
+    tw.classList.toggle('is-on', won);
+    tw.classList.toggle('is-empty', d.wards <= 0);
+    tw.setAttribute('aria-pressed', won ? 'true' : 'false');
+  }
+  host.innerHTML = '<div class="dust-cell"><span>제련석</span><b id="dustN">' + fmt(d.dust) + '</b><small>여분 장비 분해</small></div>' +
+    '<div class="dust-cell"><span>확정 강화 보호제</span><b id="wardN">' + fmt(d.wards) + '</b><small>제련석 ' + DUST_WARD_COST + '개 교환</small></div>';
+  var gl = el('gearList');
+  if (gl) {
+    if (!d.gears.length) {
+      gl.innerHTML = '<p class="gear-empty">여분 장비가 없습니다. <b>여분 장비 제작</b>으로 만들고 분해해 제련석을 모으세요.</p>';
+    } else {
+      var html = '';
+      for (var i = 0; i < d.gears.length; i++) {
+        var g = d.gears[i];
+        var gr = GEAR_GRADES[g.grade] || GEAR_GRADES.common;
+        var can = gearDisassemblable(g, d.gears);
+        var dup = gearIsDuplicate(g, d.gears);
+        var why = g.grade === 'common' ? '하급' : (dup ? '중복' : '분해 불가');
+        html += '<div class="gear-row ' + g.grade + (can ? '' : ' locked') + '" data-id="' + g.id + '">' +
+          '<span class="gear-ico" aria-hidden="true">' + (g.grade === 'epic' ? '🌟' : (g.grade === 'rare' ? '🔷' : '⚔')) + '</span>' +
+          '<span class="gear-tx"><b>+' + g.lv + ' ' + wfEsc(WEAPONS[g.w].name) + ' · ' + gr.name + '</b><small>' + (can ? (why + ' · 분해 시 제련석 +' + gearDustValue(g)) : '상위 등급 · 중복일 때만 분해') + '</small></span>' +
+          '<button class="gear-btn" type="button" data-act="disassemble" data-id="' + g.id + '"' + (can ? '' : ' disabled') + ' aria-label="여분 장비 분해">분해</button></div>';
+      }
+      gl.innerHTML = html;
+    }
+  }
+  var cb = el('btnCraftGear');
+  if (cb) {
+    cb.textContent = '⚒ 여분 장비 제작 · ' + fmt(DUST_CRAFT_GOLD) + ' G';
+    cb.disabled = d.gears.length >= GEAR_CAP || S.gold < DUST_CRAFT_GOLD;
+  }
+  var eb = el('btnExchangeWard');
+  if (eb) {
+    eb.textContent = '📜 보호제 교환 · 제련석 ' + DUST_WARD_COST;
+    eb.disabled = d.dust < DUST_WARD_COST || d.wards >= WARD_MAX;
+  }
+}
+
+/* ---------- 17차(v18): 시즌 목표 퀘스트 보드 렌더 ---------- */
+function renderSeasonCard() {
+  var host = el('seasonList');
+  if (!host) return;
+  var now = Date.now();
+  seasonSync(now);
+  var st = seasonState();
+  var html = '', doneD = 0, totD = 0, doneW = 0, totW = 0;
+  for (var i = 0; i < SEASON_QUESTS.length; i++) {
+    var q = SEASON_QUESTS[i];
+    var prog = Math.min(q.goal, st.prog[q.id] || 0);
+    var done = prog >= q.goal, claimed = !!st.claimed[q.id];
+    var pct = Math.round(prog / q.goal * 100);
+    if (q.period === '일간') { totD++; if (claimed) doneD++; } else { totW++; if (claimed) doneW++; }
+    html += '<div class="season-row' + (claimed ? ' claimed' : (done ? ' done' : '')) + '" data-q="' + q.id + '">' +
+      '<div class="season-top"><span class="season-pill ' + (q.period === '주간' ? 'week' : 'day') + '">' + q.period + '</span>' +
+      '<b class="season-name">' + wfEsc(q.name) + '</b><em class="season-prog" id="sp_' + q.id + '">' + prog + ' / ' + q.goal + '</em></div>' +
+      '<div class="season-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="season-bottom"><span class="season-reward">🎁 ' + wfEsc(seasonRewardText(q)) + '</span>' +
+      (claimed ? '<span class="season-claimed" id="sc_' + q.id + '">✓ 수령 완료</span>' : '<button class="season-btn' + (done ? ' ready' : '') + '" type="button" data-act="seasonClaim" data-id="' + q.id + '" id="sb_' + q.id + '"' + (done ? '' : ' disabled') + '>' + (done ? '🎁 받기' : '진행 중') + '</button>') +
+      '</div></div>';
+  }
+  host.innerHTML = html;
+  setText('seasonNote', '일간 ' + doneD + '/' + totD + ' · 주간 ' + doneW + '/' + totW);
+  var claimable = seasonClaimableCount(now);
+  var all = el('btnSeasonAll');
+  if (all) {
+    all.disabled = claimable <= 0;
+    all.textContent = claimable > 0 ? ('🎁 달성 보상 원탭 수령 (' + claimable + ')') : '🎁 달성 보상 원탭 수령';
+  }
 }
 
 /* 11차: 최고 강화 마일스톤(+10/30/50/70/90/100) 진행 바 + 무기 도감 수집률 카드 */
@@ -8649,6 +9209,8 @@ function tickTimers(force) {
       if (bc && bc.disabled) renderShop();           /* midnight rollover (check-in streak) */
     }
   }
+  /* 17차(v18): 일간/주간 리셋 감지 — 자정·월요일이 지나면 시즌 퀘스트 보드를 다시 그린다 */
+  if (UI.tab === 'forge' && seasonSync(now)) renderSeasonCard();
   if (UI.tab !== 'shop') updateDots();
 }
 

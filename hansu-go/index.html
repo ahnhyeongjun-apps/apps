@@ -1705,6 +1705,44 @@ button { font-family: inherit; color: inherit; }
 .sk-cell b { display: block; font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 800; color: #ffe08a; }
 .sk-cell small { display: block; margin-top: 2px; font-size: 10px; color: #d6cbb4; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sk-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: var(--ink-3); }
+/* ===== 17차 HANSU v14 — 사활 타임어택 3분(hs:blitz) · 복기 자동 재생 1×/2× · 핵심 수 마커 · 한 줄 기력 리포트 ===== */
+.blitz-card { padding: 12px 13px 13px; border: 1px solid rgba(233, 201, 140, .42); background: linear-gradient(180deg, rgba(38, 31, 16, .92), rgba(16, 15, 20, .95)); display: flex; flex-direction: column; gap: 8px; }
+.blitz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.blitz-title { font-family: Hahmlet, "Noto Serif KR", serif; font-size: 17px; font-weight: 800; color: #f8e3b6; }
+.blitz-best { font-size: 11.5px; font-weight: 700; color: #8ae8c9; white-space: nowrap; }
+.blitz-desc { margin: 0; font-size: 12.5px; line-height: 1.55; color: #d6cbb4; }
+.blitz-start { min-height: 46px; border-radius: 13px; border: 1px solid #f8e3b6; background: linear-gradient(180deg, #ffe9a8, #d9a84e); color: #2a1602; font-family: Hahmlet, "Noto Serif KR", serif; font-size: 15px; font-weight: 800; cursor: pointer; box-shadow: 0 3px 0 #7c4a10; }
+.blitz-start:active { transform: translateY(2px); box-shadow: none; }
+.blitz-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; padding: 6px 8px; border-radius: 12px; border: 1px solid rgba(233, 201, 140, .46); background: rgba(32, 25, 14, .9); }
+.blitz-chip { font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 800; color: #ffe9b8; font-variant-numeric: tabular-nums; }
+.blitz-chip.low { color: #ff9a8a; }
+.blitz-stop { min-height: 36px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(255, 138, 120, .55); background: rgba(64, 24, 17, .86); color: #ffc9bd; font-size: 12px; font-weight: 700; cursor: pointer; }
+.blitz-share-line { font-size: 12.5px; line-height: 1.5; color: #ffe9b8; background: #0e1016; border: 1px dashed rgba(214, 178, 112, .42); border-radius: 12px; padding: 9px 11px; text-align: left; }
+.blitz-sheet { gap: 8px; }
+.blitz-share-btn { background: linear-gradient(180deg, #ffe9a8, #d9a84e); color: #2a1602; text-shadow: none; border-color: #ffe9a8; box-shadow: 0 3px 0 #7c4a10; font-family: Hahmlet, "Noto Serif KR", serif; font-size: 15px; font-weight: 800; }
+.blitz-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin: 4px 0; }
+.blitz-stat { padding: 7px 4px 8px; border-radius: 11px; background: rgba(8, 6, 10, .6); border: 1px solid rgba(233, 201, 140, .26); text-align: center; }
+.blitz-stat span { display: block; font-size: 10.5px; color: #b6a48c; }
+.blitz-stat b { display: block; font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 800; color: #ffe08a; }
+.rv-controls.rv-controls-6 { grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.rv-btn.rv-speed { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 800; color: #ffe9b8; }
+.rv-btn.rv-speed.on { background: linear-gradient(180deg, #6b4a12, #3a2606); border-color: rgba(233, 201, 140, .62); color: #fff3cf; }
+.rv-speed-row { text-align: center; }
+.rv-speed-label { font-size: 12px; color: var(--ink-3); }
+.rv-speed-label b { color: #ffe9b8; font-weight: 800; }
+.rv-keys { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.rv-key-chip { min-height: 36px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(233, 201, 140, .34); background: rgba(23, 25, 34, .92); color: #e9dcc6; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+.rv-key-chip.capture { border-color: rgba(255, 160, 125, .58); color: #ffd0c0; }
+.rv-key-chip.big { border-color: rgba(255, 224, 120, .58); color: #ffe9a8; }
+.rv-key-chip.on { background: linear-gradient(180deg, #5b4416, #2c2008); color: #fff3cf; border-color: #f8e3b6; }
+.rv-key-empty { margin: 0; font-size: 11.5px; color: var(--ink-3); text-align: center; }
+.fb-card { margin: 2px 0; padding: 9px 10px 10px; border-radius: 13px; border: 1px solid rgba(98, 212, 176, .46); background: rgba(14, 34, 30, .86); display: flex; flex-direction: column; gap: 6px; text-align: left; }
+.fb-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.fb-head span { font-size: 12px; font-weight: 800; color: #8ae8c9; letter-spacing: .02em; }
+.fb-tag { font-size: 10.5px; font-weight: 700; color: #ffe9b8; background: rgba(10, 12, 16, .7); border: 1px solid rgba(233, 201, 140, .36); border-radius: 999px; padding: 1px 7px; white-space: nowrap; }
+.fb-line { margin: 0; font-size: 12.5px; line-height: 1.55; color: #eef6f0; font-weight: 600; }
+.fb-copy { min-height: 40px; border-radius: 11px; border: 1px solid rgba(138, 232, 201, .55); background: rgba(10, 42, 36, .92); color: #cdf6e7; font-size: 12.5px; font-weight: 800; cursor: pointer; }
+.fb-copy:active { transform: translateY(1px); }
 </style>
 </head>
 <body>
@@ -2610,7 +2648,9 @@ button { font-family: inherit; color: inherit; }
     /* 15차(v12): 명국 따라 두기 완주 기록 */
     meiguk: 'hs:meiguk',
     /* 16차(v13): 연속 대국 스트릭 */
-    streak: 'hs:streak'
+    streak: 'hs:streak',
+    /* 17차(v14): 사활 타임어택 3분 최고 기록 */
+    blitz: 'hs:blitz'
   };
 
   function defaultSettings() {
@@ -3211,6 +3251,74 @@ button { font-family: inherit; color: inherit; }
     return out;
   }
 
+  /* 17차(v14): 사활 타임어택 3분(hs:blitz) · 대국 한 줄 기력 리포트 */
+  var BLITZ_MS = 3 * 60 * 1000;
+  function defaultBlitz() { return { best: 0, bestPerfect: 0, plays: 0, totalSolved: 0 }; }
+  function loadBlitz() {
+    var raw = readJSON(KEYS.blitz, null);
+    var d = defaultBlitz();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+    d.best = (typeof raw.best === 'number' && isFinite(raw.best)) ? Math.max(0, Math.min(10000, Math.floor(raw.best))) : 0;
+    d.bestPerfect = (typeof raw.bestPerfect === 'number' && isFinite(raw.bestPerfect)) ? Math.max(0, Math.min(10000, Math.floor(raw.bestPerfect))) : 0;
+    d.plays = (typeof raw.plays === 'number' && isFinite(raw.plays)) ? Math.max(0, Math.min(1000000, Math.floor(raw.plays))) : 0;
+    d.totalSolved = (typeof raw.totalSolved === 'number' && isFinite(raw.totalSolved)) ? Math.max(0, Math.min(1000000, Math.floor(raw.totalSolved))) : 0;
+    if (d.bestPerfect > d.best) d.bestPerfect = d.best;
+    return d;
+  }
+  function saveBlitz(b) { return writeJSON(KEYS.blitz, b || defaultBlitz()); }
+  function recordBlitzRun(rec, now) {
+    var bl = loadBlitz();
+    var solved = Math.max(0, Math.floor((rec && rec.solved) || 0));
+    var perfect = Math.max(0, Math.floor((rec && rec.perfect) || 0));
+    var isBest = solved > bl.best;
+    if (isBest) bl.best = solved;
+    var pf = Math.min(solved, perfect);
+    if (pf > bl.bestPerfect) bl.bestPerfect = pf;
+    bl.plays = Math.min(1000000, bl.plays + 1);
+    bl.totalSolved = Math.min(1000000, bl.totalSolved + solved);
+    saveBlitz(bl);
+    return { best: bl.best, isBest: isBest, plays: bl.plays, bestPerfect: bl.bestPerfect, totalSolved: bl.totalSolved };
+  }
+  /* 대국 한 줄 기력 리포트 — 결과·따낸 돌·형세 추정으로 한 문장 피드백을 만든다 */
+  function gameFeedback(rec) {
+    if (!rec) return { line: '', tag: '', head: '', style: '', tip: '', next: '' };
+    var res = rec.result || {};
+    var ai = rec.mode === 'ai';
+    var lv = ai ? aiLevel(rec.difficulty) : null;
+    var my = ai ? rec.humanColor : (res.winner || 1);
+    var g = null;
+    try { g = replayPosition(rec, (rec.moves && rec.moves.length) || 0); } catch (e) { g = null; }
+    var capMe = g ? (g.capturedBy[my] || 0) : 0;
+    var capOpp = g ? (g.capturedBy[3 - my] || 0) : 0;
+    var pct = g ? estimatePosition(g).blackPct : 50;
+    var myPct = my === 1 ? pct : (100 - pct);
+    var n = rec.totalMoves || (rec.moves ? rec.moves.length : 0);
+    var head, tag;
+    if (ai) {
+      tag = lv.name;
+      if (res.winner === 0) head = lv.name + '와 무승부';
+      else if (res.winner === rec.humanColor) head = lv.name + '에게 승리';
+      else head = lv.name + '에게 패배';
+    } else { tag = '2인 맞대국'; head = '2인 맞대국 ' + (res.label || '대국 종료'); }
+    var style;
+    if (capMe >= 5 && capMe - capOpp >= 3) style = '따냄 ' + capMe + '점으로 강하게 몰아붙인 공격 바둑';
+    else if (capMe > capOpp) style = '따냄 ' + capMe + '점으로 앞선 흐름';
+    else if (capOpp - capMe >= 4) style = '따낸 돌 ' + capMe + '점에 그쳐 수비가 과제';
+    else style = '따냄 ' + capMe + '점 · 차분한 흐름';
+    var tip;
+    if (myPct >= 60) tip = '마지막 형세 ' + myPct + '% 우세 — 이 흐름을 끝까지 유지';
+    else if (myPct >= 45) tip = '마지막 형세 ' + myPct + '% 팽팽 — 큰 자리 하나가 승부처';
+    else tip = '마지막 형세 ' + myPct + '% 열세 — 변·모서리 굳히기부터';
+    var next;
+    if (ai) {
+      if (res.winner !== rec.humanColor && capOpp - capMe >= 3) next = '상대 단수엔 바로 연결로 받아치기';
+      else if (res.winner === rec.humanColor && myPct >= 60) next = '한 단계 높은 기력에 도전';
+      else next = '매 수 큰 자리부터 천천히 확인';
+    } else next = '복기에서 핵심 수를 되짚어 보기';
+    var line = '[' + tag + '] ' + head + ' · ' + style + ' · ' + tip + ' · 다음 판엔 ' + next + ' (' + n + '수 · ' + (rec.size || 19) + '줄)';
+    return { line: line, tag: tag, head: head, style: style, tip: tip, next: next, capMe: capMe, capOpp: capOpp, myPct: myPct, totalMoves: n };
+  }
+
   // ─────────────────────────────── 내보내기
   global.HS = {
     LETTERS: LETTERS,
@@ -3282,6 +3390,12 @@ button { font-family: inherit; color: inherit; }
     loadStreak: loadStreak,
     saveStreak: saveStreak,
     recordGameStreak: recordGameStreak,
+    BLITZ_MS: BLITZ_MS,
+    defaultBlitz: defaultBlitz,
+    loadBlitz: loadBlitz,
+    saveBlitz: saveBlitz,
+    recordBlitzRun: recordBlitzRun,
+    gameFeedback: gameFeedback,
     readJSON: readJSON,
     writeJSON: writeJSON,
     removeKey: removeKey
@@ -4463,6 +4577,43 @@ button { font-family: inherit; color: inherit; }
       }
     }
 
+    /* 17차(v14): 복기 핵심 수(따냄·빅수) 하이라이트 마커 — 지금 수는 크게, 지난 핵심 수는 작게 */
+    if (view.keyMarks && view.keyMarks.length) {
+      for (var kmi = 0; kmi < view.keyMarks.length; kmi++) {
+        var km = view.keyMarks[kmi];
+        if (!km || !(km.p >= 0 && km.p < n * n)) continue;
+        var kx = pad + (km.p % n) * cell, ky = pad + Math.floor(km.p / n) * cell;
+        var isCap = km.kind === 'capture';
+        var kc = isCap ? '#ff9a6c' : '#ffe066';
+        var isNow = !!km.now;
+        ctx.save();
+        var kr2 = ctx.createRadialGradient(kx, ky, 0, kx, ky, r * (isNow ? 1.62 : 1.24));
+        kr2.addColorStop(0, isCap ? 'rgba(255,120,80,0.44)' : 'rgba(255,224,102,0.44)');
+        kr2.addColorStop(1, isCap ? 'rgba(255,120,80,0)' : 'rgba(255,224,102,0)');
+        ctx.fillStyle = kr2;
+        ctx.beginPath(); ctx.arc(kx, ky, r * (isNow ? 1.62 : 1.24), 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(20,10,2,0.84)';
+        ctx.lineWidth = Math.max(3.4, r * 0.28);
+        ctx.beginPath(); ctx.arc(kx, ky, r * (isNow ? 0.94 : 0.8), 0, TAU); ctx.stroke();
+        ctx.strokeStyle = kc;
+        ctx.lineWidth = Math.max(1.9, r * (isNow ? 0.18 : 0.13));
+        ctx.beginPath(); ctx.arc(kx, ky, r * (isNow ? 0.94 : 0.8), 0, TAU); ctx.stroke();
+        /* 마커 배지: 따냄 ✕ · 빅수 ★ */
+        var kbx = kx + r * 0.64, kby = ky - r * 0.64, kbr = Math.max(5.2, r * (isNow ? 0.34 : 0.3));
+        ctx.fillStyle = kc;
+        ctx.beginPath(); ctx.arc(kbx, kby, kbr, 0, TAU); ctx.fill();
+        ctx.strokeStyle = 'rgba(30,14,2,0.92)';
+        ctx.lineWidth = Math.max(1, kbr * 0.24);
+        ctx.stroke();
+        ctx.fillStyle = '#2a1202';
+        ctx.font = '800 ' + (kbr * 1.12).toFixed(1) + 'px Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(isCap ? '✕' : '★', kbx, kby + kbr * 0.05);
+        ctx.restore();
+      }
+    }
+
     // 착수 확인 대기(고스트)
     if (view.pending >= 0 && view.pending < n * n && view.board[view.pending] === 0) {
       var px2 = pad + (view.pending % n) * cell, py2 = pad + Math.floor(view.pending / n) * cell;
@@ -4680,7 +4831,12 @@ button { font-family: inherit; color: inherit; }
     clockTimer: null,
     /* 16차(v13): AI 3후보 · 연속 대국 스트릭 */
     ai3: null,
-    streak: null
+    streak: null,
+    /* 17차(v14): 사활 타임어택 3분 모드(hs:blitz) · 대국 한 줄 기력 리포트 */
+    blitz: null,
+    blitzRecord: null,
+    lastFeedback: null,
+    lastRec: null
   };
 
   function now() { return Date.now(); }
@@ -4735,6 +4891,8 @@ button { font-family: inherit; color: inherit; }
     state.meigukDone = HS.loadMeigukDone();
     /* 16차(v13): 연속 대국 스트릭 로드 */
     state.streak = HS.loadStreak();
+    /* 17차(v14): 사활 타임어택 최고 기록 로드(hs:blitz) */
+    state.blitzRecord = HS.loadBlitz();
     SFX.setEnabled(state.settings.sound);
   }
 
@@ -4992,7 +5150,12 @@ button { font-family: inherit; color: inherit; }
       h += '<button class="seg-btn' + (on ? ' on' : '') + '" data-act="size" data-v="' + sizes[i][0] + '" aria-pressed="' + on + '">' +
         '<b>' + sizes[i][2] + '</b><small>' + sizes[i][1] + '</small></button>';
     }
-    h += '</div></div>';
+    h += '</div>';
+    /* 17차(v14): 9줄 빠른 대국 · 13줄 중급 대국 · 19줄 정통 대국 안내 (판 크기별 특성) */
+    var sizeNote = st.size === 9 ? '9줄 빠른 대국 — 좁은 판이라 한 수 한 수가 크게 작용합니다. 3~5분이면 한 판.' :
+      st.size === 13 ? '13줄 중급 대국 — 넓이와 속도의 균형. 빠른 대국과 정통 사이의 중급 대국입니다.' :
+      '19줄 정통 대국 — 넓은 판에서 포석과 사활을 모두 즐기는 정통 바둑입니다.';
+    h += '<p class="hint-line size-note" id="sizeNote">' + sizeNote + '</p></div>';
 
     // 방식
     h += '<div class="field"><div class="field-label">대국 방식</div><div class="seg seg-2">';
@@ -5381,6 +5544,12 @@ button { font-family: inherit; color: inherit; }
     h += '<div class="pl-bar"><span style="width:' + pct + '%"></span></div>';
     /* 14차(v11): 오늘의 사활 챌린지 배지 */
     h += dailyChallengeCardHtml();
+    /* 17차(v14): 사활 타임어택 3분 모드 (hs:blitz) */
+    var blz = state.blitzRecord || HS.loadBlitz();
+    h += '<div class="card blitz-card" id="blitzCard" aria-label="사활 타임어택 3분">' +
+      '<div class="blitz-head"><span class="blitz-title">⏱ 사활 타임어택 3분</span><span class="blitz-best" id="blitzBest">최고 ' + fmt(blz.best || 0) + '문제 · ' + fmt(blz.plays || 0) + '판</span></div>' +
+      '<p class="blitz-desc">3분 동안 사활을 최대한 많이 풀어 보세요. 맞히면 다음 문제로 자동으로 이어지고, 시간이 다 되면 기록이 저장됩니다.</p>' +
+      '<button class="blitz-start" type="button" id="blitzStartBtn" data-act="blitz-start">⏱ 3분 도전 시작</button></div>';
     /* 12차: 사활 즐겨찾기(hs:favs) 필터 토글 */
     var favs = state.favs || [];
     h += '<div class="fav-bar" id="favBar">' +
@@ -5453,6 +5622,11 @@ button { font-family: inherit; color: inherit; }
   function renderPuzzle() {
     var pz = state.puzzle, p = pz.p;
     var h = '<section class="puzzle-play">';
+    if (state.blitz && state.blitz.active) {
+      var bsec = blitzLeftSec();
+      h += '<div class="blitz-bar" id="blitzBar"><span class="blitz-chip' + (bsec <= 20 ? ' low' : '') + '" id="blitzChip">⏱ ' + Math.floor(bsec / 60) + ':' + pad2(bsec % 60) + ' · 정답 ' + (state.blitz.solved || 0) + '</span>' +
+        '<button class="blitz-stop" type="button" data-act="blitz-stop" id="blitzStop">⏹ 그만하기</button></div>';
+    }
     h += '<div class="pz-head"><span class="theme-pill theme-' + p.theme + '">' + esc(p.theme) + '</span>' +
       '<span class="pz-stars">' + stars(p.level) + '</span>' +
       (p.id === HS.dailyPuzzleId(now()) ? '<span class="dc-chip" id="pzDailyChip">📅 오늘의 챌린지</span>' : '') +
@@ -5691,6 +5865,11 @@ button { font-family: inherit; color: inherit; }
       var last = rp.branch[rp.branch.length - 1];
       s += ' · 가지치기 ' + rp.branch.length + '수 (' + colorName(last[0]) + ' ' + HS.coordLabel(rec.size, last[1]) + ')';
     }
+    /* 17차(v14): 현재 수가 핵심 수(따냄·빅수)면 표기 */
+    var rks = rp.keys || [];
+    for (var ki = 0; ki < rks.length; ki++) {
+      if (rks[ki].step === rp.step) { s += ' · ' + (rks[ki].kind === 'capture' ? '✕ ' : '★ ') + rks[ki].label + ' 핵심 수'; break; }
+    }
     return s;
   }
   function replayBranchText(rp) {
@@ -5710,15 +5889,32 @@ button { font-family: inherit; color: inherit; }
       '<span class="rv-res-sub">' + esc(recMeta(rec)) + ' · ' + dateText(rec.date) + '</span></div>';
     h += '<div class="board-wrap"><canvas id="board" aria-label="복기 바둑판"></canvas></div>';
     h += '<div class="rv-info" id="rvInfo">' + esc(replayInfoText(rp)) + '</div>';
-    h += '<input id="rvSlider" class="rv-slider" type="range" min="0" max="' + total + '" value="' + rp.step + '" data-input="replay" aria-label="수순 이동">';
+    h += '<input id="rvSlider" class="rv-slider" type="range" min="0" max="' + total + '" value="' + rp.step + '" data-input="replay" aria-label="이전·다음 수 슬라이더">';
+    /* 17차(v14): 복기 자동 재생 속도(1×/2×) */
+    h += '<div class="rv-speed-row" id="rvSpeedRow"><span class="rv-speed-label" id="rvSpeedLabel">자동 재생 속도 <b>' + (rp.speed === 2 ? '2×' : '1×') + '</b> · 수당 ' + (rp.speed === 2 ? '0.33' : '0.65') + '초</span></div>';
     h += '<div class="rv-branch' + (rp.free ? ' on' : '') + '" id="rvBranch">' + esc(replayBranchText(rp)) + '</div>';
-    h += '<div class="rv-controls">' +
+    h += '<div class="rv-controls rv-controls-6">' +
       '<button class="rv-btn" data-act="rv-first" aria-label="처음">' + ICON.first + '</button>' +
       '<button class="rv-btn" data-act="rv-prev" aria-label="이전 수">' + ICON.prev + '</button>' +
       '<button class="rv-btn rv-play' + (rp.playing ? ' on' : '') + '" data-act="rv-toggle" aria-label="자동 재생">' + (rp.playing ? ICON.pause : ICON.play) + '</button>' +
       '<button class="rv-btn" data-act="rv-next" aria-label="다음 수">' + ICON.next + '</button>' +
       '<button class="rv-btn" data-act="rv-last" aria-label="끝">' + ICON.last + '</button>' +
+      '<button class="rv-btn rv-speed' + (rp.speed === 2 ? ' on' : '') + '" data-act="rv-speed" id="rvSpeedBtn" aria-label="자동 재생 속도 1배속 또는 2배속">' + (rp.speed === 2 ? '2×' : '1×') + '</button>' +
       '</div>';
+    /* 17차(v14): 핵심 수(따냄·빅수) 하이라이트 마커 목록 — 탭하면 그 수로 점프 */
+    var rkeys = rp.keys || [];
+    h += '<div class="rv-keys" id="rvKeys">';
+    if (rkeys.length) {
+      for (var rki = 0; rki < rkeys.length; rki++) {
+        var rkk = rkeys[rki];
+        var rmv = rec.moves[rkk.step - 1] || [1, rkk.p];
+        h += '<button class="rv-key-chip ' + rkk.kind + (rkk.step === rp.step ? ' on' : '') + '" type="button" data-act="rv-key" data-step="' + rkk.step + '" id="rvKey' + rkk.step + '" aria-label="' + rkk.step + '수 핵심 수로 이동">' +
+          rkk.step + '수 ' + colorName(rmv[0]) + ' ' + HS.coordLabel(rec.size, rkk.p) + ' · ' + esc(rkk.label) + '</button>';
+      }
+    } else {
+      h += '<p class="rv-key-empty" id="rvKeyEmpty">이 기보에서는 따냄·빅수 핵심 수가 감지되지 않았습니다.</p>';
+    }
+    h += '</div>';
     h += '<div class="rv-free-row">' +
       '<button class="rv-mode' + (rp.free ? ' on' : '') + '" type="button" data-act="rv-free" id="rvFreeBtn" aria-pressed="' + (rp.free ? 'true' : 'false') + '">✏ 자유 복기 ' + (rp.free ? 'ON' : 'OFF') + '</button>' +
       ((rp.branch && rp.branch.length) ? '<button class="rv-edit" type="button" data-act="rv-brmove" id="rvBranchUndo">↶ 가지치기 무르기</button><button class="rv-edit" type="button" data-act="rv-bclear" id="rvBranchClear">✕ 가지치기 지우기</button>' : '') +
@@ -5871,6 +6067,8 @@ button { font-family: inherit; color: inherit; }
       var detail = res.reason === 'score' ? ('흑 ' + fmtScore(res.black) + '집 · 백 ' + fmtScore(res.white) + '집 (덤 ' + fmtScore(rec.komi) + ' 포함)') :
         (res.reason === 'timeout' ? '시간 초과로 대국이 끝났습니다.' : '돌을 거두어 대국을 마쳤습니다.');
       var isWin = !!(res.winner && res.winner !== 0 && (rec.mode === 'ai' ? res.winner === rec.humanColor : true));
+      /* 17차(v14): 대국 한 줄 기력 피드백 리포트 */
+      var fbk = HS.gameFeedback(rec);
       /* 11차: 결과 시트 안 미니 복기 바 — ◀ 이전 / 다음 ▶ 로 마지막 대국 수순을 1수씩 되감기 */
       var mTotal = rec.moves.length;
       var mStep = (typeof state.mrStep === 'number' && isFinite(state.mrStep)) ? Math.floor(state.mrStep) : mTotal;
@@ -5883,6 +6081,9 @@ button { font-family: inherit; color: inherit; }
         '<div class="result-headline">' + esc(res.label || '') + '</div>' +
         '<div class="result-sub">' + esc(sub) + '</div>' +
         '<div class="result-detail">' + esc(detail) + '</div>' +
+        '<div class="fb-card" id="resultFeedback"><div class="fb-head"><span>📝 한 줄 기력 리포트</span><b class="fb-tag" id="fbTag">' + esc(fbk.tag) + '</b></div>' +
+        '<p class="fb-line" id="fbLine">' + esc(fbk.line) + '</p>' +
+        '<button class="fb-copy" type="button" data-act="feedback-share" id="fbCopyBtn">📋 한 줄 공유 복사</button></div>' +
         (rec.mode === 'ai' ? (function () {
           var rr = HS.recommendDifficulty(state.stats);
           var rl = HS.aiLevel(rr.level);
@@ -5898,6 +6099,23 @@ button { font-family: inherit; color: inherit; }
         '</div></div>' +
         '<div class="sheet-actions"><button class="btn-primary" data-act="go-replay">복기하기</button><button class="btn-ghost" data-act="new-game">새 대국</button></div>' +
         '<button class="link-btn" data-act="go-home">홈으로</button></div>' + (isWin ? confettiHtml(20) : '');
+    } else if (sh.kind === 'blitz') {
+      /* 17차(v14): 사활 타임어택 3분 결과 시트 + 한 줄 공유 복사 */
+      var brec = sh.rec || { solved: 0, perfect: 0 };
+      h += '<div class="sheet-backdrop"></div>' +
+        '<div class="sheet blitz-sheet" id="blitzSheet"><div class="sheet-handle"></div>' +
+        '<div class="result-kicker">⏱ 사활 타임어택 3분 종료</div>' +
+        '<div class="result-headline" id="blitzResultHead">' + fmt(brec.solved) + '문제 정답' + (sh.isBest && brec.solved > 0 ? ' · 🏆 신기록!' : '') + '</div>' +
+        '<div class="blitz-stats">' +
+        '<div class="blitz-stat"><span>정답</span><b id="blitzSolved">' + fmt(brec.solved) + '</b></div>' +
+        '<div class="blitz-stat"><span>퍼펙트</span><b id="blitzPerfect">' + fmt(brec.perfect) + '</b></div>' +
+        '<div class="blitz-stat"><span>최고 기록</span><b id="blitzBestN">' + fmt(sh.best) + '</b></div>' +
+        '</div>' +
+        '<div class="result-sub">누적 ' + fmt(sh.plays) + '판 · 최고 퍼펙트 ' + fmt(sh.bestPerfect || 0) + '문제' + (brec.manual ? ' · 중간 종료' : '') + '</div>' +
+        '<div class="blitz-share-line" id="blitzShareLine">' + esc(blitzShareLine(brec, sh.best)) + '</div>' +
+        '<div class="sheet-actions"><button class="btn-primary blitz-share-btn" type="button" data-act="blitz-share" id="blitzShareBtn">📋 한 줄 공유 복사</button>' +
+        '<button class="btn-ghost" type="button" data-act="blitz-again" id="blitzAgainBtn">한 번 더</button></div>' +
+        '<button class="link-btn" data-act="sheet-close">닫기</button></div>' + (brec.solved > 0 ? confettiHtml(16) : '');
     } else if (sh.kind === 'kifu-export') {
       h += '<div class="sheet-backdrop" data-act="sheet-close"></div>' +
         '<div class="sheet kifu-sheet" id="kifuExportSheet"><div class="sheet-handle"></div>' +
@@ -5932,10 +6150,11 @@ button { font-family: inherit; color: inherit; }
         '<div class="sheet-title">' + esc(p.title) + '</div>' +
         statHtml +
         ((state.dailySolved && p.id === HS.dailyPuzzleId(now())) ? '<div class="solved-challenge" id="solvedChallenge">📅 오늘의 사활 챌린지 완료 · 🔥 연속 ' + state.dailySolved.streak + '일' + (state.dailySolved.changed ? ' (스트릭 +1)' : ' (오늘 이미 완료)') + '</div>' : '') +
+        ((state.blitz && state.blitz.active) ? '<div class="solved-challenge" id="solvedBlitz">⏱ 타임어택 정답 ' + state.blitz.solved + '문제 · 남은 시간 ' + Math.floor(blitzLeftSec() / 60) + ':' + pad2(blitzLeftSec() % 60) + '</div>' : '') +
         '<div class="sheet-body">' + esc(p.success) + '</div>' +
         (p.note ? '<div class="sheet-note">' + esc(p.note) + '</div>' : '') +
         '<div class="sheet-actions">' +
-        (nid ? '<button class="btn-primary" data-act="pz-next">다음 문제</button>' : '') +
+        ((state.blitz && state.blitz.active) ? '<button class="btn-primary" data-act="pz-next">다음 문제로 계속 →</button>' : (nid ? '<button class="btn-primary" data-act="pz-next">다음 문제</button>' : '')) +
         '<button class="btn-ghost" data-act="pz-list">목록으로</button></div></div>' + confettiHtml(16);
     }
     h += '</div>';
@@ -6067,10 +6286,17 @@ button { font-family: inherit; color: inherit; }
       var rMov = rp.rec.moves.slice(0, rp.step);
       if (rp.branch && rp.branch.length) rMov = rMov.concat(rp.branch);
       var lastMove = rMov.length ? rMov[rMov.length - 1][1] : -1;
+      var rkeyMarks = [];
+      var rkList = rp.keys || [];
+      for (var rkm = 0; rkm < rkList.length; rkm++) {
+        var rkmv = rkList[rkm];
+        if (rkmv.step > rp.step) break;
+        if (rp.game.board[rkmv.p]) rkeyMarks.push({ p: rkmv.p, kind: rkmv.kind, step: rkmv.step, now: !!(rkmv.step === rp.step && rp.branchBase !== rp.step && !(rp.branch && rp.branch.length)) });
+      }
       return {
         size: rp.rec.size, board: rp.game.board, lastMove: lastMove,
         pending: -1, turnColor: rp.game.turn, hint: -1,
-        free: !!rp.free,
+        free: !!rp.free, keyMarks: rkeyMarks,
         showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
         numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(rMov) : null,
         recent: { on: !!st.recent, list: st.recent ? recentThree(rMov, rp.game.board) : [] }
@@ -6418,6 +6644,9 @@ button { font-family: inherit; color: inherit; }
         if (rec.result.winner === rec.humanColor) SFX.win(); else if (rec.result.winner !== 0) SFX.lose();
       } else SFX.win();
     }
+    /* 17차(v14): 한 줄 기력 리포트 저장 */
+    state.lastRec = rec || null;
+    state.lastFeedback = rec ? HS.gameFeedback(rec) : null;
     state.sheet = { kind: 'result', rec: rec };
     render();
   }
@@ -6652,12 +6881,133 @@ button { font-family: inherit; color: inherit; }
         state.dailySolved = null;
       }
       SFX.win();
+      /* 17차(v14): 사활 타임어택 — 맞힌 문제 수·퍼펙트 누적 */
+      if (state.blitz && state.blitz.active) {
+        state.blitz.solved = (state.blitz.solved || 0) + 1;
+        if ((pz.hintsUsed || 0) === 0 && (pz.wrongCount || 0) === 0) state.blitz.perfect = (state.blitz.perfect || 0) + 1;
+        state.blitz.solvedIds.push(pz.id);
+      }
       state.sheet = { kind: 'solved', puzzle: pz.p, hints: pz.hintsUsed || 0, wrong: pz.wrongCount || 0 };
       render();
       return;
     }
     state.pzFeedback = { type: 'info', text: res.reply >= 0 ? ('상대가 ' + HS.coordLabel(pz.size, res.reply) + '로 응수했습니다.') : '상대가 응수할 수 없어 한 수 쉽니다. 계속 이어서 두세요.' };
     render();
+  }
+
+  /* ─────────────────────────────── 17차(v14): 사활 타임어택 3분 모드 (hs:blitz) */
+  var BLITZ_DUR_MS = HS.BLITZ_MS || 180000;
+  function blitzLeftMs() {
+    var b = state.blitz;
+    if (!b || !b.active) return 0;
+    return Math.max(0, b.endsAt - now());
+  }
+  function blitzLeftSec() { return Math.ceil(blitzLeftMs() / 1000); }
+  function stopBlitzTimer() {
+    var b = state.blitz;
+    if (b && b.timer) { global.clearInterval(b.timer); b.timer = null; }
+  }
+  function updateBlitzUI() {
+    var chip = $('blitzChip');
+    var b = state.blitz;
+    if (!chip || !b) return;
+    var sec = blitzLeftSec();
+    chip.textContent = '⏱ ' + Math.floor(sec / 60) + ':' + pad2(sec % 60) + ' · 정답 ' + (b.solved || 0);
+    if (chip.classList) chip.classList.toggle('low', sec <= 20);
+  }
+  function blitzTick() {
+    var b = state.blitz;
+    if (!b || !b.active) { stopBlitzTimer(); return; }
+    if (now() >= b.endsAt) { finishBlitz(false); return; }
+    updateBlitzUI();
+  }
+  function blitzShareLine(rec, best) {
+    if (!rec) return '';
+    return '⏱ 한수 사활 타임어택 3분 — ' + rec.solved + '문제 정답 (퍼펙트 ' + rec.perfect + ') · 최고 ' + fmt(best || 0) + '문제';
+  }
+  function startBlitz() {
+    stopBlitzTimer();
+    if (state.sheet) state.sheet = null;
+    var firstId = HS.PUZZLES[0].id;
+    var b = { active: true, dur: BLITZ_DUR_MS, endsAt: now() + BLITZ_DUR_MS, startedAt: now(), solved: 0, perfect: 0, solvedIds: [], timer: null };
+    state.blitz = b;
+    b.timer = global.setInterval(blitzTick, 250);
+    openPuzzle(firstId);
+    updateBlitzUI();
+    toast('⏱ 사활 타임어택 3분 시작! 맞히면 다음 문제로 이어집니다.');
+    return b;
+  }
+  function finishBlitz(manual) {
+    var b = state.blitz;
+    if (!b || !b.active) return null;
+    stopBlitzTimer();
+    b.active = false;
+    var rec = { solved: b.solved || 0, perfect: b.perfect || 0, manual: !!manual, usedMs: Math.min(b.dur, Math.max(0, now() - b.startedAt)) };
+    var rr = HS.recordBlitzRun(rec, now());
+    state.blitzRecord = HS.loadBlitz();
+    state.blitz = null;
+    state.puzzle = null;
+    state.puzzleId = null;
+    state.pzFeedback = null;
+    state.pzHintLevel = 0;
+    state.pzHintPoint = -1;
+    state.pzSolution = -1;
+    state.pzWrong = null;
+    state.screen = 'puzzleList';
+    state.puzzles = HS.loadPuzzles();
+    state.sheet = { kind: 'blitz', rec: rec, best: rr.best, isBest: rr.isBest, plays: rr.plays, bestPerfect: rr.bestPerfect };
+    try { SFX.win(); } catch (e) { /* ignore */ }
+    render();
+    return rec;
+  }
+  function cancelBlitzOnLeave() {
+    if (state.blitz && state.blitz.active) { finishBlitz(true); state.sheet = null; }
+  }
+
+  /* ─────────────────────────────── 17차(v14): 복기 핵심 수(따냄·빅수) 계산 */
+  function computeReplayKeys(rec) {
+    var keys = [];
+    var ms = (rec && rec.moves) || [];
+    if (!ms.length) return keys;
+    var g = null;
+    try { g = new HS.GoGame({ size: rec.size, komi: rec.komi, handicap: rec.handicap || 0, mode: 'local' }); } catch (e) { return keys; }
+    var prevPct = 50;
+    try { prevPct = HS.estimatePosition(g).blackPct; } catch (e2) { prevPct = 50; }
+    for (var i = 0; i < ms.length; i++) {
+      var mv = ms[i];
+      var p = mv[1];
+      if (p < 0) {
+        var pr = g.pass(mv[0]);
+        if (pr && pr.scoring) break;
+        try { prevPct = HS.estimatePosition(g).blackPct; } catch (e3) { /* ignore */ }
+        continue;
+      }
+      var before = g.board.slice();
+      var res = g.play(p, mv[0]);
+      if (!res || !res.ok) {
+        try { prevPct = HS.estimatePosition(g).blackPct; } catch (e4) { /* ignore */ }
+        continue;
+      }
+      var cap = 0;
+      for (var j = 0; j < before.length; j++) if (before[j] && !g.board[j]) cap++;
+      var pct = prevPct;
+      try { pct = HS.estimatePosition(g).blackPct; } catch (e5) { pct = prevPct; }
+      var gain = mv[0] === 1 ? (pct - prevPct) : (prevPct - pct);
+      var swing = Math.abs(pct - prevPct);
+      prevPct = pct;
+      /* 판에 돌이 충분히 오른 뒤(14점 이상)에만 빅수(형세 급변)를 판정 — 초반 빈 판의 과민 반응 방지 */
+      var stonesOn = 0;
+      for (var sj = 0; sj < g.board.length; sj++) if (g.board[sj]) stonesOn++;
+      if (cap >= 2) keys.push({ step: i + 1, p: p, kind: 'capture', cap: cap, label: cap >= 4 ? '대량 따냄' : '따냄 ' + cap + '점' });
+      else if (cap === 1) keys.push({ step: i + 1, p: p, kind: 'capture', cap: 1, label: '따냄' });
+      else if (stonesOn >= 14 && (gain >= 8 || swing >= 12)) keys.push({ step: i + 1, p: p, kind: 'big', cap: 0, label: '빅수' });
+    }
+    if (keys.length > 12) {
+      keys.sort(function (a, b) { return ((b.cap || 0) * 10 + (b.kind === 'big' ? 8 : 0)) - ((a.cap || 0) * 10 + (a.kind === 'big' ? 8 : 0)); });
+      keys = keys.slice(0, 12);
+      keys.sort(function (a, b) { return a.step - b.step; });
+    }
+    return keys;
   }
 
   // ─────────────────────────────── 복기 진행 (자유 복기 · 가지치기)
@@ -6724,6 +7074,14 @@ button { font-family: inherit; color: inherit; }
       render();
       return;
     }
+    /* 17차(v14): 자동 재생 1×/2× 속도 토글 */
+    if (act === 'rv-speed') {
+      rp.speed = (rp.speed === 2) ? 1 : 2;
+      if (rp.playing) startReplayTimer();
+      SFX.tick();
+      render();
+      return;
+    }
     if (act === 'rv-first') rp.step = 0;
     else if (act === 'rv-prev') rp.step = Math.max(0, rp.step - 1);
     else if (act === 'rv-next') rp.step = Math.min(total, rp.step + 1);
@@ -6733,17 +7091,7 @@ button { font-family: inherit; color: inherit; }
         stopReplayTimer();
       } else {
         if (rp.step >= total) rp.step = 0;
-        rp.playing = true;
-        rp.timer = global.setInterval(function () {
-          var cur = state.replay;
-          if (!cur || state.screen !== 'replay') { stopReplayTimer(); return; }
-          if (cur.step >= cur.rec.moves.length) { stopReplayTimer(); render(); return; }
-          cur.step += 1;
-          if (cur.branchBase !== cur.step) { cur.branch = []; cur.branchBase = -1; }
-          rebuildReplay();
-          if (cur.step >= cur.rec.moves.length) stopReplayTimer();
-          render();
-        }, 650);
+        startReplayTimer();
       }
     }
     if (rp.branchBase !== rp.step) { rp.branch = []; rp.branchBase = -1; }
@@ -6753,6 +7101,24 @@ button { font-family: inherit; color: inherit; }
     render();
   }
 
+  /* 17차(v14): 자동 재생 타이머 — 1× 0.65초 · 2× 0.33초/수 */
+  function replayIntervalMs(rp) { return rp && rp.speed === 2 ? 330 : 650; }
+  function startReplayTimer() {
+    var rp = state.replay;
+    if (!rp) return;
+    if (rp.timer) { global.clearInterval(rp.timer); rp.timer = null; }
+    rp.playing = true;
+    rp.timer = global.setInterval(function () {
+      var cur = state.replay;
+      if (!cur || state.screen !== 'replay') { stopReplayTimer(); return; }
+      if (cur.step >= cur.rec.moves.length) { stopReplayTimer(); render(); return; }
+      cur.step += 1;
+      if (cur.branchBase !== cur.step) { cur.branch = []; cur.branchBase = -1; }
+      rebuildReplay();
+      if (cur.step >= cur.rec.moves.length) stopReplayTimer();
+      render();
+    }, replayIntervalMs(rp));
+  }
   function stopReplayTimer() {
     var rp = state.replay;
     if (rp && rp.timer) { global.clearInterval(rp.timer); rp.timer = null; }
@@ -6762,6 +7128,8 @@ button { font-family: inherit; color: inherit; }
   // ─────────────────────────────── 동작 처리
   function tab(v) {
     stopClock();
+    /* 17차(v14): 화면을 떠나면 진행 중인 사활 타임어택을 기록하고 종료 */
+    if (state.blitz && state.blitz.active) { finishBlitz(true); state.sheet = null; }
     if (state.game && state.screen === 'game' && state.game.phase !== 'ended') saveCurrentGame();
     if (state.screen === 'replay') stopReplayTimer();
     state.sheet = null;
@@ -6785,6 +7153,7 @@ button { font-family: inherit; color: inherit; }
         return;
       case 'go-home':
         stopClock();
+        cancelBlitzOnLeave();
         if (state.game && state.game.phase !== 'ended') saveCurrentGame();
         else if (state.game && state.game.phase === 'ended') clearSavedGame();
         state.sheet = null;
@@ -7035,7 +7404,7 @@ button { font-family: inherit; color: inherit; }
         var rec = state.sheet && state.sheet.rec;
         if (!rec) return;
         state.sheet = null;
-        state.replay = { rec: rec, step: rec.moves.length, game: null, timer: null, playing: false, free: false, branchBase: -1, branch: [] };
+        state.replay = { rec: rec, step: rec.moves.length, game: null, timer: null, playing: false, free: false, branchBase: -1, branch: [], speed: 1, keys: computeReplayKeys(rec) };
         rebuildReplay();
         state.screen = 'replay';
         render();
@@ -7049,6 +7418,8 @@ button { font-family: inherit; color: inherit; }
         return;
       case 'open-puzzle': openPuzzle(ds.id); return;
       case 'pz-list':
+        /* 17차(v14): 타임어택 중 목록으로 나가면 기록하고 결과 시트를 띄운다 */
+        if (state.blitz && state.blitz.active) { finishBlitz(true); return; }
         if (state.puzzle && state.puzzle.status !== 'solved' && state.puzzle.movesMade > 0) {
           /* 진행 중 문제는 저장하지 않는다 */
         }
@@ -7113,6 +7484,13 @@ button { font-family: inherit; color: inherit; }
         state.pzWrong = null;
         state.pzHintLevel = 0;
         state.pzHintPoint = -1;
+        /* 17차(v14): 타임어택 중이면 마지막 문제 뒤 첫 문제로 돌아가 이어 간다 */
+        if (state.blitz && state.blitz.active) {
+          if (now() >= state.blitz.endsAt) { finishBlitz(false); return; }
+          if (!nid) nid = HS.PUZZLES[0].id;
+          openPuzzle(nid);
+          return;
+        }
         if (nid) { openPuzzle(nid); } else { state.screen = 'puzzleList'; render(); }
         return;
       }
@@ -7120,7 +7498,7 @@ button { font-family: inherit; color: inherit; }
         var found = null;
         for (var i = 0; i < state.games.length; i++) if (state.games[i].id === ds.id) found = state.games[i];
         if (!found) return;
-        state.replay = { rec: found, step: 0, game: null, timer: null, playing: false, free: false, branchBase: -1, branch: [] };
+        state.replay = { rec: found, step: 0, game: null, timer: null, playing: false, free: false, branchBase: -1, branch: [], speed: 1, keys: computeReplayKeys(found) };
         rebuildReplay();
         state.screen = 'replay';
         render();
@@ -7143,10 +7521,42 @@ button { font-family: inherit; color: inherit; }
         render();
         return;
       }
-      case 'rv-first': case 'rv-prev': case 'rv-next': case 'rv-last': case 'rv-toggle':
+      case 'rv-first': case 'rv-prev': case 'rv-next': case 'rv-last': case 'rv-toggle': case 'rv-speed':
       case 'rv-free': case 'rv-brmove': case 'rv-bclear':
         replayAction(act);
         return;
+      /* 17차(v14): 복기 핵심 수로 점프 */
+      case 'rv-key': {
+        var krp = state.replay;
+        if (!krp) return;
+        var ks = parseInt(ds.step, 10);
+        if (!(ks >= 0)) return;
+        krp.step = Math.max(0, Math.min(krp.rec.moves.length, ks));
+        if (krp.branchBase !== krp.step) { krp.branch = []; krp.branchBase = -1; }
+        rebuildReplay();
+        SFX.tick();
+        render();
+        return;
+      }
+      /* 17차(v14): 사활 타임어택 3분 모드 */
+      case 'blitz-start': startBlitz(); return;
+      case 'blitz-stop': finishBlitz(true); return;
+      case 'blitz-again': startBlitz(); return;
+      case 'blitz-share': {
+        var bsh = state.sheet;
+        if (!bsh || bsh.kind !== 'blitz') return;
+        copyText(blitzShareLine(bsh.rec, bsh.best), '타임어택 기록을 복사했습니다.');
+        return;
+      }
+      /* 17차(v14): 대국 한 줄 기력 리포트 공유 복사 */
+      case 'feedback-share': {
+        var fsh = state.sheet;
+        var frec = (fsh && fsh.kind === 'result' && fsh.rec) ? fsh.rec : state.lastRec;
+        if (!frec) return;
+        var fline = '♟ 한수 · 정통 바둑 — ' + HS.gameFeedback(frec).line;
+        copyText(fline, '한 줄 기력 리포트를 복사했습니다.');
+        return;
+      }
       case 'ai3':
         runAi3();
         return;
@@ -7337,6 +7747,8 @@ button { font-family: inherit; color: inherit; }
   /* Android 하드웨어 뒤로가기: 시트 → 착수 확인 → 홈 → 앱 종료 */
   global.__hsBackGame = function () {
     try {
+      /* 17차(v14): 타임어택 중 뒤로가기 → 기록하고 종료 */
+      if (state.blitz && state.blitz.active) { finishBlitz(true); return true; }
       if (state.sheet) { state.sheet = null; render(); return true; }
       if (state.pending >= 0) { state.pending = -1; render(); return true; }
       if (state.screen === 'meiguk') { action('mg-list'); return true; }
@@ -7352,7 +7764,10 @@ button { font-family: inherit; color: inherit; }
     render: render,
     state: state,
     onSelectChange: onSelectChange,
-    boardView: boardView
+    boardView: boardView,
+    /* 17차(v14): 복기 자동 재생 간격(1×/2× ms)·핵심 수 계산 노출 */
+    replayIntervalMs: replayIntervalMs,
+    computeReplayKeys: computeReplayKeys
   };
 
   if (doc && doc.readyState === 'complete') boot();

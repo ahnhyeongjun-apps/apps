@@ -845,6 +845,85 @@ html[data-theme="dark"] .ct-chip.on { background: var(--gold); color: #1A1D24; }
 .ocard[data-card-theme="forest"] .ocard-kicker, .ocard[data-card-theme="forest"] .ocard-book, .ocard[data-card-theme="forest"] .ocard-ref { color: #E7D3A0; }
 .ocard[data-card-theme="forest"] .ocard-text { color: #F6EFD9; }
 .ocard[data-card-theme="forest"] .ocard-foot { color: #D3CBA8; }
+
+/* ── 14차(v13): 오디오 즐겨찾기 모아 듣기 · 66권 인물/키워드 사전 · 읽기 통계 리포트 ── */
+.aud-fav-add { font-size: 18px; line-height: 1; }
+.aud-fav-add.on { background: var(--gold-bg); border-color: var(--gold-l); color: var(--gold-d); }
+.aud-fav-btn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 3px; min-height: 32px; padding: 0 9px; border-radius: 99px; border: 1px solid var(--gold-l); background: var(--gold-bg); color: var(--gold-d); font-size: 11.5px; font-weight: 800; white-space: nowrap; }
+
+.afv-count { flex: none; display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px; border-radius: 99px; background: var(--gold-bg); border: 1px solid var(--gold-l); color: var(--gold-d); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.afv-desc { margin: 0 0 10px; font-size: 12.5px; color: var(--muted); line-height: 1.5; word-break: keep-all; }
+.afv-acts { display: flex; gap: 8px; margin-bottom: 10px; }
+.afv-all, .afv-clear { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 8px; border-radius: 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.afv-all { background: var(--navy); color: #FBF3E2; }
+html[data-theme="dark"] .afv-all { background: var(--gold); color: #1A1D24; }
+.afv-clear { background: var(--card); border: 1px solid var(--line); color: var(--ink); }
+.afv-all:disabled, .afv-clear:disabled { opacity: .45; }
+.afv-list { display: flex; flex-direction: column; gap: 8px; }
+.afv-row { display: flex; align-items: stretch; gap: 6px; }
+.afv-play { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; padding: 10px 12px; min-height: 58px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); color: var(--ink); text-align: left; box-shadow: var(--sh-1); }
+.afv-play:active { transform: scale(.99); }
+.afv-book { font-size: 11.5px; font-weight: 800; color: var(--gold-d); }
+.afv-text { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.45; word-break: keep-all; }
+.afv-del { flex: none; width: 44px; min-height: 44px; align-self: center; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font-size: 14px; font-weight: 800; }
+.afv-empty { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; padding: 22px 10px 14px; }
+
+/* 66권 인물·키워드 사전 카드 */
+.dc-wrap { padding: 14px 20px 0; }
+.dc-card { padding: 14px 14px 12px; }
+.dc-search { display: flex; align-items: center; gap: 6px; margin-top: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 0 10px; min-height: 44px; box-shadow: var(--inset-field); }
+.dc-search input { flex: 1 1 auto; min-width: 0; border: 0; outline: 0; background: none; min-height: 42px; font-size: 13.5px; color: var(--ink); }
+.dc-search input::placeholder { color: var(--muted); }
+.dc-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.dc-clr { flex: none; min-width: 36px; min-height: 36px; border-radius: 10px; color: var(--muted); font-size: 13px; }
+.dc-count { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.dc-list { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
+.dc-item { border: 1px solid var(--line); border-radius: 13px; background: var(--bg); padding: 8px 10px; box-shadow: var(--sh-1); }
+.dc-item.hit { border-color: var(--gold-l); background: var(--gold-bg); }
+.dc-open { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 44px; text-align: left; color: var(--ink); }
+.dc-no { flex: none; min-width: 28px; height: 28px; padding: 0 5px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; background: var(--navy); color: #FBF3E2; font-size: 11px; font-weight: 800; }
+html[data-theme="dark"] .dc-no { background: var(--gold); color: #1A1D24; }
+.dc-name { flex: 1 1 auto; min-width: 0; font-family: var(--serif); font-size: 15px; font-weight: 800; color: var(--navy); }
+.dc-item.hit .dc-name { color: var(--navy); }
+.dc-go { flex: none; font-size: 12px; font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+.dc-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.dc-tag { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 40px; padding: 0 9px; border-radius: 99px; font-size: 11.5px; font-weight: 700; white-space: nowrap; border: 1px solid transparent; }
+.dc-tag.person { background: var(--card); border-color: var(--line); color: var(--ink); }
+.dc-tag.key { background: var(--teal-bg); color: var(--teal); font-weight: 800; }
+.dc-tag:active { transform: scale(.97); }
+.dc-empty { text-align: center; color: var(--muted); font-size: 13px; line-height: 1.7; padding: 20px 10px 12px; }
+
+/* 연말/월간 읽기 통계 리포트 카드 */
+.st-wrap { padding: 14px 20px 0; }
+.st-card { padding: 14px 14px 12px; }
+.st-tabs { display: flex; gap: 4px; margin-top: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 3px; }
+.st-tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.st-tab.on { background: var(--navy); color: #FBF3E2; font-weight: 800; }
+html[data-theme="dark"] .st-tab.on { background: var(--gold); color: #1A1D24; }
+.st-body { margin-top: 10px; }
+.st-tiles { display: flex; gap: 6px; }
+.st-tile { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 9px 4px 8px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.st-cap { font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.st-val { font-size: 19px; font-weight: 800; color: var(--navy); line-height: 1.2; font-variant-numeric: tabular-nums; }
+.st-unit { font-size: 10.5px; font-weight: 700; color: var(--gold-d); }
+.st-bars { display: flex; align-items: flex-end; gap: 2px; height: 76px; margin-top: 12px; padding: 6px 6px 0; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.st-bar { flex: 1 1 0; min-width: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 3px; }
+.st-bar i { display: block; width: 100%; max-width: 22px; border-radius: 4px 4px 2px 2px; background: linear-gradient(180deg, var(--gold), #D9B25F); min-height: 2px; }
+.st-bar.zero i { background: var(--line); }
+.st-bar b { font-size: 8.5px; font-weight: 700; color: var(--muted); line-height: 1; }
+.st-lines { display: flex; flex-direction: column; gap: 5px; margin-top: 10px; }
+.st-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--ink); line-height: 1.45; }
+.st-line span { color: var(--muted); font-weight: 600; }
+.st-line b { color: var(--navy); font-weight: 800; white-space: nowrap; }
+.st-prog { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.st-prog-track { flex: 1 1 auto; height: 8px; border-radius: 99px; background: var(--gold-bg); overflow: hidden; box-shadow: var(--inset-field); }
+.st-prog-track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--gold), #D9B25F); }
+.st-prog-lbl { flex: none; font-size: 11.5px; font-weight: 800; color: var(--gold-d); white-space: nowrap; }
+.st-acts { display: flex; gap: 8px; margin-top: 12px; }
+.st-btn { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 0 8px; border-radius: 12px; font-size: 12.5px; font-weight: 800; white-space: nowrap; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
+.st-btn.primary { background: var(--navy); border-color: var(--navy); color: #FBF3E2; }
+html[data-theme="dark"] .st-btn.primary { background: var(--gold); border-color: var(--gold); color: #1A1D24; }
+.st-msg { margin: 8px 0 0; font-size: 12px; color: var(--gold-d); line-height: 1.5; min-height: 18px; word-break: keep-all; }
 </style>
 </head>
 <body>
@@ -985,6 +1064,41 @@ html[data-theme="dark"] .ct-chip.on { background: var(--gold); color: #1A1D24; }
       </div>
     </div>
 
+    <div class="dc-wrap" id="dictWrap">
+      <div class="plan-card dc-card" id="dictCard" aria-labelledby="dictTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">66권 인물 · 핵심 키워드 사전</span><h2 class="plan-title" id="dictTitle">궁금한 인물과 키워드로 바로 찾아요</h2></div>
+          <span class="cu-pct" id="dictTop" role="status" aria-live="polite">66권</span>
+        </div>
+        <div class="dc-search">
+          <input id="dictQ" type="search" placeholder="인물·키워드·권명 검색 (예: 다윗, 사랑, 요나)" aria-label="성경 인물·키워드·권명 검색" autocomplete="off">
+          <button type="button" class="dc-clr" id="dictClr" aria-label="사전 검색어 지우기" hidden>✕</button>
+        </div>
+        <p class="dc-count" id="dictCount" role="status" aria-live="polite"></p>
+        <div class="dc-list" id="dictList" role="group" aria-label="66권 인물·키워드 사전 카드 · 탭하면 해당 권 읽기"></div>
+        <p class="dc-empty" id="dictEmpty" hidden>검색 결과가 없어요. 인물 이름이나 키워드를 짧게 넣어 보세요.</p>
+      </div>
+    </div>
+
+    <div class="st-wrap" id="statsWrap">
+      <div class="plan-card st-card" id="statsCard" aria-labelledby="statsTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">읽기 통계 리포트</span><h2 class="plan-title" id="statsTitle">이번 달 · 올해 읽기 기록을 카드로</h2></div>
+          <span class="cu-pct" id="statsPeriod">2027년 1월</span>
+        </div>
+        <div class="st-tabs" id="statsTabs" role="group" aria-label="통계 기간 선택">
+          <button type="button" class="st-tab on" data-stats-range="month" aria-pressed="true">이번 달</button>
+          <button type="button" class="st-tab" data-stats-range="year" aria-pressed="false">올해</button>
+        </div>
+        <div class="st-body" id="statsBody" aria-live="polite"></div>
+        <div class="st-acts">
+          <button type="button" class="st-btn primary" id="btnStatsPng">리포트 카드 PNG 저장</button>
+          <button type="button" class="st-btn" id="btnStatsCopy">리포트 복사</button>
+        </div>
+        <p class="st-msg" id="statsMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
     <div class="qz-wrap" id="quizWrap">
       <div class="plan-card qz-card" id="quizCard" aria-labelledby="quizTitle">
         <div class="plan-head">
@@ -1110,6 +1224,7 @@ html[data-theme="dark"] .ct-chip.on { background: var(--gold); color: #1A1D24; }
       <span class="lbl">오디오 낭독</span>
       <button type="button" class="aud-top-btn" id="openCardBtn" aria-haspopup="dialog" aria-controls="cardSheet" aria-label="오늘의 묵상 카드 열기">✦ 묵상 카드</button>
       <button type="button" class="aud-top-btn" id="audTopBtn" aria-controls="audBar" aria-expanded="false" aria-label="오디오 낭독 듣기">🎧 듣기</button>
+      <button type="button" class="aud-top-btn" id="audFavTopBtn" aria-haspopup="dialog" aria-controls="audFavSheet" aria-label="저장한 구절 모아 듣기">⭐ 모아 듣기 <span id="audFavTopN">0</span></button>
     </div>
     <div class="r-img"><img id="rImg" alt=""><span class="badge" id="rBadge"></span></div>
     <div class="r-body">
@@ -1151,6 +1266,7 @@ html[data-theme="dark"] .ct-chip.on { background: var(--gold); color: #1A1D24; }
         <span class="aud-repeat-badge" id="audRepeatBadge" role="status" aria-live="off" hidden>🔁 한 권 반복</span>
         <span class="aud-remain" id="audRemain" role="status" aria-live="off">남은 0문장</span>
         <span class="aud-now" id="audNow" role="status" aria-live="polite">문장 0 / 0</span>
+        <button type="button" class="aud-fav-btn" id="audFavBtn" aria-haspopup="dialog" aria-controls="audFavSheet" aria-label="저장한 구절 모아 듣기">⭐ <span id="audFavN">0</span></button>
         <button type="button" class="aud-cont" id="audContBtn" aria-pressed="false" aria-label="연속 듣기 꺼짐">연속 듣기</button>
       </div>
       <div class="aud-row aud-row-ctl">
@@ -1158,6 +1274,7 @@ html[data-theme="dark"] .ct-chip.on { background: var(--gold); color: #1A1D24; }
         <button type="button" class="aud-play" id="audPlay" aria-label="재생"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.4v13.2L19 12z"/></svg><span>재생</span></button>
         <button type="button" class="aud-ic" id="audNext" aria-label="다음 문장"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.6 5H18v14h-2.4zM5 5.6v12.8L14.6 12z"/></svg></button>
         <button type="button" class="aud-ic" id="audStop" aria-label="정지"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.4"/></svg></button>
+        <button type="button" class="aud-ic aud-fav-add" id="audFavAdd" aria-pressed="false" aria-label="지금 문장을 오디오 즐겨찾기에 저장">☆</button>
       </div>
       <div class="aud-row aud-row-speed">
         <span class="aud-speed-lbl">배속</span>
@@ -1276,6 +1393,24 @@ html[data-theme="dark"] .ct-chip.on { background: var(--gold); color: #1A1D24; }
 </div>
 
 <!-- 10차(v9): 오늘의 묵상 카드 시트 (양피지·금박 · 복사/공유/PNG 저장) -->
+<!-- 14차(v13): 저장한 구절 모아 듣기 시트 (sb:audioFav) -->
+<div class="info-sheet" id="audFavSheet" role="dialog" aria-modal="true" aria-labelledby="audFavSheetTitle" hidden>
+  <div class="info-panel">
+    <div class="info-head">
+      <h2 id="audFavSheetTitle">저장한 구절 모아 듣기</h2>
+      <span class="afv-count" id="audFavCount">0개</span>
+      <button type="button" class="info-x" id="btnCloseAudFav" aria-label="저장한 구절 시트 닫기">✕</button>
+    </div>
+    <p class="afv-desc">오디오 낭독 바에서 [☆ 지금 문장 저장]으로 담은 구절이에요. 하나를 누르면 그 구절부터 바로 들려드리고, [전체 이어 듣기]는 저장한 순서대로 차례로 들려드려요. (이 기기에만 저장)</p>
+    <div class="afv-acts">
+      <button type="button" class="afv-all" id="audFavPlayAll">▶ 전체 이어 듣기</button>
+      <button type="button" class="afv-clear" id="audFavClear">모두 비우기</button>
+    </div>
+    <div class="afv-list" id="audFavList" role="group" aria-label="저장한 구절 목록"></div>
+    <p class="afv-empty" id="audFavEmpty" hidden>아직 저장한 구절이 없어요.<br>책을 열고 오디오 낭독 바에서 [☆ 지금 문장 저장]을 누르면 여기에 모여요.</p>
+  </div>
+</div>
+
 <div class="info-sheet" id="cardSheet" role="dialog" aria-modal="true" aria-labelledby="cardSheetTitle" hidden>
   <div class="info-panel card-panel">
     <div class="info-head">
@@ -1567,6 +1702,7 @@ function renderStreak(){
 }
 function recordReadingDay(){
   const t = localDateKey(new Date());
+  recordDayLog(t);
   if (streakList.indexOf(t) >= 0) { renderStreak(); return; }
   streakList.push(t);
   streakList.sort();
@@ -2847,6 +2983,7 @@ function audSpeak(idx){
 }
 function audOnSentenceEnd(idx){
   if (audState !== 'playing' || idx !== audIdx) return;
+  if (audFavLimit && cur === audFavLimit.no && idx >= audFavLimit.end) { audFavAdvance(); return; }
   if (idx + 1 < audSents.length) { audSpeak(idx + 1); return; }
   audOnBookEnd();
 }
@@ -2946,6 +3083,7 @@ function audStopInternal(hide){
   audSleepCancelFade();
   try { if (audHasSpeech()) window.speechSynthesis.cancel(); } catch (e) {}
   audClearHighlight();
+  audFavQueue = null; audFavPos = -1; audFavLimit = null; audFavJumping = false;
   if (hide !== false) { audOpen = false; audSetOpen = false; }
   audRender();
 }
@@ -2963,6 +3101,9 @@ function audCancelSpeech(){
   audSleepCancelFade();
   try { if (audHasSpeech()) window.speechSynthesis.cancel(); } catch (e) {}
   audClearHighlight();
+  audFavLimit = null;
+  if (!audFavJumping) { audFavQueue = null; audFavPos = -1; }
+  audFavJumping = false;
   audOpen = false;
   audSetOpen = false;
   audRender();
@@ -4325,6 +4466,636 @@ $('#cardThemePick').addEventListener('click', e => {
   const b = e.target.closest('.ct-chip');
   if (b) setCardTheme(b.dataset.cardTheme);
 });
+
+/* ═══════════════════════════════════════════════════════════════
+   14차(v13): 오디오 낭독 즐겨찾기 모아 듣기(sb:audioFav) ·
+             66권 인물/핵심 키워드 사전 · 연말/월간 읽기 통계 리포트
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ── 1) 오디오 즐겨찾기 구절 모아 듣기 (sb:audioFav) ── */
+const AUD_FAV_MAX = 50;
+let audioFavs = (function(){
+  let raw = null; try { raw = localStorage.getItem('sb:audioFav'); } catch (e) { raw = null; }
+  let parsed = null; try { parsed = raw === null ? null : JSON.parse(raw); } catch (e2) { parsed = null; }
+  const out = [];
+  const src = Array.isArray(parsed) ? parsed : [];
+  const seen = {};
+  for (let i = 0; i < src.length && out.length < AUD_FAV_MAX; i++) {
+    const e = src[i];
+    if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+    const no = Number(e.no);
+    if (!(Number.isInteger(no) && no >= 1 && no <= 66)) continue;
+    const idx = Number(e.idx);
+    if (!Number.isInteger(idx) || idx < 0) continue;
+    let end = Number(e.end);
+    if (!Number.isInteger(end) || end < idx) end = idx;
+    const text = typeof e.text === 'string' ? e.text.replace(/\s+/g, ' ').trim().slice(0, 120) : '';
+    if (!text) continue;
+    let id = (typeof e.id === 'string' && /^[A-Za-z0-9_-]{1,32}$/.test(e.id) && !seen[e.id]) ? e.id : ('af' + no + '_' + idx);
+    while (seen[id]) id += 'x';
+    seen[id] = 1;
+    out.push({ id: id, no: no, idx: idx, end: end, text: text, at: Number(e.at) || 0 });
+  }
+  let same = false;
+  try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(out); } catch (e3) { same = false; }
+  if (!same) LS.set('sb:audioFav', out);
+  return out;
+})();
+function saveAudioFav(){ LS.set('sb:audioFav', audioFavs); }
+function audioFavIndexById(id){ for (let i = 0; i < audioFavs.length; i++) if (audioFavs[i].id === id) return i; return -1; }
+function audioFavIndexOf(no, idx){ for (let i = 0; i < audioFavs.length; i++) if (audioFavs[i].no === no && audioFavs[i].idx === idx) return i; return -1; }
+let audFavQueue = null;   /* 저장한 구절 이어 듣기 대기열 */
+let audFavPos = -1;
+let audFavLimit = null;   /* { no, end } — 이 문장이 끝나면 다음 저장 구절로 */
+let audFavJumping = false;
+
+function audioFavDateLabel(at){
+  if (!at) return '';
+  const d = new Date(at);
+  return (d.getMonth() + 1) + '.' + d.getDate();
+}
+function renderAudioFav(){
+  const n = audioFavs.length;
+  const sp = document.getElementById('audFavN');
+  if (sp) sp.textContent = String(n);
+  const btn = document.getElementById('audFavBtn');
+  if (btn) { btn.setAttribute('aria-label', '저장한 구절 모아 듣기 ' + n + '개'); btn.setAttribute('title', '저장한 구절 모아 듣기 ' + n + '개'); }
+  const topN = document.getElementById('audFavTopN');
+  if (topN) topN.textContent = String(n);
+  const add = document.getElementById('audFavAdd');
+  if (add) {
+    const has = !!(cur && audIdx >= 0 && audioFavIndexOf(cur, audIdx) >= 0);
+    add.classList.toggle('on', has);
+    add.setAttribute('aria-pressed', has ? 'true' : 'false');
+    add.textContent = has ? '★' : '☆';
+    add.setAttribute('aria-label', has ? '지금 문장을 오디오 즐겨찾기에서 빼기' : '지금 문장을 오디오 즐겨찾기에 저장');
+  }
+  renderAudioFavSheet();
+}
+function renderAudioFavSheet(){
+  const list = document.getElementById('audFavList');
+  if (!list) return;
+  const cnt = document.getElementById('audFavCount');
+  if (cnt) cnt.textContent = audioFavs.length + '개';
+  const allBtn = document.getElementById('audFavPlayAll');
+  if (allBtn) allBtn.disabled = audioFavs.length === 0;
+  const clrBtn = document.getElementById('audFavClear');
+  if (clrBtn) clrBtn.disabled = audioFavs.length === 0;
+  const empty = document.getElementById('audFavEmpty');
+  if (empty) empty.hidden = audioFavs.length > 0;
+  if (!audioFavs.length) { list.innerHTML = ''; return; }
+  list.innerHTML = audioFavs.map(function(f){
+    const b = BOOKS[f.no - 1];
+    const when = audioFavDateLabel(f.at);
+    return '<div class="afv-row" data-afv-row="' + esc(f.id) + '">' +
+      '<button type="button" class="afv-play" data-afv-play="' + esc(f.id) + '" aria-label="' + esc(b.no + ' ' + b.ko + ' 저장 구절 듣기 · ' + f.text.slice(0, 24)) + '">' +
+        '<span class="afv-book">' + b.no + ' ' + esc(b.ko) + ' · ' + (f.idx + 1) + '번째 문장' + (when ? ' · ' + esc(when) : '') + '</span>' +
+        '<span class="afv-text">' + esc(f.text) + '</span></button>' +
+      '<button type="button" class="afv-del" data-afv-del="' + esc(f.id) + '" aria-label="' + esc(b.ko + ' 저장 구절 빼기') + '">✕</button></div>';
+  }).join('');
+}
+function toggleAudioFav(){
+  if (!cur || !BOOKS[cur - 1]) { showToastSafe('먼저 책을 열어 문장을 골라 주세요'); return; }
+  if (!audSents.length) { showToastSafe('이 책에는 저장할 문장이 없어요'); return; }
+  let idx = audIdx;
+  if (!(Number.isInteger(idx) && idx >= 0 && idx < audSents.length)) {
+    const on = document.querySelector('#readerView .aud-sent.aud-on');
+    idx = on ? Number(on.dataset.aud) : 0;
+    if (!(Number.isInteger(idx) && idx >= 0 && idx < audSents.length)) idx = 0;
+  }
+  const ex = audioFavIndexOf(cur, idx);
+  if (ex >= 0) {
+    audioFavs.splice(ex, 1);
+    saveAudioFav(); renderAudioFav();
+    showToastSafe('저장한 구절에서 뺐어요');
+    return;
+  }
+  if (audioFavs.length >= AUD_FAV_MAX) { showToastSafe('오디오 즐겨찾기는 ' + AUD_FAV_MAX + '개까지 저장돼요'); return; }
+  let id = 'af' + cur + '_' + idx;
+  while (audioFavIndexById(id) >= 0) id += 'x';
+  const s = audSents[idx];
+  audioFavs.push({ id: id, no: cur, idx: idx, end: idx, text: String(s.text || '').slice(0, 120), at: Date.now() });
+  saveAudioFav(); renderAudioFav();
+  showToastSafe(BOOKS[cur - 1].ko + ' · ' + (idx + 1) + '번째 문장을 즐겨찾기에 저장했어요');
+}
+function deleteAudioFav(id){
+  const i = audioFavIndexById(id);
+  if (i < 0) return;
+  const f = audioFavs.splice(i, 1)[0];
+  saveAudioFav(); renderAudioFav();
+  showToastSafe(BOOKS[f.no - 1].ko + ' 저장 구절을 뺐어요');
+}
+function clearAudioFav(){
+  if (!audioFavs.length) return;
+  const n = audioFavs.length;
+  audioFavs = [];
+  saveAudioFav(); renderAudioFav();
+  showToastSafe('저장한 구절 ' + n + '개를 모두 비웠어요');
+}
+function openAudioFavSheet(){ renderAudioFavSheet(); const sh = document.getElementById('audFavSheet'); if (sh) sh.hidden = false; }
+function closeAudioFavSheet(){ const sh = document.getElementById('audFavSheet'); if (sh) sh.hidden = true; }
+function audFavStartItem(f){
+  if (!f) return;
+  if (!audHasSpeech()) { audShowUnsupported(); return; }
+  if (cur !== f.no) { audFavJumping = true; openBook(f.no); }
+  audFavLimit = { no: f.no, end: f.end };
+  audOpen = true;
+  audStartFrom(f.idx);
+  const b = BOOKS[f.no - 1];
+  showToastSafe('저장한 구절 · ' + b.ko + ' ' + (f.idx + 1) + '번째 문장');
+}
+function playAudioFav(id){
+  const i = audioFavIndexById(id);
+  if (i < 0) return;
+  closeAudioFavSheet();
+  audFavQueue = audioFavs.slice();
+  audFavPos = i;
+  audFavStartItem(audFavQueue[audFavPos]);
+}
+function playAllAudioFav(){
+  if (!audioFavs.length) { showToastSafe('먼저 문장을 저장해 주세요'); return; }
+  closeAudioFavSheet();
+  audFavQueue = audioFavs.slice();
+  audFavPos = 0;
+  audFavStartItem(audFavQueue[0]);
+}
+function audFavAdvance(){
+  if (!audFavQueue) { audFavLimit = null; return false; }
+  audFavPos++;
+  if (audFavPos >= audFavQueue.length) {
+    audFavQueue = null; audFavPos = -1; audFavLimit = null;
+    audStopInternal(true);
+    showToastSafe('저장한 구절을 모두 들었어요');
+    return true;
+  }
+  audFavStartItem(audFavQueue[audFavPos]);
+  return true;
+}
+/* 현재 문장이 즐겨찾기로 저장돼 있는지 버튼에 반영되도록 audRender 끝에서 함께 갱신 */
+(function(){
+  const origAudRender = audRender;
+  audRender = function(){ origAudRender.apply(null, arguments); renderAudioFav(); };
+})();
+document.getElementById('audFavAdd').addEventListener('click', toggleAudioFav);
+document.getElementById('audFavBtn').addEventListener('click', openAudioFavSheet);
+document.getElementById('audFavTopBtn').addEventListener('click', openAudioFavSheet);
+document.getElementById('btnCloseAudFav').addEventListener('click', closeAudioFavSheet);
+document.getElementById('audFavSheet').addEventListener('click', function(e){ if (e.target === document.getElementById('audFavSheet')) closeAudioFavSheet(); });
+document.getElementById('audFavPlayAll').addEventListener('click', playAllAudioFav);
+document.getElementById('audFavClear').addEventListener('click', clearAudioFav);
+document.getElementById('audFavList').addEventListener('click', function(e){
+  const pl = e.target.closest('[data-afv-play]');
+  if (pl) { playAudioFav(pl.dataset.afvPlay); return; }
+  const dl = e.target.closest('[data-afv-del]');
+  if (dl) deleteAudioFav(dl.dataset.afvDel);
+});
+
+/* ── 2) 66권 성경 인물 · 핵심 키워드 사전 (오프라인 색인) ── */
+const SB_DICT = [
+  { no: 1, p: ['아담', '하와', '노아', '아브라함', '이삭', '야곱', '요셉'], k: ['창조', '에덴', '홍수', '약속'] },
+  { no: 2, p: ['모세', '아론', '바로'], k: ['출애굽', '유월절', '홍해', '십계명'] },
+  { no: 3, p: ['모세', '아론'], k: ['제사', '거룩', '속죄', '절기'] },
+  { no: 4, p: ['모세', '아론', '미리암', '여호수아', '갈렙'], k: ['광야', '만나', '인구조사', '축복'] },
+  { no: 5, p: ['모세', '여호수아'], k: ['사랑', '순종', '언약', '고별설교'] },
+  { no: 6, p: ['여호수아', '라합', '갈렙'], k: ['가나안', '여리고', '분배', '담대'] },
+  { no: 7, p: ['드보라', '기드온', '입다', '삼손'], k: ['사사', '구원', '용기', '순환'] },
+  { no: 8, p: ['룻', '나오미', '보아스'], k: ['충성', '보리밭', '기업무를자', '가정'] },
+  { no: 9, p: ['사무엘', '사울', '다윗', '골리앗', '한나'], k: ['왕정', '기름부음', '마음', '다윗과골리앗'] },
+  { no: 10, p: ['다윗', '요나단', '밧세바', '나단'], k: ['언약', '예루살렘', '회개', '찬양'] },
+  { no: 11, p: ['솔로몬', '엘리야', '아합', '이세벨'], k: ['성전', '지혜', '분열', '갈멜산'] },
+  { no: 12, p: ['엘리사', '히스기야', '요시야'], k: ['예언', '포로', '성전멸망', '회개'] },
+  { no: 13, p: ['다윗', '아사프'], k: ['족보', '예배', '성전준비', '감사'] },
+  { no: 14, p: ['솔로몬', '히스기야', '요시야', '고레스'], k: ['성전', '개혁', '겸손', '회복'] },
+  { no: 15, p: ['스룹바벨', '에스라', '고레스'], k: ['귀향', '성전재건', '말씀', '회복'] },
+  { no: 16, p: ['느헤미야', '에스라'], k: ['성벽재건', '기도', '협력', '기쁨'] },
+  { no: 17, p: ['에스더', '모르드개', '하만', '아하수에로'], k: ['용기', '부림절', '섭리', '왕비'] },
+  { no: 18, p: ['욥', '엘리바스', '빌닷', '소발'], k: ['고난', '신뢰', '질문', '회복'] },
+  { no: 19, p: ['다윗', '아삽', '고라자손'], k: ['찬양', '기도', '목자', '탄식'] },
+  { no: 20, p: ['솔로몬'], k: ['지혜', '교훈', '경외', '선택'] },
+  { no: 21, p: ['전도자', '솔로몬'], k: ['헛됨', '때', '선물', '경외'] },
+  { no: 22, p: ['신랑', '신부'], k: ['사랑', '노래', '아름다움', '봄'] },
+  { no: 23, p: ['이사야', '히스기야'], k: ['거룩', '소망', '임마누엘', '독수리'] },
+  { no: 24, p: ['예레미야', '바룩'], k: ['눈물', '회개', '새언약', '소망'] },
+  { no: 25, p: ['예레미야'], k: ['탄식', '자비', '새아침', '소망'] },
+  { no: 26, p: ['에스겔'], k: ['환상', '마른뼈', '새마음', '새영'] },
+  { no: 27, p: ['다니엘', '하나냐', '미사엘', '아사랴', '느부갓네살'], k: ['충성', '사자굴', '풀무불', '환상'] },
+  { no: 28, p: ['호세아', '고멜'], k: ['사랑', '회복', '인애', '돌아옴'] },
+  { no: 29, p: ['요엘'], k: ['메뚜기', '회개', '성령', '회복'] },
+  { no: 30, p: ['아모스'], k: ['정의', '공의', '예배', '정직'] },
+  { no: 31, p: ['오바댜'], k: ['에돔', '교만', '심판', '회복'] },
+  { no: 32, p: ['요나', '니느웨'], k: ['순종', '용서', '도망', '회개'] },
+  { no: 33, p: ['미가'], k: ['정의', '인자', '겸손', '베들레헴'] },
+  { no: 34, p: ['나훔'], k: ['니느웨', '피난처', '공의', '심판'] },
+  { no: 35, p: ['하박국'], k: ['질문', '믿음', '기쁨', '신뢰'] },
+  { no: 36, p: ['스바냐'], k: ['겸손', '기쁨', '노래', '심판'] },
+  { no: 37, p: ['학개', '스룹바벨', '여호수아'], k: ['성전재건', '우선순위', '용기', '영광'] },
+  { no: 38, p: ['스가랴'], k: ['환상', '성령', '평화', '왕'] },
+  { no: 39, p: ['말라기'], k: ['사랑', '회복', '십일조', '의로운해'] },
+  { no: 40, p: ['예수님', '마리아', '요셉', '베드로', '동방박사'], k: ['하나님나라', '팔복', '임마누엘', '제자'] },
+  { no: 41, p: ['예수님', '베드로', '제자들'], k: ['섬김', '복음', '기적', '믿음'] },
+  { no: 42, p: ['예수님', '마리아', '삭개오', '선한사마리아인'], k: ['긍휼', '잃은양', '탄생', '용서'] },
+  { no: 43, p: ['예수님', '세례요한', '마르다', '마리아', '도마'], k: ['빛', '생명', '사랑', '길진리생명'] },
+  { no: 44, p: ['베드로', '바울', '스데반', '루디아'], k: ['성령', '오순절', '선교', '교회'] },
+  { no: 45, p: ['바울'], k: ['은혜', '믿음', '의로움', '사랑'] },
+  { no: 46, p: ['바울'], k: ['사랑', '부활', '은사', '하나됨'] },
+  { no: 47, p: ['바울'], k: ['위로', '약함', '새피조물', '능력'] },
+  { no: 48, p: ['바울'], k: ['자유', '성령의열매', '은혜', '복음'] },
+  { no: 49, p: ['바울'], k: ['하나됨', '사랑', '전신갑주', '가족'] },
+  { no: 50, p: ['바울', '에바브로디도'], k: ['기쁨', '평안', '기도', '감사'] },
+  { no: 51, p: ['바울'], k: ['그리스도', '지혜', '감사', '충만'] },
+  { no: 52, p: ['바울'], k: ['재림', '기쁨', '기도', '감사'] },
+  { no: 53, p: ['바울'], k: ['재림', '인내', '소망', '견고'] },
+  { no: 54, p: ['바울', '디모데'], k: ['목회', '가르침', '경건', '기도'] },
+  { no: 55, p: ['바울', '디모데'], k: ['충성', '말씀', '유산', '담대'] },
+  { no: 56, p: ['바울', '디도'], k: ['선한일', '은혜', '질서', '소망'] },
+  { no: 57, p: ['바울', '빌레몬', '오네시모'], k: ['용서', '화해', '사랑', '형제'] },
+  { no: 58, p: ['예수님', '멜기세덱'], k: ['믿음', '대제사장', '참된안식', '약속'] },
+  { no: 59, p: ['야고보'], k: ['행함', '믿음', '혀', '인내'] },
+  { no: 60, p: ['베드로'], k: ['소망', '고난', '거룩', '산소망'] },
+  { no: 61, p: ['베드로'], k: ['경건', '약속', '인내', '지식'] },
+  { no: 62, p: ['요한'], k: ['사랑', '빛', '생명', '교제'] },
+  { no: 63, p: ['요한'], k: ['사랑', '진리', '계명', '경계'] },
+  { no: 64, p: ['요한', '가이오', '디오트레베스'], k: ['환대', '진리', '선행', '축복'] },
+  { no: 65, p: ['유다'], k: ['믿음의싸움', '경계', '긍휼', '영광'] },
+  { no: 66, p: ['요한', '예수님', '어린양'], k: ['새하늘', '새땅', '환상', '승리'] }
+];
+(function(){
+  const seenP = {}, seenK = {};
+  for (let i = 0; i < SB_DICT.length; i++) {
+    SB_DICT[i].p.forEach(function(x){ seenP[x] = 1; });
+    SB_DICT[i].k.forEach(function(x){ seenK[x] = 1; });
+  }
+  window.__sbDictMeta = { books: SB_DICT.length, people: Object.keys(seenP).length, keys: Object.keys(seenK).length };
+})();
+let dictQuery = '';
+function dictNorm(v){ return String(v == null ? '' : v).replace(/\s+/g, ' ').trim().toLowerCase(); }
+function dictMatches(query){
+  const ql = dictNorm(query).replace(/^#/, '');
+  if (!ql) return SB_DICT.slice();
+  return SB_DICT.filter(function(e){
+    const b = BOOKS[e.no - 1];
+    if (!b) return false;
+    if (dictNorm(b.ko).indexOf(ql) >= 0 || dictNorm(b.en).indexOf(ql) >= 0) return true;
+    for (let i = 0; i < e.p.length; i++) if (dictNorm(e.p[i]).indexOf(ql) >= 0) return true;
+    for (let i = 0; i < e.k.length; i++) if (dictNorm(e.k[i]).indexOf(ql) >= 0) return true;
+    return false;
+  });
+}
+function renderDict(){
+  const list = document.getElementById('dictList');
+  if (!list) return;
+  const meta = window.__sbDictMeta || { books: 66, people: 0, keys: 0 };
+  const top = document.getElementById('dictTop');
+  if (top) top.textContent = meta.books + '권';
+  const clr = document.getElementById('dictClr');
+  if (clr) clr.hidden = !dictQuery;
+  const rows = dictMatches(dictQuery);
+  const count = document.getElementById('dictCount');
+  if (count) count.textContent = dictQuery ? ('검색 결과 ' + rows.length + '권 · 인물 ' + meta.people + '명 · 키워드 ' + meta.keys + '개 색인') : ('66권 · 인물 ' + meta.people + '명 · 키워드 ' + meta.keys + '개를 인터넷 없이 찾아요');
+  const empty = document.getElementById('dictEmpty');
+  if (empty) empty.hidden = rows.length > 0;
+  const ql = dictNorm(dictQuery).replace(/^#/, '');
+  list.innerHTML = rows.map(function(e){
+    const b = BOOKS[e.no - 1];
+    const hit = !!ql;
+    const people = e.p.map(function(x){
+      return '<button type="button" class="dc-tag person" data-dict-q="' + esc(x) + '" aria-label="' + esc(x) + ' 인물로 검색">' + esc(x) + '</button>';
+    }).join('');
+    const keys = e.k.map(function(x){
+      return '<button type="button" class="dc-tag key" data-dict-q="' + esc(x) + '" aria-label="' + esc(x) + ' 키워드로 검색">#' + esc(x) + '</button>';
+    }).join('');
+    return '<div class="dc-item' + (hit ? ' hit' : '') + '" data-dict-card="' + b.no + '">' +
+      '<button type="button" class="dc-open" data-dict-open="' + b.no + '" aria-label="' + b.no + ' ' + esc(b.ko) + ' 사전 카드에서 바로 읽기">' +
+        '<span class="dc-no">' + String(b.no).padStart(2, '0') + '</span>' +
+        '<span class="dc-name">' + esc(b.ko) + '</span>' +
+        '<span class="dc-go">읽기 ›</span></button>' +
+      '<div class="dc-tags">' + people + keys + '</div></div>';
+  }).join('');
+}
+function setDictQuery(q){
+  dictQuery = String(q == null ? '' : q).slice(0, 30);
+  const inp = document.getElementById('dictQ');
+  if (inp && inp.value !== dictQuery) inp.value = dictQuery;
+  renderDict();
+}
+document.getElementById('dictQ').addEventListener('input', function(e){ setDictQuery(e.target.value); });
+document.getElementById('dictClr').addEventListener('click', function(){ setDictQuery(''); try { document.getElementById('dictQ').focus(); } catch (e) {} });
+document.getElementById('dictList').addEventListener('click', function(e){
+  const open = e.target.closest('[data-dict-open]');
+  if (open) { openBook(+open.dataset.dictOpen); return; }
+  const tag = e.target.closest('[data-dict-q]');
+  if (tag) { setDictQuery(tag.dataset.dictQ); return; }
+});
+
+/* ── 3) 연말/월간 읽기 통계 리포트 (sb:daylog) ── */
+const DAYLOG_MAX = 400;
+let dayLog = (function(){
+  let raw = null; try { raw = localStorage.getItem('sb:daylog'); } catch (e) { raw = null; }
+  let parsed = null; try { parsed = raw === null ? null : JSON.parse(raw); } catch (e2) { parsed = null; }
+  const out = {};
+  if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+    const keys = Object.keys(parsed).filter(function(k){ return parseDateKey(k); }).sort().slice(-DAYLOG_MAX);
+    for (let i = 0; i < keys.length; i++) {
+      const n = Number(parsed[keys[i]]);
+      if (!isFinite(n) || n < 1) continue;
+      out[keys[i]] = Math.min(999, Math.round(n));
+    }
+  }
+  let same = false;
+  try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(out); } catch (e3) { same = false; }
+  if (!same) LS.set('sb:daylog', out);
+  return out;
+})();
+function recordDayLog(dateKey){
+  if (!parseDateKey(dateKey)) return;
+  dayLog[dateKey] = Math.min(999, (Number(dayLog[dateKey]) || 0) + 1);
+  const keys = Object.keys(dayLog).sort();
+  if (keys.length > DAYLOG_MAX) { for (let i = 0; i < keys.length - DAYLOG_MAX; i++) delete dayLog[keys[i]]; }
+  LS.set('sb:daylog', dayLog);
+  renderStats();
+}
+let statsRange = 'month';
+function statsPad2(n){ return n < 10 ? '0' + n : '' + n; }
+function statsPeriod(range){
+  const now = new Date();
+  const y = now.getFullYear(), m = now.getMonth();
+  const from = range === 'year' ? new Date(y, 0, 1) : new Date(y, m, 1);
+  const key = range === 'year' ? String(y) : (y + '-' + statsPad2(m + 1));
+  const label = range === 'year' ? (y + '년') : (y + '년 ' + (m + 1) + '월');
+  return { range: range === 'year' ? 'year' : 'month', from: from, to: now, key: key, label: label, y: y, m: m };
+}
+function statsActiveSet(from, to){
+  const fromKey = localDateKey(from), toKey = localDateKey(to);
+  const set = {};
+  for (let i = 0; i < streakList.length; i++) {
+    const d = streakList[i];
+    if (d >= fromKey && d <= toKey) set[d] = Math.max(set[d] || 0, Number(dayLog[d]) || 0);
+  }
+  Object.keys(dayLog).forEach(function(d){
+    if (d >= fromKey && d <= toKey) set[d] = Number(dayLog[d]) || 0;
+  });
+  return set;
+}
+function statsLongestStreak(days){
+  const keys = Object.keys(days).sort();
+  let best = 0, run = 0, prev = null;
+  for (let i = 0; i < keys.length; i++) {
+    const d = parseDateKey(keys[i]);
+    if (!d) continue;
+    if (prev) {
+      const next = new Date(prev.getFullYear(), prev.getMonth(), prev.getDate() + 1);
+      run = (localDateKey(next) === keys[i]) ? run + 1 : 1;
+    } else run = 1;
+    if (run > best) best = run;
+    prev = d;
+  }
+  return best;
+}
+function statsFigures(range){
+  const p = statsPeriod(range);
+  const days = statsActiveSet(p.from, p.to);
+  const dayKeys = Object.keys(days);
+  let sessions = 0;
+  dayKeys.forEach(function(k){ sessions += Math.max(1, Number(days[k]) || 0); });
+  const longest = statsLongestStreak(days);
+  const readTotal = readSet.size;
+  const readPct = Math.round(readTotal / 66 * 100);
+  let routineDone = 0;
+  const fromKey = localDateKey(p.from), toKey = localDateKey(p.to);
+  if (routineState && routineState.days) {
+    Object.keys(routineState.days).forEach(function(k){
+      if (k < fromKey || k > toKey) return;
+      const d = routineState.days[k];
+      if (routineComplete(d, 'morning') || routineComplete(d, 'evening')) routineDone++;
+    });
+  }
+  const bars = [];
+  if (p.range === 'year') {
+    for (let m = 0; m < 12; m++) {
+      const prefix = p.y + '-' + statsPad2(m + 1);
+      let v = 0;
+      Object.keys(days).forEach(function(k){ if (k.slice(0, 7) === prefix) v += Math.max(1, Number(days[k]) || 0); });
+      bars.push({ label: (m + 1), value: v });
+    }
+  } else {
+    const lastDay = p.to.getDate();
+    for (let d = 1; d <= lastDay; d++) {
+      const k = p.y + '-' + statsPad2(p.m + 1) + '-' + statsPad2(d);
+      bars.push({ label: d, value: days[k] ? Math.max(1, Number(days[k]) || 0) : 0 });
+    }
+  }
+  return {
+    range: p.range, label: p.label, key: p.key,
+    activeDays: dayKeys.length, longest: longest, sessions: sessions,
+    readTotal: readTotal, readPct: readPct,
+    bookmarks: bmSet.size, memos: Object.keys(memoMap).length, highlights: hlSet.size,
+    routineDone: routineDone, bars: bars
+  };
+}
+function statsPngName(){
+  const p = statsPeriod(statsRange);
+  return 'story-bible-report-' + p.key + '.png';
+}
+function buildStatsText(f){
+  const lines = [];
+  lines.push('[이야기 성경 66권 · ' + f.label + ' 읽기 리포트]');
+  lines.push('· 읽은 날 ' + f.activeDays + '일 · 최장 연속 ' + f.longest + '일 · 읽기 활동 ' + f.sessions + '회');
+  lines.push('· 66권 진도 ' + f.readTotal + ' / 66권 (' + f.readPct + '%)');
+  lines.push('· 책갈피 ' + f.bookmarks + '권 · 메모 ' + f.memos + '개 · 하이라이트 ' + f.highlights + '권 · 묵상 루틴 ' + f.routineDone + '일');
+  const top = f.bars.filter(function(b){ return b.value > 0; }).sort(function(a, b){ return b.value - a.value; }).slice(0, 3);
+  if (top.length) lines.push('· 가장 많이 읽은 날: ' + top.map(function(b){ return (f.range === 'year' ? (b.label + '월') : (b.label + '일')) + ' ' + b.value + '회'; }).join(' · '));
+  lines.push('이 기기에 저장된 읽기 기록으로 만든 오프라인 리포트예요.');
+  return lines.join('\n');
+}
+function renderStats(){
+  const body = document.getElementById('statsBody');
+  if (!body) return;
+  const f = statsFigures(statsRange);
+  const per = document.getElementById('statsPeriod');
+  if (per) per.textContent = f.label;
+  document.querySelectorAll('#statsTabs .st-tab').forEach(function(b){
+    const on = b.dataset.statsRange === f.range;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const maxBar = Math.max.apply(null, f.bars.map(function(b){ return b.value; }).concat([1]));
+  const barsHtml = f.bars.map(function(b){
+    const h = b.value > 0 ? Math.max(6, Math.round(b.value / maxBar * 100)) : 0;
+    const name = f.range === 'year' ? (b.label + '월') : (b.label + '일');
+    const showLbl = f.range === 'year' || b.label === 1 || b.label === f.bars.length || (b.label % 5 === 0);
+    return '<div class="st-bar' + (b.value > 0 ? '' : ' zero') + '" role="img" aria-label="' + name + ' ' + b.value + '회" title="' + name + ' ' + b.value + '회">' +
+      '<i style="height:' + h + '%"></i>' + (showLbl ? '<b>' + (f.range === 'year' ? b.label : (b.label === 1 || b.label % 5 === 0 ? b.label : '')) + '</b>' : '') + '</div>';
+  }).join('');
+  body.innerHTML =
+    '<div class="st-tiles">' +
+      '<div class="st-tile"><span class="st-cap">읽은 날</span><b class="st-val" id="stDays">' + f.activeDays + '</b><span class="st-unit">일</span></div>' +
+      '<div class="st-tile"><span class="st-cap">최장 연속</span><b class="st-val" id="stStreak">' + f.longest + '</b><span class="st-unit">일</span></div>' +
+      '<div class="st-tile"><span class="st-cap">읽기 활동</span><b class="st-val" id="stSessions">' + f.sessions + '</b><span class="st-unit">회</span></div>' +
+    '</div>' +
+    '<div class="st-bars" id="stBars" role="group" aria-label="' + esc(f.label) + ' 읽기 활동 막대">' + barsHtml + '</div>' +
+    '<div class="st-prog"><div class="st-prog-track" role="progressbar" aria-valuemin="0" aria-valuemax="66" aria-valuenow="' + f.readTotal + '" aria-label="66권 진도 ' + f.readPct + '%"><i style="width:' + f.readPct + '%"></i></div><span class="st-prog-lbl" id="stProg">66권 중 ' + f.readTotal + '권 · ' + f.readPct + '%</span></div>' +
+    '<div class="st-lines">' +
+      '<div class="st-line"><span>책갈피</span><b>' + f.bookmarks + '권</b></div>' +
+      '<div class="st-line"><span>읽기 메모 · 하이라이트</span><b>' + f.memos + '개 · ' + f.highlights + '권</b></div>' +
+      '<div class="st-line"><span>묵상 루틴 완료</span><b>' + f.routineDone + '일</b></div>' +
+    '</div>';
+}
+function renderStatsCanvas(){
+  const f = statsFigures(statsRange);
+  const W = 1080, H = 1440;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  let ctx = null;
+  try { ctx = cv.getContext && cv.getContext('2d'); } catch (e) { ctx = null; }
+  if (!ctx) return null;
+  const serif = '"Hahmlet","Noto Serif KR",Batang,serif';
+  const sans = 'Pretendard,"Noto Sans KR",sans-serif';
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, '#FFF9EA'); g.addColorStop(0.55, '#F6E8C8'); g.addColorStop(1, '#EFDDB4');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = '#B8872F'; ctx.lineWidth = 6;
+  cardRoundRect(ctx, 44, 44, W - 88, H - 88, 34); ctx.stroke();
+  ctx.strokeStyle = 'rgba(106,77,19,.45)'; ctx.lineWidth = 2;
+  if (typeof ctx.setLineDash === 'function') ctx.setLineDash([10, 8]);
+  cardRoundRect(ctx, 70, 70, W - 140, H - 140, 22); ctx.stroke();
+  if (typeof ctx.setLineDash === 'function') ctx.setLineDash([]);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = '#6A4D13'; ctx.font = '700 32px ' + serif;
+  ctx.fillText('✦  이야기 성경 66권 · 읽기 리포트  ✦', W / 2, 168);
+  ctx.fillStyle = '#2A2108'; ctx.font = '800 62px ' + serif;
+  ctx.fillText(f.label + ' 읽기 기록', W / 2, 262);
+  const tiles = [
+    { cap: '읽은 날', v: f.activeDays, u: '일' },
+    { cap: '최장 연속', v: f.longest, u: '일' },
+    { cap: '읽기 활동', v: f.sessions, u: '회' }
+  ];
+  const tileW = (W - 180 - 2 * 22) / 3;
+  for (let i = 0; i < tiles.length; i++) {
+    const x = 90 + i * (tileW + 22), y = 320;
+    ctx.fillStyle = '#FFFDF6'; ctx.strokeStyle = '#D9BE7A'; ctx.lineWidth = 2;
+    cardRoundRect(ctx, x, y, tileW, 190, 24); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = '#6A4D13'; ctx.font = '700 26px ' + sans;
+    ctx.fillText(tiles[i].cap, x + tileW / 2, y + 56);
+    ctx.fillStyle = '#22304A'; ctx.font = '800 74px ' + sans;
+    ctx.fillText(String(tiles[i].v), x + tileW / 2, y + 132);
+    ctx.fillStyle = '#7C5C1B'; ctx.font = '700 24px ' + sans;
+    ctx.fillText(tiles[i].u, x + tileW / 2, y + 168);
+  }
+  /* 막대 그래프 */
+  const bx = 90, by = 560, bw = W - 180, bh = 300;
+  ctx.fillStyle = '#FFFDF6'; ctx.strokeStyle = '#D9BE7A'; ctx.lineWidth = 2;
+  cardRoundRect(ctx, bx, by, bw, bh, 24); ctx.fill(); ctx.stroke();
+  const f2 = statsFigures(statsRange);
+  const maxBar = Math.max.apply(null, f2.bars.map(function(b){ return b.value; }).concat([1]));
+  const n = f2.bars.length;
+  const gap = 4;
+  const slot = (bw - 60 - gap * (n - 1)) / n;
+  for (let i = 0; i < n; i++) {
+    const v = f2.bars[i].value;
+    const h = v > 0 ? Math.max(8, Math.round(v / maxBar * (bh - 90))) : 3;
+    const x = bx + 30 + i * (slot + gap);
+    const y = by + bh - 40 - h;
+    ctx.fillStyle = v > 0 ? '#B8872F' : '#E8DCC2';
+    cardRoundRect(ctx, x, y, Math.max(2, slot), h, Math.min(6, slot / 2)); ctx.fill();
+  }
+  ctx.fillStyle = '#6A4D13'; ctx.font = '600 22px ' + sans;
+  ctx.textAlign = 'left'; ctx.fillText(f2.range === 'year' ? '1월' : '1일', bx + 30, by + bh - 14);
+  ctx.textAlign = 'right'; ctx.fillText(f2.range === 'year' ? '12월' : (f2.bars.length + '일'), bx + bw - 30, by + bh - 14);
+  /* 진도 바 */
+  const py = 910;
+  ctx.textAlign = 'left'; ctx.fillStyle = '#2A2108'; ctx.font = '800 32px ' + sans;
+  ctx.fillText('66권 진도  ' + f2.readTotal + ' / 66권 · ' + f2.readPct + '%', bx, py);
+  ctx.fillStyle = '#EBDCBE'; cardRoundRect(ctx, bx, py + 24, bw, 26, 13); ctx.fill();
+  if (f2.readPct > 0) { ctx.fillStyle = '#B8872F'; cardRoundRect(ctx, bx, py + 24, Math.max(26, bw * f2.readPct / 100), 26, 13); ctx.fill(); }
+  /* 요약 목록 */
+  const rows = [
+    ['책갈피', f2.bookmarks + '권'],
+    ['읽기 메모 · 하이라이트', f2.memos + '개 · ' + f2.highlights + '권'],
+    ['묵상 루틴 완료', f2.routineDone + '일']
+  ];
+  let ry = 1020;
+  for (let i = 0; i < rows.length; i++) {
+    ctx.textAlign = 'left'; ctx.fillStyle = '#6A4D13'; ctx.font = '600 28px ' + sans;
+    ctx.fillText(rows[i][0], bx, ry);
+    ctx.textAlign = 'right'; ctx.fillStyle = '#22304A'; ctx.font = '800 30px ' + sans;
+    ctx.fillText(rows[i][1], bx + bw, ry);
+    ctx.strokeStyle = 'rgba(184,135,47,.5)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(bx, ry + 16); ctx.lineTo(bx + bw, ry + 16); ctx.stroke();
+    ry += 62;
+  }
+  ctx.textAlign = 'center'; ctx.fillStyle = '#5C4A1F'; ctx.font = '600 24px ' + sans;
+  ctx.fillText('이 기기에 저장된 읽기 기록으로 만든 오프라인 리포트예요', W / 2, H - 112);
+  return cv;
+}
+function setStatsMsg(msg){ const el = document.getElementById('statsMsg'); if (el) el.textContent = msg || ''; }
+function statsPngFallback(){
+  try {
+    const cv = renderStatsCanvas();
+    if (cv && typeof cv.toDataURL === 'function') {
+      const url = cv.toDataURL('image/png');
+      if (url && url.indexOf('data:image/png') === 0) {
+        const a = document.createElement('a');
+        a.href = url; a.download = statsPngName();
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setStatsMsg('PNG 이미지를 저장했어요 · ' + statsPngName() + ' (다운로드 폴더)');
+        showToastSafe('읽기 리포트 PNG를 저장했어요');
+        return;
+      }
+    }
+  } catch (e) {}
+  copyText(buildStatsText(statsFigures(statsRange))).then(function(ok){
+    setStatsMsg(ok ? '이 기기에서는 이미지 저장이 안 돼 리포트를 대신 복사했어요' : '이미지 저장과 복사가 모두 어려워요. 화면을 길게 눌러 저장해 주세요');
+    showToastSafe(ok ? 'PNG 저장 대신 리포트를 복사했어요' : '이 기기에서는 PNG 저장을 지원하지 않아요');
+  });
+}
+function saveStatsPng(){
+  try {
+    const cv = renderStatsCanvas();
+    if (!cv || typeof cv.toBlob !== 'function') { statsPngFallback(); return; }
+    cv.toBlob(function(blob){
+      if (!blob) { statsPngFallback(); return; }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = statsPngName();
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+        setStatsMsg('PNG 이미지를 저장했어요 · ' + statsPngName() + ' (다운로드 폴더)');
+        showToastSafe('읽기 리포트 PNG를 저장했어요');
+      } catch (e) { statsPngFallback(); }
+    }, 'image/png');
+  } catch (e) { statsPngFallback(); }
+}
+function copyStatsReport(){
+  const txt = buildStatsText(statsFigures(statsRange));
+  copyText(txt).then(function(ok){
+    setStatsMsg(ok ? '읽기 리포트를 클립보드에 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+    showToastSafe(ok ? '읽기 리포트를 복사했어요' : '복사가 안 돼요');
+  });
+}
+function setStatsRange(r){
+  statsRange = r === 'year' ? 'year' : 'month';
+  setStatsMsg('');
+  renderStats();
+}
+document.getElementById('statsTabs').addEventListener('click', function(e){
+  const b = e.target.closest('[data-stats-range]');
+  if (b) setStatsRange(b.dataset.statsRange);
+});
+document.getElementById('btnStatsPng').addEventListener('click', saveStatsPng);
+document.getElementById('btnStatsCopy').addEventListener('click', copyStatsReport);
+
+window.__sbV13 = {
+  getAudioFav: function(){ return JSON.parse(JSON.stringify(audioFavs)); },
+  getDict: function(){ return SB_DICT; },
+  dictMatches: dictMatches,
+  getStats: function(range){ return statsFigures(range || statsRange); },
+  buildStatsText: function(){ return buildStatsText(statsFigures(statsRange)); },
+  statsPngName: statsPngName,
+  getDayLog: function(){ return JSON.parse(JSON.stringify(dayLog)); },
+  getPlan: function(){ return audFavQueue ? { pos: audFavPos, len: audFavQueue.length, limit: audFavLimit } : null; }
+};
+
 window.__sbR21 = {
   curated: CURATED_SETS,
   folders: BM_FOLDERS,
@@ -4333,6 +5104,7 @@ window.__sbR21 = {
 };
 
 window.__appBack = function(){
+  if ($('#audFavSheet') && !$('#audFavSheet').hidden) { closeAudioFavSheet(); return true; }
   if (!$('#bmSheet').hidden) { closeBmSheet(); return true; }
   if ($('#cardSheet') && !$('#cardSheet').hidden) { closeCardSheet(); return true; }
   if (!$('#infoSheet').hidden) { closeInfoSheet(); return true; }
@@ -4360,6 +5132,8 @@ renderList();
 renderRecent();
 initBilling();
 audInit();
+renderDict();
+renderStats();
 if (lastNo && BOOKS[lastNo - 1]) { /* 이어 읽기 버튼만 표시하고 목록에서 시작 */ }
 /* ---------- PWA 서비스 워커 (https/localhost에서만 조용히 등록) ---------- */
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' &&

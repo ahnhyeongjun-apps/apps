@@ -239,6 +239,44 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
   .hero-title span{font-size:30px;}
 }
 
+/* ---------- v2: 맵 테마 · 스타 기어 · 시즌 패스 미리보기 · 매치 리포트 ---------- */
+.sec-sub{font-size:11px;font-weight:800;color:var(--cyan);background:#12102b;border:1.5px solid var(--line);border-radius:999px;padding:1px 8px;line-height:1.5;}
+.theme-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
+.theme-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:56px;background:var(--panel);border:2px solid var(--line);border-radius:14px;color:var(--txt);padding:6px 4px;}
+.theme-chip b{font-size:13px;font-weight:900;line-height:1.2;text-align:center;}
+.theme-chip span{font-size:10.5px;font-weight:800;color:var(--sub);}
+.theme-chip.on{border-color:var(--yellow);background:#2a2410;box-shadow:0 0 0 2px rgba(255,210,63,.28);}
+.theme-chip.on b{color:var(--yellow);}
+.theme-chip.on span{color:#ffe6a0;}
+.theme-desc{font-size:11.5px;color:var(--sub);line-height:1.5;margin:6px 2px 0;}
+.gear-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px;}
+.gear-slot{display:flex;flex-direction:column;gap:2px;background:#12152e;border:2px dashed var(--line);border-radius:14px;padding:8px 10px;min-width:0;}
+.gear-slot.on{border-style:solid;border-color:var(--green);background:#12241c;}
+.gear-slot .gs-n{font-size:10.5px;font-weight:800;color:var(--sub);}
+.gear-slot b{font-size:13px;font-weight:900;color:var(--txt);}
+.gear-slot span:last-child{font-size:10.5px;color:var(--sub);line-height:1.3;}
+.gear-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle;border:1.5px solid #0b0d1f;}
+.gear-on{font-size:10px;font-weight:900;color:var(--ink);background:var(--green);border-radius:999px;padding:1px 7px;vertical-align:middle;white-space:nowrap;}
+.season-pts{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-top:6px;font-size:12px;color:var(--sub);}
+.season-pts b{font-size:18px;font-weight:900;color:var(--yellow);}
+.mvp-card{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;background:#12152e;border:2px solid var(--cyan);border-radius:14px;padding:7px 10px;margin:8px 0 2px;}
+.mvp-card.me{border-color:var(--yellow);}
+.mvp-tag{font-size:10.5px;font-weight:900;color:var(--ink);background:var(--cyan);border-radius:999px;padding:2px 8px;}
+.mvp-card.me .mvp-tag{background:var(--yellow);}
+.mvp-card b{font-size:15px;font-weight:900;color:var(--txt);}
+.mvp-pts{font-size:11.5px;font-weight:800;color:var(--sub);}
+/* 궁극기·가젯 쿨다운 링 (conic-gradient) */
+.act-btn{overflow:visible;}
+.act-btn::before{content:"";position:absolute;inset:-5px;border-radius:50%;pointer-events:none;
+  background:conic-gradient(var(--ring,#62e6ff) calc(var(--p,0) * 1%), rgba(255,255,255,0.16) 0);
+  -webkit-mask:radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  mask:radial-gradient(closest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));}
+#btnSuper{--ring:#ffd23f;}
+#btnSuper.ready::before{background:#ffe066;}
+#btnGadget{--ring:#62e6ff;}
+#btnGadget.ready{border-color:#aef3ff;box-shadow:0 0 0 3px rgba(98,230,255,.28), 0 0 16px rgba(98,230,255,.6);animation:bbpulse .9s infinite alternate;}
+#btnGadget.cool{animation:none;box-shadow:none;}
+
 </style>
 </head>
 <body>
@@ -268,6 +306,10 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
 
         <div class="selected-strip" id="selectedStrip"></div>
 
+        <h2 class="sec-title"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/></svg>맵 테마 <span class="sec-sub">3종</span></h2>
+        <div id="themeChips" class="theme-row" role="group" aria-label="맵 테마 선택"></div>
+        <p id="themeDesc" class="theme-desc"></p>
+
         <h2 class="sec-title"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>모드 선택</h2>
         <div id="modeList" class="mode-list"></div>
 
@@ -286,6 +328,10 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
           <p>6인의 오리지널 브롤러를 해금하고 강화하세요. 레벨업은 HP와 공격력에 바로 반영됩니다.</p>
         </header>
         <div id="brawlerGrid" class="brawler-grid"></div>
+        <h2 class="sec-title">스타 기어 <span class="sec-sub">2슬롯</span></h2>
+        <p class="hint" style="margin:0 2px 8px">트로피 조건과 코인으로 해금하고, 이동속도·회복·공격력 3종 중 최대 2종을 장착합니다. 기어는 매치의 플레이어에게 바로 적용됩니다. (이 기기에만 저장)</p>
+        <div id="gearSlots" class="gear-slots"></div>
+        <div id="gearList" class="card-list"></div>
       </div>
     </section>
 
@@ -299,6 +345,9 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
         <div id="questList" class="card-list"></div>
         <h2 class="sec-title"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M7 4h10v2h3v3a4 4 0 0 1-4 4h-.4A6.2 6.2 0 0 1 13 15.9V18h3v2H8v-2h3v-2.1A6.2 6.2 0 0 1 8.4 13H8a4 4 0 0 1-4-4V6h3V4z"/></svg>트로피 로드</h2>
         <div id="roadList" class="card-list"></div>
+        <h2 class="sec-title"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 15.8 6.6 18.5l1.2-6L3.3 8.3l6.1-.7z"/></svg>시즌 1 패스 <span class="sec-sub">미리보기</span></h2>
+        <div id="seasonCard" class="card"></div>
+        <div id="seasonList" class="card-list"></div>
       </div>
     </section>
 
@@ -344,7 +393,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
           <ul class="info-list">
             <li>이 게임은 <b>스마트 AI 대전</b>입니다. 실시간 온라인 매칭·채팅·결제·광고가 없습니다.</li>
             <li>모든 캐릭터·맵·이름·효과음은 자체 제작 오리지널 콘텐츠입니다.</li>
-            <li>버전 1.0.0 · 개발자 안형준 · 문의 a7203@daum.net</li>
+            <li>버전 2.0.0 · 개발자 안형준 · 문의 a7203@daum.net</li>
           </ul>
           <div class="link-row">
             <a class="btn ghost" href="privacy.html">개인정보처리방침</a>
@@ -416,7 +465,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
 
 'use strict';
 /* ============================================================
-   볼트 브롤: 아레나 v1.0.0
+   볼트 브롤: 아레나 v2.0.0
    오리지널 탑다운 아레나 액션 · 단일 파일 · 외부 리소스 없음
    Web Audio 합성 효과음 · bb:save 로컬 저장
    ============================================================ */
@@ -547,7 +596,7 @@ const MAP_DEFS = {
       '#.....BB....BB.....#',
       '#..C...........C...#',
       '#..#............#..#',
-      '#..#...##....##..#..#',
+      '#..#...##..##...#..#',
       '#..................#',
       '#..................#'
     ],
@@ -585,6 +634,238 @@ const GAS_PHASES = [
   { wait: 4, shrink: 10, to: 120 }
 ];
 
+/* ---------- 맵 테마 3종 (v2) — 네온 아레나 / 사막 협곡 / 사이버 정글 ---------- */
+const THEME_PAL = {
+  neon: {
+    bg: '#090b1a', floorA: '#111531', floorB: '#0e122a', grid: 'rgba(80,92,190,0.22)',
+    wall1: '#1b1f4c', wall2: '#2b3074', wallEdge: '#6c78d8', wallHi: 'rgba(170,184,255,0.4)',
+    bushBg: '#0f3b2c', bush1: '#1c8a5e', bush2: '#27b477', bushHi: '#5be0a0', accent: '#62e6ff', shape: 'neon'
+  },
+  desert: {
+    bg: '#120d07', floorA: '#231a0f', floorB: '#1d150c', grid: 'rgba(214,168,96,0.15)',
+    wall1: '#4a3016', wall2: '#6a4a20', wallEdge: '#e0b060', wallHi: 'rgba(255,224,150,0.35)',
+    bushBg: '#2a2a10', bush1: '#7a8a2a', bush2: '#a5b23a', bushHi: '#d6d96a', accent: '#ffb347', shape: 'sand'
+  },
+  jungle: {
+    bg: '#05110e', floorA: '#0d241f', floorB: '#0a1d19', grid: 'rgba(90,220,180,0.16)',
+    wall1: '#123c3a', wall2: '#1c5a52', wallEdge: '#5be0c0', wallHi: 'rgba(160,255,220,0.35)',
+    bushBg: '#0c2f2a', bush1: '#128a6a', bush2: '#1fb886', bushHi: '#63f0c0', accent: '#7dffcf', shape: 'jungle'
+  }
+};
+const MAP_THEMES = {
+  neon: {
+    id: 'neon', name: '네온 아레나', tag: '기본', desc: '네온 광산·독가스 회랑·골든 아레나 — 대칭 벽과 중앙 부쉬가 특징인 기본 무대.',
+    maps: MAP_DEFS
+  },
+  desert: {
+    id: 'desert', name: '사막 협곡', tag: '바위 지형', desc: '모래 협곡 — 중앙 바위 벽과 긴 통로, 모래 부쉬가 시야를 가리는 지형.',
+    maps: {
+      gem: {
+        name: '모래 협곡', top: [
+          '####################',
+          '#..................#',
+          '#..BB...####...BB..#',
+          '#..BB..........BB..#',
+          '#......#....#......#',
+          '#..##..........##..#',
+          '#..##...BB.BB..##..#',
+          '#.......BB.BB......#',
+          '#....#........#....#',
+          '#....#..####..#....#',
+          '#..................#',
+          '#..BB..........BB..#',
+          '#..................#',
+          '#..................#'
+        ],
+        crates: [[7, 10], [12, 10], [7, 17], [12, 17]],
+        blue: [[640, 1420], [430, 1560], [850, 1560]],
+        red: [[640, 372], [430, 232], [850, 232]]
+      },
+      showdown: {
+        name: '붉은 모래 회랑', top: [
+          '####################',
+          '#..................#',
+          '#..BB....CC....BB..#',
+          '#..BB..........BB..#',
+          '#.......#..#.......#',
+          '#..#...#....#...#..#',
+          '#..#............#..#',
+          '#.....BB....BB.....#',
+          '#.....BB....BB.....#',
+          '#..C...........C...#',
+          '#..#............#..#',
+          '#..#..###....###...#',
+          '#..................#',
+          '#..................#'
+        ],
+        crates: [],
+        spawns: [[640, 1416], [640, 376], [1090, 636], [190, 636], [1090, 1156], [190, 1156]]
+      },
+      ball: {
+        name: '협곡 골 아레나', top: [
+          '####################',
+          '#..................#',
+          '#..BB..........BB..#',
+          '#..BB..........BB..#',
+          '#......##..##......#',
+          '#..#............#..#',
+          '#..#...##..##...#..#',
+          '#......##..##......#',
+          '#..................#',
+          '#..BB..........BB..#',
+          '#..BB..........BB..#',
+          '#......#....#......#',
+          '#......#....#......#',
+          '#..................#'
+        ],
+        crates: [[5, 6], [14, 6], [5, 21], [14, 21]],
+        blue: [[640, 1480], [430, 1610], [850, 1610]],
+        red: [[640, 312], [430, 182], [850, 182]]
+      }
+    }
+  },
+  jungle: {
+    id: 'jungle', name: '사이버 정글', tag: '밀림 부쉬', desc: '사이버 정글 — 넓은 부쉬 군락과 중앙 회랑, 장애물이 촘촘한 정글 지형.',
+    maps: {
+      gem: {
+        name: '정글 광산', top: [
+          '####################',
+          '#..................#',
+          '#...BB........BB...#',
+          '#....B........B....#',
+          '#......#....#......#',
+          '#....#........#....#',
+          '#..###..BBBB..###..#',
+          '#.......B..B.......#',
+          '#.......B..B.......#',
+          '#..#............#..#',
+          '#..#....#....#..#..#',
+          '#.......#....#.....#',
+          '#..................#',
+          '#..................#'
+        ],
+        crates: [[5, 9], [14, 9], [5, 18], [14, 18]],
+        blue: [[640, 1420], [430, 1560], [850, 1560]],
+        red: [[640, 372], [430, 232], [850, 232]]
+      },
+      showdown: {
+        name: '정글 독안개', top: [
+          '####################',
+          '#..................#',
+          '#..BB....CC....BB..#',
+          '#..BB..........BB..#',
+          '#....#........#....#',
+          '#..#...#....#...#..#',
+          '#..#............#..#',
+          '#.....BB....BB.....#',
+          '#.....BB....BB.....#',
+          '#..C...........C...#',
+          '#..#............#..#',
+          '#..#...##....##....#',
+          '#..................#',
+          '#..................#'
+        ],
+        crates: [],
+        spawns: [[640, 1416], [640, 376], [1090, 636], [190, 636], [1090, 1156], [190, 1156]]
+      },
+      ball: {
+        name: '정글 룬 아레나', top: [
+          '####################',
+          '#..................#',
+          '#..BB..........BB..#',
+          '#..BB..........BB..#',
+          '#.....#......#.....#',
+          '#..#............#..#',
+          '#..#...BB....BB....#',
+          '#..................#',
+          '#..................#',
+          '#..BB..........BB..#',
+          '#..BB..........BB..#',
+          '#.....##....##.....#',
+          '#.....##....##.....#',
+          '#..................#'
+        ],
+        crates: [[5, 7], [14, 7], [5, 20], [14, 20]],
+        blue: [[640, 1480], [430, 1610], [850, 1610]],
+        red: [[640, 312], [430, 182], [850, 182]]
+      }
+    }
+  }
+};
+const THEME_IDS = ['neon', 'desert', 'jungle'];
+function themeOf(id) { return MAP_THEMES[id] || MAP_THEMES.neon; }
+function mapDefFor(mode, themeId) {
+  const t = themeOf(themeId);
+  return (t.maps && t.maps[mode]) || MAP_DEFS[mode];
+}
+function themePalOf(id) { return THEME_PAL[themeOf(id).id] || THEME_PAL.neon; }
+
+/* ---------- 스타 파워 / 기어 슬롯 (v2 · bb:gear 별도 저장) ---------- */
+const GEAR_KEY = 'bb:gear';
+const GEAR_SLOTS = 2;
+const GEAR_IDS = ['speed', 'regen', 'power'];
+const GEARS = {
+  speed: { id: 'speed', name: '질풍 기어', short: '이동속도', stat: '이동 속도 +8%', desc: '이동 속도가 8% 빨라집니다.', color: '#62e6ff', trophies: 30, coins: 150 },
+  regen: { id: 'regen', name: '생명 기어', short: '회복', stat: '초당 체력 +20 회복', desc: '전투 중에도 초당 체력이 20씩 천천히 회복됩니다.', color: '#7dff9b', trophies: 45, coins: 200 },
+  power: { id: 'power', name: '화력 기어', short: '공격력', stat: '공격력 +7%', desc: '모든 공격의 피해량이 7% 증가합니다.', color: '#ffd23f', trophies: 60, coins: 250 }
+};
+function defaultGearSave() { return { v: 1, unlocked: {}, slots: [] }; }
+function sanitizeGearSave(o) {
+  const d = defaultGearSave();
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return d;
+  const un = (o.unlocked && typeof o.unlocked === 'object') ? o.unlocked : {};
+  GEAR_IDS.forEach(function (id) { if (un[id] === true) d.unlocked[id] = true; });
+  if (Array.isArray(o.slots)) {
+    o.slots.forEach(function (id) {
+      if (typeof id === 'string' && d.unlocked[id] === true && d.slots.indexOf(id) < 0 && d.slots.length < GEAR_SLOTS) d.slots.push(id);
+    });
+  }
+  return d;
+}
+let GearSave = defaultGearSave();
+function loadGearSave() {
+  try {
+    const raw = localStorage.getItem(GEAR_KEY);
+    if (raw === null) return defaultGearSave();
+    return sanitizeGearSave(JSON.parse(raw));
+  } catch (e) { return defaultGearSave(); }
+}
+function saveGearSave() {
+  try { localStorage.setItem(GEAR_KEY, JSON.stringify(GearSave)); return true; } catch (e) { return false; }
+}
+function gearBonusOf(gs) {
+  const g = gs || GearSave || defaultGearSave();
+  const out = { speedPct: 0, regen: 0, dmgPct: 0 };
+  (g.slots || []).forEach(function (id) {
+    if (id === 'speed') out.speedPct += 0.08;
+    else if (id === 'regen') out.regen += 20;
+    else if (id === 'power') out.dmgPct += 0.07;
+  });
+  return out;
+}
+function gearCapability(id) {
+  const g = GEARS[id]; if (!g) return { can: false, need: '', have: 0, cost: 0 };
+  return { can: S.trophies >= g.trophies && S.coins >= g.coins, trophies: S.trophies, coins: S.coins, needT: g.trophies, needC: g.coins };
+}
+
+/* ---------- 시즌 패스 미리보기 (v2 · 무료 트랙 · 체험용) ---------- */
+const SEASON_NAME = '시즌 1 · 아레나 개막';
+const SEASON_NOTICE = '미리보기 체험용 — 실제 구매·결제 없음 · 무료 트랙 보상만 제공';
+const SEASON_DEFS = [
+  { pts: 0, label: '시즌 시작', coins: 80, pp: 20 },
+  { pts: 120, label: '첫 발걸음', coins: 120, pp: 40 },
+  { pts: 300, label: '아레나 적응', coins: 200, pp: 60 },
+  { pts: 520, label: '중급 도전자', coins: 260, pp: 80 },
+  { pts: 800, label: '아레나 정예', coins: 360, pp: 120 },
+  { pts: 1200, label: '시즌 챔피언', coins: 500, pp: 180 }
+];
+function freshSeason() { return { points: 0, claimed: [] }; }
+function seasonClaimed(i) { return Array.isArray(S.season && S.season.claimed) && S.season.claimed.indexOf(i) >= 0; }
+function seasonCanClaim(i) {
+  const d = SEASON_DEFS[i]; if (!d) return false;
+  return !seasonClaimed(i) && (S.season ? S.season.points : 0) >= d.pts;
+}
+
 /* ---------- 진행/보상 정의 ---------- */
 const QUEST_DEFS = [
   { id: 'play', text: '아무 모드 2판 플레이', target: 2, coins: 60, pp: 30 },
@@ -619,6 +900,7 @@ function defaultSave() {
     claimedRoad: [],
     stats: { matches: 0, wins: 0, losses: 0, draws: 0, kills: 0, gems: 0, goals: 0, byMode: { gem: { w: 0, l: 0, d: 0 }, showdown: { w: 0, l: 0, d: 0 }, ball: { w: 0, l: 0, d: 0 } } },
     top5: [], quests: freshQuests(),
+    theme: 'neon', season: freshSeason(),
     settings: { muted: false, vol: 0.7 }
   };
 }
@@ -672,6 +954,13 @@ function sanitizeSave(o) {
   } else {
     d.quests = freshQuests();
   }
+  /* v2: 맵 테마 · 시즌 패스(무료 트랙) 정규화 */
+  d.theme = (typeof o.theme === 'string' && MAP_THEMES[o.theme]) ? o.theme : 'neon';
+  const sn = (o.season && typeof o.season === 'object') ? o.season : {};
+  d.season = {
+    points: toInt(sn.points, 0, 0, 9999999),
+    claimed: Array.isArray(sn.claimed) ? Array.from(new Set(sn.claimed.filter(function (n) { return Number.isInteger(n) && n >= 0 && n < SEASON_DEFS.length; }))) : []
+  };
   const se = (o.settings && typeof o.settings === 'object') ? o.settings : {};
   d.settings.muted = !!se.muted;
   d.settings.vol = clamp(typeof se.vol === 'number' && isFinite(se.vol) ? se.vol : 0.7, 0, 1);
@@ -846,6 +1135,10 @@ function sfx(name) {
     case 'warn': AudioSys.tone(300, 0.12, 'square', 0.1, 220); break;
     case 'empty': AudioSys.tone(140, 0.05, 'square', 0.07, 100); break;
     case 'start': AudioSys.tone(392, 0.09, 'triangle', 0.12); AudioSys.tone(523, 0.09, 'triangle', 0.12, 0, 0.09); AudioSys.tone(784, 0.16, 'triangle', 0.13, 0, 0.18); break;
+    case 'gear': AudioSys.tone(520, 0.08, 'triangle', 0.11); AudioSys.tone(780, 0.13, 'triangle', 0.12, 0, 0.08); break;
+    case 'season': AudioSys.tone(660, 0.08, 'sine', 0.11); AudioSys.tone(990, 0.14, 'sine', 0.12, 0, 0.08); break;
+    case 'streak': AudioSys.tone(440, 0.07, 'square', 0.11, 660); AudioSys.tone(880, 0.13, 'square', 0.12, 0, 0.07); break;
+    case 'gadget': AudioSys.tone(320, 0.12, 'square', 0.12, 920); break;
     default: AudioSys.tone(440, 0.05, 'square', 0.07);
   }
 }
@@ -904,10 +1197,15 @@ function isHiddenFrom(ent, observer) {
 }
 
 /* ---------- 이펙트 ---------- */
-function addText(x, y, txt, color, size) {
-  if (G.texts.length > 40) G.texts.shift();
-  G.texts.push({ x: x, y: y, txt: String(txt), color: color || '#ffffff', size: size || 15, t: 0, dur: 0.8 });
+function addText(x, y, txt, color, size, opts) {
+  opts = opts || {};
+  if (G.texts.length > 48) G.texts.shift();
+  G.texts.push({ x: x, y: y, txt: String(txt), color: color || '#ffffff', size: size || 15, t: 0, dur: opts.dur || (opts.big ? 1.05 : 0.8), big: !!opts.big, vx: opts.vx || 0 });
 }
+/* v2: 타격 히트스톱 · 화면 플래시 · 처치 배너 */
+function addHitStop(sec) { if (!G || G.over) return; G.hitStop = Math.max(G.hitStop || 0, sec || 0.04); }
+function addFlash(sec, color) { if (!G) return; G.flash = Math.max(G.flash || 0, sec || 0.2); G.flashColor = color || '#ffffff'; }
+function showKillBanner(text, sub, color) { G.killBanner = { text: text, sub: sub || '', color: color || '#ffe066', t: 0, dur: 1.5 }; }
 function sparks(x, y, color, n) {
   n = n || 3; if (G.parts.length > 380) return;
   for (let i = 0; i < n; i++) {
@@ -947,6 +1245,7 @@ function makeBrawler(charId, team, x, y, isPlayer, level) {
     alive: true, respawn: 0, invuln: 1.2,
     ammo: 3, maxAmmo: 3, reloadT: c.reload,
     superCharge: 0, gadgetCd: 0, gems: 0, cubes: 0, kills: 0,
+    assists: 0, deaths: 0, goals: 0, dmgDealt: 0, dmgTaken: 0, healed: 0, lastHitBy: {}, gearRegen: 0,
     burn: 0, burnDps: 0, burnTick: 0, burnSrc: null,
     slow: 0, shield: 0, speedBuff: 0, stealth: 0, overcharge: 0,
     inBush: false, lastFire: -99, flash: 0, kx: 0, ky: 0, dash: null, gasT: 0, stuckT: 0,
@@ -956,7 +1255,8 @@ function makeBrawler(charId, team, x, y, isPlayer, level) {
 function makeBox(x, y) { return { uid: 0, x: x, y: y, r: 24, hp: 140, maxHp: 140, alive: true, flash: 0 }; }
 
 function createMatch(mode) {
-  const def = MAP_DEFS[mode];
+  const themeId = MAP_THEMES[S.theme] ? S.theme : 'neon';
+  const def = mapDefFor(mode, themeId);
   const rows = def.top.concat(def.top.slice(1).reverse().map(function (r) { return r.split('').reverse().join(''); }), ['#'.repeat(COLS)]);
   const tiles = new Uint8Array(COLS * ROWS);
   const boxes = [];
@@ -973,14 +1273,15 @@ function createMatch(mode) {
   (def.crates || []).forEach(function (cr) { const bx = makeBox(cr[0] * TILE + 32, cr[1] * TILE + 32); bx.uid = uid++; boxes.push(bx); });
 
   const G_ = {
-    mode: mode, t: 0, over: false, finished: false, paused: false,
+    mode: mode, theme: themeId, themeName: themeOf(themeId).name, mapName: def.name || '', t: 0, over: false, finished: false, paused: false,
     tiles: tiles, boxes: boxes, bullets: [], gems: [], cubes: [], arcs: [], rings: [], parts: [], texts: [],
     brawlers: [], player: null, ball: null, mine: null, gas: null,
     teams: { blue: { gems: 0 }, red: { gems: 0 } },
     score: { blue: 0, red: 0 }, countdown: 0, countdownTeam: null,
     goalPause: 0, goalTeam: null, shake: 0, intro: 1.8, timeLeft: MATCH_TIME,
     gemsCollected: 0, goalsScored: 0, kills: 0, playerRank: 0, rank: 0, result: null,
-    camX: MAPW / 2, camY: MAPH / 2, camInit: false
+    camX: MAPW / 2, camY: MAPH / 2, camInit: false,
+    hitStop: 0, flash: 0, flashColor: '#ffffff', killBanner: null, killStreak: 0, killStreakT: -99, mvp: null, gear: null
   };
   G = G_;
   const lv = S.levels[S.selected] || 1;
@@ -1011,6 +1312,14 @@ function createMatch(mode) {
   if (mode === 'gem') G.mine = { x: MAPW / 2, y: MAPH / 2, t: 0.9, pulse: 0 };
   if (mode === 'ball') G.ball = { x: MAPW / 2, y: MAPH / 2, state: 'free', owner: null, team: null, vx: 0, vy: 0, flyLeft: 0, catchCd: 0.4, spin: 0, bounces: 0, lastKicker: null };
   if (mode === 'showdown') G.gas = { cx: MAPW / 2, cy: MAPH / 2, r: 1180, phase: 0, mode: 'wait', phaseT: GAS_PHASES[0].wait, from: 1180, to: 1180, dur: 1, dps: 240 };
+  /* v2: 플레이어에게 장착된 스타 기어(최대 2종) 적용 — 이동속도 / 회복 / 공격력 */
+  const gb = gearBonusOf(GearSave);
+  G_.gear = gb;
+  if (G_.player) {
+    G_.player.speed = Math.round(G_.player.speed * (1 + gb.speedPct) * 100) / 100;
+    if (gb.dmgPct) { G_.player.dmg = Math.round(G_.player.dmg * (1 + gb.dmgPct) * 10) / 10; G_.player.baseDmg = G_.player.dmg; }
+    G_.player.gearRegen = gb.regen || 0;
+  }
   return G;
 }
 
@@ -1024,7 +1333,7 @@ function chargeSuper(b, amt) {
 function healBrawler(o, amt, src, charge) {
   if (!o.alive) return 0;
   const before = o.hp; o.hp = Math.min(o.maxHp, o.hp + amt); const got = Math.round(o.hp - before);
-  if (got > 0) { addText(o.x, o.y - 36, '+' + got, '#7dff9b', 14); if (src && charge && src.alive && src !== o) chargeSuper(src, 10); }
+  if (got > 0) { addText(o.x, o.y - 36, '+' + got, '#7dff9b', 14); if (src) src.healed = (src.healed || 0) + got; if (src && charge && src.alive && src !== o) chargeSuper(src, 10); }
   return got;
 }
 function dealDamage(target, amount, src, opts) {
@@ -1036,10 +1345,18 @@ function dealDamage(target, amount, src, opts) {
   if (c.guard) amt *= (1 - c.guard);
   if (target.shield > 0) amt *= 0.7;
   amt = Math.max(1, Math.round(amt));
-  target.hp -= amt; target.flash = 0.12;
+  target.hp -= amt; target.flash = 0.14;
+  /* v2: 피해량 리포트용 누적(가한 피해·받은 피해·어시스트 기록) */
+  if (src && src !== target) { src.dmgDealt = (src.dmgDealt || 0) + amt; target.lastHitBy[src.uid] = G.t; }
+  target.dmgTaken = (target.dmgTaken || 0) + amt;
   if (!opts.dot && !opts.gas) {
-    addText(target.x, target.y - 34, String(amt), (src && src.isPlayer) ? '#ffe066' : '#ffb3c1', 15);
-    sparks(target.x + (Math.random() - 0.5) * 14, target.y - 6, '#ffffff', 3);
+    const fromPlayer = !!(src && src.isPlayer);
+    const big = !!(opts.big || opts.super || amt >= 150);
+    addText(target.x + (Math.random() - 0.5) * 16, target.y - 34, big ? (amt + '!') : String(amt), fromPlayer ? (big ? '#fff3b0' : '#ffe066') : '#ffb3c1', big ? 23 : 16, { big: big, vx: (Math.random() - 0.5) * 46 });
+    sparks(target.x + (Math.random() - 0.5) * 14, target.y - 6, '#ffffff', big ? 6 : 3);
+    if (big && fromPlayer) { burst(target.x, target.y, '#ffe066', 6); addHitStop(opts.super ? 0.11 : 0.06); }
+    else if (fromPlayer) addHitStop(0.025);
+    if (target.isPlayer) { addHitStop(0.04); addFlash(0.14, '#ff6b81'); }
     sfx('hit');
   } else if (opts.gas) {
     if (target.isPlayer) { sparks(target.x, target.y, '#b6ff7a', 2); }
@@ -1056,14 +1373,35 @@ function dealDamage(target, amount, src, opts) {
 }
 function killBrawler(target, src, opts) {
   if (!target.alive) return;
+  opts = opts || {};
   target.alive = false; target.hp = 0; target.dash = null; target.flash = 0;
-  burst(target.x, target.y, CHARS[target.charId].color, 18);
-  spawnRing(target.x, target.y, 10, 110, 0.4, target.team === 'blue' ? '#62e6ff' : '#ff7a95');
-  sfx('death'); if (G.shake < 16) G.shake = Math.min(16, G.shake + 5);
+  target.deaths = (target.deaths || 0) + 1;
+  burst(target.x, target.y, CHARS[target.charId].color, 22);
+  spawnRing(target.x, target.y, 10, 130, 0.45, target.team === 'blue' ? '#62e6ff' : '#ff7a95');
+  sfx('death'); if (G.shake < 18) G.shake = Math.min(18, G.shake + 7);
+  /* v2: 어시스트 — 처치 4초 전까지 대상에게 피해를 준 다른 적 */
   if (src) {
+    for (const o of G.brawlers) {
+      if (o === src || o === target || !o.lastHitBy) continue;
+      const lt = o.lastHitBy[target.uid];
+      if (lt !== undefined && G.t - lt <= 4 && (G.mode === 'showdown' || isEnemyTeam(o.team, target, o))) o.assists = (o.assists || 0) + 1;
+    }
     src.kills++;
-    if (src === G.player) { G.kills++; bumpQuest('kill', 1); addText(target.x, target.y - 52, '처치!', '#ffe066', 18); }
+    if (src === G.player) {
+      G.kills++; bumpQuest('kill', 1);
+      /* v2: 연속 처치 배너 — 3.5초 안에 다시 처치하면 더블/트리플 킬 */
+      if (G.t - (G.killStreakT || -99) <= 3.5) G.killStreak = (G.killStreak || 0) + 1; else G.killStreak = 1;
+      G.killStreakT = G.t;
+      const ks = G.killStreak;
+      const bt = ks >= 4 ? '메가 킬!' : (ks === 3 ? '트리플 킬!' : (ks === 2 ? '더블 킬!' : '처치!'));
+      showKillBanner(bt, CHARS[target.charId].name + ' · ' + ks + '킬', ks >= 2 ? '#ffd23f' : '#ffe066');
+      addText(target.x, target.y - 54, bt, '#ffe066', 20, { big: true });
+      addHitStop(ks >= 2 ? 0.12 : 0.08);
+      addFlash(ks >= 2 ? 0.26 : 0.16, '#ffe066');
+      sfx(ks >= 2 ? 'streak' : 'superready');
+    }
   }
+  if (target === G.player) { addFlash(0.3, '#ff4d6d'); addHitStop(0.09); G.killStreak = 0; }
   if (G.mode === 'gem' && target.gems > 0) {
     const n = target.gems; target.gems = 0;
     G.teams[target.team].gems = Math.max(0, G.teams[target.team].gems - n);
@@ -1117,7 +1455,7 @@ function spawnBullet(owner, angle, o) {
     vx: Math.cos(angle) * o.speed, vy: Math.sin(angle) * o.speed,
     angle: angle, dmg: o.dmg, left: o.range, radius: o.radius, color: o.color,
     pierce: o.pierce || 0, knock: o.knock || 0, burn: o.burn || 0, burnDur: o.burnDur || 0, heal: o.heal || 0,
-    charge: o.charge || 0, wave: !!o.wave, big: !!o.big, hit: {}, allyHit: {}
+    charge: o.charge || 0, wave: !!o.wave, big: !!o.big, super: !!o.super, hit: {}, allyHit: {}
   });
 }
 function tryAttack(ent, angle, isSuper) {
@@ -1128,8 +1466,11 @@ function tryAttack(ent, angle, isSuper) {
   if (isSuper) {
     if (ent.superCharge < 100) return false;
     ent.superCharge = 0; ent.lastFire = G.t;
-    G.shake = Math.min(14, G.shake + 7);
-    spawnRing(ent.x, ent.y, 26, 130, 0.35, c.color);
+    G.shake = Math.min(18, G.shake + 10);
+    spawnRing(ent.x, ent.y, 26, 150, 0.38, c.color);
+    spawnRing(ent.x, ent.y, 12, 80, 0.28, '#ffffff');
+    burst(ent.x, ent.y, c.color, 14);
+    if (ent.isPlayer) { addFlash(0.32, c.color); addHitStop(0.1); addText(ent.x, ent.y - 62, c.sup.name + '!', c.accent, 20, { big: true }); }
     sfx('super');
   } else {
     if (ent.ammo < 1) return false;
@@ -1143,13 +1484,13 @@ function tryAttack(ent, angle, isSuper) {
       const n = isSuper ? 9 : 5, spread = isSuper ? 0.9 : 0.52, d = isSuper ? c.sup.dmg : c.dmg, range = isSuper ? 470 : 420, speed = isSuper ? 980 : 920;
       for (let i = 0; i < n; i++) {
         const a = angle + (i / (n - 1) - 0.5) * spread;
-        spawnBullet(ent, a, { dmg: D(d), speed: speed, range: range, radius: 7, color: isSuper ? '#ffe066' : '#ffcf5c', knock: isSuper ? 220 : 0, charge: ch });
+        spawnBullet(ent, a, { dmg: D(d), speed: speed, range: range, radius: 7, color: isSuper ? '#ffe066' : '#ffcf5c', knock: isSuper ? 220 : 0, charge: ch, super: isSuper, big: isSuper });
       }
       if (!isSuper) sfx('shotgun');
       break;
     }
     case 'mina': {
-      if (isSuper) spawnBullet(ent, angle, { dmg: D(c.sup.dmg), speed: 2200, range: 1200, radius: 11, color: '#e6c2ff', pierce: 99, big: true, charge: 0 });
+      if (isSuper) spawnBullet(ent, angle, { dmg: D(c.sup.dmg), speed: 2200, range: 1200, radius: 11, color: '#e6c2ff', pierce: 99, big: true, charge: 0, super: true });
       else spawnBullet(ent, angle, { dmg: D(c.dmg), speed: 1500, range: 950, radius: 6, color: '#c9a0ff', charge: ch });
       if (!isSuper) sfx('snipe');
       break;
@@ -1166,7 +1507,7 @@ function tryAttack(ent, angle, isSuper) {
       const n = isSuper ? 9 : 5, spread = isSuper ? 1.5 : 0.95, d = isSuper ? c.sup.dmg : c.dmg, range = isSuper ? 400 : 310;
       for (let i = 0; i < n; i++) {
         const a = angle + (i / (n - 1) - 0.5) * spread;
-        spawnBullet(ent, a, { dmg: D(d), speed: 640, range: range, radius: isSuper ? 13 : 10, color: isSuper ? '#ffb347' : '#ff7a3d', burn: isSuper ? 30 : 16, burnDur: isSuper ? 2 : 1.5, charge: ch });
+        spawnBullet(ent, a, { dmg: D(d), speed: 640, range: range, radius: isSuper ? 13 : 10, color: isSuper ? '#ffb347' : '#ff7a3d', burn: isSuper ? 30 : 16, burnDur: isSuper ? 2 : 1.5, charge: ch, super: isSuper, big: isSuper });
       }
       if (!isSuper) sfx('flame');
       break;
@@ -1210,7 +1551,7 @@ function fireChain(ent, angle, isSuper, mult) {
   while (tgt && idx <= maxChain) {
     const fall = isSuper ? Math.max(0.4, 1 - idx * 0.15) : [1, 0.75, 0.6][idx];
     addArc(prev.x, prev.y, tgt.x, tgt.y, '#ffe066');
-    dealDamage(tgt, base * mult * fall, ent, { charge: isSuper ? 0 : (idx === 0 ? c.sg : 8) });
+    dealDamage(tgt, base * mult * fall, ent, { charge: isSuper ? 0 : (idx === 0 ? c.sg : 8), super: isSuper, big: isSuper });
     if (isSuper) tgt.slow = Math.max(tgt.slow, 1.6);
     hit[tgt.uid] = 1; prev = tgt; idx++;
     if (idx > maxChain) break;
@@ -1230,7 +1571,10 @@ function useGadget(ent) {
   if (ent.gadgetCd > 0) { if (ent.isPlayer) { sfx('empty'); hint('가젯 재사용 대기 중'); } return false; }
   ent.gadgetCd = GADGET_CD;
   const id = ent.charId; const c = CHARS[id];
-  spawnRing(ent.x, ent.y, 10, 80, 0.4, c.color);
+  spawnRing(ent.x, ent.y, 12, 96, 0.42, c.color);
+  spawnRing(ent.x, ent.y, 6, 54, 0.3, '#ffffff');
+  burst(ent.x, ent.y, c.accent, 10);
+  if (ent.isPlayer) { addFlash(0.24, c.accent); addHitStop(0.06); G.shake = Math.min(16, G.shake + 4); sfx('gadget'); }
   if (id === 'leo') { ent.ammo = ent.maxAmmo; ent.reloadT = c.reload; ent.speedBuff = 3; }
   else if (id === 'mina') { ent.stealth = 1.8; ent.ammo = Math.min(ent.maxAmmo, ent.ammo + 1); ent.lastFire = -99; }
   else if (id === 'tank') { ent.shield = Math.max(ent.shield, 3); }
@@ -1254,7 +1598,7 @@ function useGadget(ent) {
       if (Math.hypot(o.x - ent.x, o.y - ent.y) <= 320) healBrawler(o, o.maxHp * 0.3, ent, false);
     }
   }
-  if (ent.isPlayer) { sfx('cube'); addText(ent.x, ent.y - 50, c.gadget.name + '!', c.accent, 16); }
+  if (ent.isPlayer) { sfx('cube'); addText(ent.x, ent.y - 52, c.gadget.name + '!', c.accent, 19, { big: true }); }
   return true;
 }
 function autoAimAngle(p, isSuper) {
@@ -1467,7 +1811,7 @@ function updateDash(b, dt) {
     if (!o.alive || o === b) continue;
     if (!isEnemyTeam(b.team, o, b)) continue;
     if (d.hits[o.uid]) continue;
-    if (Math.hypot(o.x - b.x, o.y - b.y) < o.r + b.r + 6) { d.hits[o.uid] = 1; dealDamage(o, d.dmg, b, { knock: d.knock, charge: 0 }); }
+    if (Math.hypot(o.x - b.x, o.y - b.y) < o.r + b.r + 6) { d.hits[o.uid] = 1; dealDamage(o, d.dmg, b, { knock: d.knock, charge: 0, super: true, big: true }); }
   }
   if (d.left <= 0) b.dash = null;
 }
@@ -1513,6 +1857,8 @@ function updateBrawlers(dt) {
     }
     if (b.invuln > 0) b.invuln -= dt;
     if (b.flash > 0) b.flash -= dt;
+    /* v2: 생명 기어 — 플레이어 초당 체력 회복 */
+    if (b.isPlayer && b.gearRegen > 0 && b.hp > 0 && b.hp < b.maxHp) b.hp = Math.min(b.maxHp, b.hp + b.gearRegen * dt);
     if (b.shield > 0) b.shield -= dt;
     if (b.speedBuff > 0) b.speedBuff -= dt;
     if (b.stealth > 0) b.stealth -= dt;
@@ -1585,7 +1931,7 @@ function updateBullets(dt) {
         if (bl.hit[o.uid]) continue;
         if (Math.hypot(o.x - bl.x, o.y - bl.y) < o.r + bl.radius) {
           bl.hit[o.uid] = 1;
-          dealDamage(o, bl.dmg, bl.owner, { knock: bl.knock, charge: bl.charge });
+          dealDamage(o, bl.dmg, bl.owner, { knock: bl.knock, charge: bl.charge, super: bl.super, big: bl.big });
           if (bl.burn > 0 && o.alive) { o.burn = Math.max(o.burn, bl.burnDur); o.burnDps = bl.burn; o.burnSrc = bl.owner; if (!o.burnTick || o.burnTick > 0.5) o.burnTick = 0.5; }
           sparks(bl.x, bl.y, bl.color, 5);
           if (bl.pierce > 0) bl.pierce--; else { dead = true; break; }
@@ -1635,6 +1981,7 @@ function checkGoal(ball) {
   const bottom = ball.y > MAPH - 110 && Math.abs(ball.x - MAPW / 2) < 112;
   if (!top && !bottom) return false;
   const scorer = top ? 'blue' : 'red';
+  if (ball.lastKicker && ball.lastKicker.team === scorer) ball.lastKicker.goals = (ball.lastKicker.goals || 0) + 1;
   G.score[scorer]++; G.goalPause = 1.8; G.goalTeam = scorer;
   if (scorer === 'blue') { G.goalsScored++; bumpQuest('obj', 1); S.stats.goals++; }
   showBanner(scorer === 'blue' ? 'GOAL! 우리 팀 득점!' : 'GOAL! 상대 팀 득점', 1.7);
@@ -1723,7 +2070,9 @@ function updateEffects(dt) {
     const decay = Math.pow(0.08, dt); p.vx *= decay; p.vy *= decay;
     if (p.t >= p.life) G.parts.splice(i, 1);
   }
-  for (let i = G.texts.length - 1; i >= 0; i--) { const tx = G.texts[i]; tx.t += dt; if (tx.t >= tx.dur) G.texts.splice(i, 1); }
+  for (let i = G.texts.length - 1; i >= 0; i--) { const tx = G.texts[i]; tx.t += dt; tx.x += (tx.vx || 0) * dt; if (tx.t >= tx.dur) G.texts.splice(i, 1); }
+  if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 2.4);
+  if (G.killBanner) { G.killBanner.t += dt; if (G.killBanner.t >= G.killBanner.dur) G.killBanner = null; }
   if (G.parts.length > 420) G.parts.splice(0, G.parts.length - 420);
 }
 function updateModes(dt) {
@@ -1772,6 +2121,14 @@ function updateCamera(dt) {
 function calcScale() { return Math.max(0.5, Math.min(1.15, Math.min(window.innerWidth / 560, window.innerHeight / 820))); }
 
 function stepGame(dt) {
+  /* v2: 히트스톱 — 강한 타격·처치 순간 짧게 세계를 멈춘다 (이펙트·화면은 계속) */
+  if (G.hitStop > 0) {
+    G.hitStop = Math.max(0, G.hitStop - dt);
+    if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 30);
+    updateEffects(dt * 0.35);
+    updateCamera(dt); updateHud();
+    return;
+  }
   G.t += dt;
   if (G.intro > 0) G.intro -= dt;
   if (G.shake > 0) G.shake = Math.max(0, G.shake - dt * 30);
@@ -1798,6 +2155,20 @@ function stepGame(dt) {
 }
 
 /* ---------- 경기 종료/보상 ---------- */
+/* v2: 매치 MVP — 처치·어시스트·피해량·힐·오브젝티브 합산 점수 1위 */
+function mvpScoreOf(b) {
+  return (b.kills || 0) * 3 + (b.assists || 0) * 1.5 + (b.dmgDealt || 0) / 240 + (b.healed || 0) / 260 + (b.gems || 0) * 2 + (b.cubes || 0) * 2 + (b.goals || 0) * 5;
+}
+function computeMVP() {
+  let best = null, bestP = -1;
+  for (const b of G.brawlers) { const p = mvpScoreOf(b); if (p > bestP) { bestP = p; best = b; } }
+  if (!best) return null;
+  return {
+    name: CHARS[best.charId].name, charId: best.charId, isPlayer: !!(best === G.player), team: best.team,
+    pts: Math.round(bestP * 10) / 10, kills: best.kills || 0, assists: best.assists || 0,
+    dmg: Math.round(best.dmgDealt || 0), healed: Math.round(best.healed || 0), deaths: best.deaths || 0
+  };
+}
 function finishMatch(outcome, opts) {
   if (!G || G.finished) return;
   opts = opts || {};
@@ -1828,6 +2199,10 @@ function finishMatch(outcome, opts) {
     score = (outcome === 'win' ? 250 : 0) + G.goalsScored * 80 + kills * 20;
   }
   S.coins += coins; S.pp += pp;
+  /* v2: 시즌 패스 포인트(무료 트랙) — 승리 30 · 무승부 15 · 패배 10 + 처치당 2 */
+  if (!S.season || typeof S.season !== 'object') S.season = freshSeason();
+  const seasonGain = (outcome === 'win' ? 30 : (outcome === 'draw' ? 15 : 10)) + kills * 2;
+  S.season.points = Math.min(9999999, (S.season.points || 0) + seasonGain);
   S.stats.matches++;
   if (outcome === 'win') { S.stats.wins++; S.stats.byMode[mode].w++; }
   else if (outcome === 'lose') { S.stats.losses++; S.stats.byMode[mode].l++; }
@@ -1840,7 +2215,14 @@ function finishMatch(outcome, opts) {
   const newRecord = list.indexOf(entry) >= 0 && (S.top5.length < 5 || entry.score > (S.top5[S.top5.length - 1] ? S.top5[S.top5.length - 1].score : -1));
   S.top5 = list;
   saveGame();
-  G.result = { outcome: outcome, delta: actualDelta, requestedDelta: delta, coins: coins, pp: pp, score: score, kills: kills, mode: mode, rank: rank, gems: G.gemsCollected, goals: G.goalsScored, newRecord: newRecord, reason: opts.reason || '' };
+  const mvp = computeMVP();
+  G.mvp = mvp;
+  G.result = {
+    outcome: outcome, delta: actualDelta, requestedDelta: delta, coins: coins, pp: pp, score: score, kills: kills, mode: mode, rank: rank,
+    gems: G.gemsCollected, goals: G.goalsScored, newRecord: newRecord, reason: opts.reason || '',
+    assists: G.player.assists || 0, deaths: G.player.deaths || 0, dmg: Math.round(G.player.dmgDealt || 0), taken: Math.round(G.player.dmgTaken || 0), healed: Math.round(G.player.healed || 0),
+    mvp: mvp, seasonGain: seasonGain, seasonPoints: S.season.points, themeName: G.themeName || '', mapName: G.mapName || ''
+  };
   sfx(outcome === 'win' ? 'win' : (outcome === 'draw' ? 'click' : 'lose'));
   showResult();
 }
@@ -1883,7 +2265,8 @@ function renderGame(time) {
   const ctx = cv.getContext('2d'); if (!ctx) return;
   const W = cv.width, H = cv.height, dpr = view.dpr || 1;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = '#090b1a'; ctx.fillRect(0, 0, W, H);
+  const pal = themePalOf(G.theme);
+  ctx.fillStyle = pal.bg; ctx.fillRect(0, 0, W, H);
   const s = view.scale * dpr;
   let shx = 0, shy = 0;
   if (G.shake > 0.2) { shx = (Math.random() - 0.5) * G.shake; shy = (Math.random() - 0.5) * G.shake; }
@@ -1896,11 +2279,11 @@ function renderGame(time) {
   // 바닥
   for (let r = r0; r <= r1; r++) {
     for (let c = c0; c <= c1; c++) {
-      ctx.fillStyle = ((c + r) & 1) ? '#111531' : '#0e122a';
+      ctx.fillStyle = ((c + r) & 1) ? pal.floorA : pal.floorB;
       ctx.fillRect(c * TILE, r * TILE, TILE, TILE);
     }
   }
-  ctx.strokeStyle = 'rgba(80,92,190,0.22)'; ctx.lineWidth = 2;
+  ctx.strokeStyle = pal.grid; ctx.lineWidth = 2;
   ctx.beginPath();
   for (let c = c0; c <= c1 + 1; c++) { ctx.moveTo(c * TILE, r0 * TILE); ctx.lineTo(c * TILE, (r1 + 1) * TILE); }
   for (let r = r0; r <= r1 + 1; r++) { ctx.moveTo(c0 * TILE, r * TILE); ctx.lineTo((c1 + 1) * TILE, r * TILE); }
@@ -1912,8 +2295,8 @@ function renderGame(time) {
   for (let r = r0; r <= r1; r++) {
     for (let c = c0; c <= c1; c++) {
       const t = G.tiles[r * COLS + c];
-      if (t === T_BUSH) drawBush(ctx, c * TILE, r * TILE, time, c, r);
-      else if (t === T_WALL) drawWall(ctx, c * TILE, r * TILE);
+      if (t === T_BUSH) drawBush(ctx, c * TILE, r * TILE, time, c, r, pal);
+      else if (t === T_WALL) drawWall(ctx, c * TILE, r * TILE, pal);
     }
   }
   if (G.mode === 'ball') drawGoals(ctx);
@@ -1927,31 +2310,71 @@ function renderGame(time) {
   drawArcs(ctx); drawRings(ctx); drawParts(ctx); drawTexts(ctx);
   if (G.gas) drawGas(ctx, time);
   drawAim(ctx);
+  drawKillBanner(ctx);
+  /* v2: 궁극기·처치 순간 화면 플래시 */
+  if (G.flash > 0) {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = Math.min(0.5, G.flash * 1.3); ctx.fillStyle = G.flashColor || '#ffffff';
+    ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+}
+function drawKillBanner(ctx) {
+  const kb = G.killBanner; if (!kb) return;
+  const k = kb.t / kb.dur;
+  const pop = kb.t < 0.16 ? (0.72 + 0.28 * (kb.t / 0.16) + 0.2 * (1 - kb.t / 0.16)) : 1;
+  const out = k > 0.8 ? Math.max(0, 1 - (k - 0.8) / 0.2) : 1;
+  ctx.save();
+  ctx.globalAlpha = out;
+  ctx.translate(view.camX, view.camY - 168);
+  ctx.scale(pop, pop);
+  ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+  ctx.fillStyle = 'rgba(8,10,24,0.82)';
+  ctx.fillRect(-152, -36, 304, 72);
+  ctx.strokeStyle = kb.color; ctx.lineWidth = 3.5; ctx.strokeRect(-152, -36, 304, 72);
+  ctx.font = '900 38px "Noto Sans KR", system-ui, sans-serif';
+  ctx.strokeStyle = 'rgba(8,10,24,0.95)'; ctx.lineWidth = 8; ctx.strokeText(kb.text, 0, 6);
+  ctx.fillStyle = kb.color; ctx.fillText(kb.text, 0, 6);
+  ctx.font = '800 16px "Noto Sans KR", system-ui, sans-serif';
+  ctx.strokeStyle = 'rgba(8,10,24,0.95)'; ctx.lineWidth = 5; ctx.strokeText(kb.sub, 0, 28);
+  ctx.fillStyle = '#f3f6ff'; ctx.fillText(kb.sub, 0, 28);
+  ctx.restore();
 }
 
-function drawWall(ctx, x, y) {
-  ctx.fillStyle = '#1b1f4c'; ctx.fillRect(x, y, TILE, TILE);
-  ctx.fillStyle = '#2b3074'; ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 12);
-  ctx.strokeStyle = '#6c78d8'; ctx.lineWidth = 2.5; ctx.strokeRect(x + 2.5, y + 2.5, TILE - 5, TILE - 5);
-  ctx.strokeStyle = 'rgba(170,184,255,0.4)'; ctx.lineWidth = 1.5;
+function drawWall(ctx, x, y, pal) {
+  pal = pal || THEME_PAL.neon;
+  ctx.fillStyle = pal.wall1; ctx.fillRect(x, y, TILE, TILE);
+  ctx.fillStyle = pal.wall2; ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 12);
+  ctx.strokeStyle = pal.wallEdge; ctx.lineWidth = 2.5; ctx.strokeRect(x + 2.5, y + 2.5, TILE - 5, TILE - 5);
+  ctx.strokeStyle = pal.wallHi; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(x + 9, y + 9); ctx.lineTo(x + TILE - 9, y + 9); ctx.stroke();
+  if (pal.shape === 'sand') {
+    ctx.strokeStyle = pal.wallHi; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(x + 8, y + TILE - 14); ctx.lineTo(x + TILE - 12, y + TILE - 14); ctx.moveTo(x + 14, y + TILE - 22); ctx.lineTo(x + TILE - 20, y + TILE - 22); ctx.stroke();
+  } else if (pal.shape === 'jungle') {
+    ctx.fillStyle = pal.bushHi;
+    ctx.beginPath(); ctx.arc(x + 14, y + 16, 2.4, 0, 7); ctx.fill();
+    ctx.beginPath(); ctx.arc(x + TILE - 16, y + 18, 2.0, 0, 7); ctx.fill();
+    ctx.strokeStyle = pal.bush2; ctx.lineWidth = 1.4;
+    ctx.beginPath(); ctx.moveTo(x + 10, y + TILE - 18); ctx.lineTo(x + TILE - 10, y + TILE - 18); ctx.stroke();
+  }
 }
-function drawBush(ctx, x, y, time, c, r) {
-  ctx.fillStyle = '#0f3b2c'; ctx.fillRect(x, y, TILE, TILE);
+function drawBush(ctx, x, y, time, c, r, pal) {
+  pal = pal || THEME_PAL.neon;
+  ctx.fillStyle = pal.bushBg; ctx.fillRect(x, y, TILE, TILE);
   const seed = (c * 31 + r * 17) % 7;
-  ctx.fillStyle = '#1c8a5e';
+  ctx.fillStyle = pal.bush1;
   for (let i = 0; i < 4; i++) {
     const a = (seed + i) * 1.7 + time * 0.25;
     const px = x + 16 + (i % 2) * 32 + Math.sin(a) * 2, py = y + 16 + Math.floor(i / 2) * 32 + Math.cos(a) * 2;
     ctx.beginPath(); ctx.arc(px, py, 17, 0, 7); ctx.fill();
   }
-  ctx.fillStyle = '#27b477';
+  ctx.fillStyle = pal.bush2;
   for (let i = 0; i < 3; i++) {
     const a = (seed + i) * 2.3 + time * 0.3;
     const px = x + 20 + ((i + 1) % 2) * 26 + Math.sin(a) * 2, py = y + 22 + (i % 2) * 24;
     ctx.beginPath(); ctx.arc(px, py, 10, 0, 7); ctx.fill();
   }
-  ctx.fillStyle = '#5be0a0';
+  ctx.fillStyle = pal.bushHi;
   for (let i = 0; i < 2; i++) {
     const px = x + 22 + ((seed + i) % 3) * 10, py = y + 20 + ((seed + i * 2) % 3) * 10;
     ctx.beginPath(); ctx.arc(px, py, 3, 0, 7); ctx.fill();
@@ -2214,9 +2637,10 @@ function drawTexts(ctx) {
   ctx.save(); ctx.textAlign = 'center'; ctx.lineJoin = 'round';
   for (const tx of G.texts) {
     const k = tx.t / tx.dur;
-    const yy = tx.y - 34 * k;
+    const yy = tx.y - (tx.big ? 46 : 34) * k;
+    const pop = tx.t < 0.1 ? (0.62 + 0.38 * (tx.t / 0.1) + 0.28 * (1 - tx.t / 0.1)) : 1;
     ctx.globalAlpha = clamp(1 - k * k, 0, 1);
-    ctx.font = '900 ' + tx.size + 'px "Noto Sans KR", system-ui, sans-serif';
+    ctx.font = '900 ' + Math.round(tx.size * pop) + 'px "Noto Sans KR", system-ui, sans-serif';
     ctx.strokeStyle = 'rgba(8,10,24,0.9)'; ctx.lineWidth = 4; ctx.strokeText(tx.txt, tx.x, yy);
     ctx.fillStyle = tx.color; ctx.fillText(tx.txt, tx.x, yy);
   }
@@ -2316,6 +2740,16 @@ function renderHome() {
     });
     list.innerHTML = h;
   }
+  /* v2: 맵 테마 3종 선택 */
+  const tc = document.getElementById('themeChips');
+  if (tc) {
+    tc.innerHTML = THEME_IDS.map(function (id) {
+      const t = themeOf(id); const on = (S.theme || 'neon') === id;
+      return '<button class="theme-chip' + (on ? ' on' : '') + '" data-act="theme" data-id="' + id + '" aria-pressed="' + (on ? 'true' : 'false') + '" data-theme="' + id + '"><b>' + esc(t.name) + '</b><span>' + esc(t.tag) + '</span></button>';
+    }).join('');
+  }
+  const td = document.getElementById('themeDesc');
+  if (td) { const t = themeOf(S.theme); td.textContent = t.desc + ' 선택한 테마가 3개 모드의 장애물·부쉬 배치에 모두 적용됩니다.'; }
 }
 function renderBrawlers() {
   const grid = document.getElementById('brawlerGrid'); if (!grid) return;
@@ -2345,6 +2779,33 @@ function renderBrawlers() {
     h += '</div></article>';
   });
   grid.innerHTML = h;
+  /* v2: 스타 파워 / 기어 슬롯 (2슬롯 · bb:gear) */
+  const gsEl = document.getElementById('gearSlots');
+  if (gsEl) {
+    let gh = '';
+    for (let gi = 0; gi < GEAR_SLOTS; gi++) {
+      const gid = (GearSave.slots || [])[gi];
+      gh += '<div class="gear-slot' + (gid ? ' on' : '') + '"><span class="gs-n">슬롯 ' + (gi + 1) + '</span><b>' + (gid ? esc(GEARS[gid].name) : '비어 있음') + '</b><span>' + (gid ? esc(GEARS[gid].stat) : '아래에서 기어를 장착하세요') + '</span></div>';
+    }
+    gsEl.innerHTML = gh;
+  }
+  const gl = document.getElementById('gearList');
+  if (gl) {
+    gl.innerHTML = GEAR_IDS.map(function (id) {
+      const g = GEARS[id]; const un = GearSave.unlocked[id] === true; const eq = (GearSave.slots || []).indexOf(id) >= 0;
+      const cap = gearCapability(id);
+      let btn;
+      if (!un) btn = '<button class="btn small" data-act="gear_unlock" data-id="' + id + '"' + (cap.can ? '' : ' disabled') + '>해금 · 트로피 ' + g.trophies + ' / 코인 ' + g.coins + '</button>';
+      else if (eq) btn = '<button class="btn small cyan" data-act="gear_equip" data-id="' + id + '">장착 중 · 빼기</button>';
+      else if ((GearSave.slots || []).length >= GEAR_SLOTS) btn = '<button class="btn small ghost" data-act="gear_equip" data-id="' + id + '" disabled>슬롯 꽉 참 (최대 2종)</button>';
+      else btn = '<button class="btn small ghost" data-act="gear_equip" data-id="' + id + '">장착</button>';
+      return '<div class="qcard gear-card' + (eq ? ' done' : (un ? '' : ' claimed')) + '" data-gear="' + id + '"><div class="q-body">' +
+        '<div class="q-title"><span class="gear-dot" style="background:' + g.color + '"></span>' + esc(g.name) + ' <span class="mode-tag">' + esc(g.short) + '</span>' + (eq ? ' <span class="gear-on">장착 중</span>' : '') + '</div>' +
+        '<div class="q-meta">' + esc(g.stat) + ' — ' + esc(g.desc) + '</div>' +
+        '<div class="q-meta">' + (un ? '해금 완료' : ('해금 조건: 트로피 ' + g.trophies + ' 이상(보유 ' + S.trophies + ') · 코인 ' + g.coins + '(보유 ' + S.coins + ')')) + '</div></div>' +
+        '<div class="q-right">' + btn + '</div></div>';
+    }).join('');
+  }
 }
 function renderQuests() {
   ensureDailyQuests();
@@ -2374,6 +2835,25 @@ function renderQuests() {
         '<div class="q-right">' + (claimed ? '<span class="q-state">받음</span>' : (can ? '<button class="q-claim" data-act="road" data-id="' + i + '">받기</button>' : '<span class="q-state" style="color:var(--sub)">' + tier.t + ' 필요</span>')) + '</div></div>';
     });
     rl.innerHTML = h;
+  }
+  /* v2: 시즌 패스 미리보기 (무료 트랙 · 체험용) */
+  const scEl = document.getElementById('seasonCard');
+  const slEl = document.getElementById('seasonList');
+  const sPts = (S.season && typeof S.season.points === 'number') ? S.season.points : 0;
+  if (scEl) {
+    const nextD = SEASON_DEFS.find(function (d, i) { return !seasonClaimed(i) && sPts < d.pts; });
+    const pct = Math.min(100, Math.round(sPts / SEASON_DEFS[SEASON_DEFS.length - 1].pts * 100));
+    scEl.innerHTML = '<b>' + esc(SEASON_NAME) + ' <span class="mode-tag">무료 트랙</span></b>' +
+      '<p class="hint">' + esc(SEASON_NOTICE) + '</p>' +
+      '<div class="season-pts"><b>' + sPts + ' pt</b><span>' + (nextD ? ('다음 보상 ' + nextD.pts + ' pt 까지') : '무료 트랙 최고 보상 도달!') + '</span></div>' +
+      '<div class="q-bar"><div class="q-fill" style="width:' + pct + '%"></div></div>';
+  }
+  if (slEl) {
+    slEl.innerHTML = SEASON_DEFS.map(function (d, i) {
+      const claimed = seasonClaimed(i), can = seasonCanClaim(i);
+      return '<div class="qcard' + (claimed ? ' claimed' : (can ? ' done' : '')) + '" data-season="' + i + '"><div class="rec-rank">' + (i + 1) + '</div><div class="q-body"><div class="q-title">' + esc(d.label) + '</div><div class="q-meta">' + d.pts + ' pt 달성 · 보상: 코인 ' + d.coins + ' · PP ' + d.pp + '</div></div><div class="q-right">' +
+        (claimed ? '<span class="q-state">받음</span>' : (can ? '<button class="q-claim" data-act="season" data-id="' + i + '">받기</button>' : '<span class="q-state" style="color:var(--sub)">' + Math.max(0, d.pts - sPts) + ' pt 남음</span>')) + '</div></div>';
+    }).join('');
   }
 }
 function statCard(num, lbl) {
@@ -2445,6 +2925,38 @@ function claimRoad(i) {
   S.claimedRoad.push(i); S.coins += tier.coins; S.pp += tier.pp; saveGame();
   sfx('cube'); toast('트로피 로드 보상 수령: 코인 ' + tier.coins + ' · PP ' + tier.pp); renderAll();
 }
+function selectTheme(id) {
+  if (!MAP_THEMES[id]) return;
+  S.theme = id; saveGame(); sfx('click'); toast('맵 테마: ' + themeOf(id).name + ' — ' + themeOf(id).tag); renderAll();
+}
+function unlockGear(id) {
+  const g = GEARS[id]; if (!g || GearSave.unlocked[id] === true) return;
+  if (S.trophies < g.trophies) { sfx('empty'); toast('트로피 ' + g.trophies + ' 이상이 필요해요 (보유 ' + S.trophies + ')'); return; }
+  if (S.coins < g.coins) { sfx('empty'); toast('코인이 부족해요 (필요 ' + g.coins + ')'); return; }
+  S.coins -= g.coins; GearSave.unlocked[id] = true;
+  let placed = false;
+  if ((GearSave.slots || []).length < GEAR_SLOTS) { GearSave.slots.push(id); placed = true; }
+  saveGame(); saveGearSave(); sfx('gear');
+  toast(g.name + ' 해금 완료! ' + (placed ? '슬롯에 장착했어요' : '슬롯이 가득 차 장착은 [장착] 버튼으로'));
+  renderAll();
+}
+function toggleGear(id) {
+  const g = GEARS[id]; if (!g || GearSave.unlocked[id] !== true) return;
+  const i = (GearSave.slots || []).indexOf(id);
+  if (i >= 0) { GearSave.slots.splice(i, 1); saveGearSave(); sfx('click'); toast(g.name + ' 장착 해제'); }
+  else if ((GearSave.slots || []).length >= GEAR_SLOTS) { sfx('empty'); toast('기어 슬롯은 최대 2종 — 하나를 빼고 장착하세요'); return; }
+  else { GearSave.slots.push(id); saveGearSave(); sfx('gear'); toast(g.name + ' 장착 — ' + g.stat); }
+  renderAll();
+}
+function claimSeason(i) {
+  const d = SEASON_DEFS[i]; if (!d) return;
+  if (seasonClaimed(i)) { sfx('empty'); toast('이미 받은 시즌 보상이에요'); return; }
+  if (!seasonCanClaim(i)) { sfx('empty'); toast('시즌 포인트가 부족해요 (' + (S.season ? S.season.points : 0) + ' / ' + d.pts + ' pt)'); return; }
+  if (!S.season || typeof S.season !== 'object') S.season = freshSeason();
+  if (!Array.isArray(S.season.claimed)) S.season.claimed = [];
+  S.season.claimed.push(i); S.coins += d.coins; S.pp += d.pp; saveGame(); sfx('season');
+  toast('시즌 패스 보상 수령: 코인 ' + d.coins + ' · PP ' + d.pp + ' (무료 트랙)'); renderAll();
+}
 function claimQuest(id) {
   const it = S.quests.items.find(function (x) { return x.id === id; });
   const def = QUEST_DEFS.find(function (d) { return d.id === id; });
@@ -2469,7 +2981,7 @@ function handleReset() {
     return;
   }
   resetArmed = false; clearTimeout(resetTimer);
-  S = defaultSave(); saveGame(); AudioSys.apply(); sfx('click'); toast('모든 데이터를 초기화했어요'); renderAll();
+  S = defaultSave(); GearSave = defaultGearSave(); saveGame(); saveGearSave(); AudioSys.apply(); sfx('click'); toast('모든 데이터를 초기화했어요'); renderAll();
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -2531,21 +3043,34 @@ function showResult() {
   const deltaTxt = (r.delta > 0 ? '+' : '') + r.delta;
   const cell = function (k, v) { return '<div class="res-cell"><div class="v">' + esc(v) + '</div><div class="k">' + esc(k) + '</div></div>'; };
   let cells = '';
+  /* v2: 매치 리포트 — 처치·어시스트·가한 피해·받은 피해·회복·목표·시즌 포인트 */
+  cells += cell('처치', r.kills);
+  cells += cell('어시스트', r.assists || 0);
+  cells += cell('가한 피해', Math.round(r.dmg || 0));
+  if ((r.taken || 0) > 0) cells += cell('받은 피해', Math.round(r.taken || 0));
+  if ((r.healed || 0) > 0) cells += cell('회복량', Math.round(r.healed || 0));
   if (r.mode === 'gem') cells += cell('모은 젬', r.gems);
   if (r.mode === 'ball') cells += cell('득점', r.goals);
-  cells += cell('처치', r.kills);
   cells += cell('점수', r.score);
   cells += cell('코인 / PP', '+' + r.coins + ' / +' + r.pp);
   cells += cell('누적 트로피', S.trophies);
+  cells += cell('시즌 포인트', '+' + (r.seasonGain || 0) + ' pt');
+  let mvpHtml = '';
+  if (r.mvp) {
+    const mv = r.mvp;
+    mvpHtml = '<div class="mvp-card' + (mv.isPlayer ? ' me' : '') + '" data-mvp="' + esc(mv.charId) + '"><span class="mvp-tag">MVP</span><b>' + esc(mv.name) + (mv.isPlayer ? ' (나)' : '') + '</b><span class="mvp-pts">' + mv.pts + '점 · ' + mv.kills + '킬 ' + mv.assists + '어시</span></div>';
+  }
   const short = { play: '플레이', kill: '처치', obj: '젬·골' };
   const qs = S.quests.items.map(function (it) {
     const d = QUEST_DEFS.find(function (x) { return x.id === it.id; });
     return (short[it.id] || it.id) + ' ' + it.prog + '/' + d.target;
   }).join(' · ');
   const h = '<p class="res-title ' + cls + '">' + title + '</p>' +
-    '<p class="res-mode">' + esc(mi.name) + ' · ' + esc(sub) + '</p>' +
+    '<p class="res-mode">' + esc(mi.name) + ' · ' + esc(sub) + (r.mapName ? ' · ' + esc(r.mapName) : '') + '</p>' +
     '<p class="res-delta' + (r.delta < 0 ? ' neg' : '') + '">트로피 ' + deltaTxt + '</p>' +
     (r.newRecord ? '<p class="res-badge">TOP 5 신기록!</p>' : '') +
+    mvpHtml +
+    '<p class="res-note" style="margin:4px 0 0">매치 리포트</p>' +
     '<div class="res-grid">' + cells + '</div>' +
     '<p class="res-note">일일 미션 — ' + esc(qs) + '</p>' +
     '<div class="res-btns"><button id="btnAgain" class="btn">한 판 더</button><button id="btnHome" class="btn ghost">홈으로</button></div>';
@@ -2567,11 +3092,22 @@ function updateHud() {
   const sp = Math.floor(p.superCharge);
   setText('superPct', sp >= 100 ? 'READY' : sp + '%');
   const bs = document.getElementById('btnSuper');
-  if (bs) { const ready = sp >= 100; if (hudCache._sr !== ready) { hudCache._sr = ready; bs.classList.toggle('ready', ready); } }
+  if (bs) {
+    const ready = sp >= 100;
+    if (hudCache._sr !== ready) { hudCache._sr = ready; bs.classList.toggle('ready', ready); }
+    /* v2: 궁극기 게이지 링 (conic-gradient --p: 0~100) */
+    const rp = String(Math.max(0, Math.min(100, sp)));
+    if (hudCache._sp !== rp) { hudCache._sp = rp; bs.style.setProperty('--p', rp); }
+  }
   const gEl = document.getElementById('btnGadget');
   const gCool = p.gadgetCd > 0;
   setText('gadgetPct', gCool ? Math.ceil(p.gadgetCd) + '초' : 'OK');
-  if (gEl && hudCache._gc !== gCool) { hudCache._gc = gCool; gEl.classList.toggle('cool', gCool); }
+  if (gEl) {
+    /* v2: 가젯 쿨다운 링 — 재사용 대기 중에는 남은 비율만큼 차오른다 */
+    const gp = String(gCool ? Math.max(0, Math.min(100, Math.round((1 - p.gadgetCd / GADGET_CD) * 100))) : 100);
+    if (hudCache._gp !== gp) { hudCache._gp = gp; gEl.style.setProperty('--p', gp); }
+    if (hudCache._gc !== gCool) { hudCache._gc = gCool; gEl.classList.toggle('cool', gCool); gEl.classList.toggle('ready', !gCool); }
+  }
   let scoreHtml = '', subTxt = '';
   if (G.mode === 'gem') {
     scoreHtml = '<span class="sc-b">젬 ' + G.teams.blue.gems + '</span><span class="sc-vs"> : </span><span class="sc-r">' + G.teams.red.gems + '</span>';
@@ -2738,6 +3274,10 @@ function initInput() {
     else if (act === 'level') { AudioSys.ensure(); levelUpBrawler(id); }
     else if (act === 'quest') { AudioSys.ensure(); claimQuest(id); }
     else if (act === 'road') { AudioSys.ensure(); claimRoad(parseInt(id, 10)); }
+    else if (act === 'season') { AudioSys.ensure(); claimSeason(parseInt(id, 10)); }
+    else if (act === 'theme') { AudioSys.ensure(); selectTheme(id); }
+    else if (act === 'gear_unlock') { AudioSys.ensure(); unlockGear(id); }
+    else if (act === 'gear_equip') { AudioSys.ensure(); toggleGear(id); }
   });
   document.getElementById('setMute').addEventListener('click', function () { toggleMute(); });
   document.getElementById('setVol').addEventListener('input', function (e) {
@@ -2762,6 +3302,7 @@ function loop(ts) {
 /* ---------- 부팅 ---------- */
 function boot() {
   S = loadSave();
+  GearSave = loadGearSave();   /* v2: bb:gear 별도 저장소 */
   ensureDailyQuests();
   saveGame();
   initInput();

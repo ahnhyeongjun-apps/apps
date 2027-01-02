@@ -4,10 +4,10 @@
  *   인터넷 없이도 인연의 결 체험을 열 수 있습니다.
  * · 페이지(index.html)는 "네트워크 우선 → 실패 시 캐시"라서 새 버전이 올라오면 바로 반영됩니다.
  * · 아이콘·아바타 같은 정적 파일은 "캐시 우선 + 뒤에서 갱신"이고, 처음 본 파일도 런타임 캐시에 들어갑니다.
- * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v4-playstore — 주간 인연 리포트·대화 분위기 코칭 6종·이상형 필터 저장 슬롯 3개)
+ * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v5-playstore — 대화 톤/매너 코칭 체크리스트 10선·데이트 예산 시뮬레이터·만남 후기 메모장)
  */
 const CACHE_PREFIX = 'inyeon-gyeol-';
-const CACHE_VERSION = 'v4-playstore';
+const CACHE_VERSION = 'v5-playstore';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const APP_SHELL = [

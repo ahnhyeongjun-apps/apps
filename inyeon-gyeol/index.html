@@ -837,6 +837,77 @@ input[type="datetime-local"] {
   .slot-btn { padding: 0 7px; font-size: 11.5px; }
 }
 
+
+/* ═══════════════════════════════════════════════════════════════
+   v5(r22): 대화 톤/매너 코칭(체크리스트 10선 · 톤 전환) · 데이트 예산 시뮬레이터 ·
+            만남 후기 메모장 (로컬 전용)
+   ═══════════════════════════════════════════════════════════════ */
+.tone-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tone-lead, .bd-lead, .dy-lead { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.55; word-break: keep-all; }
+.tone-sits { display: flex; flex-wrap: wrap; gap: 6px; }
+.tone-sit { min-height: 40px; padding: 0 11px; border: 1px solid var(--line2); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.tone-sit.on { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+.tone-preview { padding: 11px 12px; border-radius: 14px; background: var(--surface2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 5px; }
+.tone-p-cap { font-size: 11px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; }
+.tone-p-text { margin: 0; font-size: 14px; font-weight: 700; color: var(--ink); line-height: 1.55; word-break: keep-all; }
+.tone-acts { display: flex; gap: 8px; }
+.tone-act { flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 800; white-space: nowrap; }
+.tone-act.primary { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+.tone-note { margin: 0; min-height: 1.2em; font-size: 12px; font-weight: 700; color: var(--ok); line-height: 1.45; }
+.manner-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--line); }
+.manner-head b { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.manner-count { font-size: 12px; font-weight: 800; color: var(--ok); white-space: nowrap; }
+.manner-list { display: flex; flex-direction: column; gap: 6px; }
+.manner-item { display: flex; align-items: flex-start; gap: 9px; width: 100%; min-height: 46px; padding: 9px 11px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); text-align: left; font-size: 12.5px; font-weight: 600; line-height: 1.45; word-break: keep-all; }
+.manner-item[aria-pressed="true"] { background: var(--okbg); border-color: var(--ok); }
+.manner-box { flex: none; width: 22px; height: 22px; border-radius: 7px; border: 1.5px solid var(--line2); display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 800; color: transparent; background: var(--surface); }
+.manner-item[aria-pressed="true"] .manner-box { background: var(--ok); border-color: var(--ok); color: var(--surface); }
+.manner-text { flex: 1 1 auto; min-width: 0; }
+.manner-no { flex: none; font-size: 11px; font-weight: 800; color: var(--quiet); min-width: 16px; text-align: right; }
+
+.budget-card, .diary-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.bd-budget-field, .dy-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.bd-cap { font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.bd-input { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 12px; background: var(--surface); color: var(--ink); font-size: 15px; font-weight: 600; }
+.bd-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.bd-chip { min-height: 40px; padding: 0 12px; border: 1px solid var(--line2); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.bd-chip.on { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+.bd-result { display: flex; flex-direction: column; gap: 7px; }
+.bd-row { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; padding: 8px 11px; border-radius: 11px; background: var(--surface2); border: 1px solid var(--line); font-size: 12.5px; color: var(--ink); }
+.bd-row b { font-weight: 800; white-space: nowrap; }
+.bd-row.total { border-color: var(--goldline); background: var(--goldbg); }
+.bd-row.total span { color: var(--goldtx); font-weight: 800; }
+.bd-row.total b { color: var(--goldtx); font-size: 15px; }
+.bd-verdict { margin: 0; padding: 10px 11px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); font-size: 13px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.bd-verdict.under { background: var(--okbg); border-color: var(--ok); color: var(--ok); }
+.bd-verdict.over { background: var(--dangerbg); border-color: var(--danger); color: var(--danger); }
+.bd-verdict.unset { color: var(--quiet); font-weight: 600; }
+.bd-tip { margin: 0; font-size: 12px; font-weight: 600; color: var(--ink2); line-height: 1.5; word-break: keep-all; }
+
+.dy-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.dy-field.dy-wide { grid-column: 1 / -1; }
+.dy-moods { grid-column: 1 / -1; display: flex; gap: 6px; }
+.dy-mood { flex: 1 1 0; min-width: 0; min-height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.dy-mood.on { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+.dy-memo { width: 100%; min-height: 70px; padding: 9px 12px; border: 1px solid var(--line2); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 14px; line-height: 1.5; resize: vertical; }
+.dy-err { margin: 0; min-height: 1.2em; font-size: 12px; font-weight: 700; color: var(--danger); }
+.dy-list { display: flex; flex-direction: column; gap: 7px; }
+.dy-row { display: flex; align-items: flex-start; gap: 8px; padding: 10px 10px 10px 12px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); }
+.dy-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+.dy-row-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.dy-name { font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.dy-date { font-size: 11.5px; font-weight: 600; color: var(--quiet); }
+.dy-badge { display: inline-flex; align-items: center; min-height: 22px; padding: 0 8px; border-radius: 999px; font-size: 11px; font-weight: 800; white-space: nowrap; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.dy-badge.good { background: var(--okbg); border-color: var(--ok); color: var(--ok); }
+.dy-badge.bad { background: var(--dangerbg); border-color: var(--danger); color: var(--danger); }
+.dy-memo-text { margin: 0; font-size: 12.5px; font-weight: 600; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+.dy-del { flex: none; min-width: 44px; min-height: 44px; border-radius: 11px; border: 1px solid var(--line); background: var(--surface); color: var(--danger); font-size: 12px; font-weight: 800; }
+.dy-empty { padding: 12px; border-radius: 12px; background: var(--surface2); font-size: 12.5px; color: var(--quiet); line-height: 1.5; text-align: center; }
+@media (max-width: 359px) {
+  .dy-form { grid-template-columns: minmax(0, 1fr); }
+  .tone-act, .dy-mood { font-size: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -917,6 +988,29 @@ input[type="datetime-local"] {
         <div class="week-kw" id="weekKw" role="group" aria-label="선호 키워드 TOP 3 차트"></div>
         <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 활동 기록은 이 기기에만 저장됩니다. 좋아요·매칭 횟수는 이번 버전부터 날짜와 함께 집계돼요.</p>
       </div>
+      <!-- v5: 대화 톤/매너 코칭 체크리스트 10선 + 첫 메시지 추천 톤 전환 (iy:tone · iy:manner) -->
+      <div class="section-head" id="toneHead">
+        <h2>대화 톤 · 매너 코칭</h2>
+        <span id="toneBadge" class="muted">다정</span>
+      </div>
+      <div class="card tone-card" id="toneCard" aria-label="대화 톤과 매너 코칭">
+        <p class="tone-lead">첫 메시지의 톤을 <b>다정 · 유쾌 · 담백</b> 중에 고르고, 상황별 추천 문장을 확인해 보세요. 아래 매너 체크리스트 10선으로 대화 습관도 점검할 수 있어요.</p>
+        <div class="seg" id="toneSeg" role="group" aria-label="첫 메시지 추천 톤 선택">
+          <button type="button" class="seg-btn on" data-act="tone-set" data-tone="warm" aria-pressed="true">💗 다정</button>
+          <button type="button" class="seg-btn" data-act="tone-set" data-tone="funny" aria-pressed="false">😄 유쾌</button>
+          <button type="button" class="seg-btn" data-act="tone-set" data-tone="plain" aria-pressed="false">🍃 담백</button>
+        </div>
+        <div class="tone-sits" id="toneSits" role="group" aria-label="첫 메시지 상황 선택"></div>
+        <div class="tone-preview" id="tonePreview" aria-live="polite"></div>
+        <div class="tone-acts">
+          <button type="button" class="tone-act" id="toneCopyBtn" data-act="tone-copy" aria-label="추천 첫 메시지 복사">복사</button>
+          <button type="button" class="tone-act primary" id="toneFillBtn" data-act="tone-fill" aria-label="추천 첫 메시지 입력창 담기">입력창 담기</button>
+        </div>
+        <p class="tone-note" id="toneNote" role="status" aria-live="polite"></p>
+        <div class="manner-head"><b>대화 매너 체크리스트 10선</b><span class="manner-count" id="mannerCount">0 / 10</span></div>
+        <div class="manner-list" id="mannerList" role="group" aria-label="대화 매너 체크리스트 10선"></div>
+        <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 실제 결제 없음 · 톤 선택과 체크는 이 기기에만 저장됩니다.</p>
+      </div>
       <div class="section-head" id="boardHead">
         <h2>관심 인연 정리 보드</h2>
         <span id="boardCount" class="muted"></span>
@@ -926,6 +1020,52 @@ input[type="datetime-local"] {
         <div class="chips board-filter" id="boardFilter" role="group" aria-label="호감도 단계 필터"></div>
         <div id="boardList" class="board-list"></div>
         <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 단계와 메모는 이 기기에만 저장되며 상대에게 전송되지 않습니다.</p>
+      </div>
+
+      <!-- v5: 데이트 예산/장소 스타일 시뮬레이터 (iy:budget) -->
+      <div class="section-head" id="budgetHead">
+        <h2>데이트 예산 시뮬레이터</h2>
+        <span id="bdHeadBadge" class="muted">2인 기준</span>
+      </div>
+      <div class="card budget-card" id="budgetCard" aria-label="데이트 예산과 장소 스타일 시뮬레이터">
+        <p class="bd-lead">예산과 장소 스타일을 고르면 2인 기준 예상 비용을 계산해 예산 안에 드는지 알려드려요.</p>
+        <label class="bd-budget-field"><span class="bd-cap">데이트 예산 (원)</span>
+          <input type="number" id="bdBudget" class="bd-input" inputmode="numeric" min="0" step="10000" placeholder="예: 100000" aria-label="데이트 예산 (원)" autocomplete="off"></label>
+        <div class="bd-chips" id="bdPresets" role="group" aria-label="예산 빠른 선택">
+          <button type="button" class="bd-chip" data-act="budget-preset" data-val="50000" aria-label="예산 5만 원으로 설정">5만 원</button>
+          <button type="button" class="bd-chip" data-act="budget-preset" data-val="100000" aria-label="예산 10만 원으로 설정">10만 원</button>
+          <button type="button" class="bd-chip" data-act="budget-preset" data-val="150000" aria-label="예산 15만 원으로 설정">15만 원</button>
+          <button type="button" class="bd-chip" data-act="budget-preset" data-val="200000" aria-label="예산 20만 원으로 설정">20만 원</button>
+        </div>
+        <div class="bd-chips" id="bdStyles" role="group" aria-label="장소 스타일 선택"></div>
+        <div class="bd-chips" id="bdTiers" role="group" aria-label="지출 수준 선택"></div>
+        <div class="bd-result" id="bdResult" aria-live="polite"></div>
+        <p class="bd-verdict unset" id="bdVerdict"></p>
+        <p class="bd-tip" id="bdTip"></p>
+        <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 실제 결제 없음 · 예상 비용은 참고용 추정치이며 이 기기에만 저장됩니다.</p>
+      </div>
+
+      <!-- v5: 만남 후기 메모장 (iy:diary · 로컬 전용) -->
+      <div class="section-head" id="diaryHead">
+        <h2>만남 후기 메모장</h2>
+        <span id="diaryCount" class="muted">0개</span>
+      </div>
+      <div class="card diary-card" id="diaryCard" aria-label="만남 후기 메모장">
+        <p class="dy-lead">만난 뒤의 느낌을 가볍게 적어 두세요. 이 기기에만 저장되고 상대에게는 전송되지 않아요.</p>
+        <div class="dy-form">
+          <label class="dy-field"><span class="bd-cap">함께한 인연</span>
+            <input type="text" id="dyName" class="bd-input" list="dyNames" maxlength="20" placeholder="예: 서지안" aria-label="함께한 인연 이름" autocomplete="off"></label>
+          <datalist id="dyNames"></datalist>
+          <label class="dy-field"><span class="bd-cap">만난 날짜</span>
+            <input type="date" id="dyDate" class="bd-input" aria-label="만난 날짜"></label>
+          <div class="dy-moods" id="dyMoods" role="group" aria-label="만남 느낌 선택"></div>
+          <label class="dy-field dy-wide"><span class="bd-cap">후기 메모 (최대 140자)</span>
+            <textarea id="dyMemo" class="dy-memo" rows="2" maxlength="140" placeholder="좋았던 점, 아쉬웠던 점을 한두 줄로 적어 보세요" aria-label="만남 후기 메모"></textarea></label>
+          <button type="button" class="btn btn-primary btn-block" id="dyAdd" data-act="diary-add">후기 저장</button>
+        </div>
+        <p class="dy-err" id="dyErr" role="alert"></p>
+        <div class="dy-list" id="dyList"></div>
+        <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 실제 결제 없음 · 후기 메모는 이 기기에만 저장되며 누구에게도 전송되지 않습니다.</p>
       </div>
 
       <div class="section-head">
@@ -1021,7 +1161,7 @@ input[type="datetime-local"] {
 
       <div class="card about-card">
         <h3>앱 정보</h3>
-        <p>인연의 결 — 체험 시제품 · 버전 1.0.0 (v4)</p>
+        <p>인연의 결 — 체험 시제품 · 버전 5.0.0 (v5)</p>
         <p>개발자 안형준 · 문의 <a href="mailto:a7203@daum.net">a7203@daum.net</a></p>
         <div class="about-links">
           <a class="btn btn-ghost btn-sm" href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>
@@ -1135,14 +1275,15 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   'use strict';
 
   var D = window.IY_DATA;
-  var VERSION = '4.0.0';
+  var VERSION = '5.0.0';
   var K = {
     profile: 'iy:profile', filters: 'iy:filters', likes: 'iy:likes', passes: 'iy:passes',
     matches: 'iy:matches', chats: 'iy:chats', quota: 'iy:quota', wallet: 'iy:wallet',
     reports: 'iy:reports', blocks: 'iy:blocks', checklist: 'iy:checklist', onboarded: 'iy:onboarded',
     balance: 'iy:balance', privacy: 'iy:privacy', checkin: 'iy:checkin',
     tagfilter: 'iy:tagfilter', board: 'iy:board', coursepick: 'iy:coursepick',
-    activity: 'iy:activity', slots: 'iy:slots', coach: 'iy:coach'
+    activity: 'iy:activity', slots: 'iy:slots', coach: 'iy:coach',
+    tone: 'iy:tone', manner: 'iy:manner', budget: 'iy:budget', diary: 'iy:diary'
   };
   var PB_KEY = 'pb:entitlements:kr.maker.inyeongyeol';
   var PROFILE_IDS = D.profiles.map(function (p) { return p.id; });
@@ -1282,6 +1423,10 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       activity: [],
       slots: [null, null, null],
       coach: { situation: 'first' },
+      tone: { tone: 'warm', situation: 'first' },
+      manner: { checked: [] },
+      budget: { budget: 100000, style: 'meal', tier: 'normal' },
+      diary: { entries: [] }, dyMood: 'good', dyErr: '',
       courseMood: 'all',
       boardFilter: 'all',
       ciDraft: { when: '', place: '', memo: '' },
@@ -2179,6 +2324,10 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   /* ── 렌더: 매칭 ──────────────────────────────────────── */
   function renderMatches() {
     renderWeek();
+    renderTone();
+    renderManner();
+    renderBudgetSim();
+    renderDiary();
     renderBoard();
     var ml = document.getElementById('matchList');
     document.getElementById('matchCount').textContent = S.matches.length ? S.matches.length + '명' : '';
@@ -3426,6 +3575,18 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       case 'slot-save': saveSlot(parseInt(el.getAttribute('data-slot'), 10)); break;
       case 'slot-load': loadSlot(parseInt(el.getAttribute('data-slot'), 10)); break;
       case 'slot-del': deleteSlot(parseInt(el.getAttribute('data-slot'), 10)); break;
+      /* v5: 대화 톤/매너 코칭 · 데이트 예산 시뮬레이터 · 만남 후기 메모장 */
+      case 'tone-set': setTone(el.getAttribute('data-tone')); break;
+      case 'tone-sit': setToneSituation(el.getAttribute('data-sit')); break;
+      case 'tone-copy': toneCopy(); break;
+      case 'tone-fill': toneFill(); break;
+      case 'manner-toggle': toggleManner(el.getAttribute('data-mid')); break;
+      case 'budget-preset': setBudgetAmount(parseInt(el.getAttribute('data-val'), 10)); break;
+      case 'budget-style': setBudgetStyle(el.getAttribute('data-style')); break;
+      case 'budget-tier': setBudgetTier(el.getAttribute('data-tier')); break;
+      case 'diary-mood': setDiaryMood(el.getAttribute('data-mood')); break;
+      case 'diary-add': diaryAdd(); break;
+      case 'diary-del': diaryDelete(el.getAttribute('data-id')); break;
       default: break;
     }
   }
@@ -3551,9 +3712,14 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     S.activity = loadActivity();
     S.slots = loadSlots();
     S.coach = loadCoach();
+    S.tone = loadTone();
+    S.manner = loadManner();
+    S.budget = loadBudgetSim();
+    S.diary = loadDiary();
     if (S.checkin) S.ciDraft = { when: S.checkin.when, place: S.checkin.place, memo: S.checkin.memo };
 
     bindEvents();
+    bindV5Events();
     renderAll();
 
     if (!S.onboarded) {
@@ -3804,10 +3970,462 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     showToast('슬롯 ' + (i + 1) + '을 비웠어요');
   }
 
+
+  /* ═══════════════════════════════════════════════════════════════
+     v5(r22): 대화 톤/매너 코칭(체크리스트 10선 + 톤 전환) ·
+              데이트 예산/장소 스타일 시뮬레이터(iy:budget) ·
+              만남 후기 메모장(iy:diary · 로컬 전용)
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ── v5 데이터: 매너 체크리스트 10선 · 톤별 첫 메시지 ── */
+  var MANNER_ITEMS = [
+    { id: 'mn1', t: '첫 메시지에 상대 프로필에서 마음에 든 점 한 가지를 언급했어요' },
+    { id: 'mn2', t: '질문은 한 번에 하나씩, 상대가 답하기 쉬운 질문을 골랐어요' },
+    { id: 'mn3', t: '내 이야기를 한 줄 먼저 나눠 대화의 문턱을 낮췄어요' },
+    { id: 'mn4', t: '답장이 늦어도 재촉하지 않고 여유를 두었어요' },
+    { id: 'mn5', t: '나이·소득·이혼 사유처럼 예민한 질문은 서두르지 않았어요' },
+    { id: 'mn6', t: '상대의 자녀·가족 이야기는 충분히 듣고 존중했어요' },
+    { id: 'mn7', t: '만남 제안은 낮 시간·공공장소처럼 부담 없는 방식으로 했어요' },
+    { id: 'mn8', t: '약속 날짜와 장소를 정할 때 상대의 일정을 먼저 물었어요' },
+    { id: 'mn9', t: '유머는 상대가 함께 웃을 수 있는 수준으로만 사용했어요' },
+    { id: 'mn10', t: '거절이나 관심 없음의 신호가 보이면 깔끔하게 물러났어요' }
+  ];
+  var MANNER_IDS = MANNER_ITEMS.map(function (x) { return x.id; });
+  var TONE_IDS = ['warm', 'funny', 'plain'];
+  var TONE_LABEL = { warm: '다정', funny: '유쾌', plain: '담백' };
+  var TONE_MARK = { warm: '💗', funny: '😄', plain: '🍃' };
+  var TONE_TIPS = [
+    { id: 'first', label: '첫인사', lines: {
+      warm: '안녕하세요 :) 프로필에 적어 주신 관심사가 반가워서 연락드렸어요. 오늘 하루는 편안하게 보내셨는지 궁금해요.',
+      funny: '안녕하세요! 프로필 보다가 “이분이랑은 대화가 술술 풀리겠다” 싶어서 용기 내어 인사드려요 😄 오늘 하루는 어땠어요?',
+      plain: '안녕하세요. 프로필을 보고 연락드렸습니다. 오늘 하루는 어떠셨나요?' } },
+    { id: 'hobby', label: '취미·주말', lines: {
+      warm: '주말엔 보통 어떻게 쉬시는지 궁금해요. 저는 요즘 산책하다가 작은 카페를 찾는 재미가 생겼어요.',
+      funny: '주말에 “이건 꼭 해야지” 하고 침대랑 협상하시는 편인가요? 😆 저는 산책 한 바퀴가 최대의 성과예요.',
+      plain: '주말에는 주로 무엇을 하며 쉬세요? 저는 산책과 카페에 가는 편입니다.' } },
+    { id: 'values', label: '가치관', lines: {
+      warm: '의견이 다를 때 어떻게 풀어가시는 편인지 여쭤봐도 될까요? 저는 한 번 쉬었다가 차분히 이야기하는 편이에요.',
+      funny: '의견이 다를 때 “가위바위보”로 정하시는 편인가요? 😄 저는 한 번 쉬었다가 다시 이야기하는 쪽이에요. 평소엔 어떠세요?',
+      plain: '의견이 다를 때는 어떻게 조율하시는 편인지 궁금합니다. 저는 잠시 쉬었다가 다시 이야기하는 편입니다.' } },
+    { id: 'family', label: '재혼·자녀', lines: {
+      warm: '자녀와 함께하는 시간 중에 제일 좋아하는 순간이 있으세요? 저는 주말 아침 같이 밥 먹는 시간이 좋아요.',
+      funny: '자녀와 함께하면 “나만 모르는 유행어”가 하나씩 늘지 않나요? 😊 제일 좋아하는 순간이 있으세요?',
+      plain: '자녀와 함께하는 시간 중 좋아하는 순간이 있으세요? 저는 주말 아침 식사 시간을 좋아합니다.' } },
+    { id: 'meet', label: '만남 약속', lines: {
+      warm: '이야기 나누다 보니 더 알고 싶어요. 이번 주말 낮에 괜찮으시면 조용한 카페에서 커피 한 잔 어떠세요?',
+      funny: '이야기하다 보니 벌써 다음 화제가 떠올라요. 이번 주말 낮에 커피 한 잔 하면서 이어서 말씀드려도 될까요? ☕',
+      plain: '이야기를 더 나누고 싶습니다. 이번 주말 낮에 조용한 카페에서 커피 한 잔 어떠실까요?' } },
+    { id: 'pause', label: '침묵·어색함', lines: {
+      warm: '오늘 하루는 어떠셨어요? 특별한 일 없어도 괜찮아요 :)',
+      funny: '갑자기 조용해지면 “배고파서 그런가?” 싶어지네요 😄 오늘 하루는 어떠셨어요?',
+      plain: '오늘 하루는 어떠셨나요? 요즘 지내시는 이야기를 듣고 싶습니다.' } }
+  ];
+  var TONE_SIT_IDS = TONE_TIPS.map(function (t) { return t.id; });
+
+  /* ── v5 데이터: 데이트 장소 스타일 · 지출 수준 ── */
+  var DATE_STYLES = [
+    { id: 'cafe', mark: '☕', label: '카페 수다', desc: '조용한 카페에서 커피와 디저트로 가볍게',
+      items: [{ name: '커피 2잔', cost: 11000 }, { name: '디저트 1개', cost: 8000 }],
+      tip: '한적한 시간대(오전 11시 전·오후 3시 전)를 고르면 대화에 집중하기 좋아요.' },
+    { id: 'meal', mark: '🍽', label: '식사 데이트', desc: '한 끼 식사와 커피로 여유 있게',
+      items: [{ name: '식사 2인', cost: 44000 }, { name: '커피 2잔', cost: 11000 }],
+      tip: '가격대가 비슷한 동네 식당을 고르면 상대가 부담을 덜 느껴요.' },
+    { id: 'walk', mark: '🌳', label: '산책·공원', desc: '공원이나 강변을 걸으며 가볍게',
+      items: [{ name: '교통·주차', cost: 5000 }, { name: '음료 2잔', cost: 7000 }],
+      tip: '사람 많은 낮 시간 공공장소 산책은 첫 만남에 특히 안전해요.' },
+    { id: 'culture', mark: '🎬', label: '영화·전시', desc: '영화나 전시를 함께 보고 이야기 나누기',
+      items: [{ name: '영화 2인', cost: 30000 }, { name: '간식', cost: 8000 }],
+      tip: '영화는 대화 시간이 줄어드는 대신 끝난 뒤 이야기거리가 생겨요.' }
+  ];
+  var DATE_STYLE_IDS = DATE_STYLES.map(function (s) { return s.id; });
+  var DATE_TIERS = [
+    { id: 'save', label: '알뜰', mult: 0.75 },
+    { id: 'normal', label: '보통', mult: 1 },
+    { id: 'premium', label: '여유', mult: 1.4 }
+  ];
+  var DATE_TIER_IDS = DATE_TIERS.map(function (t) { return t.id; });
+  var BUDGET_SIM_MAX = 10000000;
+
+  /* ── v5 데이터: 만남 후기 느낌 ── */
+  var DIARY_MOODS = [
+    { id: 'good', label: '좋았어요', mark: '😊' },
+    { id: 'ok', label: '보통', mark: '🙂' },
+    { id: 'bad', label: '아쉬워요', mark: '😔' }
+  ];
+  var DIARY_MOOD_IDS = DIARY_MOODS.map(function (m) { return m.id; });
+  var DIARY_MAX = 50;
+
+  function wonFmt(n) {
+    var v = Math.round(Number(n) || 0);
+    return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '원';
+  }
+  function dateStrOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function validDateStr(v) {
+    if (typeof v !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+    var p = v.split('-').map(Number);
+    var d = new Date(p[0], p[1] - 1, p[2]);
+    return d.getFullYear() === p[0] && d.getMonth() === p[1] - 1 && d.getDate() === p[2];
+  }
+
+  /* ── v5 로더/세이버 ── */
+  function loadTone() {
+    var def = { tone: 'warm', situation: 'first' };
+    var raw = lsGetRaw(K.tone);
+    if (raw === null) return def;
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.tone, 'json'); return def; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.tone, 'shape'); return def; }
+    var out = { tone: 'warm', situation: 'first' };
+    if (typeof v.tone === 'string' && TONE_IDS.indexOf(v.tone) >= 0) out.tone = v.tone;
+    if (typeof v.situation === 'string' && TONE_SIT_IDS.indexOf(v.situation) >= 0) out.situation = v.situation;
+    var same = false;
+    try { same = JSON.stringify(out) === JSON.stringify(v); } catch (e2) { same = false; }
+    if (!same) { repairs.push(K.tone + '|filtered'); lsSet(K.tone, out); }
+    return out;
+  }
+  function saveTone() { lsSet(K.tone, S.tone); }
+  function loadManner() {
+    var raw = lsGetRaw(K.manner);
+    if (raw === null) return { checked: [] };
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.manner, 'json'); return { checked: [] }; }
+    if (!v || typeof v !== 'object' || Array.isArray(v) || !Array.isArray(v.checked)) { corrupt(K.manner, 'shape'); return { checked: [] }; }
+    var out = [];
+    v.checked.forEach(function (id) { if (typeof id === 'string' && MANNER_IDS.indexOf(id) >= 0 && out.indexOf(id) < 0) out.push(id); });
+    var same = false;
+    try { same = JSON.stringify(out) === JSON.stringify(v.checked); } catch (e2) { same = false; }
+    if (!same) { repairs.push(K.manner + '|filtered'); lsSet(K.manner, { checked: out }); }
+    return { checked: out };
+  }
+  function saveManner() { lsSet(K.manner, { checked: S.manner.checked.slice() }); }
+  function loadBudgetSim() {
+    var def = { budget: 100000, style: 'meal', tier: 'normal' };
+    var raw = lsGetRaw(K.budget);
+    if (raw === null) return def;
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.budget, 'json'); return def; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.budget, 'shape'); return def; }
+    var out = { budget: def.budget, style: def.style, tier: def.tier };
+    var b = Number(v.budget);
+    if (isFinite(b) && b >= 0) out.budget = Math.min(BUDGET_SIM_MAX, Math.round(b));
+    if (typeof v.style === 'string' && DATE_STYLE_IDS.indexOf(v.style) >= 0) out.style = v.style;
+    if (typeof v.tier === 'string' && DATE_TIER_IDS.indexOf(v.tier) >= 0) out.tier = v.tier;
+    var same = false;
+    try { same = JSON.stringify(out) === JSON.stringify(v); } catch (e2) { same = false; }
+    if (!same) { repairs.push(K.budget + '|filtered'); lsSet(K.budget, out); }
+    return out;
+  }
+  function saveBudgetSim() { lsSet(K.budget, S.budget); }
+  function sanitizeDiary(v) {
+    var out = { entries: [] };
+    if (!v || typeof v !== 'object' || Array.isArray(v) || !Array.isArray(v.entries)) return out;
+    var seen = {};
+    for (var i = 0; i < v.entries.length && out.entries.length < DIARY_MAX; i++) {
+      var e = v.entries[i];
+      if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+      var name = typeof e.name === 'string' ? e.name.replace(/\s+/g, ' ').trim().slice(0, 20) : '';
+      if (!name) continue;
+      var date = validDateStr(e.date) ? e.date : todayKey();
+      var mood = DIARY_MOOD_IDS.indexOf(e.mood) >= 0 ? e.mood : 'ok';
+      var memo = typeof e.memo === 'string' ? e.memo.replace(/\s+/g, ' ').trim().slice(0, 140) : '';
+      var id = (typeof e.id === 'string' && /^[A-Za-z0-9_-]{1,32}$/.test(e.id) && !seen[e.id]) ? e.id : ('d' + (i + 1) + '_' + date.replace(/-/g, ''));
+      while (seen[id]) id += 'x';
+      seen[id] = 1;
+      var at = (typeof e.at === 'number' && isFinite(e.at) && e.at >= 0) ? Math.floor(e.at) : 0;
+      out.entries.push({ id: id, name: name, date: date, mood: mood, memo: memo, at: at });
+    }
+    return out;
+  }
+  function loadDiary() {
+    var raw = lsGetRaw(K.diary);
+    if (raw === null) return { entries: [] };
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.diary, 'json'); return { entries: [] }; }
+    if (!v || typeof v !== 'object' || Array.isArray(v) || !Array.isArray(v.entries)) { corrupt(K.diary, 'shape'); return { entries: [] }; }
+    var out = sanitizeDiary(v);
+    var same = false;
+    try { same = JSON.stringify(out) === JSON.stringify({ entries: v.entries }); } catch (e2) { same = false; }
+    if (!same) { repairs.push(K.diary + '|filtered'); lsSet(K.diary, out); }
+    return out;
+  }
+  function saveDiary() { lsSet(K.diary, { entries: S.diary.entries.slice() }); }
+
+  /* ── v5-1: 대화 톤/매너 코칭 ── */
+  function toneCurrent() {
+    for (var i = 0; i < TONE_TIPS.length; i++) if (TONE_TIPS[i].id === S.tone.situation) return TONE_TIPS[i];
+    return TONE_TIPS[0];
+  }
+  function toneLine() {
+    var cur = toneCurrent();
+    var line = cur.lines[S.tone.tone];
+    return line || cur.lines.warm;
+  }
+  function renderTone() {
+    var card = document.getElementById('toneCard'); if (!card) return;
+    var badge = document.getElementById('toneBadge');
+    if (badge) badge.textContent = TONE_MARK[S.tone.tone] + ' ' + TONE_LABEL[S.tone.tone];
+    var seg = document.getElementById('toneSeg');
+    if (seg) {
+      var btns = seg.querySelectorAll('.seg-btn');
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i].getAttribute('data-tone') === S.tone.tone;
+        btns[i].classList.toggle('on', on);
+        btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+    }
+    var sits = document.getElementById('toneSits');
+    if (sits) {
+      sits.innerHTML = TONE_TIPS.map(function (t) {
+        var on = t.id === S.tone.situation;
+        return '<button type="button" class="tone-sit' + (on ? ' on' : '') + '" data-act="tone-sit" data-sit="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t.label) + '</button>';
+      }).join('');
+    }
+    var prev = document.getElementById('tonePreview');
+    if (prev) {
+      var cur = toneCurrent();
+      prev.innerHTML = '<span class="tone-p-cap" id="tonePreviewCap">' + esc(TONE_MARK[S.tone.tone] + ' ' + TONE_LABEL[S.tone.tone] + ' 톤 · ' + cur.label + ' 추천 첫 메시지') + '</span>' +
+        '<p class="tone-p-text" id="tonePreviewText">' + esc(toneLine()) + '</p>';
+    }
+  }
+  function setTone(tone) {
+    if (TONE_IDS.indexOf(tone) < 0) return;
+    S.tone.tone = tone;
+    saveTone();
+    renderTone();
+    var note = document.getElementById('toneNote'); if (note) note.textContent = '';
+    showToast('첫 메시지 톤을 ‘' + TONE_LABEL[tone] + '’으로 바꿨어요');
+  }
+  function setToneSituation(sit) {
+    if (TONE_SIT_IDS.indexOf(sit) < 0) return;
+    S.tone.situation = sit;
+    saveTone();
+    renderTone();
+    var note = document.getElementById('toneNote'); if (note) note.textContent = '';
+  }
+  function toneCopy() {
+    var text = toneLine();
+    var note = document.getElementById('toneNote');
+    function done(ok) {
+      if (note) note.textContent = ok ? '추천 첫 메시지를 복사했어요 · 대화창에 붙여넣어 보세요' : '복사가 안 돼요. 문구를 길게 눌러 직접 복사해 주세요';
+      showToast(ok ? '추천 첫 메시지를 복사했어요' : '복사가 안 돼요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(legacyCopyCoach(text)); });
+    } else done(legacyCopyCoach(text));
+  }
+  function toneFill() {
+    var inp = document.getElementById('chatInput');
+    if (inp) { inp.value = toneLine(); try { inp.focus(); } catch (e) {} }
+    var note = document.getElementById('toneNote');
+    if (note) note.textContent = '대화 입력창에 담았어요 · 대화를 열고 전송해 보세요';
+    showToast('대화 입력창에 담았어요');
+  }
+  function toggleManner(mid) {
+    if (MANNER_IDS.indexOf(mid) < 0) return;
+    var arr = S.manner.checked;
+    var i = arr.indexOf(mid);
+    if (i >= 0) arr.splice(i, 1); else arr.push(mid);
+    saveManner();
+    renderManner();
+  }
+  function renderManner() {
+    var list = document.getElementById('mannerList'); if (!list) return;
+    var checked = S.manner.checked;
+    var count = document.getElementById('mannerCount');
+    if (count) count.textContent = checked.length + ' / ' + MANNER_ITEMS.length;
+    list.innerHTML = MANNER_ITEMS.map(function (it, i) {
+      var on = checked.indexOf(it.id) >= 0;
+      return '<button type="button" class="manner-item" data-act="manner-toggle" data-mid="' + it.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc((i + 1) + '. ' + it.t + (on ? ' · 체크됨' : ' · 체크하기')) + '">' +
+        '<span class="manner-box" aria-hidden="true">✓</span>' +
+        '<span class="manner-text">' + esc(it.t) + '</span>' +
+        '<span class="manner-no" aria-hidden="true">' + (i + 1) + '</span></button>';
+    }).join('');
+  }
+
+  /* ── v5-2: 데이트 예산/장소 스타일 시뮬레이터 (iy:budget) ── */
+  function dateStyleById(id) {
+    for (var i = 0; i < DATE_STYLES.length; i++) if (DATE_STYLES[i].id === id) return DATE_STYLES[i];
+    return DATE_STYLES[1];
+  }
+  function dateTierById(id) {
+    for (var i = 0; i < DATE_TIERS.length; i++) if (DATE_TIERS[i].id === id) return DATE_TIERS[i];
+    return DATE_TIERS[1];
+  }
+  function budgetFigures() {
+    var st = S.budget;
+    var style = dateStyleById(st.style);
+    var tier = dateTierById(st.tier);
+    var items = style.items.map(function (it) {
+      return { name: it.name, cost: Math.max(500, Math.round(it.cost * tier.mult / 500) * 500) };
+    });
+    var total = 0;
+    items.forEach(function (x) { total += x.cost; });
+    var budget = st.budget;
+    var diff = budget - total;
+    var state = budget <= 0 ? 'unset' : (diff >= 0 ? 'under' : 'over');
+    return {
+      style: style, tier: tier, items: items, total: total, budget: budget, diff: diff, state: state,
+      verdict: state === 'unset' ? '예산을 입력하면 예상 총액과 비교해 드려요'
+        : (state === 'under' ? ('예산 안! ' + wonFmt(diff) + ' 여유') : ('예산보다 ' + wonFmt(-diff) + ' 초과'))
+    };
+  }
+  function renderBudgetSim() {
+    var card = document.getElementById('budgetCard'); if (!card) return;
+    var inp = document.getElementById('bdBudget');
+    if (inp && document.activeElement !== inp) inp.value = S.budget.budget > 0 ? String(S.budget.budget) : '';
+    var presets = document.getElementById('bdPresets');
+    if (presets) {
+      var pb = presets.querySelectorAll('.bd-chip');
+      for (var p = 0; p < pb.length; p++) {
+        var pv = Number(pb[p].getAttribute('data-val'));
+        var pon = pv === S.budget.budget;
+        pb[p].classList.toggle('on', pon);
+        pb[p].setAttribute('aria-pressed', pon ? 'true' : 'false');
+      }
+    }
+    var styles = document.getElementById('bdStyles');
+    if (styles) {
+      styles.innerHTML = DATE_STYLES.map(function (s) {
+        var on = s.id === S.budget.style;
+        return '<button type="button" class="bd-chip' + (on ? ' on' : '') + '" data-act="budget-style" data-style="' + s.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(s.mark + ' ' + s.label) + '</button>';
+      }).join('');
+    }
+    var tiers = document.getElementById('bdTiers');
+    if (tiers) {
+      tiers.innerHTML = DATE_TIERS.map(function (t) {
+        var on = t.id === S.budget.tier;
+        return '<button type="button" class="bd-chip' + (on ? ' on' : '') + '" data-act="budget-tier" data-tier="' + t.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(t.label) + '</button>';
+      }).join('');
+    }
+    var f = budgetFigures();
+    var res = document.getElementById('bdResult');
+    if (res) {
+      res.innerHTML = '<div class="bd-row"><span>' + esc(f.style.mark + ' ' + f.style.label + ' · ' + f.tier.label + ' (' + f.style.desc + ')') + '</span></div>' +
+        f.items.map(function (it) {
+          return '<div class="bd-row" data-bd-item="' + esc(it.name) + '"><span>' + esc(it.name) + '</span><b>' + wonFmt(it.cost) + '</b></div>';
+        }).join('') +
+        '<div class="bd-row total"><span>2인 예상 총액</span><b id="bdTotal">' + wonFmt(f.total) + '</b></div>';
+    }
+    var verdict = document.getElementById('bdVerdict');
+    if (verdict) {
+      verdict.className = 'bd-verdict ' + f.state;
+      verdict.textContent = f.state === 'unset' ? f.verdict
+        : ('예산 ' + wonFmt(f.budget) + ' 기준 · ' + f.verdict);
+    }
+    var tip = document.getElementById('bdTip');
+    if (tip) tip.textContent = f.style.tip;
+    var hb = document.getElementById('bdHeadBadge');
+    if (hb) hb.textContent = '2인 기준 · ' + f.tier.label;
+  }
+  function setBudgetAmount(v) {
+    var n = Number(v);
+    if (!isFinite(n) || n < 0) n = 0;
+    S.budget.budget = Math.min(BUDGET_SIM_MAX, Math.round(n));
+    saveBudgetSim();
+    renderBudgetSim();
+  }
+  function setBudgetStyle(id) {
+    if (DATE_STYLE_IDS.indexOf(id) < 0) return;
+    S.budget.style = id;
+    saveBudgetSim();
+    renderBudgetSim();
+  }
+  function setBudgetTier(id) {
+    if (DATE_TIER_IDS.indexOf(id) < 0) return;
+    S.budget.tier = id;
+    saveBudgetSim();
+    renderBudgetSim();
+  }
+
+  /* ── v5-3: 만남 후기 메모장 (iy:diary · 로컬 전용) ── */
+  function diaryMoodById(id) {
+    for (var i = 0; i < DIARY_MOODS.length; i++) if (DIARY_MOODS[i].id === id) return DIARY_MOODS[i];
+    return DIARY_MOODS[1];
+  }
+  function setDiaryMood(m) {
+    if (DIARY_MOOD_IDS.indexOf(m) < 0) return;
+    S.dyMood = m;
+    renderDiary();
+  }
+  function diaryAdd() {
+    var nameEl = document.getElementById('dyName'), dateEl = document.getElementById('dyDate'), memoEl = document.getElementById('dyMemo');
+    var errEl = document.getElementById('dyErr');
+    function setErr(m) { if (errEl) errEl.textContent = m || ''; }
+    var name = String(nameEl && nameEl.value ? nameEl.value : '').replace(/\s+/g, ' ').trim().slice(0, 20);
+    var date = String(dateEl && dateEl.value ? dateEl.value : '').trim();
+    var memo = String(memoEl && memoEl.value ? memoEl.value : '').replace(/\s+/g, ' ').trim().slice(0, 140);
+    if (!name) { setErr('함께한 인연 이름을 입력해 주세요 (예: 서지안).'); return; }
+    if (!validDateStr(date)) { setErr('만난 날짜를 골라 주세요 (YYYY-MM-DD).'); return; }
+    if (S.diary.entries.length >= DIARY_MAX) { setErr('후기 메모는 ' + DIARY_MAX + '개까지 저장돼요.'); return; }
+    var id = 'd' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 100000).toString(36);
+    while (S.diary.entries.some(function (x) { return x.id === id; })) id += 'x';
+    S.diary.entries.push({ id: id, name: name, date: date, mood: (DIARY_MOOD_IDS.indexOf(S.dyMood) >= 0 ? S.dyMood : 'ok'), memo: memo, at: Date.now() });
+    saveDiary();
+    setErr('');
+    if (memoEl) memoEl.value = '';
+    S.dyMood = 'good';
+    renderDiary();
+    showToast(name + ' 만남 후기를 저장했어요 · 이 기기에만');
+  }
+  function diaryDelete(id) {
+    var i = -1;
+    for (var k = 0; k < S.diary.entries.length; k++) if (S.diary.entries[k].id === id) { i = k; break; }
+    if (i < 0) return;
+    var e = S.diary.entries.splice(i, 1)[0];
+    saveDiary();
+    renderDiary();
+    showToast(e.name + ' 만남 후기를 삭제했어요');
+  }
+  function renderDiary() {
+    var card = document.getElementById('diaryCard'); if (!card) return;
+    var dateEl = document.getElementById('dyDate');
+    if (dateEl && !dateEl.value) dateEl.value = todayKey();
+    var dl = document.getElementById('dyNames');
+    if (dl && !dl.children.length) {
+      dl.innerHTML = D.profiles.map(function (p) { return '<option value="' + esc(p.name) + '"></option>'; }).join('');
+    }
+    var moods = document.getElementById('dyMoods');
+    if (moods) {
+      var curMood = DIARY_MOOD_IDS.indexOf(S.dyMood) >= 0 ? S.dyMood : 'good';
+      moods.innerHTML = DIARY_MOODS.map(function (m) {
+        var on = m.id === curMood;
+        return '<button type="button" class="dy-mood' + (on ? ' on' : '') + '" data-act="diary-mood" data-mood="' + m.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(m.mark + ' ' + m.label) + '</button>';
+      }).join('');
+    }
+    var cnt = document.getElementById('diaryCount');
+    if (cnt) cnt.textContent = S.diary.entries.length + '개';
+    var list = document.getElementById('dyList');
+    if (!list) return;
+    if (!S.diary.entries.length) {
+      list.innerHTML = '<div class="dy-empty" id="dyEmpty">아직 저장한 만남 후기가 없어요.<br>만난 인연과 날짜, 느낌을 골라 후기를 남겨 보세요.</div>';
+      return;
+    }
+    var rows = S.diary.entries.slice().sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.at || 0) - (a.at || 0);
+    });
+    list.innerHTML = rows.map(function (e) {
+      var m = diaryMoodById(e.mood);
+      var d = e.date.split('-');
+      var dd = Number(d[1]) + '월 ' + Number(d[2]) + '일';
+      return '<div class="dy-row" data-diary-row="' + esc(e.id) + '">' +
+        '<span class="dy-row-body"><span class="dy-row-top"><span class="dy-name">' + esc(e.name) + '</span><span class="dy-badge ' + esc(e.mood) + '">' + esc(m.mark + ' ' + m.label) + '</span><span class="dy-date">' + esc(dd) + ' · ' + esc(e.date) + '</span></span>' +
+        (e.memo ? '<p class="dy-memo-text">' + esc(e.memo) + '</p>' : '') + '</span>' +
+        '<button type="button" class="dy-del" data-act="diary-del" data-id="' + esc(e.id) + '" aria-label="' + esc(e.name + ' ' + dd + ' 후기 삭제') + '">삭제</button></div>';
+    }).join('');
+  }
+
+  function bindV5Events() {
+    var bd = document.getElementById('bdBudget');
+    if (bd) bd.addEventListener('input', function (e) {
+      var digits = String(e.target.value || '').replace(/[^0-9]/g, '');
+      var n = digits ? parseInt(digits, 10) : 0;
+      S.budget.budget = Math.min(BUDGET_SIM_MAX, n);
+      saveBudgetSim();
+      renderBudgetSim();
+    });
+  }
+
   /* 테스트·진단용 읽기 전용 훅 (쓰기 없음) */
   window.__iy = {
     version: VERSION,
-    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider, balance: S.balance, privacy: S.privacy, checkin: S.checkin, tagFilter: S.tagFilter, board: S.board, coursePick: S.coursePick, courseMood: S.courseMood, boardFilter: S.boardFilter, activity: S.activity, slots: S.slots, coach: S.coach })); },
+    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider, balance: S.balance, privacy: S.privacy, checkin: S.checkin, tagFilter: S.tagFilter, board: S.board, coursePick: S.coursePick, courseMood: S.courseMood, boardFilter: S.boardFilter, activity: S.activity, slots: S.slots, coach: S.coach, tone: S.tone, manner: S.manner, budget: S.budget, diary: S.diary })); },
     repairs: function () { return repairs.slice(); },
     compat: function (id) { var p = byId(id); return p ? compat(p) : null; },
     report: function (id) { var p = byId(id); return p ? report(p) : null; },
@@ -3817,6 +4435,10 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     activity: function () { return JSON.parse(JSON.stringify(S.activity)); },
     slots: function () { return JSON.parse(JSON.stringify(S.slots)); },
     coach: function () { return coachCurrent(); },
+    tone: function () { return JSON.parse(JSON.stringify(S.tone)); },
+    manner: function () { return JSON.parse(JSON.stringify(S.manner)); },
+    budgetSim: function () { return budgetFigures(); },
+    diary: function () { return JSON.parse(JSON.stringify(S.diary)); },
     charmIdeas: function () { return S.profile ? charmIdeas(S.profile) : []; },
     balanceBadges: function () {
       var out = [], qs = D.balanceQuestions || [];
