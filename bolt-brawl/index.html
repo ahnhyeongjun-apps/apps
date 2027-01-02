@@ -277,6 +277,40 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
 #btnGadget.ready{border-color:#aef3ff;box-shadow:0 0 0 3px rgba(98,230,255,.28), 0 0 16px rgba(98,230,255,.6);animation:bbpulse .9s infinite alternate;}
 #btnGadget.cool{animation:none;box-shadow:none;}
 
+/* ---------- v3: 하이퍼차지(오버드라이브) · 마스터리 티어 · 리플레이 타임라인 ---------- */
+#btnHyper{right:26px;bottom:calc(234px + env(safe-area-inset-bottom));width:62px;height:62px;border-color:#ffb347;color:#ffe6a8;font-size:11px;--ring:#ffb347;}
+#btnHyper.ready{border-color:#fff3b0;background:#ffb347;color:#1a1230;box-shadow:0 0 0 4px rgba(255,210,63,.35), 0 0 22px rgba(255,210,63,.85);animation:bbpulse .8s infinite alternate;}
+#btnHyper.ready #hyperPct{color:#1a1230;}
+#btnHyper.on{border-color:#fff6c8;background:#5c3d07;color:#fff3b0;box-shadow:0 0 0 4px rgba(255,210,63,.42), 0 0 26px rgba(255,210,63,.95);}
+#btnHyper.on::before{background:#ffe066;}
+#hyperPct{font-size:11px;color:#f3f6ff;}
+#hudHyper{position:absolute;top:148px;left:50%;transform:translateX(-50%) translateY(-8px);background:linear-gradient(180deg,#5c3d07,#2a1a04);border:2px solid #ffe066;color:#fff3b0;font-weight:900;font-size:13.5px;padding:6px 14px;border-radius:999px;white-space:nowrap;box-shadow:0 0 22px rgba(255,210,63,.55);pointer-events:none;opacity:0;transition:opacity .18s, transform .18s;z-index:3;display:inline-flex;align-items:center;gap:6px;max-width:92vw;overflow:hidden;text-overflow:ellipsis;}
+#hudHyper.show{opacity:1;transform:translateX(-50%) translateY(0);}
+#hudHyper .hy-ico{color:#ffe066;}
+.m-badge{display:inline-block;font-size:10px;font-weight:900;border:1.5px solid var(--line);border-radius:999px;padding:1px 7px;line-height:1.45;white-space:nowrap;background:#12102b;vertical-align:middle;}
+.m-title{font-size:10.5px;font-weight:800;color:var(--txt);}
+.m-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;}
+.m-meta{font-size:10.5px;color:var(--sub);font-weight:700;line-height:1.35;}
+.m-bar{height:6px;margin-top:3px;border-width:1px;}
+.s-mastery{display:flex;align-items:center;gap:5px;flex-wrap:wrap;font-size:10.5px;color:var(--sub);font-weight:700;margin-top:2px;}
+.mastery-card{background:#12152e;border:2px solid var(--line);border-radius:14px;padding:7px 10px;margin:6px 0 2px;text-align:left;}
+.mastery-card.up{border-color:var(--yellow);box-shadow:0 0 0 2px rgba(255,210,63,.22);}
+.mastery-card .mc-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.mastery-card .mc-top b{font-size:12.5px;font-weight:900;color:var(--txt);}
+.mastery-card .mc-gain{margin-left:auto;font-size:11.5px;font-weight:900;color:var(--green);white-space:nowrap;}
+.mastery-card .m-meta{margin-top:2px;}
+.tl-card{background:#12152e;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px;margin:6px 0 10px;text-align:left;display:flex;flex-direction:column;gap:4px;}
+.tl-row{display:flex;align-items:center;gap:7px;font-size:11.5px;line-height:1.35;}
+.tl-time{flex:0 0 auto;min-width:32px;font-variant-numeric:tabular-nums;font-weight:800;color:var(--cyan);font-size:11px;}
+.tl-dot{flex:0 0 auto;width:8px;height:8px;border-radius:50%;border:1.5px solid #0b0d1f;}
+.tl-text{flex:1;min-width:0;color:var(--txt);font-weight:700;overflow-wrap:anywhere;}
+.tl-empty,.tl-more{font-size:11px;color:var(--sub);font-weight:700;}
+@media (max-width:360px){
+  #btnHyper{right:14px;bottom:calc(206px + env(safe-area-inset-bottom));width:52px;height:52px;font-size:10px;}
+  #hyperPct{font-size:10px;}
+  #hudHyper{font-size:12px;top:140px;padding:5px 11px;}
+}
+
 </style>
 </head>
 <body>
@@ -314,8 +348,9 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
         <div id="modeList" class="mode-list"></div>
 
         <div class="tip-card">
-          <b>조작 방법</b> — 왼쪽을 드래그해 이동하고, 오른쪽을 <b>톡</b> 치면 가장 가까운 적을 자동 조준해 발사합니다. 오른쪽을 드래그하면 직접 조준할 수 있어요. <b>궁극기</b> 버튼은 게이지가 가득 차면 발광합니다.<br>
-          PC에서는 <b>WASD 이동 · 마우스 조준/클릭 발사 · Space 궁극기 · E 가젯</b>으로 플레이할 수 있습니다.
+          <b>조작 방법</b> — 왼쪽을 드래그해 이동하고, 오른쪽을 <b>톡</b> 치면 가장 가까운 적을 자동 조준해 발사합니다. 오른쪽을 드래그하면 사거리 부채꼴과 함께 직접 조준할 수 있어요. <b>궁극기</b> 버튼은 게이지가 가득 차면 발광합니다.<br>
+          <b>하이퍼차지</b> 게이지는 적에게 피해를 주고 처치·젬·득점할 때 차오릅니다. 가득 차면 <b>하이퍼</b> 버튼을 눌러 5초간 <b>오버드라이브</b>(황금 오라 · 이동속도·공격속도·공격력 강화)를 발동하세요.<br>
+          PC에서는 <b>WASD 이동 · 마우스 조준/클릭 발사 · Space 궁극기 · E 가젯 · Q 하이퍼차지</b>로 플레이할 수 있습니다.
         </div>
       </div>
     </section>
@@ -325,7 +360,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
       <div class="scroll-inner">
         <header class="page-head">
           <h2>브롤러</h2>
-          <p>6인의 오리지널 브롤러를 해금하고 강화하세요. 레벨업은 HP와 공격력에 바로 반영됩니다.</p>
+          <p>6인의 오리지널 브롤러를 해금하고 강화하세요. 레벨업은 HP와 공격력에 바로 반영됩니다. 승리하면 그 브롤러의 마스터리 포인트가 쌓여 브론즈 → 실버 → 골드 → 다이아 티어와 전용 칭호가 열립니다.</p>
         </header>
         <div id="brawlerGrid" class="brawler-grid"></div>
         <h2 class="sec-title">스타 기어 <span class="sec-sub">2슬롯</span></h2>
@@ -363,6 +398,9 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
         <div id="modeStats" class="card-list"></div>
         <h2 class="sec-title">TOP 5 기록</h2>
         <div id="topList" class="card-list"></div>
+        <h2 class="sec-title">브롤러 마스터리 <span class="sec-sub">6종</span></h2>
+        <p class="hint" style="margin:0 2px 8px">승리 시 출전 브롤러의 마스터리 포인트가 쌓입니다(승리 +12 · 무승부 +4 · 패배 +1). 티어별 전용 칭호 배지가 열립니다.</p>
+        <div id="masteryList" class="card-list"></div>
       </div>
     </section>
 
@@ -393,7 +431,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
           <ul class="info-list">
             <li>이 게임은 <b>스마트 AI 대전</b>입니다. 실시간 온라인 매칭·채팅·결제·광고가 없습니다.</li>
             <li>모든 캐릭터·맵·이름·효과음은 자체 제작 오리지널 콘텐츠입니다.</li>
-            <li>버전 2.0.0 · 개발자 안형준 · 문의 a7203@daum.net</li>
+            <li>버전 3.0.0 · 개발자 안형준 · 문의 a7203@daum.net</li>
           </ul>
           <div class="link-row">
             <a class="btn ghost" href="privacy.html">개인정보처리방침</a>
@@ -428,6 +466,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
     </div>
     <div id="hudBanner" aria-live="polite"></div>
     <div id="hudGasWarn" class="hidden">독가스 밖! 안전 구역으로 이동!</div>
+    <div id="hudHyper" role="status" aria-live="polite"><span class="hy-ico">⚡</span><span id="hudHyperTxt">하이퍼차지 · 오버드라이브</span></div>
     <div id="hudHint" aria-live="polite"></div>
     <div id="stickL" class="stick"><div class="stick-knob"></div></div>
     <div id="stickR" class="stick"><div class="stick-knob"></div></div>
@@ -439,6 +478,10 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
     <button id="btnGadget" class="act-btn" aria-label="가젯">
       <span class="act-lbl">가젯</span>
       <span id="gadgetPct">OK</span>
+    </button>
+    <button id="btnHyper" class="act-btn" aria-label="하이퍼차지" aria-pressed="false">
+      <span class="act-lbl">하이퍼</span>
+      <span id="hyperPct">0%</span>
     </button>
 
     <div id="ovPause" class="overlay hidden" role="dialog" aria-modal="true" aria-label="일시정지">
@@ -465,7 +508,7 @@ input[type=range]{width:100%;margin-top:10px;accent-color:#ffd23f;height:32px;}
 
 'use strict';
 /* ============================================================
-   볼트 브롤: 아레나 v2.0.0
+   볼트 브롤: 아레나 v3.0.0
    오리지널 탑다운 아레나 액션 · 단일 파일 · 외부 리소스 없음
    Web Audio 합성 효과음 · bb:save 로컬 저장
    ============================================================ */
@@ -848,6 +891,120 @@ function gearCapability(id) {
   return { can: S.trophies >= g.trophies && S.coins >= g.coins, trophies: S.trophies, coins: S.coins, needT: g.trophies, needC: g.coins };
 }
 
+/* ---------- v3: 하이퍼차지(오버드라이브) — bb:hyper 별도 저장 · 매치 게이지 → 5초 폭주 ---------- */
+const HYPER_KEY = 'bb:hyper';
+const HYPER_DUR = 5;                 /* 폭주 지속(초) */
+const HYPER_SPEED = 1.25;            /* 이동 속도 +25% */
+const HYPER_DMG = 1.35;              /* 공격력 +35% */
+const HYPER_RELOAD = 1.9;            /* 재장전(공격 속도) 1.9배 */
+const HYPER_GAIN = { dmg: 0.02, kill: 10, gem: 4, cube: 4, goal: 12, heal: 0.02 };
+function defaultHyperSave() { return { v: 1, uses: 0, best: 0, seen: false }; }
+function sanitizeHyperSave(o) {
+  const d = defaultHyperSave();
+  if (!o || typeof o !== 'object' || Array.isArray(o)) return d;
+  d.uses = toInt(o.uses, 0, 0, 999999);
+  d.best = toInt(o.best, 0, 0, 9999);
+  d.seen = o.seen === true;
+  if (d.best > d.uses) d.best = d.uses;
+  return d;
+}
+let HyperSave = defaultHyperSave();
+function loadHyperSave() {
+  try {
+    const raw = localStorage.getItem(HYPER_KEY);
+    if (raw === null) return defaultHyperSave();
+    return sanitizeHyperSave(JSON.parse(raw));
+  } catch (e) { return defaultHyperSave(); }
+}
+function saveHyperSave() {
+  try { localStorage.setItem(HYPER_KEY, JSON.stringify(HyperSave)); return true; } catch (e) { return false; }
+}
+function hyperActive(b) { return !!(b && b.alive && b.hyperT > 0); }
+function hyperReady(b) { return !!(b && b.alive && (b.hyper || 0) >= 100 && !(b.hyperT > 0)); }
+/* 킬·피해·젬·골 득점 등으로 게이지 누적 — 플레이어 전용 */
+function addHyper(b, amt) {
+  if (!b || !b.isPlayer || !b.alive || !G || G.over) return 0;
+  if (b.hyperT > 0 || (b.hyper || 0) >= 100) return 0;
+  const n = Math.max(0, Number(amt) || 0);
+  if (n <= 0) return 0;
+  b.hyper = Math.min(100, (b.hyper || 0) + n);
+  if (b.hyper >= 100 && !b.hyperReadyAnnounced) {
+    b.hyperReadyAnnounced = true;
+    sfx('hyperready'); addText(b.x, b.y - 62, '하이퍼차지 준비!', '#ffd23f', 18, { big: true }); addFlash(0.2, '#ffd23f');
+  }
+  return n;
+}
+/* 하이퍼차지 발동 — 5초 오버드라이브 (황금 오라 · 이속/공속/데미지 강화 · 전용 배너) */
+function activateHyper(ent) {
+  const b = ent || (G && G.player);
+  if (!G || G.over || G.paused || G.goalPause > 0) return false;
+  if (!b || !b.alive || !b.isPlayer) return false;
+  if (b.hyperT > 0) return false;
+  if ((b.hyper || 0) < 100) { sfx('empty'); hint('하이퍼차지 게이지가 아직 부족해요'); return false; }
+  b.hyper = 0; b.hyperT = HYPER_DUR; b.hyperReadyAnnounced = false;
+  G.hyperUses = (G.hyperUses || 0) + 1;
+  HyperSave.uses++; HyperSave.seen = true;
+  if (G.hyperUses > (HyperSave.best || 0)) HyperSave.best = G.hyperUses;
+  saveHyperSave();
+  G.hyperFlash = 0.5; G.hyperBanner = { t: 0, dur: 1.6 };
+  showKillBanner('하이퍼차지!', '오버드라이브 ' + HYPER_DUR + '초 · 황금 폭주', '#ffd23f');
+  spawnRing(b.x, b.y, 16, 170, 0.5, '#ffd23f');
+  spawnRing(b.x, b.y, 8, 96, 0.36, '#fff6c8');
+  burst(b.x, b.y, '#ffd23f', 18);
+  addFlash(0.32, '#ffd23f'); addHitStop(0.1); G.shake = Math.min(18, G.shake + 10);
+  addText(b.x, b.y - 70, '오버드라이브!', '#ffe066', 22, { big: true });
+  timelineAdd('hyper', '하이퍼차지 발동 · 오버드라이브 ' + HYPER_DUR + '초', '#ffd23f');
+  sfx('hyper');
+  return true;
+}
+
+/* ---------- v3: 브롤러 6종별 고유 마스터리 티어 (브론즈→실버→골드→다이아 · 승리 시 포인트) ---------- */
+const MASTERY_GAIN = { win: 12, draw: 4, lose: 1 };
+const MASTERY_TIERS = [
+  { id: 'bronze', name: '브론즈', min: 0, color: '#f0a868' },
+  { id: 'silver', name: '실버', min: 60, color: '#d7e2f7' },
+  { id: 'gold', name: '골드', min: 180, color: '#ffd23f' },
+  { id: 'diamond', name: '다이아', min: 400, color: '#7df0ff' }
+];
+const MASTERY_TITLES = {
+  leo: ['거리 청소부', '골목 대장', '황금 산탄', '아레나 총잡이'],
+  mina: ['견습 명사수', '그림자 저격수', '관통의 눈', '일격 필살'],
+  tank: ['철벽 신입', '강철 방패', '불굴의 돌격대', '난공불락'],
+  blaze: ['불씨 다루미', '화염 숨결', '홍염 폭풍', '재의 지배자'],
+  volt: ['번개 견습생', '연쇄 전도사', '뇌광 조련사', '천둥의 화신'],
+  luna: ['별빛 치유사', '파동 수호자', '생명의 성가', '아레나 성녀']
+};
+function masteryPts(id, st) {
+  const src = st || S;
+  return (src && src.mastery && typeof src.mastery === 'object') ? toInt(src.mastery[id], 0, 0, 999999) : 0;
+}
+function masteryTierIndex(pts) {
+  let idx = 0;
+  for (let i = 0; i < MASTERY_TIERS.length; i++) if (pts >= MASTERY_TIERS[i].min) idx = i;
+  return idx;
+}
+function masteryInfo(id, st) {
+  const pts = masteryPts(id, st);
+  const idx = masteryTierIndex(pts);
+  const tier = MASTERY_TIERS[idx], next = MASTERY_TIERS[idx + 1] || null;
+  const span = next ? next.min - tier.min : 1;
+  const pct = next ? Math.max(0, Math.min(100, Math.round((pts - tier.min) / span * 100))) : 100;
+  const titles = MASTERY_TITLES[id] || [];
+  return { id: id, pts: pts, tierIdx: idx, tier: tier, next: next, pct: pct, title: titles[idx] || tier.name, maxed: !next };
+}
+function masteryGrant(id, outcome) {
+  if (!S.mastery || typeof S.mastery !== 'object') S.mastery = {};
+  const gain = MASTERY_GAIN[outcome] || 0;
+  const before = masteryInfo(id);
+  S.mastery[id] = Math.min(999999, masteryPts(id) + gain);
+  const after = masteryInfo(id);
+  return {
+    id: id, gain: gain, promoted: after.tierIdx > before.tierIdx, pts: after.pts, tierIdx: after.tierIdx,
+    tierName: after.tier.name, tierColor: after.tier.color, title: after.title, pct: after.pct,
+    next: after.next ? after.next.min : 0
+  };
+}
+
 /* ---------- 시즌 패스 미리보기 (v2 · 무료 트랙 · 체험용) ---------- */
 const SEASON_NAME = '시즌 1 · 아레나 개막';
 const SEASON_NOTICE = '미리보기 체험용 — 실제 구매·결제 없음 · 무료 트랙 보상만 제공';
@@ -901,6 +1058,7 @@ function defaultSave() {
     stats: { matches: 0, wins: 0, losses: 0, draws: 0, kills: 0, gems: 0, goals: 0, byMode: { gem: { w: 0, l: 0, d: 0 }, showdown: { w: 0, l: 0, d: 0 }, ball: { w: 0, l: 0, d: 0 } } },
     top5: [], quests: freshQuests(),
     theme: 'neon', season: freshSeason(),
+    mastery: { leo: 0, mina: 0, tank: 0, blaze: 0, volt: 0, luna: 0 },
     settings: { muted: false, vol: 0.7 }
   };
 }
@@ -925,6 +1083,10 @@ function sanitizeSave(o) {
   d.levels = {};
   d.unlocked.forEach(function (id) { d.levels[id] = toInt(lv[id], 1, 1, MAX_LEVEL); });
   d.selected = (typeof o.selected === 'string' && d.unlocked.indexOf(o.selected) >= 0) ? o.selected : 'leo';
+  /* v3: 브롤러별 마스터리 포인트 정규화 (옛 저장에는 없으므로 0) */
+  d.mastery = {};
+  const msrc = (o.mastery && typeof o.mastery === 'object' && !Array.isArray(o.mastery)) ? o.mastery : {};
+  CHAR_IDS.forEach(function (id) { d.mastery[id] = toInt(msrc[id], 0, 0, 999999); });
   d.claimedRoad = Array.isArray(o.claimedRoad) ? Array.from(new Set(o.claimedRoad.filter(function (n) { return Number.isInteger(n) && n >= 0 && n < ROAD.length; }))) : [];
   const st = (o.stats && typeof o.stats === 'object') ? o.stats : {};
   d.stats.matches = toInt(st.matches, 0, 0); d.stats.wins = toInt(st.wins, 0, 0);
@@ -1139,6 +1301,8 @@ function sfx(name) {
     case 'season': AudioSys.tone(660, 0.08, 'sine', 0.11); AudioSys.tone(990, 0.14, 'sine', 0.12, 0, 0.08); break;
     case 'streak': AudioSys.tone(440, 0.07, 'square', 0.11, 660); AudioSys.tone(880, 0.13, 'square', 0.12, 0, 0.07); break;
     case 'gadget': AudioSys.tone(320, 0.12, 'square', 0.12, 920); break;
+    case 'hyper': AudioSys.tone(220, 0.5, 'sawtooth', 0.18, 1180); AudioSys.noise(0.32, 0.16, 900); AudioSys.tone(880, 0.3, 'triangle', 0.14, 1760, 0.12); break;
+    case 'hyperready': AudioSys.tone(520, 0.08, 'square', 0.12); AudioSys.tone(780, 0.08, 'square', 0.12, 0, 0.08); AudioSys.tone(1180, 0.16, 'square', 0.13, 0, 0.16); break;
     default: AudioSys.tone(440, 0.05, 'square', 0.07);
   }
 }
@@ -1206,6 +1370,13 @@ function addText(x, y, txt, color, size, opts) {
 function addHitStop(sec) { if (!G || G.over) return; G.hitStop = Math.max(G.hitStop || 0, sec || 0.04); }
 function addFlash(sec, color) { if (!G) return; G.flash = Math.max(G.flash || 0, sec || 0.2); G.flashColor = color || '#ffffff'; }
 function showKillBanner(text, sub, color) { G.killBanner = { text: text, sub: sub || '', color: color || '#ffe066', t: 0, dur: 1.5 }; }
+/* v3: 매치 리플레이 요약 타임라인 — 킬·득점·하이퍼차지 발동 시각 로그 (최대 12개) */
+function timelineAdd(kind, text, color) {
+  if (!G) return;
+  if (!G.timeline) G.timeline = [];
+  if (G.timeline.length >= 12) { G.timelineMore = (G.timelineMore || 0) + 1; return; }
+  G.timeline.push({ t: Math.max(0, G.t || 0), kind: kind, text: String(text), color: color || '#f3f6ff' });
+}
 function sparks(x, y, color, n) {
   n = n || 3; if (G.parts.length > 380) return;
   for (let i = 0; i < n; i++) {
@@ -1248,6 +1419,7 @@ function makeBrawler(charId, team, x, y, isPlayer, level) {
     assists: 0, deaths: 0, goals: 0, dmgDealt: 0, dmgTaken: 0, healed: 0, lastHitBy: {}, gearRegen: 0,
     burn: 0, burnDps: 0, burnTick: 0, burnSrc: null,
     slow: 0, shield: 0, speedBuff: 0, stealth: 0, overcharge: 0,
+    hyper: 0, hyperT: 0, hyperReadyAnnounced: false,
     inBush: false, lastFire: -99, flash: 0, kx: 0, ky: 0, dash: null, gasT: 0, stuckT: 0,
     ai: isPlayer ? null : makeAI()
   };
@@ -1281,7 +1453,9 @@ function createMatch(mode) {
     goalPause: 0, goalTeam: null, shake: 0, intro: 1.8, timeLeft: MATCH_TIME,
     gemsCollected: 0, goalsScored: 0, kills: 0, playerRank: 0, rank: 0, result: null,
     camX: MAPW / 2, camY: MAPH / 2, camInit: false,
-    hitStop: 0, flash: 0, flashColor: '#ffffff', killBanner: null, killStreak: 0, killStreakT: -99, mvp: null, gear: null
+    hitStop: 0, flash: 0, flashColor: '#ffffff', killBanner: null, killStreak: 0, killStreakT: -99, mvp: null, gear: null,
+    /* v3: 하이퍼차지(오버드라이브) · 리플레이 타임라인 */
+    hyperUses: 0, hyperFlash: 0, hyperBanner: null, timeline: [], timelineMore: 0
   };
   G = G_;
   const lv = S.levels[S.selected] || 1;
@@ -1333,7 +1507,7 @@ function chargeSuper(b, amt) {
 function healBrawler(o, amt, src, charge) {
   if (!o.alive) return 0;
   const before = o.hp; o.hp = Math.min(o.maxHp, o.hp + amt); const got = Math.round(o.hp - before);
-  if (got > 0) { addText(o.x, o.y - 36, '+' + got, '#7dff9b', 14); if (src) src.healed = (src.healed || 0) + got; if (src && charge && src.alive && src !== o) chargeSuper(src, 10); }
+  if (got > 0) { addText(o.x, o.y - 36, '+' + got, '#7dff9b', 14); if (src) src.healed = (src.healed || 0) + got; if (src && charge && src.alive && src !== o) chargeSuper(src, 10); if (src && src.isPlayer && src !== o) addHyper(src, got * HYPER_GAIN.heal); }
   return got;
 }
 function dealDamage(target, amount, src, opts) {
@@ -1348,6 +1522,8 @@ function dealDamage(target, amount, src, opts) {
   target.hp -= amt; target.flash = 0.14;
   /* v2: 피해량 리포트용 누적(가한 피해·받은 피해·어시스트 기록) */
   if (src && src !== target) { src.dmgDealt = (src.dmgDealt || 0) + amt; target.lastHitBy[src.uid] = G.t; }
+  /* v3: 가한 피해만큼 하이퍼차지 게이지 누적 (도트·독가스 제외) */
+  if (src && src.isPlayer && !opts.dot && !opts.gas) addHyper(src, amt * HYPER_GAIN.dmg);
   target.dmgTaken = (target.dmgTaken || 0) + amt;
   if (!opts.dot && !opts.gas) {
     const fromPlayer = !!(src && src.isPlayer);
@@ -1389,6 +1565,8 @@ function killBrawler(target, src, opts) {
     src.kills++;
     if (src === G.player) {
       G.kills++; bumpQuest('kill', 1);
+      addHyper(src, HYPER_GAIN.kill);
+      timelineAdd('kill', '처치 · ' + CHARS[target.charId].name, '#ffe066');
       /* v2: 연속 처치 배너 — 3.5초 안에 다시 처치하면 더블/트리플 킬 */
       if (G.t - (G.killStreakT || -99) <= 3.5) G.killStreak = (G.killStreak || 0) + 1; else G.killStreak = 1;
       G.killStreakT = G.t;
@@ -1401,7 +1579,7 @@ function killBrawler(target, src, opts) {
       sfx(ks >= 2 ? 'streak' : 'superready');
     }
   }
-  if (target === G.player) { addFlash(0.3, '#ff4d6d'); addHitStop(0.09); G.killStreak = 0; }
+  if (target === G.player) { addFlash(0.3, '#ff4d6d'); addHitStop(0.09); G.killStreak = 0; timelineAdd('death', '전투불능 · 부활 대기', '#ff8fa3'); }
   if (G.mode === 'gem' && target.gems > 0) {
     const n = target.gems; target.gems = 0;
     G.teams[target.team].gems = Math.max(0, G.teams[target.team].gems - n);
@@ -1440,7 +1618,7 @@ function respawnBrawler(b) {
 function damageBox(bx, dmg, src) {
   if (!bx.alive) return;
   bx.hp -= dmg; bx.flash = 0.12;
-  if (src && src.isPlayer) chargeSuper(src, 4);
+  if (src && src.isPlayer) { chargeSuper(src, 4); addHyper(src, dmg * 0.01); }
   if (bx.hp <= 0) {
     bx.alive = false; burst(bx.x, bx.y, '#ffd23f', 14); sfx('cube');
     const n = Math.random() < 0.45 ? 2 : 1;
@@ -1462,7 +1640,7 @@ function tryAttack(ent, angle, isSuper) {
   if (!ent || !ent.alive || G.over || G.goalPause > 0) return false;
   const c = CHARS[ent.charId];
   const sc = ent.dmg / c.dmg;
-  const boost = ent.overcharge > 0 ? 1.3 : 1;
+  const boost = (ent.overcharge > 0 ? 1.3 : 1) * (ent.hyperT > 0 ? HYPER_DMG : 1);
   if (isSuper) {
     if (ent.superCharge < 100) return false;
     ent.superCharge = 0; ent.lastFire = G.t;
@@ -1470,7 +1648,7 @@ function tryAttack(ent, angle, isSuper) {
     spawnRing(ent.x, ent.y, 26, 150, 0.38, c.color);
     spawnRing(ent.x, ent.y, 12, 80, 0.28, '#ffffff');
     burst(ent.x, ent.y, c.color, 14);
-    if (ent.isPlayer) { addFlash(0.32, c.color); addHitStop(0.1); addText(ent.x, ent.y - 62, c.sup.name + '!', c.accent, 20, { big: true }); }
+    if (ent.isPlayer) { addFlash(0.32, c.color); addHitStop(0.1); addText(ent.x, ent.y - 62, c.sup.name + '!', c.accent, 20, { big: true }); timelineAdd('super', '궁극기 · ' + c.sup.name, c.accent); }
     sfx('super');
   } else {
     if (ent.ammo < 1) return false;
@@ -1863,13 +2041,19 @@ function updateBrawlers(dt) {
     if (b.speedBuff > 0) b.speedBuff -= dt;
     if (b.stealth > 0) b.stealth -= dt;
     if (b.overcharge > 0) b.overcharge -= dt;
+    /* v3: 하이퍼차지(오버드라이브) 지속 시간 */
+    if (b.hyperT > 0) {
+      b.hyperT = Math.max(0, b.hyperT - dt);
+      if (b.hyperT === 0 && b.isPlayer) addText(b.x, b.y - 44, '오버드라이브 종료', '#ffd23f', 14);
+      if (Math.random() < dt * 26) G.parts.push({ x: b.x + (Math.random() - 0.5) * 38, y: b.y + (Math.random() - 0.5) * 38, vx: 0, vy: -40 - Math.random() * 50, t: 0, life: 0.42, color: Math.random() < 0.5 ? '#ffe066' : '#ffd23f', size: 2.4 + Math.random() * 2 });
+    }
     if (b.slow > 0) b.slow -= dt;
     if (b.gadgetCd > 0) b.gadgetCd = Math.max(0, b.gadgetCd - dt);
     if (b.burn > 0) {
       b.burn -= dt; b.burnTick -= dt;
       if (b.burnTick <= 0) { b.burnTick = 0.5; dealDamage(b, b.burnDps * 0.5, b.burnSrc, { dot: true, noCharge: true }); if (!b.alive) continue; }
     }
-    if (b.ammo < b.maxAmmo) { b.reloadT -= dt; if (b.reloadT <= 0) { b.ammo++; b.reloadT = CHARS[b.charId].reload; } }
+    if (b.ammo < b.maxAmmo) { b.reloadT -= dt * (b.hyperT > 0 ? HYPER_RELOAD : 1); if (b.reloadT <= 0) { b.ammo++; b.reloadT = CHARS[b.charId].reload; } }
     else b.reloadT = CHARS[b.charId].reload;
     if (G.mode === 'showdown' && G.gas) {
       const dc = Math.hypot(b.x - G.gas.cx, b.y - G.gas.cy);
@@ -1887,7 +2071,7 @@ function updateBrawlers(dt) {
       mvx = b.ai.mvx; mvy = b.ai.mvy;
     }
     if (!b.alive || G.over) continue;
-    let sp = b.speed * (b.slow > 0 ? 0.55 : 1) * (b.speedBuff > 0 ? 1.3 : 1);
+    let sp = b.speed * (b.slow > 0 ? 0.55 : 1) * (b.speedBuff > 0 ? 1.3 : 1) * (b.hyperT > 0 ? HYPER_SPEED : 1);
     if (G.mode === 'ball' && G.ball && G.ball.state === 'held' && G.ball.owner === b) sp *= 0.96;
     if (b.kx || b.ky) {
       moveEnt(b, b.kx * dt, b.ky * dt);
@@ -1948,13 +2132,14 @@ function collectGem(b, gm) {
   sparks(gm.x, gm.y, '#62e6ff', 5);
   if (b.isPlayer) {
     G.gemsCollected++; bumpQuest('obj', 1); S.stats.gems++;
+    addHyper(b, HYPER_GAIN.gem);
     sfx('gem'); addText(b.x, b.y - 42, '+1 젬', '#62e6ff', 15);
   }
 }
 function applyCube(b) {
   b.cubes++; b.maxHp += 300; b.hp = Math.min(b.maxHp, b.hp + 300); b.dmg = Math.round(b.dmg * 1.1 * 10) / 10;
   spawnRing(b.x, b.y, 8, 60, 0.3, '#ffd23f');
-  if (b.isPlayer) { sfx('cube'); addText(b.x, b.y - 46, '파워 큐브 +1', '#ffd23f', 16); }
+  if (b.isPlayer) { sfx('cube'); addText(b.x, b.y - 46, '파워 큐브 +1', '#ffd23f', 16); addHyper(b, HYPER_GAIN.cube); }
 }
 function updatePickups(dt) {
   for (let i = G.gems.length - 1; i >= 0; i--) {
@@ -1983,7 +2168,8 @@ function checkGoal(ball) {
   const scorer = top ? 'blue' : 'red';
   if (ball.lastKicker && ball.lastKicker.team === scorer) ball.lastKicker.goals = (ball.lastKicker.goals || 0) + 1;
   G.score[scorer]++; G.goalPause = 1.8; G.goalTeam = scorer;
-  if (scorer === 'blue') { G.goalsScored++; bumpQuest('obj', 1); S.stats.goals++; }
+  if (scorer === 'blue') { G.goalsScored++; bumpQuest('obj', 1); S.stats.goals++; if (G.player) addHyper(G.player, HYPER_GAIN.goal); timelineAdd('goal', '득점! ' + G.score.blue + ' : ' + G.score.red, '#62e6ff'); }
+  else timelineAdd('goal', '실점… ' + G.score.blue + ' : ' + G.score.red, '#ff8fa3');
   showBanner(scorer === 'blue' ? 'GOAL! 우리 팀 득점!' : 'GOAL! 상대 팀 득점', 1.7);
   sfx(scorer === 'blue' ? 'goal' : 'warn'); G.shake = 12;
   burst(ball.x, ball.y, scorer === 'blue' ? '#62e6ff' : '#ff8fa3', 26); spawnRing(ball.x, ball.y, 20, 220, 0.6, '#ffd23f');
@@ -2072,6 +2258,8 @@ function updateEffects(dt) {
   }
   for (let i = G.texts.length - 1; i >= 0; i--) { const tx = G.texts[i]; tx.t += dt; tx.x += (tx.vx || 0) * dt; if (tx.t >= tx.dur) G.texts.splice(i, 1); }
   if (G.flash > 0) G.flash = Math.max(0, G.flash - dt * 2.4);
+  if (G.hyperFlash > 0) G.hyperFlash = Math.max(0, G.hyperFlash - dt * 1.7);
+  if (G.hyperBanner) { G.hyperBanner.t += dt; if (G.hyperBanner.t >= G.hyperBanner.dur) G.hyperBanner = null; }
   if (G.killBanner) { G.killBanner.t += dt; if (G.killBanner.t >= G.killBanner.dur) G.killBanner = null; }
   if (G.parts.length > 420) G.parts.splice(0, G.parts.length - 420);
 }
@@ -2214,6 +2402,8 @@ function finishMatch(outcome, opts) {
   if (list.length > 5) list.length = 5;
   const newRecord = list.indexOf(entry) >= 0 && (S.top5.length < 5 || entry.score > (S.top5[S.top5.length - 1] ? S.top5[S.top5.length - 1].score : -1));
   S.top5 = list;
+  /* v3: 마스터리 포인트 — 승리 12 · 무승부 4 · 패배 1, 티어 승급 판정 */
+  const masteryRes = masteryGrant(S.selected, outcome);
   saveGame();
   const mvp = computeMVP();
   G.mvp = mvp;
@@ -2221,7 +2411,9 @@ function finishMatch(outcome, opts) {
     outcome: outcome, delta: actualDelta, requestedDelta: delta, coins: coins, pp: pp, score: score, kills: kills, mode: mode, rank: rank,
     gems: G.gemsCollected, goals: G.goalsScored, newRecord: newRecord, reason: opts.reason || '',
     assists: G.player.assists || 0, deaths: G.player.deaths || 0, dmg: Math.round(G.player.dmgDealt || 0), taken: Math.round(G.player.dmgTaken || 0), healed: Math.round(G.player.healed || 0),
-    mvp: mvp, seasonGain: seasonGain, seasonPoints: S.season.points, themeName: G.themeName || '', mapName: G.mapName || ''
+    mvp: mvp, seasonGain: seasonGain, seasonPoints: S.season.points, themeName: G.themeName || '', mapName: G.mapName || '',
+    /* v3: 마스터리 결과 · 리플레이 요약 타임라인 */
+    mastery: masteryRes, timeline: (G.timeline || []).slice(), timelineMore: G.timelineMore || 0
   };
   sfx(outcome === 'win' ? 'win' : (outcome === 'draw' ? 'click' : 'lose'));
   showResult();
@@ -2309,13 +2501,22 @@ function renderGame(time) {
   if (G.ball) drawBall(ctx, time);
   drawArcs(ctx); drawRings(ctx); drawParts(ctx); drawTexts(ctx);
   if (G.gas) drawGas(ctx, time);
-  drawAim(ctx);
+  /* v3: 사거리 미리보기 링 · 자동조준 잠금 링 · 조준 부채꼴 */
+  drawRangePreview(ctx, time);
   drawKillBanner(ctx);
   /* v2: 궁극기·처치 순간 화면 플래시 */
   if (G.flash > 0) {
     ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = Math.min(0.5, G.flash * 1.3); ctx.fillStyle = G.flashColor || '#ffffff';
     ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
+  /* v3: 하이퍼차지 발동 순간 황금 비네트 */
+  if (G.hyperFlash > 0) {
+    ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0);
+    var hf = Math.min(0.46, G.hyperFlash * 0.9);
+    var vg = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * 0.28, W / 2, H / 2, Math.max(W, H) * 0.72);
+    vg.addColorStop(0, 'rgba(255,210,63,0)'); vg.addColorStop(1, 'rgba(255,196,40,' + hf.toFixed(3) + ')');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H); ctx.restore();
   }
 }
 function drawKillBanner(ctx) {
@@ -2557,6 +2758,21 @@ function drawBrawler(ctx, b, t) {
   if (b.invuln > 0 && Math.floor(t * 12) % 2 === 0) ctx.globalAlpha = alpha * 0.6;
   // 그림자
   ctx.fillStyle = 'rgba(0,0,0,0.35)'; ctx.beginPath(); ctx.ellipse(b.x, b.y + 15, 22, 9, 0, 0, 7); ctx.fill();
+  // v3: 하이퍼차지 황금 오라 (오버드라이브 중)
+  if (b.hyperT > 0) {
+    const hph = 0.5 + 0.5 * Math.sin(t * 14);
+    const hg2 = ctx.createRadialGradient(b.x, b.y, 6, b.x, b.y, 56 + hph * 6);
+    hg2.addColorStop(0, 'rgba(255,236,150,0.62)'); hg2.addColorStop(0.55, 'rgba(255,210,63,0.3)'); hg2.addColorStop(1, 'rgba(255,210,63,0)');
+    ctx.fillStyle = hg2; ctx.beginPath(); ctx.arc(b.x, b.y, 56 + hph * 6, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,224,102,0.95)'; ctx.lineWidth = 4;
+    ctx.beginPath();
+    for (let hi = 0; hi < 8; hi++) {
+      const ha = t * 2.6 + hi * Math.PI / 4, hr0 = 30, hr1 = 42 + (hi % 2) * 7;
+      ctx.moveTo(b.x + Math.cos(ha) * hr0, b.y + Math.sin(ha) * hr0); ctx.lineTo(b.x + Math.cos(ha) * hr1, b.y + Math.sin(ha) * hr1);
+    }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(255,246,200,0.9)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.arc(b.x, b.y, 30 + hph * 3, 0, 7); ctx.stroke();
+  }
   // 팀 링 + 궁극기 발광
   const ringCol = isSelf ? '#62e6ff' : (ally ? '#4da3ff' : '#ff4d6d');
   if (b.superCharge >= 100) {
@@ -2668,25 +2884,92 @@ function drawGas(ctx, time) {
   }
   ctx.restore();
 }
-function drawAim(ctx) {
-  const p = G.player; if (!p || !p.alive) return;
-  if (!input.aim.active || !input.aim.moved) return;
-  const isSuper = input.aim.isSuper;
-  const ang = Math.atan2(input.aim.dy, input.aim.dx);
+/* ---------- v3: 터치 조작감 마감 — 사거리 미리보기 링 · 자동 조준 표적 링 · 조준 부채꼴 ---------- */
+function autoAimTargetOf(p, isSuper) {
+  if (!p || !p.alive) return null;
+  const c = CHARS[p.charId];
+  if (!isSuper && G.mode === 'ball' && G.ball && G.ball.state === 'held' && G.ball.owner === p) return null;
+  const enemyLim = Math.max(c.range * 1.15, 430);
+  let best = null, bd = 1e9;
+  for (const o of G.brawlers) {
+    if (!o.alive || !isEnemyTeam(p.team, o, p)) continue;
+    if (isHiddenFrom(o, p)) continue;
+    const d = Math.hypot(o.x - p.x, o.y - p.y);
+    if (d > enemyLim) continue;
+    if (d < bd) { bd = d; best = o; }
+  }
+  if (!best) {
+    for (const bx of G.boxes) { if (!bx.alive) continue; const d = Math.hypot(bx.x - p.x, bx.y - p.y); if (d < 380 && d < bd) { bd = d; best = bx; } }
+  }
+  return best;
+}
+function playerRangeLen(p, isSuper) {
   const c = CHARS[p.charId];
   let len = isSuper ? (c.sup.range || c.range) : c.range;
   if (p.charId === 'volt') len = isSuper ? 540 : 430;
-  len = Math.min(len, 560);
-  const sx = p.x + Math.cos(ang) * 24, sy = p.y + Math.sin(ang) * 24;
-  const ex = p.x + Math.cos(ang) * len, ey = p.y + Math.sin(ang) * len;
+  return len;
+}
+function drawRangePreview(ctx, time) {
+  const p = G.player; if (!p || !p.alive || G.over) return;
+  const c = CHARS[p.charId];
+  const aiming = input.aim.active;
+  const isSuper = aiming && input.aim.isSuper;
+  const showLen = Math.min(playerRangeLen(p, isSuper), 560);
+  const pulse = 0.5 + 0.5 * Math.sin(time * 4);
   ctx.save();
-  ctx.strokeStyle = isSuper ? '#ffd23f' : '#62e6ff'; ctx.lineWidth = isSuper ? 6 : 4; ctx.globalAlpha = 0.85;
-  ctx.setLineDash([14, 10]);
-  ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke();
+  /* 상시 사거리 미리보기 링 — 플레이어 주변 옅은 점선 원 (조준 중이면 밝아진다) */
+  ctx.strokeStyle = aiming ? 'rgba(98,230,255,0.62)' : 'rgba(98,230,255,0.32)';
+  ctx.lineWidth = aiming ? 2.6 : 2;
+  ctx.setLineDash([10, 9]); ctx.lineDashOffset = -time * 18;
+  ctx.beginPath(); ctx.arc(p.x, p.y, showLen, 0, 7); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.beginPath(); ctx.arc(ex, ey, 10, 0, 7); ctx.stroke();
+  if (hyperActive(p)) { ctx.strokeStyle = 'rgba(255,210,63,0.78)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(p.x, p.y, showLen, 0, 7); ctx.stroke(); }
+  if (!aiming) { ctx.restore(); return; }
+  const col = isSuper ? '#ffd23f' : '#62e6ff';
+  if (!input.aim.moved) {
+    /* 자동 조준 미리보기 — 잠긴 표적에 조준 링 + 방향선 + 안내 */
+    const tgt = autoAimTargetOf(p, isSuper);
+    const ang = autoAimAngle(p, isSuper);
+    const ex = p.x + Math.cos(ang) * showLen, ey = p.y + Math.sin(ang) * showLen;
+    ctx.strokeStyle = col; ctx.globalAlpha = 0.6; ctx.lineWidth = 3; ctx.setLineDash([8, 8]);
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+    if (tgt) {
+      const rr = (tgt.r || 20) + 13 + pulse * 5;
+      ctx.strokeStyle = '#ffe066'; ctx.lineWidth = 3.2;
+      ctx.beginPath(); ctx.arc(tgt.x, tgt.y, rr, 0, 7); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(tgt.x - rr - 9, tgt.y); ctx.lineTo(tgt.x - rr + 4, tgt.y);
+      ctx.moveTo(tgt.x + rr - 4, tgt.y); ctx.lineTo(tgt.x + rr + 9, tgt.y);
+      ctx.moveTo(tgt.x, tgt.y - rr - 9); ctx.lineTo(tgt.x, tgt.y - rr + 4);
+      ctx.moveTo(tgt.x, tgt.y + rr - 4); ctx.lineTo(tgt.x, tgt.y + rr + 9);
+      ctx.stroke();
+      ctx.font = '800 12px "Noto Sans KR", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+      ctx.strokeStyle = 'rgba(8,10,24,0.92)'; ctx.lineWidth = 4; ctx.strokeText('자동 조준', tgt.x, tgt.y - rr - 14);
+      ctx.fillStyle = '#ffe066'; ctx.fillText('자동 조준', tgt.x, tgt.y - rr - 14);
+    }
+    ctx.font = '800 11px "Noto Sans KR", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(8,10,24,0.92)'; ctx.lineWidth = 4; ctx.strokeText('놓으면 자동 조준 발사', p.x, p.y + 46);
+    ctx.fillStyle = '#e9f6ff'; ctx.fillText('놓으면 자동 조준 발사', p.x, p.y + 46);
+  } else {
+    /* 직접 조준 — 사거리 부채꼴(확산각) + 방향선 + 조준점 */
+    const ang = Math.atan2(input.aim.dy, input.aim.dx);
+    const spread = c.pellets > 1 ? (isSuper ? (p.charId === 'blaze' ? 1.5 : 0.9) : (c.spread || 0.5)) : 0.06;
+    const sx = p.x + Math.cos(ang) * 24, sy = p.y + Math.sin(ang) * 24;
+    const ex = p.x + Math.cos(ang) * showLen, ey = p.y + Math.sin(ang) * showLen;
+    ctx.fillStyle = isSuper ? 'rgba(255,210,63,0.17)' : 'rgba(98,230,255,0.14)';
+    ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.arc(p.x, p.y, showLen, ang - spread / 2, ang + spread / 2); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = col; ctx.lineWidth = isSuper ? 5 : 3.5; ctx.globalAlpha = 0.9; ctx.setLineDash([14, 10]);
+    ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(ex, ey); ctx.stroke(); ctx.setLineDash([]); ctx.globalAlpha = 1;
+    ctx.beginPath(); ctx.arc(ex, ey, 10, 0, 7); ctx.stroke();
+    ctx.font = '800 11px "Noto Sans KR", system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.lineJoin = 'round';
+    ctx.strokeStyle = 'rgba(8,10,24,0.92)'; ctx.lineWidth = 4; ctx.strokeText('직접 조준', p.x, p.y + 46);
+    ctx.fillStyle = '#e9f6ff'; ctx.fillText('직접 조준', p.x, p.y + 46);
+  }
   ctx.restore();
 }
+/* 기존 이름 호환 — renderGame 은 drawRangePreview 를 직접 호출한다 */
+function drawAim(ctx) { drawRangePreview(ctx, (typeof performance !== 'undefined' ? performance.now() : Date.now()) / 1000); }
 
 /* ============================================================
    UI · 입력 · 화면 전환 · 부팅
@@ -2722,9 +3005,11 @@ function renderHome() {
   if (strip) {
     const id = CHARS[S.selected] ? S.selected : 'leo';
     const c = CHARS[id]; const lv = S.levels[id] || 1; const st = baseStats(id, lv);
+    const sm = masteryInfo(id);
     strip.innerHTML = portraitSvg(id, 'portrait') +
       '<div style="min-width:0"><div class="s-name">' + esc(c.name) + ' <span class="bcard-lv">Lv.' + lv + '</span></div>' +
-      '<div class="s-sub">' + esc(c.role) + ' · HP ' + st.hp + ' · 공격 ' + (c.pellets > 1 ? c.pellets + '×' + st.dmg : st.dmg) + '</div></div>' +
+      '<div class="s-sub">' + esc(c.role) + ' · HP ' + st.hp + ' · 공격 ' + (c.pellets > 1 ? c.pellets + '×' + st.dmg : st.dmg) + '</div>' +
+      '<div class="s-mastery"><span class="m-badge" style="border-color:' + sm.tier.color + ';color:' + sm.tier.color + '">' + esc(sm.tier.name) + '</span><span class="m-title">' + esc(sm.title) + '</span><span>' + sm.pts + ' pt</span></div></div>' +
       '<button class="s-go" data-act="tab" data-id="brawlers">변경</button>';
   }
   const list = document.getElementById('modeList');
@@ -2761,6 +3046,10 @@ function renderBrawlers() {
     h += '<div class="bcard-top">' + portraitSvg(id, 'portrait bcard-portrait') +
       '<div style="min-width:0"><div class="bcard-name">' + esc(c.name) + '</div><div class="bcard-role">' + esc(c.role) + '</div>' +
       (owned ? '<span class="bcard-lv">Lv.' + lv + '</span>' : '<span class="bcard-lv">미해금</span>') + '</div></div>';
+    const mi = masteryInfo(id);
+    h += '<div class="m-row"><span class="m-badge" style="border-color:' + mi.tier.color + ';color:' + mi.tier.color + '">' + esc(mi.tier.name) + '</span><span class="m-title">' + esc(mi.title) + '</span></div>';
+    h += '<div class="m-meta">마스터리 ' + mi.pts + ' pt' + (mi.maxed ? ' · 최고 티어' : ' / ' + mi.next.min + ' pt · 다음 ' + esc(mi.next.name)) + '</div>';
+    h += '<div class="q-bar m-bar"><div class="q-fill" style="width:' + mi.pct + '%;background:' + mi.tier.color + '"></div></div>';
     h += '<div class="bcard-stats">HP <b>' + st.hp + '</b> · 공격 <b>' + (c.pellets > 1 ? c.pellets + '×' + st.dmg : st.dmg) + '</b></div>';
     h += '<div class="bcard-desc">' + esc(c.desc) + '</div>';
     h += '<div class="bcard-super">궁극기 · ' + esc(c.sup.name) + ' — ' + esc(c.sup.desc) + '</div>';
@@ -2869,6 +3158,18 @@ function renderRecords() {
     const b = st.byMode[m];
     return '<div class="rec-row"><div class="rec-main"><div class="rec-mode">' + MODE_INFO[m].name + '</div><div class="rec-sub">' + MODE_INFO[m].tag + '</div></div><div class="rec-score">' + b.w + '승 ' + b.l + '패' + (b.d ? ' ' + b.d + '무' : '') + '</div></div>';
   }).join('');
+  /* v3: 브롤러 6종별 마스터리 티어 요약 */
+  const ml = document.getElementById('masteryList');
+  if (ml) {
+    ml.innerHTML = CHAR_IDS.map(function (id) {
+      const mi = masteryInfo(id); const owned = S.unlocked.indexOf(id) >= 0;
+      return '<div class="rec-row" data-mastery="' + id + '"><div class="rec-rank">' + (mi.tierIdx + 1) + '</div>' +
+        '<div class="rec-main"><div class="rec-mode">' + esc(charLabel(id)) + ' <span class="m-badge" style="border-color:' + mi.tier.color + ';color:' + mi.tier.color + '">' + esc(mi.tier.name) + '</span> ' + esc(mi.title) + (owned ? '' : ' <span class="mode-tag">미해금</span>') + '</div>' +
+        '<div class="rec-sub">마스터리 ' + mi.pts + ' pt' + (mi.maxed ? ' · 최고 티어 달성' : ' / 다음 ' + esc(mi.next.name) + ' ' + mi.next.min + ' pt') + '</div>' +
+        '<div class="q-bar m-bar"><div class="q-fill" style="width:' + mi.pct + '%;background:' + mi.tier.color + '"></div></div></div>' +
+        '<div class="rec-score">' + esc(mi.tier.name) + '</div></div>';  /* 등급 텍스트는 기본 시안색(대비 4.5:1+) 유지 */
+    }).join('');
+  }
   const tl = document.getElementById('topList');
   if (tl) {
     if (!S.top5.length) tl.innerHTML = '<div class="empty">아직 기록이 없어요. 첫 경기를 치러 볼까요?</div>';
@@ -2981,7 +3282,7 @@ function handleReset() {
     return;
   }
   resetArmed = false; clearTimeout(resetTimer);
-  S = defaultSave(); GearSave = defaultGearSave(); saveGame(); saveGearSave(); AudioSys.apply(); sfx('click'); toast('모든 데이터를 초기화했어요'); renderAll();
+  S = defaultSave(); GearSave = defaultGearSave(); HyperSave = defaultHyperSave(); saveGame(); saveGearSave(); saveHyperSave(); AudioSys.apply(); sfx('click'); toast('모든 데이터를 초기화했어요'); renderAll();
 }
 
 /* ---------- 화면 전환 ---------- */
@@ -3010,6 +3311,7 @@ function goHome() {
   document.getElementById('tabbar').classList.remove('hidden');
   document.getElementById('ovPause').classList.add('hidden');
   document.getElementById('ovResult').classList.add('hidden');
+  const hh = document.getElementById('hudHyper'); if (hh) hh.classList.remove('show');
   resetInput(); resetSticks();
   setScreen('home');
 }
@@ -3055,6 +3357,24 @@ function showResult() {
   cells += cell('코인 / PP', '+' + r.coins + ' / +' + r.pp);
   cells += cell('누적 트로피', S.trophies);
   cells += cell('시즌 포인트', '+' + (r.seasonGain || 0) + ' pt');
+  /* v3: 마스터리 카드 */
+  let masteryHtml = '';
+  if (r.mastery) {
+    const mm = r.mastery;
+    masteryHtml = '<div class="mastery-card' + (mm.promoted ? ' up' : '') + '" data-mastery="' + esc(mm.id) + '">' +
+      '<div class="mc-top"><span class="m-badge" style="border-color:' + mm.tierColor + ';color:' + mm.tierColor + '">' + esc(mm.tierName) + '</span><b>' + esc(charLabel(mm.id)) + ' · ' + esc(mm.title) + '</b><span class="mc-gain">+' + mm.gain + ' pt</span></div>' +
+      '<div class="m-meta">마스터리 ' + mm.pts + ' pt' + (mm.next ? ' / 다음 ' + mm.next + ' pt' : ' · 최고 티어 달성!') + (mm.promoted ? ' · 티어 승급!' : '') + '</div>' +
+      '<div class="q-bar m-bar"><div class="q-fill" style="width:' + mm.pct + '%;background:' + mm.tierColor + '"></div></div></div>';
+  }
+  /* v3: 매치 리플레이 요약 타임라인 — 킬·득점·하이퍼차지 발동 시각 */
+  const tl = Array.isArray(r.timeline) ? r.timeline : [];
+  let tlRows = '';
+  if (!tl.length) tlRows = '<div class="tl-empty">기록된 이벤트가 없어요</div>';
+  else tlRows = tl.slice().sort(function (a, b) { return a.t - b.t; }).map(function (e) {
+    return '<div class="tl-row" data-kind="' + esc(e.kind) + '"><span class="tl-time">' + fmtTime(e.t) + '</span><span class="tl-dot" style="background:' + esc(e.color || '#ffffff') + '"></span><span class="tl-text">' + esc(e.text) + '</span></div>';
+  }).join('');
+  if (r.timelineMore) tlRows += '<div class="tl-more">외 ' + r.timelineMore + '개 이벤트</div>';
+  const tlHtml = '<p class="res-note" style="margin:8px 0 0">매치 리플레이 요약</p><div class="tl-card" data-tl="1">' + tlRows + '</div>';
   let mvpHtml = '';
   if (r.mvp) {
     const mv = r.mvp;
@@ -3069,9 +3389,10 @@ function showResult() {
     '<p class="res-mode">' + esc(mi.name) + ' · ' + esc(sub) + (r.mapName ? ' · ' + esc(r.mapName) : '') + '</p>' +
     '<p class="res-delta' + (r.delta < 0 ? ' neg' : '') + '">트로피 ' + deltaTxt + '</p>' +
     (r.newRecord ? '<p class="res-badge">TOP 5 신기록!</p>' : '') +
-    mvpHtml +
+    mvpHtml + masteryHtml +
     '<p class="res-note" style="margin:4px 0 0">매치 리포트</p>' +
     '<div class="res-grid">' + cells + '</div>' +
+    tlHtml +
     '<p class="res-note">일일 미션 — ' + esc(qs) + '</p>' +
     '<div class="res-btns"><button id="btnAgain" class="btn">한 판 더</button><button id="btnHome" class="btn ghost">홈으로</button></div>';
   document.getElementById('resCard').innerHTML = h;
@@ -3098,6 +3419,22 @@ function updateHud() {
     /* v2: 궁극기 게이지 링 (conic-gradient --p: 0~100) */
     const rp = String(Math.max(0, Math.min(100, sp)));
     if (hudCache._sp !== rp) { hudCache._sp = rp; bs.style.setProperty('--p', rp); }
+  }
+  /* v3: 하이퍼차지 버튼(게이지/폭주 남은 시간) · 전용 배너 */
+  const hEl = document.getElementById('btnHyper');
+  if (hEl) {
+    const hOn = p.hyperT > 0, hReady = !hOn && (p.hyper || 0) >= 100;
+    const hState = hOn ? 'on' : (hReady ? 'ready' : 'charge');
+    if (hudCache._hs !== hState) { hudCache._hs = hState; hEl.classList.toggle('ready', hReady); hEl.classList.toggle('on', hOn); hEl.setAttribute('aria-pressed', hOn ? 'true' : 'false'); }
+    const hp = String(Math.round(hOn ? (p.hyperT / HYPER_DUR) * 100 : (p.hyper || 0)));
+    if (hudCache._hp !== hp) { hudCache._hp = hp; hEl.style.setProperty('--p', hp); }
+    setText('hyperPct', hOn ? Math.max(0, p.hyperT).toFixed(1) + '초' : (hReady ? 'READY' : Math.floor(p.hyper || 0) + '%'));
+  }
+  const hbEl = document.getElementById('hudHyper');
+  if (hbEl) {
+    const hbOn = p.hyperT > 0;
+    if (hudCache._hb !== hbOn) { hudCache._hb = hbOn; hbEl.classList.toggle('show', hbOn); }
+    if (hbOn) setText('hudHyperTxt', '하이퍼차지 · 오버드라이브 ' + Math.max(0, p.hyperT).toFixed(1) + '초');
   }
   const gEl = document.getElementById('btnGadget');
   const gCool = p.gadgetCd > 0;
@@ -3232,6 +3569,12 @@ function onGadgetDown(e) {
   if (screen !== 'game' || !G || G.over || G.paused) return;
   useGadget(G.player);
 }
+/* v3: 하이퍼차지 버튼 — 게이지 100%일 때 탭하면 5초 오버드라이브 */
+function onHyperDown(e) {
+  e.preventDefault(); e.stopPropagation();
+  if (screen !== 'game' || !G || G.over || G.paused) return;
+  activateHyper(G.player);
+}
 
 function initInput() {
   const cv = document.getElementById('cv');
@@ -3242,6 +3585,7 @@ function initInput() {
   window.addEventListener('pointercancel', onWindowUp);
   document.getElementById('btnSuper').addEventListener('pointerdown', onSuperDown, { passive: false });
   document.getElementById('btnGadget').addEventListener('pointerdown', onGadgetDown, { passive: false });
+  document.getElementById('btnHyper').addEventListener('pointerdown', onHyperDown, { passive: false });
   document.getElementById('btnPause').addEventListener('click', function (e) { e.stopPropagation(); sfx('click'); togglePause(); });
   document.getElementById('btnResume').addEventListener('click', function () { sfx('click'); togglePause(false); });
   document.getElementById('btnPauseMute').addEventListener('click', function () { toggleMute(); });
@@ -3254,6 +3598,7 @@ function initInput() {
     input.keys[k] = true;
     if (k === ' ' && !e.repeat && !G.paused && !G.over && !G.goalPause) fireSuperPlayer(autoAimAngle(G.player, true));
     if (k === 'e' && !e.repeat && !G.paused && !G.over) useGadget(G.player);
+    if ((k === 'q' || k === 'f') && !e.repeat && !G.paused && !G.over) activateHyper(G.player);
     if ((k === 'escape' || k === 'p') && !e.repeat) togglePause();
   });
   window.addEventListener('keyup', function (e) { input.keys[e.key.toLowerCase()] = false; });
@@ -3303,6 +3648,7 @@ function loop(ts) {
 function boot() {
   S = loadSave();
   GearSave = loadGearSave();   /* v2: bb:gear 별도 저장소 */
+  HyperSave = loadHyperSave();   /* v3: bb:hyper 별도 저장소 (하이퍼차지 발동 기록) */
   ensureDailyQuests();
   saveGame();
   initInput();

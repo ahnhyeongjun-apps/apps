@@ -1372,6 +1372,103 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   .ch-cal { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; }
   .ch-sum-top { flex-wrap: wrap; }
 }
+
+/* ── 14차(v13): 전국 물가 히트 타일 지도(16개 시도) · 내 외식비 영수증/가계부(fp:log) ── */
+.mp-card { }
+.mp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(44px, auto)); gap: 4px; margin-top: 10px; }
+.mp-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 44px; padding: 4px 2px; border-radius: 10px; border: 1px solid transparent; font-family: inherit; }
+.mp-tile .mp-name { font-size: 11.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+.mp-tile .mp-idx { font-size: 10.5px; font-weight: 700; line-height: 1.2; white-space: nowrap; opacity: .95; }
+.mp-tile:active { transform: scale(.97); }
+.mp-tile.lv1 { background: #DCEFE4; color: #14532D; border-color: #B7DCC6; }
+.mp-tile.lv2 { background: #E7F1DA; color: #2C5014; border-color: #CADFB0; }
+.mp-tile.lv3 { background: #F3EDDB; color: #4A3F1E; border-color: #E2D6B4; }
+.mp-tile.lv4 { background: #F6E1C8; color: #6B3A0E; border-color: #E6C49A; }
+.mp-tile.lv5 { background: #F3D6D0; color: #7A1F14; border-color: #E0B0A6; }
+@media (prefers-color-scheme: dark) {
+  .mp-tile.lv1 { background: #1F3A2C; color: #C4EBD2; border-color: #2E5642; }
+  .mp-tile.lv2 { background: #2A3A20; color: #D6E8B8; border-color: #3D5530; }
+  .mp-tile.lv3 { background: #3A3420; color: #EDDFB8; border-color: #55492B; }
+  .mp-tile.lv4 { background: #44301C; color: #F5D5AC; border-color: #5E432A; }
+  .mp-tile.lv5 { background: #4A2520; color: #F7C9BF; border-color: #6A3931; }
+}
+.mp-tile[data-map-region="서울"] { grid-column: 1 / 2; grid-row: 1 / 2; }
+.mp-tile[data-map-region="인천"] { grid-column: 1 / 2; grid-row: 2 / 3; }
+.mp-tile[data-map-region="경기"] { grid-column: 2 / 4; grid-row: 1 / 3; }
+.mp-tile[data-map-region="강원"] { grid-column: 4 / 6; grid-row: 1 / 3; }
+.mp-tile[data-map-region="충남"] { grid-column: 1 / 2; grid-row: 3 / 4; }
+.mp-tile[data-map-region="충북"] { grid-column: 2 / 4; grid-row: 3 / 4; }
+.mp-tile[data-map-region="경북"] { grid-column: 4 / 6; grid-row: 3 / 5; }
+.mp-tile[data-map-region="대전"] { grid-column: 1 / 2; grid-row: 4 / 5; }
+.mp-tile[data-map-region="대구"] { grid-column: 2 / 4; grid-row: 4 / 5; }
+.mp-tile[data-map-region="광주"] { grid-column: 1 / 2; grid-row: 5 / 6; }
+.mp-tile[data-map-region="전북"] { grid-column: 2 / 3; grid-row: 5 / 6; }
+.mp-tile[data-map-region="경남"] { grid-column: 3 / 5; grid-row: 5 / 6; }
+.mp-tile[data-map-region="울산"] { grid-column: 5 / 6; grid-row: 5 / 6; }
+.mp-tile[data-map-region="전남"] { grid-column: 1 / 4; grid-row: 6 / 7; }
+.mp-tile[data-map-region="부산"] { grid-column: 4 / 5; grid-row: 6 / 7; }
+.mp-tile[data-map-region="제주"] { grid-column: 5 / 6; grid-row: 6 / 7; }
+.mp-legend { display: flex; align-items: center; gap: 4px; margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--quiet); }
+.mp-legend i { display: inline-block; width: 16px; height: 12px; border-radius: 4px; }
+.mp-legend .lg1 { background: #DCEFE4; border: 1px solid #B7DCC6; }
+.mp-legend .lg2 { background: #E7F1DA; border: 1px solid #CADFB0; }
+.mp-legend .lg3 { background: #F3EDDB; border: 1px solid #E2D6B4; }
+.mp-legend .lg4 { background: #F6E1C8; border: 1px solid #E6C49A; }
+.mp-legend .lg5 { background: #F3D6D0; border: 1px solid #E0B0A6; }
+@media (prefers-color-scheme: dark) {
+  .mp-legend .lg1 { background: #1F3A2C; border-color: #2E5642; }
+  .mp-legend .lg2 { background: #2A3A20; border-color: #3D5530; }
+  .mp-legend .lg3 { background: #3A3420; border-color: #55492B; }
+  .mp-legend .lg4 { background: #44301C; border-color: #5E432A; }
+  .mp-legend .lg5 { background: #4A2520; border-color: #6A3931; }
+}
+.mp-legend span { white-space: nowrap; }
+.mp-note { margin-top: 8px; }
+.mp-pop-list { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.mp-pop-row { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: var(--fill); }
+.mp-pop-row .n { flex: 1 1 auto; min-width: 0; font-size: 13px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-pop-row .p { flex: none; font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.mp-pop-row .d { flex: none; width: 76px; text-align: right; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.mp-pop-head { margin: 14px 0 0; font-size: 12.5px; font-weight: 800; color: var(--text); }
+
+.fl-form { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.fl-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.fl-field.fl-wide { grid-column: 1 / -1; }
+.fl-field .cmp-sel-cap { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+.fl-field .input { width: 100%; min-height: 44px; }
+.fl-add { grid-column: 1 / -1; min-height: 44px; border-radius: 12px; background: var(--key); color: var(--on-key); font-size: 13.5px; font-weight: 800; font-family: inherit; }
+.fl-add:active { transform: scale(.99); }
+.fl-err { margin: 6px 0 0; min-height: 1.1em; font-size: 12px; font-weight: 700; color: var(--bad); }
+.fl-month-nav { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.fl-mbtn { flex: 1 1 0; min-height: 44px; border-radius: 12px; border: 1px solid var(--fill); background: var(--card); color: var(--text); font-size: 12.5px; font-weight: 700; font-family: inherit; }
+.fl-mbtn:disabled { opacity: .4; }
+.fl-mlabel { flex: 0 0 auto; font-size: 12.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.fl-sum { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.fl-sum .cap { font-size: 12px; color: var(--quiet); }
+.fl-total { font-size: 22px; font-weight: 800; color: var(--text); letter-spacing: -.02em; }
+.fl-total .unit { font-size: 12.5px; font-weight: 700; margin-left: 2px; color: var(--quiet); }
+.fl-bars { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.fl-brow { display: flex; flex-direction: column; gap: 3px; }
+.fl-btop { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; }
+.fl-bname { font-weight: 700; color: var(--text); white-space: nowrap; }
+.fl-bamt { font-weight: 800; color: var(--text); white-space: nowrap; }
+.fl-bamt .pct { font-weight: 700; color: var(--quiet); margin-left: 4px; }
+.fl-btrack { height: 10px; border-radius: 99px; background: var(--fill); overflow: hidden; }
+.fl-btrack i { display: block; height: 100%; border-radius: 99px; background: var(--key); min-width: 0; }
+.fl-brow.zero .fl-bamt { color: var(--quiet); }
+.fl-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+.fl-row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: var(--fill); }
+.fl-row-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.fl-row-name { font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-row-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.fl-row-amt { flex: none; font-size: 13px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.fl-del { flex: none; min-height: 40px; min-width: 44px; padding: 0 10px; border-radius: 10px; border: 1px solid var(--fill); background: var(--card); color: var(--quiet); font-size: 12px; font-weight: 700; font-family: inherit; }
+.fl-empty { text-align: center; padding: 16px 8px 8px; font-size: 12.5px; color: var(--quiet); line-height: 1.6; }
+@media (max-width: 359px) {
+  .mp-tile .mp-name { font-size: 11px; }
+  .mp-tile .mp-idx { font-size: 10px; }
+  .fl-form { grid-template-columns: 1fr 1fr; }
+}
 </style>
 </head>
 <body>
@@ -1494,6 +1591,38 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         <button type="button" class="budget-copy gap-copy" id="btnCopyGap" aria-label="지역별 메뉴 가격차 Top 3 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>격차 요약 복사</button>
       </div>
       <p class="rchart-note gap-msg" id="gapMsg" role="status" aria-live="polite"></p>
+    </section>
+    <!-- 14차(v13): 전국 지도형/그리드 미니 물가 히트 타일 (16개 시도 색상 등급 한눈에 · 타일 클릭 시 지역 상세 팝업) -->
+    <section class="card mp-card" id="mapCard" aria-labelledby="mapTitle">
+      <div class="rc-head"><div><span class="rc-cap">16개 시도 물가 히트 타일</span><h2 class="rc-title" id="mapTitle">전국 물가 지도 — 색이 따뜻할수록 비싸요</h2></div><span class="tag" id="mapTag">전국 평균 = 100</span></div>
+      <div class="mp-grid" id="mapGrid" role="group" aria-label="16개 시도 물가 히트 타일 지도 · 타일을 누르면 지역 상세 팝업"></div>
+      <div class="mp-legend" id="mapLegend" aria-hidden="true"><span>싼 편</span><i class="lg1"></i><i class="lg2"></i><i class="lg3"></i><i class="lg4"></i><i class="lg5"></i><span>비싼 편</span></div>
+      <p class="rchart-note mp-note">대표 메뉴 8품목 평균을 전국 평균(100)과 비교한 지수예요 · 타일을 누르면 그 지역 8품목 상세가 열려요 · 2026년 11월 참가격</p>
+    </section>
+    <!-- 14차(v13): 내 외식비 영수증/가계부 간단 입력 (fp:log · 월간 카테고리 집계 막대) -->
+    <section class="card fl-card" id="foodLogCard" aria-labelledby="flTitle">
+      <div class="rc-head"><div><span class="rc-cap">내 외식비 영수증 · 가계부</span><h2 class="rc-title" id="flTitle">영수증 한 장씩 적으면 월 카테고리 막대로</h2></div><span class="tag" id="flMonth">2027년 1월</span></div>
+      <div class="fl-form">
+        <label class="fl-field"><span class="cmp-sel-cap">카테고리</span>
+          <select id="flCat" class="input" aria-label="외식비 카테고리"></select></label>
+        <label class="fl-field"><span class="cmp-sel-cap">금액 (원)</span>
+          <input type="number" id="flAmount" class="input" inputmode="numeric" min="1" step="100" placeholder="예: 12000" aria-label="영수증 금액 (원)" autocomplete="off"></label>
+        <label class="fl-field fl-wide"><span class="cmp-sel-cap">사용처 (선택 · 최대 18자)</span>
+          <input type="text" id="flName" class="input" maxlength="18" placeholder="예: 동네 김밥집" aria-label="사용처 이름 (선택)" autocomplete="off"></label>
+        <label class="fl-field"><span class="cmp-sel-cap">날짜</span>
+          <input type="date" id="flDate" class="input" aria-label="지출 날짜"></label>
+        <button type="button" class="fl-add" id="flAdd">영수증 기록</button>
+      </div>
+      <p class="fl-err" id="flErr" role="alert"></p>
+      <div class="fl-month-nav">
+        <button type="button" class="fl-mbtn" id="flPrevM" aria-label="이전 달 보기">‹ 이전 달</button>
+        <span class="fl-mlabel" id="flMonthLabel"></span>
+        <button type="button" class="fl-mbtn" id="flNextM" aria-label="다음 달 보기">다음 달 ›</button>
+      </div>
+      <div class="fl-sum" id="flSummary" aria-live="polite"></div>
+      <div class="fl-bars" id="flBars" role="group" aria-label="월간 카테고리 집계 막대"></div>
+      <div class="fl-list" id="flList" role="list" aria-label="이번 달 외식비 기록"></div>
+      <p class="rchart-note fl-note">영수증·가계부 기록은 이 기기에만 저장돼요 · 이전 달·다음 달로 넘겨 지난달 카테고리 집계도 볼 수 있어요.</p>
     </section>
     <!-- 13차(v12): 주간 식비 절약 챌린지 트래커 (fp:challenge · 목표 대비 절약 누적 · 주간 캘린더) -->
     <section class="card ch-card" id="challengeCard" aria-labelledby="challengeTitle">
@@ -5543,6 +5672,285 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     });
   }
 
+  /* =========================================================
+     14차(v13): 전국 물가 히트 타일 지도 · 내 외식비 영수증/가계부(fp:log)
+     ========================================================= */
+
+  /* ── 1) 16개 시도 물가 히트 타일 (색상 5등급) + 지역 상세 팝업 ── */
+  var MAP_GRADE_LABEL = { 1: '많이 싼 편', 2: '싼 편', 3: '평균 근처', 4: '비싼 편', 5: '많이 비싼 편' };
+  var MAP_TILE_ORDER = ['서울', '인천', '경기', '강원', '충남', '충북', '경북', '대전', '대구', '광주', '전북', '경남', '울산', '전남', '부산', '제주'];
+  function mapGrade(idx) {
+    if (idx <= 96) return 1;
+    if (idx <= 99) return 2;
+    if (idx <= 101) return 3;
+    if (idx <= 106) return 4;
+    return 5;
+  }
+  function mapFigures() {
+    var nat = nationalRepAvg();
+    var list = [];
+    for (var i = 0; i < REGIONS.length; i++) {
+      var r = REGIONS[i];
+      var rep = regionRepAvg(r);
+      var idx = Math.round(rep / nat * 100);
+      list.push({ region: r, rep: Math.round(rep), index: idx, grade: mapGrade(idx), gradeLabel: MAP_GRADE_LABEL[mapGrade(idx)] });
+    }
+    var sorted = list.slice().sort(function (a, b) { return a.rep - b.rep; });
+    for (var j = 0; j < sorted.length; j++) {
+      for (var k = 0; k < list.length; k++) if (list[k].region === sorted[j].region) list[k].rank = j + 1;
+    }
+    var byRegion = {};
+    for (var m = 0; m < list.length; m++) byRegion[list[m].region] = list[m];
+    return { national: Math.round(nat), regions: list, byRegion: byRegion };
+  }
+  function mapRegionFigures(region) {
+    var idx = REGIONS.indexOf(region);
+    if (idx < 0) return null;
+    var f = mapFigures();
+    var row = f.byRegion[region];
+    var items = [];
+    for (var i = 0; i < FOOD_ITEMS.length; i++) {
+      var it = FOOD_ITEMS[i];
+      var st = foodStats(it);
+      var price = it.vals[idx];
+      items.push({ id: it.id, name: it.name, price: price, avg: Math.round(st.avg), diff: Math.round(price - st.avg) });
+    }
+    items.sort(function (a, b) { return b.diff - a.diff; });
+    return { region: region, rep: row.rep, index: row.index, grade: row.grade, gradeLabel: row.gradeLabel, rank: row.rank, national: f.national, items: items };
+  }
+  function renderMap() {
+    var grid = $('mapGrid');
+    if (!grid) return;
+    var f = mapFigures();
+    var html = '';
+    for (var i = 0; i < MAP_TILE_ORDER.length; i++) {
+      var r = MAP_TILE_ORDER[i];
+      var row = f.byRegion[r];
+      if (!row) continue;
+      html += '<button type="button" class="mp-tile lv' + row.grade + '" data-map-region="' + esc(r) + '" aria-label="' + esc(r) + ' 물가지수 ' + row.index + ' · ' + esc(row.gradeLabel) + ' · 탭하면 지역 상세 팝업">' +
+        '<span class="mp-name">' + esc(r) + '</span><span class="mp-idx">' + row.index + '</span></button>';
+    }
+    grid.innerHTML = html;
+  }
+  function openMapRegion(region) {
+    var f = mapRegionFigures(region);
+    if (!f) return;
+    $('detail-title').textContent = region + ' · 지역 물가 상세';
+    var rows = '';
+    for (var i = 0; i < f.items.length; i++) {
+      var it = f.items[i];
+      var dcls = it.diff > 0 ? 't-bad' : (it.diff < 0 ? 't-good' : 't-mid');
+      var dtxt = (it.diff > 0 ? '+' : '') + fmt(it.diff) + '원';
+      rows += '<div class="mp-pop-row"><span class="n">' + esc(it.name) + '</span><span class="p">' + fmt(it.price) + '원</span><span class="d ' + dcls + '">' + dtxt + '</span></div>';
+    }
+    $('detail-body').innerHTML =
+      '<div class="cap">대표 메뉴 8품목 평균 · ' + SURVEY.month + ' · 물가 등급 ' + f.grade + '/5 (' + esc(f.gradeLabel) + ')</div>' +
+      '<div class="d-price">' + fmt(f.rep) + '<span class="unit">원</span></div>' +
+      '<div class="d-lines">' +
+        '<div class="d-line"><span>전국 평균 (16개 시도 단순평균)</span><b>' + fmt(f.national) + '원</b></div>' +
+        '<div class="d-line"><span>물가지수 (전국 평균 = 100)</span><b class="' + (f.index > 100 ? 't-bad' : (f.index < 100 ? 't-good' : 't-mid')) + '">' + f.index + ' · ' + esc(f.gradeLabel) + '</b></div>' +
+        '<div class="d-line"><span>물가 순위 (낮은 순)</span><b>16개 시도 중 ' + f.rank + '위</b></div>' +
+      '</div>' +
+      '<p class="mp-pop-head">8품목 가격 · 전국 평균 대비</p>' +
+      '<div class="mp-pop-list">' + rows + '</div>' +
+      '<p class="d-note">출처: 한국소비자원 참가격 외식비(행정안전부 지방물가정보) · 2026년 11월 공표값. 16개 시도 공표가의 단순평균이라 실제 음식점 가격과 다를 수 있어요.</p>';
+    showSheet('detail-sheet');
+  }
+  if ($('mapGrid')) {
+    $('mapGrid').addEventListener('click', function (e) {
+      var t = e.target && e.target.closest ? e.target.closest('[data-map-region]') : null;
+      if (t) openMapRegion(t.getAttribute('data-map-region'));
+    });
+  }
+
+  /* ── 2) 내 외식비 영수증/가계부 (fp:log · 월간 카테고리 집계 막대) ── */
+  var FL_MAX = 300;
+  var FL_AMT_MAX = 5000000;
+  var FL_CATS = [
+    { id: 'rice', label: '한식·백반', mark: '🍚' },
+    { id: 'noodle', label: '분식·면', mark: '🍜' },
+    { id: 'cafe', label: '카페·디저트', mark: '☕' },
+    { id: 'delivery', label: '배달·포장', mark: '🛵' },
+    { id: 'western', label: '양식·일식', mark: '🍝' },
+    { id: 'etc', label: '기타', mark: '🧾' }
+  ];
+  var FL_CAT_IDS = FL_CATS.map(function (c) { return c.id; });
+  var foodLogState = { entries: [] };
+  var flMonthOffset = 0;
+
+  function flCatById(id) {
+    for (var i = 0; i < FL_CATS.length; i++) if (FL_CATS[i].id === id) return FL_CATS[i];
+    return FL_CATS[FL_CATS.length - 1];
+  }
+  function sanitizeFoodLog(v) {
+    var src = (v && typeof v === 'object' && !Array.isArray(v) && Array.isArray(v.entries)) ? v.entries : [];
+    var out = [], seen = {};
+    for (var i = 0; i < src.length && out.length < FL_MAX; i++) {
+      var e = src[i];
+      if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+      var cat = (typeof e.cat === 'string' && FL_CAT_IDS.indexOf(e.cat) >= 0) ? e.cat : '';
+      if (!cat) continue;
+      var amt = Number(e.amount);
+      if (!isFinite(amt)) continue;
+      amt = Math.round(amt);
+      if (amt < 1 || amt > FL_AMT_MAX) continue;
+      if (!isValidDateStr(e.date)) continue;
+      var name = typeof e.name === 'string' ? e.name.replace(/\s+/g, ' ').trim().slice(0, 18) : '';
+      var id = (typeof e.id === 'string' && /^[A-Za-z0-9_-]{1,32}$/.test(e.id) && !seen[e.id]) ? e.id : ('f' + (i + 1) + '_' + e.date.replace(/-/g, ''));
+      while (seen[id]) id = id + 'x';
+      seen[id] = 1;
+      out.push({ id: id, cat: cat, name: name, amount: amt, date: e.date, at: (isFinite(Number(e.at)) ? Number(e.at) : 0) });
+    }
+    return { entries: out };
+  }
+  function loadFoodLog() {
+    var raw = null, parsed = null;
+    try { raw = localStorage.getItem('fp:log'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    foodLogState = sanitizeFoodLog(parsed);
+    var same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(foodLogState); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('fp:log', JSON.stringify(foodLogState)); } catch (e4) { /* ignore */ } }
+  }
+  function saveFoodLog() {
+    try { localStorage.setItem('fp:log', JSON.stringify(foodLogState)); } catch (e) { /* ignore */ }
+  }
+  function flMonthInfo(off) {
+    var now = new Date();
+    var d = new Date(now.getFullYear(), now.getMonth() + off, 1);
+    var key = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+    return { key: key, label: d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월', offset: off };
+  }
+  function flFigures(off) {
+    var mi = flMonthInfo(off === undefined ? flMonthOffset : off);
+    var list = [], total = 0;
+    var byCat = {};
+    for (var i = 0; i < FL_CATS.length; i++) byCat[FL_CATS[i].id] = 0;
+    for (var j = 0; j < foodLogState.entries.length; j++) {
+      var e = foodLogState.entries[j];
+      if (e.date.slice(0, 7) !== mi.key) continue;
+      list.push(e);
+      total += e.amount;
+      byCat[e.cat] = (byCat[e.cat] || 0) + e.amount;
+    }
+    list.sort(function (a, b) {
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return (b.at || 0) - (a.at || 0);
+    });
+    var cats = FL_CATS.map(function (c) {
+      var amt = byCat[c.id] || 0;
+      return { id: c.id, label: c.label, mark: c.mark, amount: amt, pct: total > 0 ? Math.round(amt / total * 100) : 0 };
+    });
+    return { key: mi.key, label: mi.label, offset: mi.offset, total: total, count: list.length, list: list, cats: cats };
+  }
+  function setFlErr(msg) { var el = $('flErr'); if (el) el.textContent = msg || ''; }
+  function flAdd() {
+    var catEl = $('flCat'), amtEl = $('flAmount'), nameEl = $('flName'), dateEl = $('flDate');
+    var cat = catEl ? catEl.value : '';
+    if (FL_CAT_IDS.indexOf(cat) < 0) { setFlErr('카테고리를 골라 주세요.'); return; }
+    var raw = amtEl ? String(amtEl.value || '').replace(/[^0-9]/g, '') : '';
+    var amt = raw ? parseInt(raw, 10) : 0;
+    if (!(amt >= 1)) { setFlErr('금액을 1원 이상 숫자로 입력해 주세요.'); return; }
+    if (amt > FL_AMT_MAX) { setFlErr('금액은 ' + fmt(FL_AMT_MAX) + '원 이하로 입력해 주세요.'); return; }
+    var date = dateEl ? String(dateEl.value || '').trim() : '';
+    if (!isValidDateStr(date)) { setFlErr('날짜를 골라 주세요 (YYYY-MM-DD).'); return; }
+    if (foodLogState.entries.length >= FL_MAX) { setFlErr('영수증 기록은 ' + FL_MAX + '개까지 저장돼요.'); return; }
+    var name = nameEl ? String(nameEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 18) : '';
+    var id = 'g' + Date.now().toString(36) + '_' + Math.floor(Math.random() * 100000).toString(36);
+    while (foodLogState.entries.some(function (x) { return x.id === id; })) id += 'x';
+    foodLogState.entries.push({ id: id, cat: cat, name: name, amount: amt, date: date, at: Date.now() });
+    saveFoodLog();
+    if (amtEl) amtEl.value = '';
+    if (nameEl) nameEl.value = '';
+    setFlErr('');
+    /* 기록한 달이 보이도록 월 이동 */
+    var now = new Date();
+    var ey = Number(date.slice(0, 4)), em = Number(date.slice(5, 7));
+    var diff = (ey - now.getFullYear()) * 12 + (em - (now.getMonth() + 1));
+    flMonthOffset = Math.max(-24, Math.min(0, diff));
+    renderFoodLog();
+    showToast(flCatById(cat).mark + ' ' + fmt(amt) + '원 영수증을 기록했어요');
+  }
+  function flDelete(id) {
+    var before = foodLogState.entries.length;
+    foodLogState.entries = foodLogState.entries.filter(function (x) { return x.id !== id; });
+    if (foodLogState.entries.length === before) return;
+    saveFoodLog();
+    renderFoodLog();
+    showToast('영수증 기록을 삭제했어요');
+  }
+  function renderFoodLog() {
+    var barsBox = $('flBars');
+    if (!barsBox) return;
+    var f = flFigures(flMonthOffset);
+    var tag = $('flMonth');
+    if (tag) tag.textContent = f.label;
+    var ml = $('flMonthLabel');
+    if (ml) ml.textContent = f.label + (f.offset === 0 ? ' · 이번 달' : '');
+    var prev = $('flPrevM'), next = $('flNextM');
+    if (prev) prev.disabled = flMonthOffset <= -24;
+    if (next) next.disabled = flMonthOffset >= 0;
+    var dateEl = $('flDate');
+    if (dateEl && !dateEl.value) dateEl.value = ledgerToday();
+    var catEl = $('flCat');
+    if (catEl && !catEl.options.length) {
+      for (var c = 0; c < FL_CATS.length; c++) {
+        var opt = document.createElement('option');
+        opt.value = FL_CATS[c].id;
+        opt.textContent = FL_CATS[c].mark + ' ' + FL_CATS[c].label;
+        catEl.appendChild(opt);
+      }
+    }
+    var sum = $('flSummary');
+    if (sum) {
+      sum.innerHTML = '<span class="cap">' + esc(f.label) + ' 외식비 · ' + f.count + '건</span><b class="fl-total" id="flTotal">' + fmt(f.total) + '<span class="unit">원</span></b>';
+    }
+    barsBox.innerHTML = f.cats.map(function (c) {
+      return '<div class="fl-brow' + (c.amount > 0 ? '' : ' zero') + '" data-fl-cat="' + c.id + '">' +
+        '<div class="fl-btop"><span class="fl-bname">' + esc(c.mark + ' ' + c.label) + '</span>' +
+        '<span class="fl-bamt">' + fmt(c.amount) + '원<span class="pct">' + c.pct + '%</span></span></div>' +
+        '<div class="fl-btrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + c.pct + '" aria-label="' + esc(c.label) + ' ' + fmt(c.amount) + '원 · 비중 ' + c.pct + '%"><i style="width:' + c.pct + '%"></i></div></div>';
+    }).join('');
+    var listEl = $('flList');
+    if (listEl) {
+      if (!f.list.length) {
+        listEl.innerHTML = '<div class="fl-empty">' + esc(f.label) + ' 외식비 기록이 아직 없어요.<br>카테고리·금액·날짜를 넣고 [영수증 기록]을 눌러 보세요.</div>';
+      } else {
+        listEl.innerHTML = f.list.map(function (e) {
+          var cat = flCatById(e.cat);
+          var dd = e.date.slice(5, 7).replace(/^0/, '') + '월 ' + e.date.slice(8, 10).replace(/^0/, '') + '일';
+          var title = e.name ? (e.name + ' · ' + cat.label) : cat.label;
+          return '<div class="fl-row" role="listitem" data-fl-row="' + esc(e.id) + '">' +
+            '<span class="fl-row-body"><span class="fl-row-name">' + esc(cat.mark + ' ' + title) + '</span><span class="fl-row-sub">' + esc(dd) + ' · ' + esc(e.date) + '</span></span>' +
+            '<span class="fl-row-amt">' + fmt(e.amount) + '원</span>' +
+            '<button type="button" class="fl-del" data-fl-del="' + esc(e.id) + '" aria-label="' + esc((e.name || cat.label) + ' ' + fmt(e.amount) + '원 영수증 삭제') + '">삭제</button></div>';
+        }).join('');
+      }
+    }
+  }
+  if ($('flAdd')) {
+    $('flAdd').addEventListener('click', flAdd);
+    $('flPrevM').addEventListener('click', function () { if (flMonthOffset > -24) { flMonthOffset--; setFlErr(''); renderFoodLog(); } });
+    $('flNextM').addEventListener('click', function () { if (flMonthOffset < 0) { flMonthOffset++; setFlErr(''); renderFoodLog(); } });
+    $('flList').addEventListener('click', function (e) {
+      var b = e.target && e.target.closest ? e.target.closest('[data-fl-del]') : null;
+      if (b) flDelete(b.getAttribute('data-fl-del'));
+    });
+  }
+  loadFoodLog();
+
+  window.__fpV13 = {
+    mapGrades: MAP_GRADE_LABEL,
+    mapFigures: mapFigures,
+    mapRegion: mapRegionFigures,
+    openMapRegion: openMapRegion,
+    foodLogCats: FL_CATS,
+    sanitizeFoodLog: sanitizeFoodLog,
+    flFigures: flFigures,
+    getFoodLog: function () { return JSON.parse(JSON.stringify(foodLogState)); },
+    setFlMonthOffset: function (o) { flMonthOffset = Math.max(-24, Math.min(0, Number(o) || 0)); renderFoodLog(); }
+  };
+
   window.__fpV12 = {
     challengeFigures: challengeFigures,
     challengeSummary: buildChallengeSummary,
@@ -5593,6 +6001,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     renderLedger();
     renderChallenge();
     renderAlt();
+    renderMap();
+    renderFoodLog();
     bindEvents();
     switchTab('panel-food', true);
     setupPWA();

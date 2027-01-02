@@ -924,6 +924,70 @@ html[data-theme="dark"] .st-tab.on { background: var(--gold); color: #1A1D24; }
 .st-btn.primary { background: var(--navy); border-color: var(--navy); color: #FBF3E2; }
 html[data-theme="dark"] .st-btn.primary { background: var(--gold); border-color: var(--gold); color: #1A1D24; }
 .st-msg { margin: 8px 0 0; font-size: 12px; color: var(--gold-d); line-height: 1.5; min-height: 18px; word-break: keep-all; }
+
+/* ── 15차(v14): 본문 자동 스크롤 읽기 모드 · 감정/상황별 오늘의 구절 · 66권 진행 대시보드 ── */
+.r-tools-audio { flex-wrap: wrap; row-gap: 6px; }
+@media (max-width: 359px) {
+  .r-tools-audio { justify-content: flex-start; }
+  .r-tools-audio .aud-top-btn { padding: 0 9px; font-size: 11.5px; }
+}
+.asc-bar { position:fixed; left:0; right:0; bottom:calc(72px + env(safe-area-inset-bottom)); z-index:7; max-width:720px; margin:0 auto; padding:8px 12px 9px; background:var(--aud-panel); border-top:1px solid var(--card-edge); box-shadow:0 -8px 24px rgba(40,30,10,.18); display:flex; flex-direction:column; gap:6px; }
+.asc-row-top { display:flex; align-items:center; gap:6px; min-width:0; }
+.asc-status { flex:1 1 auto; min-width:0; font-size:12px; font-weight:700; color:var(--gold-d); line-height:1.45; word-break:keep-all; }
+.asc-close { flex:none; width:44px; height:44px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:14px; font-weight:800; }
+.asc-row-ctl { display:flex; flex-direction:column; gap:6px; }
+.asc-speeds { display:flex; gap:4px; background:var(--bg); border:1px solid var(--line); border-radius:99px; padding:3px; }
+.asc-sp { flex:1 1 0; min-width:0; min-height:44px; padding:0 4px; border-radius:99px; font-size:12.5px; font-weight:700; color:var(--ink); white-space:nowrap; }
+.asc-sp.on { background:var(--navy); color:#FBF3E2; font-weight:800; }
+html[data-theme="dark"] .asc-sp.on { background:var(--gold); color:#1A1D24; }
+.asc-toggle { width:100%; min-height:44px; padding:0 10px; border-radius:13px; background:var(--navy); border:1px solid var(--navy); color:#FBF3E2; font-size:13px; font-weight:800; white-space:nowrap; }
+html[data-theme="dark"] .asc-toggle { background:var(--gold); border-color:var(--gold); color:#1A1D24; }
+.asc-toggle:active { transform:scale(.99); }
+#readerView.asc-open .r-body { padding-bottom:calc(310px + env(safe-area-inset-bottom)); }
+
+/* 감정·상황별 오늘의 구절 추천 카드 */
+.md-wrap { padding:14px 20px 0; }
+.md-card { padding:14px 14px 12px; }
+.md-themes { display:grid; grid-template-columns:repeat(5, 1fr); gap:4px; margin-top:10px; }
+.md-theme { min-height:44px; min-width:0; padding:0 2px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--ink); font-size:11.5px; font-weight:700; white-space:nowrap; }
+.md-theme.on { background:var(--navy); border-color:var(--navy); color:#FBF3E2; font-weight:800; }
+html[data-theme="dark"] .md-theme.on { background:var(--gold); border-color:var(--gold); color:#1A1D24; }
+.md-body { margin-top:10px; }
+.md-verse-box { padding:12px 12px 10px; border-radius:14px; background:var(--gold-bg); border:1px solid var(--gold-l); display:flex; flex-direction:column; gap:6px; }
+.md-ref { font-size:12px; font-weight:800; color:var(--gold-d); letter-spacing:.01em; }
+.md-text { margin:0; font-family:var(--serif); font-size:15.5px; font-weight:700; color:var(--navy); line-height:1.62; word-break:keep-all; }
+.md-book { font-size:12px; font-weight:700; color:var(--ink); }
+.md-desc { margin:8px 0 0; font-size:12px; color:var(--muted); line-height:1.55; word-break:keep-all; }
+.md-open-row { margin-top:8px; }
+.md-open { display:flex; align-items:center; justify-content:center; width:100%; min-height:44px; border-radius:12px; border:1px solid var(--line); background:var(--bg); color:var(--gold-d); font-size:13px; font-weight:800; white-space:nowrap; }
+.md-acts { display:flex; gap:6px; margin-top:8px; }
+.md-acts .st-btn { padding:0 4px; font-size:12px; }
+
+/* 신·구약 66권 진행률 도넛/막대 대시보드 */
+.dsh-wrap { padding:14px 20px 0; }
+.dsh-card { padding:14px 14px 12px; }
+.dsh-donuts { display:flex; align-items:flex-end; justify-content:space-between; gap:6px; margin-top:10px; }
+.dsh-donut { position:relative; flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:4px; }
+.dsh-donut svg { width:74px; height:74px; display:block; }
+.dsh-donut.big svg { width:96px; height:96px; }
+.dsh-ring-bg { fill:none; stroke:var(--line); stroke-width:8; }
+.dsh-ring-fg { fill:none; stroke:var(--gold); stroke-width:8; stroke-linecap:round; transform:rotate(-90deg); transform-origin:50% 50%; transition:stroke-dashoffset .35s ease; }
+.dsh-donut-val { position:absolute; left:0; right:0; top:22px; display:flex; flex-direction:column; align-items:center; gap:0; pointer-events:none; }
+.dsh-donut.big .dsh-donut-val { top:30px; }
+.dsh-donut-val b { font-size:16px; font-weight:800; color:var(--navy); line-height:1.1; font-variant-numeric:tabular-nums; }
+.dsh-donut.big .dsh-donut-val b { font-size:20px; }
+.dsh-donut-val span { font-size:9.5px; font-weight:700; color:var(--muted); white-space:nowrap; }
+.dsh-donut-cap { font-size:11.5px; font-weight:800; color:var(--gold-d); white-space:nowrap; }
+.dsh-groups { display:flex; flex-direction:column; gap:6px; margin-top:12px; }
+.dsh-grow { display:flex; align-items:center; gap:6px; min-width:0; }
+.dsh-glabel { flex:none; width:66px; font-size:11.5px; font-weight:700; color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.dsh-gbar { flex:1 1 auto; min-width:0; height:9px; border-radius:99px; background:var(--gold-bg); overflow:hidden; box-shadow:var(--inset-field); }
+.dsh-gbar i { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg, var(--gold), #D9B25F); }
+.dsh-gnum { flex:none; width:40px; text-align:right; font-size:11.5px; font-weight:800; color:var(--gold-d); white-space:nowrap; font-variant-numeric:tabular-nums; }
+@media (max-width: 359px) {
+  .dsh-glabel { width:58px; font-size:11px; }
+  .md-theme { font-size:10.5px; }
+}
 </style>
 </head>
 <body>
@@ -1099,6 +1163,43 @@ html[data-theme="dark"] .st-btn.primary { background: var(--gold); border-color:
       </div>
     </div>
 
+    <!-- 15차(v14): 감정·상황별 오늘의 구절 추천 카드 (위로·감사·용기·평안·지혜 5테마 · 오디오 재생/PNG 저장 · sb:mood) -->
+    <div class="md-wrap" id="moodWrap">
+      <div class="plan-card md-card" id="moodCard" aria-labelledby="moodTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">감정·상황별 오늘의 구절</span><h2 class="plan-title" id="moodTitle">지금 마음에 맞는 말씀을 골라요</h2></div>
+          <span class="cu-pct" id="moodTop" role="status" aria-live="polite">🕊 위로</span>
+        </div>
+        <div class="md-themes" id="moodTabs" role="group" aria-label="마음 테마 5가지 선택">
+          <button type="button" class="md-theme on" data-mood-theme="comfort" aria-pressed="true">🕊 위로</button>
+          <button type="button" class="md-theme" data-mood-theme="thanks" aria-pressed="false">🌾 감사</button>
+          <button type="button" class="md-theme" data-mood-theme="courage" aria-pressed="false">🛡 용기</button>
+          <button type="button" class="md-theme" data-mood-theme="peace" aria-pressed="false">🌿 평안</button>
+          <button type="button" class="md-theme" data-mood-theme="wisdom" aria-pressed="false">🦉 지혜</button>
+        </div>
+        <div class="md-body" id="moodBody" aria-live="polite"></div>
+        <div class="md-acts">
+          <button type="button" class="st-btn primary" id="moodPlay" aria-pressed="false">▶ 오디오 듣기</button>
+          <button type="button" class="st-btn" id="moodPng">PNG 저장</button>
+          <button type="button" class="st-btn" id="moodCopy">복사</button>
+        </div>
+        <p class="st-msg" id="moodMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- 15차(v14): 신·구약 66권 진행률 도넛/막대 대시보드 -->
+    <div class="dsh-wrap" id="dashWrap">
+      <div class="plan-card dsh-card" id="dashCard" aria-labelledby="dashTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">신·구약 66권 진행 대시보드</span><h2 class="plan-title" id="dashTitle">도넛과 막대로 읽은 만큼 한눈에</h2></div>
+          <span class="cu-pct" id="dashTop" role="status" aria-live="polite">0 / 66권 · 0%</span>
+        </div>
+        <div class="dsh-donuts" id="dashDonuts" role="group" aria-label="전체·구약·신약 66권 진행률 도넛"></div>
+        <div class="dsh-groups" id="dashGroups" role="group" aria-label="성경 구분별 진행률 막대"></div>
+        <p class="st-msg" id="dashMsg" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
     <div class="qz-wrap" id="quizWrap">
       <div class="plan-card qz-card" id="quizCard" aria-labelledby="quizTitle">
         <div class="plan-head">
@@ -1225,6 +1326,7 @@ html[data-theme="dark"] .st-btn.primary { background: var(--gold); border-color:
       <button type="button" class="aud-top-btn" id="openCardBtn" aria-haspopup="dialog" aria-controls="cardSheet" aria-label="오늘의 묵상 카드 열기">✦ 묵상 카드</button>
       <button type="button" class="aud-top-btn" id="audTopBtn" aria-controls="audBar" aria-expanded="false" aria-label="오디오 낭독 듣기">🎧 듣기</button>
       <button type="button" class="aud-top-btn" id="audFavTopBtn" aria-haspopup="dialog" aria-controls="audFavSheet" aria-label="저장한 구절 모아 듣기">⭐ 모아 듣기 <span id="audFavTopN">0</span></button>
+      <button type="button" class="aud-top-btn" id="ascTopBtn" aria-controls="ascBar" aria-expanded="false" aria-label="본문 자동 스크롤 읽기 모드">📜 자동 스크롤</button>
     </div>
     <div class="r-img"><img id="rImg" alt=""><span class="badge" id="rBadge"></span></div>
     <div class="r-body">
@@ -1319,6 +1421,21 @@ html[data-theme="dark"] .st-btn.primary { background: var(--gold); border-color:
         </div>
       </div>
       <p class="aud-note" id="audNote" role="alert" hidden>이 기기 브라우저에서는 음성 읽기를 지원하지 않아요. 크롬이나 삼성 인터넷에서 열어 주세요.</p>
+    </div>
+    <!-- 15차(v14): 본문 자동 스크롤 읽기 모드 바 (속도 3단계 · 터치 시 일시정지 · sb:autoscroll) -->
+    <div class="asc-bar" id="ascBar" role="region" aria-label="본문 자동 스크롤 읽기 모드 조절" hidden>
+      <div class="asc-row-top">
+        <span class="asc-status" id="ascStatus" role="status" aria-live="polite">속도 보통 (50px/초) · ▶ 를 누르면 천천히 내려가요</span>
+        <button type="button" class="asc-close" id="ascClose" aria-label="자동 스크롤 닫기">✕</button>
+      </div>
+      <div class="asc-row-ctl">
+        <div class="asc-speeds" id="ascSpeeds" role="group" aria-label="자동 스크롤 속도 3단계">
+          <button type="button" class="asc-sp" data-asc-speed="1" aria-pressed="false">느리게</button>
+          <button type="button" class="asc-sp on" data-asc-speed="2" aria-pressed="true">보통</button>
+          <button type="button" class="asc-sp" data-asc-speed="3" aria-pressed="false">빠르게</button>
+        </div>
+        <button type="button" class="asc-toggle" id="ascToggle" aria-pressed="false">▶ 자동 스크롤 시작</button>
+      </div>
     </div>
     <nav class="r-nav">
       <button id="prevBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>이전</button>
@@ -2054,6 +2171,7 @@ function updateProgress(){
   renderBmCount();
   renderBmfBar();
   renderCurated();
+  renderDash();
 }
 
 function openResetConfirm(){
@@ -2120,6 +2238,7 @@ function openBook(no){
   const b = BOOKS[no - 1];
   if (!b) return;
   audCancelSpeech();
+  ascClose();
   const rvNow = $('#readerView');
   if (cur && rvNow && !rvNow.hidden) saveScrollNow();
   clearTimeout(scrollSaveTimer);
@@ -2197,6 +2316,7 @@ function updateReaderBtns(){
 
 function closeReader(){
   audCancelSpeech();
+  ascClose();
   clearTimeout(scrollSaveTimer);
   saveScrollNow();
   $('#readerView').hidden = true;
@@ -5085,6 +5205,377 @@ document.getElementById('statsTabs').addEventListener('click', function(e){
 document.getElementById('btnStatsPng').addEventListener('click', saveStatsPng);
 document.getElementById('btnStatsCopy').addEventListener('click', copyStatsReport);
 
+/* ── 15차(v14): 본문 자동 스크롤 읽기 모드 · 감정/상황별 오늘의 구절 · 신·구약 66권 진행 대시보드 ── */
+
+/* 1) 본문 자동 스크롤 읽기 모드 (sb:autoscroll · 속도 3단계 · 터치 시 일시정지) */
+const ASC_SPEEDS = [
+  { id: 1, label: '느리게', pps: 26 },
+  { id: 2, label: '보통', pps: 50 },
+  { id: 3, label: '빠르게', pps: 84 }
+];
+let ascCfg = (function(){
+  let raw = null; try { raw = localStorage.getItem('sb:autoscroll'); } catch (e) { raw = null; }
+  let parsed = null; try { parsed = raw === null ? null : JSON.parse(raw); } catch (e2) { parsed = null; }
+  let sp = (parsed && typeof parsed === 'object') ? Number(parsed.speed) : 2;
+  if (sp !== 1 && sp !== 2 && sp !== 3) sp = 2;
+  const out = { speed: sp };
+  let same = false; try { same = raw === JSON.stringify(out); } catch (e3) { same = false; }
+  if (!same) LS.set('sb:autoscroll', out);
+  return out;
+})();
+let ascOpenBar = false, ascPlaying = false, ascReason = '', ascRaf = 0, ascLastTs = 0, ascAcc = 0;
+function ascSpeedDef(id){ for (let i = 0; i < ASC_SPEEDS.length; i++) if (ASC_SPEEDS[i].id === id) return ASC_SPEEDS[i]; return ASC_SPEEDS[1]; }
+function ascPps(){ return ascSpeedDef(ascCfg.speed).pps; }
+function ascSetStatus(msg){ const el = document.getElementById('ascStatus'); if (el) el.textContent = msg || ''; }
+function ascRender(){
+  const bar = document.getElementById('ascBar'); if (!bar) return;
+  bar.hidden = !ascOpenBar;
+  const rv = document.getElementById('readerView');
+  if (rv) rv.classList.toggle('asc-open', ascOpenBar);
+  const btn = document.getElementById('ascTopBtn');
+  if (btn) { btn.classList.toggle('on', ascPlaying); btn.setAttribute('aria-expanded', ascOpenBar ? 'true' : 'false'); }
+  document.querySelectorAll('#ascSpeeds .asc-sp').forEach(function(b){
+    const on = Number(b.dataset.ascSpeed) === ascCfg.speed;
+    b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const tg = document.getElementById('ascToggle');
+  if (tg) {
+    tg.textContent = ascPlaying ? '⏸ 일시정지' : '▶ 자동 스크롤 시작';
+    tg.setAttribute('aria-pressed', ascPlaying ? 'true' : 'false');
+  }
+  if (ascPlaying) ascSetStatus('자동 스크롤 중 · 속도 ' + ascSpeedDef(ascCfg.speed).label + ' (' + ascPps() + 'px/초) · 본문을 터치하면 일시정지');
+  else if (ascOpenBar && ascReason === 'touch') ascSetStatus('터치 일시정지됨 · ▶ 자동 스크롤 시작을 누르면 이어서 내려가요');
+  else if (ascOpenBar && ascReason === 'end') ascSetStatus('이 책의 끝까지 다 읽었어요 · 다음 권으로 넘어가 보세요');
+  else if (ascOpenBar && ascReason === 'short') ascSetStatus('이 책은 화면에 다 들어와 자동 스크롤이 필요 없어요 · 글자를 키우거나 기기를 세로로 돌려 보세요');
+  else if (ascOpenBar) ascSetStatus('속도 ' + ascSpeedDef(ascCfg.speed).label + ' (' + ascPps() + 'px/초) · ▶ 를 누르면 천천히 내려가요');
+}
+function ascStopLoop(){ if (ascRaf) { cancelAnimationFrame(ascRaf); ascRaf = 0; } ascLastTs = 0; ascAcc = 0; }
+function ascTick(ts){
+  if (!ascPlaying) return;
+  const rv = document.getElementById('readerView');
+  if (!rv || rv.hidden) { ascClose(); return; }
+  if (!ascLastTs) ascLastTs = ts;
+  const dt = Math.max(0, Math.min(150, ts - ascLastTs));
+  ascLastTs = ts;
+  ascAcc += ascPps() * dt / 1000;
+  if (ascAcc >= 1) { const step = Math.floor(ascAcc); ascAcc -= step; rv.scrollTop = rv.scrollTop + step; }
+  if (rv.scrollHeight <= rv.clientHeight + 2) { ascPause('short', true); return; }
+  if (rv.scrollTop >= rv.scrollHeight - rv.clientHeight - 0.5) { ascPause('end', true); showToastSafe('책 끝까지 자동 스크롤을 마쳤어요'); return; }
+  ascRaf = requestAnimationFrame(ascTick);
+}
+function ascStart(){
+  const rv = document.getElementById('readerView'); if (!rv || rv.hidden) return;
+  if (audState === 'playing' || audState === 'paused') { try { audStopInternal(false); } catch (e) {} }
+  ascOpenBar = true; ascReason = ''; ascPlaying = true; ascLastTs = 0; ascAcc = 0;
+  ascStopLoop();
+  ascRender();
+  ascRaf = requestAnimationFrame(ascTick);
+}
+function ascPause(reason, keepOpen){
+  ascPlaying = false; ascStopLoop(); ascReason = reason || 'manual';
+  if (!keepOpen && reason === 'hidden') ascOpenBar = false;
+  ascRender();
+}
+function ascToggle(){
+  if (ascPlaying) { ascPause('manual', true); return; }
+  ascStart();
+}
+function ascOpenBarToggle(){
+  if (ascOpenBar) { ascPlaying = false; ascStopLoop(); ascOpenBar = false; ascReason = ''; ascRender(); }
+  else { ascOpenBar = true; ascReason = ''; ascRender(); }
+}
+function ascClose(){ ascPlaying = false; ascStopLoop(); ascOpenBar = false; ascReason = ''; ascRender(); }
+function ascSetSpeed(id){
+  const sp = Number(id);
+  if (sp !== 1 && sp !== 2 && sp !== 3) return;
+  ascCfg.speed = sp; LS.set('sb:autoscroll', ascCfg); ascRender();
+}
+function ascTouchPause(){ if (!ascPlaying) return; ascPause('touch', true); }
+document.getElementById('ascTopBtn').addEventListener('click', ascOpenBarToggle);
+document.getElementById('ascToggle').addEventListener('click', ascToggle);
+document.getElementById('ascClose').addEventListener('click', ascClose);
+document.getElementById('ascSpeeds').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-asc-speed]') : null;
+  if (b) ascSetSpeed(b.dataset.ascSpeed);
+});
+document.getElementById('readerView').addEventListener('touchstart', function(e){
+  if (!ascPlaying) return;
+  if (e.target && e.target.closest && e.target.closest('#ascBar')) return;
+  ascTouchPause();
+}, { passive: true });
+document.getElementById('readerView').addEventListener('pointerdown', function(e){
+  if (!ascPlaying) return;
+  if (e.target && e.target.closest && e.target.closest('#ascBar')) return;
+  ascTouchPause();
+});
+document.getElementById('audTopBtn').addEventListener('click', function(){ if (ascOpenBar || ascPlaying) ascClose(); });
+document.getElementById('audPlay').addEventListener('click', function(){ if (ascOpenBar || ascPlaying) ascClose(); });
+
+/* 2) 감정/상황별 오늘의 구절 추천 카드 (위로·감사·용기·평안·지혜 5테마 · sb:mood · 한 탭 오디오/PNG) */
+const MOOD_THEMES = [
+  { id: 'comfort', emoji: '🕊', label: '위로', title: '위로의 말씀', desc: '마음이 지치고 위로가 필요한 날', picks: [19, 25, 60], bg1: '#FFF9EA', bg2: '#EFDDB4', accent: '#B8872F', deep: '#6A4D13' },
+  { id: 'thanks', emoji: '🌾', label: '감사', title: '감사의 말씀', desc: '감사를 잊고 지낸 하루를 되돌아보는 날', picks: [13, 52, 16], bg1: '#FFF9E8', bg2: '#F1E0B2', accent: '#9A7A22', deep: '#6B5514' },
+  { id: 'courage', emoji: '🛡', label: '용기', title: '용기의 말씀', desc: '두려움 앞에 한 걸음 내딛어야 하는 날', picks: [6, 23, 55], bg1: '#FBF4E6', bg2: '#EAD7B0', accent: '#8C5A2B', deep: '#5F3A14' },
+  { id: 'peace', emoji: '🌿', label: '평안', title: '평안의 말씀', desc: '걱정이 많아 마음이 소란한 날', picks: [50, 4, 34], bg1: '#F7F8EC', bg2: '#DFE4BE', accent: '#5F7A3A', deep: '#3F5622' },
+  { id: 'wisdom', emoji: '🦉', label: '지혜', title: '지혜의 말씀', desc: '어떤 선택 앞에서 지혜를 구하는 날', picks: [20, 33, 59], bg1: '#F6F5EE', bg2: '#DEDCC4', accent: '#6E6A46', deep: '#4B4828' }
+];
+const MOOD_IDS = ['comfort', 'thanks', 'courage', 'peace', 'wisdom'];
+let moodTheme = (function(){
+  let raw = null; try { raw = localStorage.getItem('sb:mood'); } catch (e) { raw = null; }
+  let v = null; try { v = raw === null ? null : JSON.parse(raw); } catch (e2) { v = raw; }
+  if (typeof v !== 'string' || MOOD_IDS.indexOf(v) < 0) {
+    const def = 'comfort';
+    if (raw !== JSON.stringify(def)) LS.set('sb:mood', def);
+    return def;
+  }
+  return v;
+})();
+let moodAudioOn = false;
+let moodAudioToken = 0;
+function moodDayNum(){ const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000); }
+function moodThemeById(id){ for (let i = 0; i < MOOD_THEMES.length; i++) if (MOOD_THEMES[i].id === id) return MOOD_THEMES[i]; return MOOD_THEMES[0]; }
+function moodPick(themeId){
+  const t = moodThemeById(themeId);
+  const i = ((moodDayNum() % t.picks.length) + t.picks.length) % t.picks.length;
+  const b = BOOKS[t.picks[i] - 1];
+  return { theme: t, index: i, book: b };
+}
+function moodDateKey(){ const d = new Date(); return d.getFullYear() + '-' + statsPad2(d.getMonth() + 1) + '-' + statsPad2(d.getDate()); }
+function moodPngName(){ return 'story-bible-mood-' + moodTheme + '-' + moodDateKey() + '.png'; }
+function moodLine(b, theme){ return '[이야기 성경 66권 · ' + theme.label + '의 오늘 구절] ' + b.vref + ' — ' + b.vm; }
+function setMoodMsg(msg){ const el = document.getElementById('moodMsg'); if (el) el.textContent = msg || ''; }
+function renderMood(){
+  const body = document.getElementById('moodBody'); if (!body) return;
+  const pick = moodPick(moodTheme);
+  const t = pick.theme, b = pick.book;
+  const top = document.getElementById('moodTop'); if (top) top.textContent = t.emoji + ' ' + t.label;
+  document.querySelectorAll('#moodTabs .md-theme').forEach(function(btn){
+    const on = btn.dataset.moodTheme === t.id;
+    btn.classList.toggle('on', on); btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  body.setAttribute('data-mood-book', String(b.no));
+  body.innerHTML = '<div class="md-verse-box"><span class="md-ref">' + esc(b.vref) + '</span>' +
+    '<p class="md-text" id="moodText">“' + esc(b.vm) + '”</p>' +
+    '<span class="md-book">' + b.no + ' ' + esc(b.ko) + ' · ' + esc(b.t) + ' ' + esc(b.gn) + '</span></div>' +
+    '<p class="md-desc">' + esc(t.desc) + ' — ' + esc(t.title) + '을 골랐어요. 테마마다 ' + t.picks.length + '개 구절이 날마다 돌아가며 추천돼요.</p>' +
+    '<div class="md-open-row"><button type="button" class="md-open" id="moodOpen" data-mood-open="' + b.no + '" aria-label="' + b.no + ' ' + esc(b.ko) + ' 읽기">' + b.no + ' ' + esc(b.ko) + ' 읽기 ›</button></div>';
+  const pb = document.getElementById('moodPlay');
+  if (pb) { pb.setAttribute('aria-pressed', moodAudioOn ? 'true' : 'false'); pb.textContent = moodAudioOn ? '■ 멈추기' : '▶ 오디오 듣기'; }
+}
+function setMoodTheme(id){
+  if (MOOD_IDS.indexOf(id) < 0) return;
+  if (moodTheme === id) { renderMood(); return; }
+  if (moodAudioOn) moodStopSpeak();
+  moodTheme = id; LS.set('sb:mood', moodTheme);
+  setMoodMsg('');
+  renderMood();
+}
+function moodStopSpeak(){
+  moodAudioToken++;
+  moodAudioOn = false;
+  try { if (window.speechSynthesis && typeof window.speechSynthesis.cancel === 'function') window.speechSynthesis.cancel(); } catch (e) {}
+  const pb = document.getElementById('moodPlay');
+  if (pb) { pb.setAttribute('aria-pressed', 'false'); pb.textContent = '▶ 오디오 듣기'; }
+}
+function moodPlay(){
+  if (moodAudioOn) { moodStopSpeak(); setMoodMsg('오디오 낭독을 멈췄어요'); return; }
+  if (!audHasSpeech()) { setMoodMsg(AUD_UNSUPPORTED_MSG); showToastSafe('이 기기에서는 음성 읽기를 지원하지 않아요'); return; }
+  const pick = moodPick(moodTheme); const b = pick.book, t = pick.theme;
+  const text = b.vref + '. ' + b.vm;
+  try {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'ko-KR';
+    u.rate = Math.max(0.6, Math.min(1.6, Number(audCfg.speed) || 1));
+    if (audVoice && audVoice.voiceURI) { try { u.voice = audVoice; } catch (e) {} }
+    const tkn = ++moodAudioToken;
+    const reset = function(){ if (tkn !== moodAudioToken) return; moodAudioOn = false; const pb = document.getElementById('moodPlay'); if (pb) { pb.setAttribute('aria-pressed', 'false'); pb.textContent = '▶ 오디오 듣기'; } };
+    u.onend = function(){ reset(); setMoodMsg('낭독을 마쳤어요 · ' + b.vref); };
+    u.onerror = function(){ reset(); };
+    moodAudioOn = true;
+    window.speechSynthesis.speak(u);
+    const pb = document.getElementById('moodPlay'); if (pb) { pb.setAttribute('aria-pressed', 'true'); pb.textContent = '■ 멈추기'; }
+    setMoodMsg(t.emoji + ' ' + t.label + ' 구절을 오디오로 읽고 있어요 · ' + b.vref);
+  } catch (e) {
+    moodAudioOn = false;
+    setMoodMsg('이 기기에서는 오디오 낭독을 시작하지 못했어요');
+  }
+}
+function moodWrapText(ctx, text, maxW){
+  const lines = []; let cur = '';
+  for (let i = 0; i < text.length; i++) {
+    const ch = text.charAt(i);
+    if (ch === '\n') { lines.push(cur); cur = ''; continue; }
+    const tryLine = cur + ch;
+    if (cur && ctx.measureText(tryLine).width > maxW) { lines.push(cur); cur = ch; } else cur = tryLine;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+function renderMoodCanvas(){
+  const pick = moodPick(moodTheme); const b = pick.book, t = pick.theme;
+  const W = 1080, H = 1350;
+  const cv = document.createElement('canvas');
+  cv.width = W; cv.height = H;
+  let ctx = null;
+  try { ctx = cv.getContext && cv.getContext('2d'); } catch (e) { ctx = null; }
+  if (!ctx) return null;
+  const serif = '"Hahmlet","Noto Serif KR",Batang,serif';
+  const sans = 'Pretendard,"Noto Sans KR",sans-serif';
+  const g = ctx.createLinearGradient(0, 0, W, H);
+  g.addColorStop(0, t.bg1); g.addColorStop(0.55, t.bg2); g.addColorStop(1, t.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = t.accent; ctx.lineWidth = 6;
+  cardRoundRect(ctx, 44, 44, W - 88, H - 88, 34); ctx.stroke();
+  ctx.strokeStyle = 'rgba(106,77,19,.45)'; ctx.lineWidth = 2;
+  if (typeof ctx.setLineDash === 'function') ctx.setLineDash([10, 8]);
+  cardRoundRect(ctx, 70, 70, W - 140, H - 140, 22); ctx.stroke();
+  if (typeof ctx.setLineDash === 'function') ctx.setLineDash([]);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = t.deep; ctx.font = '700 32px ' + serif;
+  ctx.fillText('✦  이야기 성경 66권 · ' + t.label + '의 오늘 구절  ✦', W / 2, 168);
+  ctx.fillStyle = t.accent; ctx.font = '800 84px ' + sans;
+  ctx.fillText(t.emoji, W / 2, 290);
+  ctx.fillStyle = '#2A2108'; ctx.font = '800 58px ' + serif;
+  ctx.fillText(t.title, W / 2, 390);
+  ctx.fillStyle = t.deep; ctx.font = '700 34px ' + sans;
+  ctx.fillText(b.vref + ' · ' + b.no + ' ' + b.ko, W / 2, 456);
+  /* 구절 본문 */
+  ctx.fillStyle = '#FFFDF6'; ctx.strokeStyle = t.accent; ctx.lineWidth = 2;
+  cardRoundRect(ctx, 110, 520, W - 220, 560, 30); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#2A2108'; ctx.font = '700 46px ' + serif;
+  const lines = moodWrapText(ctx, '“' + b.vm + '”', W - 300);
+  const lh = 74;
+  let y = 520 + (560 - (lines.length - 1) * lh) / 2 + 12;
+  for (let i = 0; i < lines.length; i++) { ctx.fillText(lines[i], W / 2, y); y += lh; }
+  ctx.fillStyle = t.deep; ctx.font = '700 30px ' + sans;
+  const d = new Date();
+  ctx.fillText(d.getFullYear() + '년 ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 · ' + t.desc, W / 2, 1170);
+  ctx.fillStyle = '#5C4A1F'; ctx.font = '600 24px ' + sans;
+  ctx.fillText('오늘 마음에 맞춰 고른 오프라인 말씀 카드예요', W / 2, H - 112);
+  return cv;
+}
+function moodPngFallback(){
+  try {
+    const cv = renderMoodCanvas();
+    if (cv && typeof cv.toDataURL === 'function') {
+      const url = cv.toDataURL('image/png');
+      if (url && url.indexOf('data:image/png') === 0) {
+        const a = document.createElement('a');
+        a.href = url; a.download = moodPngName();
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setMoodMsg('PNG 이미지를 저장했어요 · ' + moodPngName() + ' (다운로드 폴더)');
+        showToastSafe('오늘의 구절 PNG를 저장했어요');
+        return;
+      }
+    }
+  } catch (e) {}
+  const pick = moodPick(moodTheme);
+  copyText(moodLine(pick.book, pick.theme)).then(function(ok){
+    setMoodMsg(ok ? '이 기기에서는 이미지 저장이 안 돼 구절을 대신 복사했어요' : '이미지 저장과 복사가 모두 어려워요. 화면을 길게 눌러 저장해 주세요');
+  });
+}
+function saveMoodPng(){
+  try {
+    const cv = renderMoodCanvas();
+    if (!cv || typeof cv.toBlob !== 'function') { moodPngFallback(); return; }
+    cv.toBlob(function(blob){
+      if (!blob) { moodPngFallback(); return; }
+      try {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = moodPngName();
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function(){ try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+        setMoodMsg('PNG 이미지를 저장했어요 · ' + moodPngName() + ' (다운로드 폴더)');
+        showToastSafe('오늘의 구절 PNG를 저장했어요');
+      } catch (e) { moodPngFallback(); }
+    }, 'image/png');
+  } catch (e) { moodPngFallback(); }
+}
+function copyMood(){
+  const pick = moodPick(moodTheme);
+  copyText(moodLine(pick.book, pick.theme)).then(function(ok){
+    setMoodMsg(ok ? '오늘의 구절을 클립보드에 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+    showToastSafe(ok ? '오늘의 구절을 복사했어요' : '복사가 안 돼요');
+  });
+}
+document.getElementById('moodTabs').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-mood-theme]') : null;
+  if (b) setMoodTheme(b.dataset.moodTheme);
+});
+document.getElementById('moodBody').addEventListener('click', function(e){
+  const b = e.target && e.target.closest ? e.target.closest('[data-mood-open]') : null;
+  if (b) openBook(Number(b.dataset.moodOpen));
+});
+document.getElementById('moodPlay').addEventListener('click', moodPlay);
+document.getElementById('moodPng').addEventListener('click', saveMoodPng);
+document.getElementById('moodCopy').addEventListener('click', copyMood);
+
+/* 3) 신·구약 66권 진행률 도넛/막대 대시보드 */
+const DASH_GROUPS = [
+  { g: 'ot_torah', label: '모세오경' }, { g: 'ot_history', label: '역사서' }, { g: 'ot_wisdom', label: '시가서' },
+  { g: 'ot_major', label: '대선지서' }, { g: 'ot_minor', label: '소선지서' },
+  { g: 'nt_gospels', label: '복음서' }, { g: 'nt_history', label: '사도행전' }, { g: 'nt_paul', label: '바울서신' },
+  { g: 'nt_general', label: '일반서신' }, { g: 'nt_apocalyptic', label: '요한계시록' }
+];
+function dashFigures(){
+  let ot = 0, nt = 0;
+  readSet.forEach(function(no){ const b = BOOKS[no - 1]; if (b) { if (b.t === '구약') ot++; else nt++; } });
+  const groups = DASH_GROUPS.map(function(gr){
+    let total = 0, read = 0;
+    for (let i = 0; i < BOOKS.length; i++) if (BOOKS[i].g === gr.g) { total++; if (readSet.has(BOOKS[i].no)) read++; }
+    return { g: gr.g, label: gr.label, total: total, read: read, pct: total ? Math.round(read / total * 100) : 0 };
+  });
+  const total = readSet.size;
+  let next = null;
+  for (let i = 0; i < BOOKS.length; i++) if (!readSet.has(BOOKS[i].no)) { next = BOOKS[i]; break; }
+  return {
+    total: total, pct: Math.round(total / 66 * 100),
+    ot: { read: ot, total: 39, pct: Math.round(ot / 39 * 100) },
+    nt: { read: nt, total: 27, pct: Math.round(nt / 27 * 100) },
+    groups: groups, next: next
+  };
+}
+function dashDonut(label, read, total, pct, big){
+  const r = 34, c = 2 * Math.PI * r;
+  const off = c * (1 - (total ? read / total : 0));
+  return '<div class="dsh-donut' + (big ? ' big' : '') + '" role="img" aria-label="' + label + ' ' + read + '/' + total + '권 · ' + pct + '%">' +
+    '<svg viewBox="0 0 84 84" aria-hidden="true"><circle class="dsh-ring-bg" cx="42" cy="42" r="' + r + '"></circle>' +
+    '<circle class="dsh-ring-fg" cx="42" cy="42" r="' + r + '" stroke-dasharray="' + c.toFixed(2) + '" stroke-dashoffset="' + off.toFixed(2) + '"></circle></svg>' +
+    '<div class="dsh-donut-val"><b>' + pct + '%</b><span>' + read + ' / ' + total + '권</span></div>' +
+    '<span class="dsh-donut-cap">' + label + '</span></div>';
+}
+function renderDash(){
+  const box = document.getElementById('dashDonuts'); if (!box) return;
+  const f = dashFigures();
+  const top = document.getElementById('dashTop'); if (top) top.textContent = f.total + ' / 66권 · ' + f.pct + '%';
+  box.innerHTML = dashDonut('전체 66권', f.total, 66, f.pct, true) + dashDonut('구약 39권', f.ot.read, 39, f.ot.pct, false) + dashDonut('신약 27권', f.nt.read, 27, f.nt.pct, false);
+  const gb = document.getElementById('dashGroups');
+  if (gb) gb.innerHTML = f.groups.map(function(gr){
+    return '<div class="dsh-grow" data-dash-group="' + gr.g + '"><span class="dsh-glabel">' + esc(gr.label) + '</span>' +
+      '<span class="dsh-gbar" role="progressbar" aria-valuemin="0" aria-valuemax="' + gr.total + '" aria-valuenow="' + gr.read + '" aria-label="' + esc(gr.label) + ' ' + gr.read + '/' + gr.total + '권"><i style="width:' + gr.pct + '%"></i></span>' +
+      '<span class="dsh-gnum">' + gr.read + '/' + gr.total + '</span></div>';
+  }).join('');
+  const msg = document.getElementById('dashMsg');
+  if (msg) msg.textContent = f.next ? ('다음 읽을 권: ' + f.next.no + ' ' + f.next.ko + ' · ' + f.next.tag) : '66권을 모두 읽었어요! 완독을 축하해요 🏅';
+}
+
+window.__sbV14 = {
+  moodThemes: MOOD_THEMES,
+  getMood: function(){ const p = moodPick(moodTheme); return { theme: moodTheme, label: p.theme.label, index: p.index, book: p.book.no, vref: p.book.vref, vm: p.book.vm, pngName: moodPngName() }; },
+  moodPick: moodPick,
+  setMoodTheme: setMoodTheme,
+  isMoodAudioOn: function(){ return moodAudioOn; },
+  moodCanvas: renderMoodCanvas,
+  dashFigures: dashFigures,
+  asc: {
+    speeds: ASC_SPEEDS,
+    getState: function(){ return { speed: ascCfg.speed, open: ascOpenBar, playing: ascPlaying, reason: ascReason }; },
+    pps: ascPps
+  }
+};
+
 window.__sbV13 = {
   getAudioFav: function(){ return JSON.parse(JSON.stringify(audioFavs)); },
   getDict: function(){ return SB_DICT; },
@@ -5134,6 +5625,8 @@ initBilling();
 audInit();
 renderDict();
 renderStats();
+renderMood();
+renderDash();
 if (lastNo && BOOKS[lastNo - 1]) { /* 이어 읽기 버튼만 표시하고 목록에서 시작 */ }
 /* ---------- PWA 서비스 워커 (https/localhost에서만 조용히 등록) ---------- */
 if (typeof navigator !== 'undefined' && 'serviceWorker' in navigator && typeof location !== 'undefined' &&

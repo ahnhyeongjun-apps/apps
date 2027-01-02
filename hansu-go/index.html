@@ -1743,6 +1743,74 @@ button { font-family: inherit; color: inherit; }
 .fb-line { margin: 0; font-size: 12.5px; line-height: 1.55; color: #eef6f0; font-weight: 600; }
 .fb-copy { min-height: 40px; border-radius: 11px; border: 1px solid rgba(138, 232, 201, .55); background: rgba(10, 42, 36, .92); color: #cdf6e7; font-size: 12.5px; font-weight: 800; cursor: pointer; }
 .fb-copy:active { transform: translateY(1px); }
+
+/* ===== 18차 HANSU v15 — 계가 상세 리포트 · AI 프리셋 설명 · HUD 원탭 토글 · 기력 성장(hs:xp) ===== */
+/* 계가 상세 리포트 */
+.score-report { margin: 2px 0; padding: 9px 10px 10px; border-radius: 13px; border: 1px solid rgba(233, 201, 140, .44); background: linear-gradient(180deg, rgba(34, 28, 16, .9), rgba(12, 12, 16, .94)); display: flex; flex-direction: column; gap: 7px; text-align: left; }
+.srp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.srp-head span { font-size: 12.5px; font-weight: 800; color: #ffe9b8; }
+.srp-head small { font-size: 10.5px; color: #c9b99f; white-space: nowrap; }
+.srp-row { display: grid; grid-template-columns: 58px minmax(0, 1fr); align-items: center; gap: 6px 8px; }
+.srp-lab { display: flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; color: #f3e6cc; }
+.srp-lab b { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 800; color: #fff3cf; }
+.srp-bar { display: flex; height: 14px; border-radius: 6px; overflow: hidden; background: rgba(4, 3, 8, .76); border: 1px solid rgba(233, 201, 140, .26); }
+.srp-bar i { display: block; height: 100%; }
+.srp-bar .seg-terr { background: linear-gradient(180deg, #fff0c4, #e9b860 70%, #a8782a); }
+.srp-bar .seg-pris { background: linear-gradient(180deg, #ffc6a0, #e07a3a 70%, #8f4214); }
+.srp-bar .seg-komi { background: linear-gradient(180deg, #d8f6ff, #58c8e8 70%, #1f7f9f); }
+.srp-nums { grid-column: 2; display: flex; flex-wrap: wrap; gap: 4px 9px; font-size: 11px; color: #d6c9b2; line-height: 1.35; }
+.srp-nums b { color: #ffe9b8; font-family: "JetBrains Mono", monospace; font-weight: 700; }
+.srp-legend { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 10.5px; color: #cdbfa8; }
+.srp-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 3px; vertical-align: -1px; }
+.srp-reason { margin: 0; padding: 7px 9px; border-radius: 10px; border: 1px dashed rgba(138, 232, 201, .5); background: rgba(10, 30, 28, .72); font-size: 12px; line-height: 1.5; color: #e6f8f1; font-weight: 600; }
+.srp-reason b { color: #8ae8c9; }
+.srp-noscore { margin: 0; font-size: 11.5px; line-height: 1.5; color: #d6cbb4; }
+/* 기력 성장 (hs:xp) */
+.xp-card { padding: 11px 12px 12px; margin-bottom: 11px; border: 1px solid rgba(98, 212, 176, .46); background: linear-gradient(180deg, rgba(14, 36, 32, .92), rgba(10, 14, 18, .95)); display: flex; flex-direction: column; gap: 6px; }
+.xp-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.xp-kicker { font-family: "Galmuri11", monospace; font-size: 12.5px; font-weight: 700; color: #8ae8c9; }
+.xp-lv { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 800; color: #ffe9b8; white-space: nowrap; }
+.xp-bar { height: 12px; border-radius: 7px; background: rgba(3, 8, 10, .86); border: 1px solid rgba(138, 232, 201, .42); overflow: hidden; }
+.xp-bar i { display: block; height: 100%; border-radius: 6px; background: linear-gradient(90deg, #1f8f78, #4fdcb4 55%, #d8fff2); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5); }
+.xp-meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; color: #d0e6df; }
+.xp-meta b { color: #ffe9b8; font-family: "JetBrains Mono", monospace; }
+.xp-note { margin: 0; font-size: 10.5px; line-height: 1.48; color: #b9d2ca; }
+.xp-stats { display: inline-block; margin-left: 4px; color: #ffe9b8; font-weight: 700; }
+.xp-gain-card { margin: 2px 0; padding: 8px 10px 9px; border-radius: 12px; border: 1px solid rgba(98, 212, 176, .46); background: rgba(12, 32, 28, .84); display: flex; flex-direction: column; gap: 5px; text-align: left; }
+.xp-gain-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; font-weight: 800; color: #8ae8c9; }
+.xp-gain-head b { font-family: "JetBrains Mono", monospace; font-size: 13px; color: #ffe9b8; }
+.xp-up { padding: 4px 8px; border-radius: 8px; background: linear-gradient(180deg, #5b4416, #2c2008); border: 1px solid #f8e3b6; font-size: 12px; font-weight: 800; color: #fff3cf; text-align: center; }
+.solved-xp { margin-top: 2px; padding: 6px 9px; border-radius: 10px; border: 1px solid rgba(98, 212, 176, .46); background: rgba(12, 32, 28, .84); font-size: 12px; font-weight: 700; color: #cdf6e7; text-align: center; }
+/* AI 프리셋 설명 카드 */
+.ai-preset-card { margin-top: 8px; padding: 11px 12px 12px; display: flex; flex-direction: column; gap: 6px; }
+.ai-preset-card .sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; margin-bottom: 2px; }
+.ai-preset-card .sec-head > span:first-child { font-size: 12.5px; font-weight: 800; color: #ffe9b8; }
+.ai-preset-card .sec-sub { font-size: 10.5px; font-weight: 700; color: #c9b99f; }
+.aip-list { display: flex; flex-direction: column; gap: 5px; }
+.aip-row { padding: 7px 8px 7px; border-radius: 10px; background: rgba(8, 6, 12, .55); border: 1px solid rgba(233, 201, 140, .2); }
+.aip-row.on { border-color: rgba(127, 227, 239, .62); background: rgba(16, 42, 50, .68); }
+.aip-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 7px; }
+.aip-top b { font-family: "Galmuri11", monospace; font-size: 12px; font-weight: 700; color: #ffe9b8; }
+.aip-top span { font-size: 11px; color: #8ae8c9; font-weight: 700; }
+.aip-top em { margin-left: auto; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #d6c9b2; white-space: nowrap; }
+.aip-desc { margin: 3px 0 0; font-size: 11px; line-height: 1.45; color: #cdbfa8; }
+.aip-note { margin: 4px 0 0; font-size: 11px; line-height: 1.5; color: #cdbfa8; }
+/* 대국 HUD 원탭 토글 (마지막 1수 · 형세 판단) */
+.hud-toggles { display: flex; align-items: center; gap: 6px; margin: 6px 0 0; flex-wrap: wrap; }
+.hud-toggle { flex: 1 1 0; min-height: 38px; padding: 0 8px; border-radius: 10px; border: 1px solid rgba(233, 201, 140, .34); background: rgba(18, 15, 22, .92); color: #d9c8ae; font-family: "Galmuri11", monospace; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.hud-toggle.on { border-color: rgba(127, 227, 239, .7); background: rgba(16, 44, 52, .86); color: #d8fbff; }
+.hud-toggle[disabled] { opacity: .55; }
+.hud-info { display: flex; flex-wrap: wrap; gap: 5px 8px; margin-top: 6px; }
+.hud-chip { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px 4px; border-radius: 999px; border: 1px solid rgba(233, 201, 140, .36); background: rgba(12, 10, 16, .82); font-size: 11px; font-weight: 700; color: #f0e2c8; }
+.hud-chip b { font-family: "JetBrains Mono", monospace; color: #ffe9b8; }
+.hud-chip.judge { border-color: rgba(127, 227, 239, .55); color: #d8fbff; }
+.hud-chip.judge b { color: #fff3cf; }
+@media (max-width: 340px) {
+  .srp-row { grid-template-columns: 50px minmax(0, 1fr); }
+  .hud-toggle { font-size: 10.5px; }
+  .aip-top em { margin-left: 0; }
+}
+/* ===== 18차 HANSU v15 END ===== */
 </style>
 </head>
 <body>
@@ -2276,6 +2344,8 @@ button { font-family: inherit; color: inherit; }
     { level: 5, name: '3단 고수', short: '고수', style: '두터운 실리', styleNote: '빈틈을 노리며 두터움과 실리를 챙기는 스타일', desc: '빈틈을 노리는 두터운 수', noise: 3, capture: 1, defense: 1, atari: 1, depth: 2, topK: 4, slack: 2 }
   ];
 
+  /* 18차(v15): AI 착수 지연(사고 시간, ms) — 대국 화면에서 실제 사고 시간도 잰다 */
+  var AI_THINK_MS = 380;
   /* 저장된 난이도 값이 손상되어도 안전한 난이도 이름을 돌려준다 (1~AI_LEVELS.length 밖이면 중급=3) */
   function aiLevel(d) {
     var i = Math.round(Number(d));
@@ -2650,13 +2720,16 @@ button { font-family: inherit; color: inherit; }
     /* 16차(v13): 연속 대국 스트릭 */
     streak: 'hs:streak',
     /* 17차(v14): 사활 타임어택 3분 최고 기록 */
-    blitz: 'hs:blitz'
+    blitz: 'hs:blitz',
+    /* 18차(v15): 기력 성장 레벨/경험치 */
+    xp: 'hs:xp'
   };
 
   function defaultSettings() {
     /* 13차(v10): recent = 최근 3수 순서 강조 토글 (기존 키는 그대로) */
     /* 15차(v12): byo = 초읽기(0 없음 | 30 | 60초) · pzLevel = 사활 난이도 필터(all|1|2|3) */
-    return { sound: true, coords: true, confirm: true, numbers: false, recent: true, trend: false, autoLevel: true, boardSkin: 'kaya', stoneSkin: 'classic', byo: 0, pzLevel: 'all' };
+    /* 18차(v15): lastMark = 마지막 1수 표시 토글 · posHud = 형세 판단 인라인 HUD 토글 */
+    return { sound: true, coords: true, confirm: true, numbers: false, recent: true, trend: false, autoLevel: true, boardSkin: 'kaya', stoneSkin: 'classic', byo: 0, pzLevel: 'all', lastMark: true, posHud: false };
   }
 
   function defaultWallet() {
@@ -2862,7 +2935,7 @@ button { font-family: inherit; color: inherit; }
     if (!s || typeof s !== 'object' || Array.isArray(s)) return d;
     for (var k in d) if (s[k] === undefined) s[k] = d[k];
     /* 손상된 불리언·미지의 스킨은 기본값으로 되돌린다 */
-    var bools = ['sound', 'coords', 'confirm', 'numbers', 'recent', 'trend', 'autoLevel'];
+    var bools = ['sound', 'coords', 'confirm', 'numbers', 'recent', 'trend', 'autoLevel', 'lastMark', 'posHud'];
     for (var i = 0; i < bools.length; i++) {
       if (typeof s[bools[i]] !== 'boolean') s[bools[i]] = d[bools[i]];
     }
@@ -3044,7 +3117,15 @@ button { font-family: inherit; color: inherit; }
       humanColor: game.humanColor,
       handicap: game.handicap,
       komi: game.komi,
-      result: { winner: res.winner, reason: res.reason, diff: res.diff || 0, black: res.black, white: res.white, label: res.label || '' },
+      /* 18차(v15): 계가 상세 리포트용 집·사석·덤 구성 요소도 함께 보관 */
+      result: (function () {
+        var out = { winner: res.winner, reason: res.reason, diff: res.diff || 0, black: res.black, white: res.white, label: res.label || '' };
+        if (res.reason === 'score' && game.score) {
+          out.breakdown = { terrB: game.score.terrB, terrW: game.score.terrW, deadB: game.score.deadB, deadW: game.score.deadW,
+            prisonersB: game.score.prisonersB, prisonersW: game.score.prisonersW, komi: game.score.komi };
+        }
+        return out;
+      })(),
       moves: game.moves.map(function (m) { return [m.c, m.p]; }),
       totalMoves: game.moves.length
     };
@@ -3068,6 +3149,8 @@ button { font-family: inherit; color: inherit; }
     var stk = loadStreak();
     recordGameStreak(stk, rec, now);
     saveStreak(stk);
+    /* 18차(v15): 기력 성장 경험치(hs:xp) — 대국 결과로 지급 */
+    try { rec.xp = recordGameXp(rec, now); } catch (e2) { rec.xp = null; }
     return rec;
   }
 
@@ -3279,6 +3362,109 @@ button { font-family: inherit; color: inherit; }
     saveBlitz(bl);
     return { best: bl.best, isBest: isBest, plays: bl.plays, bestPerfect: bl.bestPerfect, totalSolved: bl.totalSolved };
   }
+
+  /* ============================================================
+     18차(v15): 기력 성장 레벨/경험치 (hs:xp) — 승패·사활 풀이로 레벨업
+     ============================================================ */
+  var XP_BASE = 100, XP_LEVEL_STEP = 40, XP_CAP_LEVEL = 99, XP_CAP_TOTAL = 100000000;
+  var XP_TITLES = [
+    { min: 1, name: '한 점 입문' }, { min: 3, name: '기본기 수련' }, { min: 5, name: '중반 엿보기' },
+    { min: 8, name: '형세 읽기' }, { min: 12, name: '수읽기 고수' }, { min: 17, name: '국면 지휘자' },
+    { min: 23, name: '정통 기력' }, { min: 30, name: '한수의 경지' }
+  ];
+  function defaultXp() { return { v: 1, xp: 0, level: 1, totalXp: 0, games: 0, wins: 0, puzzleSolved: 0 }; }
+  function xpNeed(level) { return XP_BASE + (Math.max(1, Math.floor(Number(level) || 1)) - 1) * XP_LEVEL_STEP; }
+  function xpTitle(level) {
+    var t = XP_TITLES[0].name;
+    for (var i = 0; i < XP_TITLES.length; i++) if (level >= XP_TITLES[i].min) t = XP_TITLES[i].name;
+    return t;
+  }
+  function sanitizeXp(raw) {
+    var out = defaultXp();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+    function cnt(v, cap) { return (typeof v === 'number' && isFinite(v) && v >= 0) ? Math.min(cap, Math.floor(v)) : 0; }
+    out.totalXp = cnt(raw.totalXp, XP_CAP_TOTAL);
+    out.games = cnt(raw.games, 10000000);
+    out.wins = Math.min(out.games, cnt(raw.wins, 10000000));
+    out.puzzleSolved = cnt(raw.puzzleSolved, 10000000);
+    out.level = Math.max(1, Math.min(XP_CAP_LEVEL, Math.floor(Number(raw.level) || 1)));
+    out.xp = cnt(raw.xp, 1000000);
+    /* 레벨·경험치 정합성: 필요 경험치를 넘으면 레벨업으로 환산한다 */
+    var guard = 0;
+    while (out.level < XP_CAP_LEVEL && out.xp >= xpNeed(out.level) && guard++ < 1000) {
+      out.xp -= xpNeed(out.level);
+      out.level += 1;
+    }
+    if (out.level >= XP_CAP_LEVEL) { out.level = XP_CAP_LEVEL; out.xp = 0; }
+    if (out.totalXp < out.xp) out.totalXp = out.xp;
+    return out;
+  }
+  function loadXp() {
+    var raw = readJSON(KEYS.xp, null);
+    var x = sanitizeXp(raw);
+    try {
+      var orig = (typeof global.localStorage !== 'undefined') ? global.localStorage.getItem(KEYS.xp) : null;
+      if (raw !== null && orig !== null && orig !== JSON.stringify(x)) writeJSON(KEYS.xp, x);
+    } catch (e) { /* ignore */ }
+    return x;
+  }
+  function saveXp(x) { return writeJSON(KEYS.xp, sanitizeXp(x)); }
+  function xpLevelInfo(x) {
+    var v = sanitizeXp(x);
+    var need = xpNeed(v.level);
+    var pct = v.level >= XP_CAP_LEVEL ? 100 : Math.max(0, Math.min(100, Math.round(v.xp / need * 100)));
+    return { level: v.level, title: xpTitle(v.level), xp: v.xp, need: need, remain: Math.max(0, need - v.xp), pct: pct,
+      totalXp: v.totalXp, games: v.games, wins: v.wins, puzzleSolved: v.puzzleSolved };
+  }
+  /* 대국 경험치: AI 승리 30+6×난이도 · 무승부 20+3×난이도 · 패배 12+2×난이도 · 2인 맞대국 15 */
+  function xpGameGain(rec) {
+    if (!rec) return 0;
+    var res = rec.result || {};
+    if (rec.mode === 'local') return 15;
+    var d = Math.max(1, Math.min(AI_LEVELS.length, Math.round(Number(rec.difficulty)) || 3));
+    if (res.winner === rec.humanColor) return 30 + 6 * d;
+    if (res.winner === 0) return 20 + 3 * d;
+    return 12 + 2 * d;
+  }
+  function addXpTo(x, amount) {
+    var v = sanitizeXp(x);
+    var gain = Math.max(0, Math.floor(Number(amount) || 0));
+    var lv0 = v.level;
+    v.totalXp = Math.min(XP_CAP_TOTAL, v.totalXp + gain);
+    if (v.level < XP_CAP_LEVEL) v.xp += gain;
+    var guard = 0;
+    while (v.level < XP_CAP_LEVEL && v.xp >= xpNeed(v.level) && guard++ < 1000) {
+      v.xp -= xpNeed(v.level);
+      v.level += 1;
+    }
+    if (v.level >= XP_CAP_LEVEL) { v.level = XP_CAP_LEVEL; v.xp = 0; }
+    var info = xpLevelInfo(v);
+    return { xpState: v, gained: gain, levelBefore: lv0, levelAfter: v.level, leveled: v.level > lv0, levelUpCount: v.level - lv0,
+      level: v.level, xp: v.xp, need: info.need, pct: info.pct, title: info.title };
+  }
+  function recordGameXp(rec, now) {
+    if (!rec) return null;
+    var x = loadXp();
+    var gain = xpGameGain(rec);
+    x.games = Math.min(10000000, x.games + 1);
+    if (rec.result && rec.result.winner && rec.result.winner !== 0 && (rec.mode !== 'ai' || rec.result.winner === rec.humanColor)) {
+      x.wins = Math.min(10000000, x.wins + 1);
+    }
+    var res = addXpTo(x, gain);
+    saveXp(res.xpState);
+    return { gained: res.gained, levelBefore: res.levelBefore, levelAfter: res.levelAfter, leveled: res.leveled, levelUpCount: res.levelUpCount,
+      level: res.level, xp: res.xp, need: res.need, pct: res.pct, title: res.title };
+  }
+  /* 사활 풀이 경험치: 무결점 18 · 일반 10 */
+  function recordPuzzleXp(perfect, now) {
+    var x = loadXp();
+    x.puzzleSolved = Math.min(10000000, x.puzzleSolved + 1);
+    var res = addXpTo(x, perfect ? 18 : 10);
+    saveXp(res.xpState);
+    return { gained: res.gained, levelBefore: res.levelBefore, levelAfter: res.levelAfter, leveled: res.leveled, levelUpCount: res.levelUpCount,
+      level: res.level, xp: res.xp, need: res.need, pct: res.pct, title: res.title };
+  }
+
   /* 대국 한 줄 기력 리포트 — 결과·따낸 돌·형세 추정으로 한 문장 피드백을 만든다 */
   function gameFeedback(rec) {
     if (!rec) return { line: '', tag: '', head: '', style: '', tip: '', next: '' };
@@ -3396,6 +3582,19 @@ button { font-family: inherit; color: inherit; }
     saveBlitz: saveBlitz,
     recordBlitzRun: recordBlitzRun,
     gameFeedback: gameFeedback,
+    AI_THINK_MS: AI_THINK_MS,
+    XP_BASE: XP_BASE,
+    XP_LEVEL_STEP: XP_LEVEL_STEP,
+    defaultXp: defaultXp,
+    sanitizeXp: sanitizeXp,
+    loadXp: loadXp,
+    saveXp: saveXp,
+    xpNeed: xpNeed,
+    xpTitle: xpTitle,
+    xpLevelInfo: xpLevelInfo,
+    xpGameGain: xpGameGain,
+    recordGameXp: recordGameXp,
+    recordPuzzleXp: recordPuzzleXp,
     readJSON: readJSON,
     writeJSON: writeJSON,
     removeKey: removeKey
@@ -4836,7 +5035,10 @@ button { font-family: inherit; color: inherit; }
     blitz: null,
     blitzRecord: null,
     lastFeedback: null,
-    lastRec: null
+    lastRec: null,
+    /* 18차(v15): 기력 성장(hs:xp) · AI 실제 사고 시간(ms) */
+    xp: null,
+    lastAiThinkMs: 0
   };
 
   function now() { return Date.now(); }
@@ -4893,6 +5095,8 @@ button { font-family: inherit; color: inherit; }
     state.streak = HS.loadStreak();
     /* 17차(v14): 사활 타임어택 최고 기록 로드(hs:blitz) */
     state.blitzRecord = HS.loadBlitz();
+    /* 18차(v15): 기력 성장 레벨/경험치 로드(hs:xp) */
+    state.xp = HS.loadXp();
     SFX.setEnabled(state.settings.sound);
   }
 
@@ -5121,6 +5325,128 @@ button { font-family: inherit; color: inherit; }
   }
 
   // ─────────────────────────────── 홈
+
+  /* ─────────────────────────────── 18차(v15): 기력 성장 카드 (hs:xp) */
+  function xpCardHtml() {
+    var x = state.xp || HS.loadXp();
+    var info = HS.xpLevelInfo(x);
+    var nextLv = info.level + 1;
+    var tierNote = info.level >= 99 ? '최고 레벨 달성' : (HS.xpTitle(nextLv) !== info.title ? (' · 다음 레벨에서 <b>' + esc(HS.xpTitle(nextLv)) + '</b>') : '');
+    return '<div class="card xp-card" id="xpCard" aria-label="기력 성장 레벨과 경험치">' +
+      '<div class="xp-head"><span class="xp-kicker">🎋 기력 성장</span><b class="xp-lv" id="xpLevel">Lv.' + info.level + ' · ' + esc(info.title) + '</b></div>' +
+      '<div class="xp-bar" id="xpBar" role="progressbar" aria-label="기력 경험치" aria-valuemin="0" aria-valuemax="' + info.need + '" aria-valuenow="' + info.xp + '"><i id="xpFill" style="width:' + info.pct + '%"></i></div>' +
+      '<div class="xp-meta"><span id="xpNow"><b>' + info.xp + '</b> / ' + info.need + ' XP <small>(' + info.pct + '%)</small></span><span id="xpNext">다음 레벨까지 ' + info.remain + ' XP</span></div>' +
+      '<p class="xp-note">대국 승패와 사활 풀이로 경험치를 얻어 기력 레벨이 오릅니다.' + tierNote +
+      '<span class="xp-stats" id="xpStats">대국 ' + fmt(info.games) + '판 · 승리 ' + fmt(info.wins) + ' · 사활 ' + fmt(info.puzzleSolved) + '문제</span></p></div>';
+  }
+
+  /* ─────────────────────────────── 18차(v15): AI 착수 사고 시간 · 난이도 프리셋 설명 카드 */
+  function aiPresetList() {
+    var think = HS.AI_THINK_MS || 380;
+    var out = [];
+    for (var i = 0; i < HS.AI_LEVELS.length; i++) {
+      var lv = HS.AI_LEVELS[i];
+      out.push({ level: lv.level, name: lv.name, short: lv.short, style: lv.style, styleNote: lv.styleNote, desc: lv.desc,
+        thinkMs: think, depth: lv.depth, topK: lv.topK, noise: lv.noise });
+    }
+    return out;
+  }
+  function aiPresetCardHtml() {
+    var cur = state.setup.difficulty;
+    var list = aiPresetList();
+    var thinkTxt = ((HS.AI_THINK_MS || 380) / 1000).toFixed(2);
+    var h = '<div class="card ai-preset-card" id="aiPresetCard" aria-label="AI 난이도 프리셋 설명">' +
+      '<div class="card-head sec-head"><span>🤖 AI 프리셋 설명</span><span class="sec-sub">착수 사고 ' + thinkTxt + '초 · 탐색 계산</span></div>' +
+      '<div class="aip-list">';
+    for (var i = 0; i < list.length; i++) {
+      var p = list[i];
+      h += '<div class="aip-row' + (p.level === cur ? ' on' : '') + '" data-lv="' + p.level + '">' +
+        '<div class="aip-top"><b>' + esc(p.name) + '</b><span>' + esc(p.style) + '</span>' +
+        '<em>사고 ' + (p.thinkMs / 1000).toFixed(2) + '초 · 탐색 깊이 ' + p.depth + ' · 후보 ' + p.topK + '</em></div>' +
+        '<p class="aip-desc">' + esc(p.styleNote) + ' · 흔들림(실수 확률) ' + p.noise + '%</p></div>';
+    }
+    h += '</div><p class="aip-note">AI는 기기 안에서 착수 전 ' + thinkTxt + '초 동안 생각한 뒤 계산합니다. 난이도가 높을수록 탐색 깊이와 후보 수가 늘고 흔들림이 줄어듭니다. 실제 대국 중 사고 시간도 상태줄에 표시됩니다.</p></div>';
+    return h;
+  }
+
+  /* ─────────────────────────────── 18차(v15): 계가 상세 리포트 */
+  function scoreBreakdown(rec) {
+    if (!rec) return null;
+    var res = rec.result || {};
+    if (res.reason !== 'score') return null;
+    var bd = res.breakdown;
+    if (bd && typeof bd === 'object' && typeof bd.terrB === 'number' && typeof bd.terrW === 'number') {
+      var pb = (typeof bd.prisonersB === 'number') ? bd.prisonersB : 0;
+      var pw = (typeof bd.prisonersW === 'number') ? bd.prisonersW : 0;
+      var km = (typeof bd.komi === 'number') ? bd.komi : (rec.komi || 0);
+      return { terrB: bd.terrB, terrW: bd.terrW, deadB: bd.deadB || 0, deadW: bd.deadW || 0, prisonersB: pb, prisonersW: pw, komi: km,
+        black: bd.terrB + pb, white: bd.terrW + pw + km, hasBars: true };
+    }
+    /* 옛 기보(구성 요소가 저장되지 않은 기록)는 수순을 되짚어 같은 공식으로 복원 */
+    try {
+      var g = HS.replayPosition(rec, (rec.moves || []).length);
+      var dead = HS.estimateDead(g.board, g.size);
+      var sc = HS.computeScore(g.board, g.size, dead, rec.komi, g.capturedBy);
+      return { terrB: sc.terrB, terrW: sc.terrW, deadB: sc.deadB, deadW: sc.deadW, prisonersB: sc.prisonersB, prisonersW: sc.prisonersW, komi: sc.komi,
+        black: sc.black, white: sc.white, hasBars: true };
+    } catch (e) { return null; }
+  }
+  function signedScore(v) {
+    var s = fmtScore(Math.abs(v));
+    return (v < 0 ? '−' : '+') + s;
+  }
+  function resultReasonLine(rec, bd) {
+    var res = (rec && rec.result) || {};
+    var w = res.winner;
+    var side = w === 1 ? '흑' : w === 2 ? '백' : '';
+    if (res.reason === 'resign') return side + ' 불계승 — ' + (w === 1 ? '백' : '흑') + '이 돌을 거두어(기권) 승부가 갈렸습니다.';
+    if (res.reason === 'timeout') return side + ' 시간승 — ' + (w === 1 ? '백' : '흑') + '이 초읽기 제한 시간을 넘겨 승부가 갈렸습니다.';
+    if (!bd) return res.label || '대국 종료';
+    var dif = bd.black - bd.white;
+    if (w === 0 || Math.abs(dif) < 0.01) {
+      return '무승부 — 흑 ' + fmtScore(bd.black) + '집 · 백 ' + fmtScore(bd.white) + '집으로 덤까지 합쳐 정확히 같았습니다.';
+    }
+    var td = bd.terrB - bd.terrW, pd = bd.prisonersB - bd.prisonersW;
+    var parts = '집 ' + signedScore(td) + ' · 사석 ' + signedScore(pd) + ' · 덤 −' + fmtScore(bd.komi) + ' → 합계 ' + signedScore(dif);
+    var cause;
+    if (w === 1) {
+      if (dif <= 2 && bd.komi >= 6) cause = '덤 ' + fmtScore(bd.komi) + '집을 내주고도 반집~2집 차로 버텨낸 접전';
+      else if (td >= pd && td > 0) cause = '흑이 집에서 ' + fmtScore(td) + '집 앞선 것이 결정적';
+      else if (pd > 0) cause = '흑이 사석에서 ' + fmtScore(pd) + '점 앞선 것이 결정적';
+      else cause = '흑이 끝까지 리드를 지킨 한 판';
+    } else {
+      if (Math.abs(td) >= Math.abs(pd) && td < 0) cause = '백이 집에서 ' + fmtScore(-td) + '집 앞선 것이 결정적';
+      else if (pd < 0) cause = '백이 사석에서 ' + fmtScore(-pd) + '점 앞선 것이 결정적';
+      else if (bd.komi > 0) cause = '백이 덤 ' + fmtScore(bd.komi) + '집을 더해 역전한 한 판';
+      else cause = '백이 막판에 앞선 것이 결정적';
+    }
+    return (res.label || (side + ' 승')) + ' — ' + parts + '. ' + cause + '.';
+  }
+  function resultScoreReportHtml(rec) {
+    var bd = scoreBreakdown(rec);
+    var res = (rec && rec.result) || {};
+    var h = '<div class="score-report" id="resultScoreReport" aria-label="계가 상세 리포트">' +
+      '<div class="srp-head"><span>🧮 계가 상세 리포트</span><small>' + (bd ? '집 · 사석 · 덤' : '대국 종료 기록') + '</small></div>';
+    if (bd) {
+      var scale = Math.max(bd.black, bd.white, 1);
+      var pctOf = function (v) { return Math.max(0, Math.round(v / scale * 1000) / 10); };
+      h += '<div class="srp-row b">' +
+        '<span class="srp-lab"><span class="stone-dot b"></span>흑<b id="srpBlackTotal">' + fmtScore(bd.black) + '</b></span>' +
+        '<span class="srp-bar" role="img" aria-label="흑 집 ' + bd.terrB + ' 사석 ' + bd.prisonersB + '"><i class="seg-terr" style="width:' + pctOf(bd.terrB) + '%"></i><i class="seg-pris" style="width:' + pctOf(bd.prisonersB) + '%"></i></span>' +
+        '<span class="srp-nums"><span>집 <b id="srpTerrB">' + fmtScore(bd.terrB) + '</b></span><span>사석 <b id="srpPrisB">' + fmtScore(bd.prisonersB) + '</b></span><span>합계 <b>' + fmtScore(bd.black) + '</b></span></span></div>';
+      h += '<div class="srp-row w">' +
+        '<span class="srp-lab"><span class="stone-dot w"></span>백<b id="srpWhiteTotal">' + fmtScore(bd.white) + '</b></span>' +
+        '<span class="srp-bar" role="img" aria-label="백 집 ' + bd.terrW + ' 사석 ' + bd.prisonersW + ' 덤 ' + bd.komi + '"><i class="seg-terr" style="width:' + pctOf(bd.terrW) + '%"></i><i class="seg-pris" style="width:' + pctOf(bd.prisonersW) + '%"></i><i class="seg-komi" style="width:' + pctOf(bd.komi) + '%"></i></span>' +
+        '<span class="srp-nums"><span>집 <b id="srpTerrW">' + fmtScore(bd.terrW) + '</b></span><span>사석 <b id="srpPrisW">' + fmtScore(bd.prisonersW) + '</b></span><span>덤 <b id="srpKomi">' + fmtScore(bd.komi) + '</b></span><span>합계 <b>' + fmtScore(bd.white) + '</b></span></span></div>';
+      h += '<div class="srp-legend"><span><i style="background:#e9b860"></i><span class="lg-t">집</span></span><span><i style="background:#e07a3a"></i><span class="lg-t">사석</span></span><span><i style="background:#58c8e8"></i><span class="lg-t">덤</span></span>' +
+        (bd.deadB + bd.deadW > 0 ? '<span class="lg-t">사석에 포함된 사석 판정 돌 ' + (bd.deadB + bd.deadW) + '점</span>' : '') + '</div>';
+    } else {
+      h += '<p class="srp-noscore">' + (res.reason === 'resign' ? '기권으로 끝나 계가(집 계산)는 진행되지 않았습니다.' : (res.reason === 'timeout' ? '시간 초과로 끝나 계가는 진행되지 않았습니다.' : '계가 기록이 없습니다.')) + '</p>';
+    }
+    h += '<p class="srp-reason" id="srpReason">📌 ' + esc(resultReasonLine(rec, bd)) + '</p></div>';
+    return h;
+  }
+
   function renderHome() {
     var st = state.setup;
     var h = '<section class="home">';
@@ -5130,6 +5456,8 @@ button { font-family: inherit; color: inherit; }
       '<p class="hero-sub">9·13·19줄 · 한국 룰 계가 · 사활 12선 · 기보 복기까지</p></div></div>';
 
     h += dailyChallengeCardHtml();
+    /* 18차(v15): 기력 성장 레벨/경험치 바 (hs:xp) */
+    h += xpCardHtml();
 
     var sv = state.savedGame;
     if (sv && sv.moves) {
@@ -5181,6 +5509,8 @@ button { font-family: inherit; color: inherit; }
       }
       h += '</div>';
       h += '<p class="hint-line style-note" id="aiStyleNote">' + esc(HS.AI_LEVELS[st.difficulty - 1].desc) + ' · <b>' + esc(HS.AI_LEVELS[st.difficulty - 1].style) + '</b> — ' + esc(HS.AI_LEVELS[st.difficulty - 1].styleNote) + '</p>';
+      /* 18차(v15): AI 착수 사고 시간/난이도 프리셋 설명 카드 */
+      h += aiPresetCardHtml();
       /* 14차(v11): AI 기력 추천 + 난이도 자동 조절 안내 */
       var rec = HS.recommendDifficulty(state.stats);
       var recLv = HS.aiLevel(rec.level);
@@ -5390,6 +5720,30 @@ button { font-family: inherit; color: inherit; }
     if (g.phase === 'play' || g.phase === 'scoring') {
       h += '<div class="status-line ' + ntype + '">' + esc(statusText) +
         ((g.phase === 'play' && state.gameByo > 0) ? '<span class="byo-chip" id="byoChip">⏱ ' + byoLeftSec() + '초</span>' : '') + '</div>';
+      /* 18차(v15): 대국 중 마지막 1수 / 형세 판단 원탭 토글 HUD
+         (착수 확인 바가 열려 화면이 좁아질 때는 숨겨 확인 바가 화면 안에 들어오게 한다) */
+      var showHudToggles = state.pending < 0;
+      var lastOn = (state.settings.lastMark !== false);
+      var posOn = !!state.settings.posHud;
+      if (showHudToggles) {
+        h += '<div class="hud-toggles" id="hudToggles" role="group" aria-label="대국 HUD 토글">' +
+          '<button class="hud-toggle' + (lastOn ? ' on' : '') + '" type="button" data-act="hud-last" id="hudLastToggle" aria-pressed="' + (lastOn ? 'true' : 'false') + '">🔴 마지막 1수 ' + (lastOn ? 'ON' : 'OFF') + '</button>' +
+          '<button class="hud-toggle' + (posOn ? ' on' : '') + '" type="button" data-act="hud-pos" id="hudPosToggle" aria-pressed="' + (posOn ? 'true' : 'false') + '">📊 형세 판단 ' + (posOn ? 'ON' : 'OFF') + '</button></div>';
+        var lmi2 = g.lastMoveInfo ? g.lastMoveInfo() : null;
+        if (lastOn || posOn) {
+          h += '<div class="hud-info" id="hudInfo">';
+          if (lastOn) {
+            var lastTxt = lmi2 ? (colorName(lmi2.color) + ' ' + HS.coordLabel(g.size, lmi2.p) + ' · ' + g.moves.length + '수' + (lmi2.cap > 0 ? ' · 따냄 ' + lmi2.cap : '')) : '아직 착수 없음';
+            h += '<span class="hud-chip" id="lastMoveChip">🔴 마지막 수 <b>' + esc(lastTxt) + '</b></span>';
+          }
+          if (posOn) {
+            var est = (g.phase === 'scoring' && sc) ? { blackPct: Math.round(sc.black / ((sc.black + sc.white) || 1) * 100), lead: sc.diff } : HS.estimatePosition(g);
+            var leadTxt = est.lead > 1.5 ? ('흑이 약 ' + fmtScore(est.lead) + '집 앞선 형세') : (est.lead < -1.5 ? ('백이 약 ' + fmtScore(-est.lead) + '집 앞선 형세') : '팽팽한 형세');
+            h += '<span class="hud-chip judge" id="posJudgeChip">📊 형세 <b>흑 ' + est.blackPct + '% · ' + esc(leadTxt) + '</b></span>';
+          }
+          h += '</div>';
+        }
+      }
       /* 8차: 실시간 형세 판단 바 (금박 테두리·광택 막대) */
       var bp;
       if (g.phase === 'scoring' && sc) {
@@ -6081,6 +6435,16 @@ button { font-family: inherit; color: inherit; }
         '<div class="result-headline">' + esc(res.label || '') + '</div>' +
         '<div class="result-sub">' + esc(sub) + '</div>' +
         '<div class="result-detail">' + esc(detail) + '</div>' +
+        /* 18차(v15): 계가 상세 리포트 — 흑/백 집·사석·덤 시각 막대 + 승패 사유 한 줄 */
+        resultScoreReportHtml(rec) +
+        /* 18차(v15): 대국으로 얻은 기력 경험치 */
+        (rec.xp ? (function () {
+          var xp = rec.xp;
+          return '<div class="xp-gain-card" id="resultXp"><div class="xp-gain-head"><span>🎋 기력 경험치</span><b id="resultXpGain">+' + fmt(xp.gained) + ' XP</b></div>' +
+            (xp.leveled ? '<div class="xp-up" id="xpLevelUp">⬆ 레벨 업! Lv.' + xp.levelBefore + ' → Lv.' + xp.levelAfter + ' · ' + esc(xp.title) + '</div>' : '') +
+            '<div class="xp-bar" id="resultXpBar"><i style="width:' + xp.pct + '%"></i></div>' +
+            '<div class="xp-meta"><span>Lv.' + xp.level + ' · ' + esc(xp.title) + '</span><span>' + xp.xp + ' / ' + xp.need + ' XP</span></div></div>';
+        })() : '') +
         '<div class="fb-card" id="resultFeedback"><div class="fb-head"><span>📝 한 줄 기력 리포트</span><b class="fb-tag" id="fbTag">' + esc(fbk.tag) + '</b></div>' +
         '<p class="fb-line" id="fbLine">' + esc(fbk.line) + '</p>' +
         '<button class="fb-copy" type="button" data-act="feedback-share" id="fbCopyBtn">📋 한 줄 공유 복사</button></div>' +
@@ -6152,6 +6516,8 @@ button { font-family: inherit; color: inherit; }
         ((state.dailySolved && p.id === HS.dailyPuzzleId(now())) ? '<div class="solved-challenge" id="solvedChallenge">📅 오늘의 사활 챌린지 완료 · 🔥 연속 ' + state.dailySolved.streak + '일' + (state.dailySolved.changed ? ' (스트릭 +1)' : ' (오늘 이미 완료)') + '</div>' : '') +
         ((state.blitz && state.blitz.active) ? '<div class="solved-challenge" id="solvedBlitz">⏱ 타임어택 정답 ' + state.blitz.solved + '문제 · 남은 시간 ' + Math.floor(blitzLeftSec() / 60) + ':' + pad2(blitzLeftSec() % 60) + '</div>' : '') +
         '<div class="sheet-body">' + esc(p.success) + '</div>' +
+        /* 18차(v15): 사활 풀이 기력 경험치 */
+        (sh.xp ? '<div class="solved-xp" id="solvedXp">🎋 기력 +' + fmt(sh.xp.gained) + ' XP' + (sh.xp.leveled ? ' · ⬆ 레벨 업 Lv.' + sh.xp.levelAfter + ' (' + esc(sh.xp.title) + ')' : '') + '</div>' : '') +
         (p.note ? '<div class="sheet-note">' + esc(p.note) + '</div>' : '') +
         '<div class="sheet-actions">' +
         ((state.blitz && state.blitz.active) ? '<button class="btn-primary" data-act="pz-next">다음 문제로 계속 →</button>' : (nid ? '<button class="btn-primary" data-act="pz-next">다음 문제</button>' : '')) +
@@ -6231,8 +6597,10 @@ button { font-family: inherit; color: inherit; }
     var st = state.settings;
     if (state.screen === 'game' && state.game) {
       var g = state.game;
+      /* 18차(v15): 마지막 1수 표시 토글(lastMark) — 끄면 판의 마지막 수 표식을 숨긴다 */
+      var lastShown = (state.settings.lastMark === false) ? -1 : g.lastMove;
       var view = {
-        size: g.size, board: g.board, lastMove: g.lastMove,
+        size: g.size, board: g.board, lastMove: lastShown,
         pending: state.pending, turnColor: g.turn, hint: state.hintMove,
         gold: (state.goldMove >= 0 ? { p: state.goldMove, t0: state.goldT0 || 0 } : null),
         showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
@@ -6482,6 +6850,7 @@ button { font-family: inherit; color: inherit; }
     if (state.aiTimer) return;
     state.aiThinking = true;
     var myGame = g;
+    var thinkStart = now();
     state.aiTimer = global.setTimeout(function () {
       state.aiTimer = null;
       state.aiThinking = false;
@@ -6492,6 +6861,8 @@ button { font-family: inherit; color: inherit; }
         return;
       }
       var res = HS.AI.choose(cur, cur.difficulty, cur.turn);
+      /* 18차(v15): AI 착수 사고 시간 실측 (대기 + 계산) */
+      state.lastAiThinkMs = Math.max(0, now() - thinkStart);
       if (res.p < 0) {
         doPass(true);
         return;
@@ -6506,7 +6877,7 @@ button { font-family: inherit; color: inherit; }
       state.goldMove = -1;
       state.goldWhy = '';
       var label = HS.coordLabel(cur.size, res.p);
-      var baseText = 'AI가 ' + label + '에 두었습니다.';
+      var baseText = 'AI가 ' + label + '에 두었습니다. (사고 ' + (state.lastAiThinkMs / 1000).toFixed(2) + '초)';
       state.notice = null;
       if (mv.cap > 0) {
         SFX.capture(mv.cap, 3 - cur.turn);
@@ -6529,7 +6900,7 @@ button { font-family: inherit; color: inherit; }
       /* 15차(v12): AI 착수 후 사람 차례 초읽기 리셋 */
       resetTurnClock();
       render();
-    }, 380);
+    }, HS.AI_THINK_MS || 380);
   }
 
   function handleAfterHumanPlay(g, res, p) {
@@ -6647,8 +7018,11 @@ button { font-family: inherit; color: inherit; }
     /* 17차(v14): 한 줄 기력 리포트 저장 */
     state.lastRec = rec || null;
     state.lastFeedback = rec ? HS.gameFeedback(rec) : null;
+    /* 18차(v15): 기력 성장 경험치 반영 · 레벨업 알림 */
+    state.xp = HS.loadXp();
     state.sheet = { kind: 'result', rec: rec };
     render();
+    if (rec && rec.xp && rec.xp.leveled) toast('⬆ 기력 레벨 업 · Lv.' + rec.xp.levelAfter + ' (' + rec.xp.title + ')');
   }
 
   function finalizeScoring() {
@@ -6887,8 +7261,13 @@ button { font-family: inherit; color: inherit; }
         if ((pz.hintsUsed || 0) === 0 && (pz.wrongCount || 0) === 0) state.blitz.perfect = (state.blitz.perfect || 0) + 1;
         state.blitz.solvedIds.push(pz.id);
       }
-      state.sheet = { kind: 'solved', puzzle: pz.p, hints: pz.hintsUsed || 0, wrong: pz.wrongCount || 0 };
+      /* 18차(v15): 사활 풀이 기력 경험치(hs:xp) — 무결점 18 · 일반 10 */
+      var pzPerfect = ((pz.hintsUsed || 0) === 0 && (pz.wrongCount || 0) === 0);
+      var pzXp = null;
+      try { pzXp = HS.recordPuzzleXp(pzPerfect, now()); state.xp = HS.loadXp(); } catch (e3) { pzXp = null; }
+      state.sheet = { kind: 'solved', puzzle: pz.p, hints: pz.hintsUsed || 0, wrong: pz.wrongCount || 0, xp: pzXp };
       render();
+      if (pzXp && pzXp.leveled) toast('⬆ 기력 레벨 업 · Lv.' + pzXp.levelAfter + ' (' + pzXp.title + ')');
       return;
     }
     state.pzFeedback = { type: 'info', text: res.reply >= 0 ? ('상대가 ' + HS.coordLabel(pz.size, res.reply) + '로 응수했습니다.') : '상대가 응수할 수 없어 한 수 쉽니다. 계속 이어서 두세요.' };
@@ -7200,6 +7579,21 @@ button { font-family: inherit; color: inherit; }
       }
       case 'trend-toggle': {
         state.settings.trend = !state.settings.trend;
+        HS.saveSettings(state.settings);
+        SFX.tick();
+        render();
+        return;
+      }
+      /* 18차(v15): 대국 중 마지막 1수 / 형세 판단 원탭 토글 */
+      case 'hud-last': {
+        state.settings.lastMark = (state.settings.lastMark === false);
+        HS.saveSettings(state.settings);
+        SFX.tick();
+        render();
+        return;
+      }
+      case 'hud-pos': {
+        state.settings.posHud = !state.settings.posHud;
         HS.saveSettings(state.settings);
         SFX.tick();
         render();
@@ -7767,7 +8161,12 @@ button { font-family: inherit; color: inherit; }
     boardView: boardView,
     /* 17차(v14): 복기 자동 재생 간격(1×/2× ms)·핵심 수 계산 노출 */
     replayIntervalMs: replayIntervalMs,
-    computeReplayKeys: computeReplayKeys
+    computeReplayKeys: computeReplayKeys,
+    /* 18차(v15): 계가 상세 리포트 · AI 프리셋 목록 노출 */
+    scoreBreakdown: scoreBreakdown,
+    resultReasonLine: resultReasonLine,
+    resultScoreReportHtml: resultScoreReportHtml,
+    aiPresetList: aiPresetList
   };
 
   if (doc && doc.readyState === 'complete') boot();

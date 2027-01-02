@@ -1,4 +1,4 @@
-/* 아덴 크로니클 — 서비스 워커 (앱 셸 오프라인 캐시) · Play Store 빌드 v20-playstore
+/* 아덴 크로니클 — 서비스 워커 (앱 셸 오프라인 캐시) · Play Store 빌드 v21-playstore
  *
  * · 설치는 https / localhost 웹 호스팅에서만 조용히 등록된다. (Capacitor 앱 번들에서는 등록 안 함)
  * · 설치 시 앱 셸(HTML·매니페스트·아이콘·법적 고지 페이지)을 캐시해 인터넷 없이도 게임을 열 수 있습니다.
@@ -8,7 +8,7 @@
  * · 파일을 크게 바꿨다면 아래 CACHE_VERSION을 올려 주세요.
  */
 const CACHE_PREFIX = 'aden-chronicle-';
-const CACHE_VERSION = 'v20-playstore';
+const CACHE_VERSION = 'v21-playstore';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const APP_SHELL = [

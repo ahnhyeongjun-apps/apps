@@ -1599,6 +1599,61 @@ a { color: inherit; }
   .dust-btn { font-size: 10.5px; }
   .season-name { font-size: 10.5px; }
 }
+
+/* ===== 18차(v19) 전설의 무기 강화소 — 전설/신화 오라 · 망치 스파크/슬로모 · 시뮬레이션 히스토그램 · 명예의 전당 ===== */
+.rank-badge { display: inline-flex; align-items: center; margin-left: 6px; padding: 1px 7px 2px; border-radius: 999px; font-family: "Galmuri11", monospace; font-size: 10px; font-weight: 700; letter-spacing: .02em; vertical-align: 1px; white-space: nowrap; }
+.rank-badge.legend { color: #2a1a00; background: linear-gradient(180deg, #fff3c4, #ffd166 60%, #d99a2b); border: 1px solid #fff0c0; box-shadow: 0 0 8px rgba(255, 205, 90, .55); }
+.rank-badge.mythic { color: #ffffff; background: linear-gradient(135deg, #5a2bb8 0%, #b53fd4 45%, #1f7fb8 100%); border: 1px solid #ffd6f5; box-shadow: 0 0 10px rgba(255, 120, 230, .6); text-shadow: 0 1px 1px rgba(0, 0, 0, .8); }
+.rank-badge[hidden] { display: none; }
+.rank-chip { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; width: fit-content; max-width: 100%; padding: 3px 9px 4px; border-radius: 8px; font-family: "Galmuri11", monospace; font-size: 10.5px; font-weight: 700; line-height: 1.35; }
+.rank-chip.legend { color: #2a1a00; background: linear-gradient(180deg, #fff3c4, #ffd166 60%, #e0a53e); border: 1px solid #fff0c0; box-shadow: 0 0 10px rgba(255, 205, 90, .45); }
+.rank-chip.mythic { color: #ffffff; background: linear-gradient(135deg, #4a1fa0 0%, #a636c8 48%, #176e9f 100%); border: 1px solid #ffd6f5; box-shadow: 0 0 12px rgba(255, 120, 230, .5); text-shadow: 0 1px 1px rgba(0, 0, 0, .85); }
+.rank-chip[hidden] { display: none; }
+/* 시뮬레이션 히스토그램 */
+.simhist-card .simhist-head, .simhist-chart { width: 100%; }
+.simhist-info { font-family: "Galmuri11", monospace; font-size: 11.5px; color: #d9c9b4; line-height: 1.45; margin-bottom: 7px; }
+.simhist-info b { color: #fff0d2; }
+.simhist-chart { display: flex; flex-direction: column; gap: 5px; }
+.simhist-row { display: grid; grid-template-columns: 52px minmax(0, 1fr) 84px; align-items: center; gap: 7px; }
+.simhist-lab { font-family: "Galmuri11", monospace; font-size: 11.5px; color: #f0e6d6; white-space: nowrap; }
+.simhist-track { position: relative; height: 16px; border-radius: 5px; background: rgba(4, 3, 8, .78); border: 1px solid rgba(255, 214, 150, .22); overflow: hidden; }
+.simhist-fill { display: block; height: 100%; width: 0%; border-radius: 4px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45); transition: width .25s ease; }
+.simhist-row.great .simhist-fill { background: linear-gradient(90deg, #c98a12, #ffd23f 70%, #fff3c4); }
+.simhist-row.success .simhist-fill { background: linear-gradient(90deg, #1f8a4c, #4fdc8c 70%, #c8ffe0); }
+.simhist-row.maintain .simhist-fill { background: linear-gradient(90deg, #5b6580, #98a4bd 70%, #d8e0ee); }
+.simhist-row.drop .simhist-fill { background: linear-gradient(90deg, #b5560c, #ff9a4a 70%, #ffd8b8); }
+.simhist-row.destroy .simhist-fill { background: linear-gradient(90deg, #9c1a22, #f2555f 70%, #ffc2c2); }
+.simhist-row.protected .simhist-fill { background: linear-gradient(90deg, #1f7fa8, #58d6ff 70%, #d8f8ff); }
+.simhist-val { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #fff0d2; text-align: right; white-space: nowrap; }
+.simhist-val small { display: block; font-size: 9.5px; color: #c9b9a6; }
+.simhist-empty { margin: 2px 0 4px; font-family: "Galmuri11", monospace; font-size: 12px; color: #cbb99f; line-height: 1.5; }
+.simhist-stale { margin: 0 0 6px; padding: 5px 8px; border-radius: 7px; background: rgba(60, 44, 10, .72); border: 1px solid rgba(255, 214, 130, .5); font-family: "Galmuri11", monospace; font-size: 11px; color: #ffe9b8; line-height: 1.45; }
+.simhist-btn { width: 100%; min-height: 42px; margin-top: 9px; border-radius: 10px; border: 1px solid #ffe9b8; background: linear-gradient(180deg, #ffe066 0%, #e8a33a 62%, #a86a1a 100%); color: #241400; font-family: "Galmuri11", monospace; font-size: 13.5px; font-weight: 700; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 3px 0 rgba(60, 30, 0, .65); }
+.simhist-btn:active { transform: translateY(2px); }
+.simhist-btn[disabled] { filter: grayscale(.7) brightness(.72); }
+.simhist-foot { margin: 8px 0 0; font-family: "Galmuri11", monospace; font-size: 11px; color: #c9b9a4; line-height: 1.5; }
+/* 명예의 전당 */
+.hof-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.hof-row { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 9px; background: rgba(8, 5, 12, .68); border: 1px solid rgba(255, 214, 150, .22); }
+.hof-row.r1 { border-color: rgba(255, 224, 122, .72); background: linear-gradient(180deg, rgba(58, 44, 14, .82), rgba(20, 14, 6, .86)); }
+.hof-row.r2 { border-color: rgba(206, 220, 240, .55); }
+.hof-row.r3 { border-color: rgba(214, 150, 96, .55); }
+.hof-rank { font-family: "Press Start 2P", monospace; font-size: 10px; color: #ffd98a; text-align: center; }
+.hof-main { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hof-name { font-family: "Galmuri11", monospace; font-size: 12.5px; font-weight: 700; color: #fff0d2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hof-meta { font-family: "Galmuri11", monospace; font-size: 10.5px; color: #d0bda6; line-height: 1.4; }
+.hof-meta > span { display: inline-block; white-space: nowrap; margin-right: 4px; }
+.hof-meta b { color: #ffe9a8; font-weight: 700; }
+.hof-power { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700; color: #ffe066; white-space: nowrap; }
+.hof-power small { display: block; font-family: "Galmuri11", monospace; font-size: 9.5px; font-weight: 400; color: #d0bda6; }
+.hof-empty { margin: 0; padding: 8px 4px; text-align: center; font-family: "Galmuri11", monospace; font-size: 12px; color: #cbb99f; line-height: 1.5; }
+.hof-foot { margin: 8px 0 0; font-family: "Galmuri11", monospace; font-size: 11px; color: #c9b9a4; line-height: 1.5; }
+@media (max-width: 360px) {
+  .simhist-row { grid-template-columns: 44px minmax(0, 1fr) 76px; gap: 5px; }
+  .simhist-lab { font-size: 10.5px; }
+  .hof-power { font-size: 11.5px; }
+}
+/* ===== 18차(v19) END ===== */
 </style>
 </head>
 <body>
@@ -1623,7 +1678,7 @@ a { color: inherit; }
     <div class="hud" id="forgeHud">
       <div>
         <div class="hud-lv"><span class="hud-plus">+</span><span id="hudLv">0</span></div>
-        <div class="hud-tier" id="hudTier">녹슨 수련검</div>
+        <div class="hud-tier"><span id="hudTier">녹슨 수련검</span><span class="rank-badge" id="rankBadge" hidden></span></div>
       </div>
       <button type="button" class="share" id="shareBtn" data-act="share" aria-label="현재 무기와 강화 단계를 공유하기">↗ 자랑하기</button>
     </div>
@@ -1657,6 +1712,7 @@ a { color: inherit; }
           <span class="lvbig" id="lvBig">+0</span>
           <div class="hero-txt">
             <div class="tiername" id="tierName">녹슨 수련검</div>
+            <div class="rank-chip" id="rankChip" hidden></div>
             <div class="herosub" id="tierSub">1단계 진화 · 녹슨</div>
           </div>
         </div>
@@ -1792,11 +1848,27 @@ a { color: inherit; }
         <div class="st-streak" id="statsStreak">연속 성공 0 · 최고 0 · 최다 연속 파괴 0</div>
       </div>
 
+      <!-- 18차(v19): 명예의 전당 — 최고 강화 무기 Top 5 아카이브 (wf:hof) -->
+      <div class="card hof-card" id="hofCard" aria-label="명예의 전당">
+        <div class="card-head"><span>🏛 명예의 전당</span><span class="costline" id="hofCount">기록 0개</span></div>
+        <ol class="hof-list" id="hofList"></ol>
+        <p class="hof-foot" id="hofFoot">무기별 최고 강화 기록을 Top 5까지 보관합니다. 날짜 · 그 강화의 성공 확률 · 누적 성공률 · 전투력을 함께 남깁니다.</p>
+      </div>
+
       <!-- 13차(v14): 강화 기대값 시뮬레이션 — 구간별 기대 시도·기대 골드·보호석 효과 미리보기 -->
       <div class="card sim-card" id="simCard" aria-label="강화 기대값 시뮬레이션">
         <div class="card-head"><span>🔮 강화 기대값</span><span class="costline" id="simNote">보호석 OFF</span></div>
         <div class="sim-table" id="simTable" role="table" aria-label="구간별 기대 시도 횟수와 기대 골드"></div>
         <p class="sim-foot" id="simFoot">현재 확률표와 보호석 동작을 마르코프 기대값으로 계산한 값입니다. 실제 결과는 확률에 따라 달라집니다.</p>
+      </div>
+
+      <!-- 18차(v19): 강화 확률 시뮬레이션 히스토그램 — 1000회 분포 막대 (wf:sim) -->
+      <div class="card simhist-card" id="simHistCard" aria-label="강화 확률 시뮬레이션 히스토그램">
+        <div class="card-head"><span>🎲 시뮬레이션 분포</span><span class="costline" id="simHistNote">1000회 분포</span></div>
+        <div class="simhist-info" id="simHistInfo"></div>
+        <div class="simhist-chart" id="simHist" aria-label="1000회 강화 결과 분포 막대"></div>
+        <button class="simhist-btn" type="button" id="btnSimRun" data-act="simRun">🎲 1000회 시뮬레이션 실행</button>
+        <p class="simhist-foot" id="simHistFoot">현재 강화 단계의 실제 확률표와 켜 둔 보호석·확정 보호제를 그대로 굴려 1000회 결과 분포를 막대로 보여 줍니다. 결과는 <b>wf:sim</b>에 저장됩니다.</p>
       </div>
 
       <!-- 15차(v16): 대장간 업적 6종 + 보상 수령 (wf:ach) -->
@@ -1981,7 +2053,9 @@ var K = {
   /* 16차(v17): 룬 각인 · 대장장이 환생 */
   runes: 'wf:runes', rebirth: 'wf:rebirth',
   /* 17차(v18): 대장간 제련석·여분 장비 · 시즌 목표 퀘스트 */
-  dust: 'wf:dust', season: 'wf:season'
+  dust: 'wf:dust', season: 'wf:season',
+  /* 18차(v19): 시뮬레이션 히스토그램 · 명예의 전당 */
+  sim: 'wf:sim', hof: 'wf:hof'
 };
 var LUCK_MAX = 5;        /* 연속 실패 1회 = 성공 확률 +1%p · 최대 +5%p */
 var HIST_CAP = 60;       /* 강화 이력 보관 줄 수 */
@@ -2130,6 +2204,21 @@ function dayNum(key) {
 var TIER_COUNT = TIER_NAMES.length;   /* 11 */
 function tierOf(lv) { return Math.min(TIER_COUNT - 1, Math.floor(lv / 10)); }
 function tierName(w, lv) { return TIER_NAMES[tierOf(lv)][w]; }
+/* 18차(v19): 전설(+80~+99) / 신화(+100) 무기 등급 — 전용 오라·배지 */
+var WEAPON_RANKS = {
+  legend: { id: 'legend', name: '전설', icon: '✦' },
+  mythic: { id: 'mythic', name: '신화', icon: '✵' }
+};
+function weaponRank(lv) {
+  var t = tierOf(lv);
+  if (t >= 10) return 'mythic';
+  if (t >= 8) return 'legend';
+  return 'none';
+}
+function rankInfo(lv) {
+  var r = weaponRank(lv);
+  return r === 'none' ? null : WEAPON_RANKS[r];
+}
 function nextTierAt(lv) {
   var t = tierOf(lv);
   return t >= TIER_COUNT - 1 ? null : TIER_MIN[t + 1];
@@ -2947,6 +3036,226 @@ function cmpRows(c) {
 }
 
 /* ---------------- state & persistence ---------------- */
+
+/* ============================================================
+   18차(v19): 몬테카를로 시뮬레이션 히스토그램(wf:sim) · 명예의 전당(wf:hof)
+   ============================================================ */
+var SIM_RUNS = 1000;
+var SIM_ORDER = ['great', 'success', 'maintain', 'drop', 'destroy', 'protected'];
+var SIM_LABELS = { great: '대성공', success: '성공', maintain: '유지', drop: '하락', destroy: '파괴', protected: '보호' };
+function defaultSim() {
+  return { v: 1, date: '', ts: 0, lv: 0, w: 'sword', n: 0, bless: false, protect: false, ward: false, luck: 0,
+    counts: { great: 0, success: 0, maintain: 0, drop: 0, destroy: 0, protected: 0 } };
+}
+function sanitizeSim(raw) {
+  var d = defaultSim();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return d;
+  var c = (raw.counts && typeof raw.counts === 'object' && !Array.isArray(raw.counts)) ? raw.counts : null;
+  if (!c) return d;
+  var out = defaultSim();
+  var sum = 0;
+  for (var i = 0; i < SIM_ORDER.length; i++) {
+    var k = SIM_ORDER[i];
+    var v = pnum(c[k], 0);
+    out.counts[k] = clamp(Math.floor(v), 0, SIM_RUNS);
+    sum += out.counts[k];
+  }
+  if (sum <= 0) return d;
+  out.n = sum;
+  out.lv = clamp(Math.floor(pnum(raw.lv, 0)), 0, MAX_LV);
+  out.w = WEAPON_ORDER.indexOf(raw.w) >= 0 ? raw.w : 'sword';
+  out.bless = raw.bless === true;
+  out.protect = raw.protect === true;
+  out.ward = raw.ward === true;
+  out.luck = clamp(Math.floor(pnum(raw.luck, 0)), 0, LUCK_MAX);
+  out.date = (typeof raw.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.date)) ? raw.date : '';
+  out.ts = (typeof raw.ts === 'number' && isFinite(raw.ts) && raw.ts > 0) ? Math.floor(raw.ts) : 0;
+  return out;
+}
+function simTotal(sim) {
+  var n = 0;
+  if (!sim || !sim.counts) return 0;
+  for (var i = 0; i < SIM_ORDER.length; i++) n += (sim.counts[SIM_ORDER[i]] || 0);
+  return n;
+}
+/* 이론 분포(%) — ratesFor + 보호석/확정 보호제 전환 규칙을 그대로 적용 */
+function simExpectedPct(lv, bless, protect, ward, luck) {
+  var p = ratesFor(lv, !!bless, luck || 0);
+  var e = { great: p.great, success: p.success, maintain: p.maintain, drop: p.drop, destroy: p.destroy, protected: 0 };
+  if (ward) {
+    e.success += e.maintain + e.drop + e.destroy;
+    e.maintain = 0; e.drop = 0; e.destroy = 0;
+  } else if (protect) {
+    e.protected = e.drop + e.destroy;
+    e.drop = 0; e.destroy = 0;
+  }
+  return e;
+}
+function runSimulation(n, nowMs) {
+  var w = S.weapon, lv = S.lv[w];
+  if (lv >= MAX_LV) return null;
+  n = clamp(Math.floor(Number(n) || SIM_RUNS), 1, SIM_RUNS);
+  var bless = !!(UI.blessOn && S.bless > 0);
+  var protect = !!(UI.protectOn && S.protect > 0);
+  var ward = !!(UI.wardOn && S.dust && S.dust.wards > 0);
+  var luck = S.luck || 0;
+  var counts = { great: 0, success: 0, maintain: 0, drop: 0, destroy: 0, protected: 0 };
+  for (var i = 0; i < n; i++) {
+    var res = resolveEnhance(lv, bless, protect, rng(), luck, ward);
+    counts[res.outcome] = (counts[res.outcome] || 0) + 1;
+  }
+  var ts = nowMs || Date.now();
+  var sim = { v: 1, date: todayKey(ts), ts: ts, lv: lv, w: w, n: n, bless: bless, protect: protect, ward: ward, luck: luck, counts: counts };
+  S.sim = sim;
+  persist(['sim']);
+  if (typeof renderSimHistCard === 'function' && typeof el === 'function' && el('simHist')) renderSimHistCard();
+  return sim;
+}
+function renderSimHistCard() {
+  var host = el('simHist');
+  if (!host) return;
+  var info = el('simHistInfo');
+  var note = el('simHistNote');
+  var btn = el('btnSimRun');
+  var w = S.weapon, lv = S.lv[w];
+  if (btn) {
+    btn.disabled = lv >= MAX_LV;
+    btn.textContent = lv >= MAX_LV ? 'MAX 도달 — 시뮬레이션 완료' : '🎲 1000회 시뮬레이션 실행';
+  }
+  var sim = S.sim || defaultSim();
+  var total = simTotal(sim);
+  if (note) note.textContent = total > 0 ? (sim.n + '회 분포 · ' + (sim.date || '—')) : '1000회 분포';
+  if (total <= 0) {
+    if (info) info.innerHTML = '아직 시뮬레이션 기록이 없습니다. 버튼을 누르면 현재 <b>+' + lv + ' ' + wfEsc(WEAPONS[w].name) + '</b>의 확률표로 1000회를 굴립니다.';
+    host.innerHTML = '<p class="simhist-empty">대성공 · 성공 · 유지 · 하락 · 파괴(보호)가 각각 몇 번 나오는지 막대로 보여 드립니다.</p>';
+    return;
+  }
+  var exp = simExpectedPct(sim.lv, sim.bless, sim.protect, sim.ward, sim.luck);
+  var toggleTxt = [];
+  if (sim.bless) toggleTxt.push('✨ 축복');
+  if (sim.ward) toggleTxt.push('📜 보호제');
+  else if (sim.protect) toggleTxt.push('🛡 보호석');
+  if (sim.luck > 0) toggleTxt.push('🍀 행운 +' + sim.luck);
+  if (info) info.innerHTML = '<b>+' + sim.lv + ' ' + wfEsc(WEAPONS[sim.w].name) + '</b> 기준 ' + sim.n + '회 시뮬레이션' + (toggleTxt.length ? ' · ' + toggleTxt.join(' · ') : ' · 보호 OFF') + ' · wf:sim 저장됨';
+  var stale = (sim.lv !== lv || sim.w !== w);
+  var html = stale ? ('<p class="simhist-stale">저장된 결과는 +' + sim.lv + ' ' + wfEsc(WEAPONS[sim.w].name) + ' 기준입니다. 지금은 +' + lv + ' ' + wfEsc(WEAPONS[w].name) + ' — 다시 실행하면 현재 단계로 갱신됩니다.</p>') : '';
+  for (var i = 0; i < SIM_ORDER.length; i++) {
+    var k = SIM_ORDER[i];
+    var c = sim.counts[k] || 0;
+    var pct = total > 0 ? (c / total * 100) : 0;
+    var ep = exp[k] || 0;
+    if (k === 'protected' && c === 0 && ep <= 0) continue;
+    html += '<div class="simhist-row ' + k + '" data-k="' + k + '">' +
+      '<span class="simhist-lab">' + SIM_LABELS[k] + '</span>' +
+      '<span class="simhist-track"><i class="simhist-fill" style="width:' + (pct > 0 ? Math.max(2, pct) : 0).toFixed(1) + '%"></i></span>' +
+      '<span class="simhist-val">' + c + '회<small>' + pct.toFixed(1) + '% · 이론 ' + ep.toFixed(1) + '%</small></span></div>';
+  }
+  host.innerHTML = html;
+}
+
+/* ---- 명예의 전당: 최고 강화 무기 Top 5 (wf:hof) ---- */
+var HOF_CAP = 20;
+function defaultHof() { return { v: 1, list: [] }; }
+function sanitizeHof(raw) {
+  var out = defaultHof();
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw) || !Array.isArray(raw.list)) return out;
+  for (var i = 0; i < raw.list.length && out.list.length < HOF_CAP; i++) {
+    var e = raw.list[i];
+    if (!e || typeof e !== 'object') continue;
+    if (WEAPON_ORDER.indexOf(e.w) < 0) continue;
+    var lv = clamp(Math.floor(pnum(e.lv, 0)), 0, MAX_LV);
+    if (lv <= 0) continue;
+    out.list.push({
+      w: e.w, lv: lv,
+      date: (typeof e.date === 'string' && /^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(e.date)) ? e.date : '',
+      rate: clamp(Math.round(pnum(e.rate, 0) * 10) / 10, 0, 100),
+      succRate: clamp(Math.round(pnum(e.succRate, 0) * 10) / 10, 0, 100),
+      power: Math.max(0, Math.floor(pnum(e.power, powerOf(e.w, lv)))),
+      outcome: (e.outcome === 'great' || e.outcome === 'success') ? e.outcome : 'success'
+    });
+  }
+  out.list.sort(hofCmp);
+  return out;
+}
+function hofCmp(a, b) {
+  if (b.lv !== a.lv) return b.lv - a.lv;
+  if (b.power !== a.power) return b.power - a.power;
+  return String(b.date).localeCompare(String(a.date));
+}
+function hofDateStr(ts) {
+  var d = new Date(ts || Date.now());
+  return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+}
+function hofSuccessRateNow() {
+  var st = S.stats || {};
+  var a = st.attempts || 0;
+  if (!(a > 0)) return 0;
+  return Math.round(clamp((st.success || 0) / a * 100, 0, 100) * 10) / 10;
+}
+function recordHofEntry(res, w, fromLv, isRecord, ts) {
+  if (!isRecord) return null;
+  if (!(res.outcome === 'great' || res.outcome === 'success')) return null;
+  var lv = res.to;
+  if (lv > MAX_LV) lv = MAX_LV;
+  if (lv <= 0) return null;
+  if (!S.hof || typeof S.hof !== 'object' || !Array.isArray(S.hof.list)) S.hof = defaultHof();
+  /* 같은 무기·같은 단계 중복은 최신 기록으로 대체 */
+  for (var i = S.hof.list.length - 1; i >= 0; i--) {
+    if (S.hof.list[i].w === w && S.hof.list[i].lv === lv) S.hof.list.splice(i, 1);
+  }
+  var p = ratesFor(fromLv, !!res.blessUsed, S.luck || 0);
+  var entry = {
+    w: w, lv: lv, date: hofDateStr(ts),
+    rate: Math.round(clamp(p.great + p.success, 0, 100) * 10) / 10,
+    succRate: hofSuccessRateNow(),
+    power: powerOf(w, lv),
+    outcome: res.outcome
+  };
+  S.hof.list.push(entry);
+  S.hof.list.sort(hofCmp);
+  if (S.hof.list.length > HOF_CAP) S.hof.list.length = HOF_CAP;
+  persist(['hof']);
+  return entry;
+}
+function hofTop5() {
+  var list = (S.hof && Array.isArray(S.hof.list)) ? S.hof.list.slice() : [];
+  list.sort(hofCmp);
+  return list.slice(0, 5);
+}
+function renderHofCard() {
+  var host = el('hofList');
+  if (!host) return;
+  var all = (S.hof && Array.isArray(S.hof.list)) ? S.hof.list : [];
+  var top = hofTop5();
+  setText('hofCount', '기록 ' + all.length + '개 · Top ' + Math.min(5, top.length) + '/5');
+  if (!top.length) {
+    host.innerHTML = '<li class="hof-empty">아직 명예의 전당이 비어 있습니다. 강화가 성공해 무기 최고 기록을 새로 쓰면 날짜 · 성공률 · 전투력과 함께 여기에 남습니다.</li>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < top.length; i++) {
+    var e = top[i];
+    var wn = (WEAPONS[e.w] && WEAPONS[e.w].name) || e.w;
+    html += '<li class="hof-row r' + (i + 1) + '" data-w="' + e.w + '" data-lv="' + e.lv + '">' +
+      '<span class="hof-rank">' + (i === 0 ? '★' : ('#' + (i + 1))) + '</span>' +
+      '<span class="hof-main"><b class="hof-name">+' + e.lv + ' ' + wfEsc(tierName(e.w, e.lv)) + '</b>' +
+      '<span class="hof-meta"><span>' + wfEsc(e.date || '—') + ' · ' + wn + '</span> <span>성공 확률 <b>' + pctStr(e.rate) + '</b></span> <span>누적 성공률 <b>' + pctStr(e.succRate) + '</b></span></span></span>' +
+      '<span class="hof-power">' + fmt(e.power) + '<small>전투력</small></span></li>';
+  }
+  host.innerHTML = html;
+}
+function doSimRun() {
+  var lv = S.lv[S.weapon];
+  if (lv >= MAX_LV) { toast('최고 강화 단계(+' + MAX_LV + ')에서는 시뮬레이션할 다음 단계가 없습니다.'); Sfx.deny(); return null; }
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중일 때는 시뮬레이션을 잠시 후에 실행해 주세요.'); Sfx.deny(); return null; }
+  var sim = runSimulation(SIM_RUNS, Date.now());
+  if (!sim) return null;
+  Sfx.buy();
+  toast('🎲 1000회 시뮬레이션 완료 — ' + SIM_LABELS.great + ' ' + sim.counts.great + ' · ' + SIM_LABELS.success + ' ' + sim.counts.success + ' · ' + SIM_LABELS.destroy + ' ' + sim.counts.destroy + '회');
+  updateUI();
+  return sim;
+}
+
 function defaultState() {
   /* Play Store 부분유료 빌드: 첫 설치 시작 자산은 균형 잡힌 소량이다.
      (웹 미리보기용 무제한 샌드박스 수치 999,999,999 G / 99,999 💎 는 스토어 빌드에 쓰지 않는다) */
@@ -2978,7 +3287,10 @@ function defaultState() {
     rebirth: defaultRebirth(),
     /* 17차(v18): 대장간 제련석·여분 장비(wf:dust) · 시즌 목표 퀘스트(wf:season) */
     dust: defaultDust(),
-    season: defaultSeason()
+    season: defaultSeason(),
+    /* 18차(v19): 시뮬레이션 히스토그램(wf:sim) · 명예의 전당(wf:hof) */
+    sim: defaultSim(),
+    hof: defaultHof()
   };
 }
 
@@ -3189,6 +3501,14 @@ function loadState() {
   s.season = sanitizeSeason(pjson(v, null));
   if (v === null || JSON.stringify(s.season) !== v) storageSet(K.season, JSON.stringify(s.season));
 
+  /* 18차(v19): 시뮬레이션 히스토그램(wf:sim) · 명예의 전당(wf:hof) — 손상 값 자동 복구 */
+  v = storageGet(K.sim);
+  s.sim = sanitizeSim(pjson(v, null));
+  if (v === null || JSON.stringify(s.sim) !== v) storageSet(K.sim, JSON.stringify(s.sim));
+  v = storageGet(K.hof);
+  s.hof = sanitizeHof(pjson(v, null));
+  if (v === null || JSON.stringify(s.hof) !== v) storageSet(K.hof, JSON.stringify(s.hof));
+
   if (!s.unlocked[s.weapon]) s.weapon = 'sword';
   return s;
 }
@@ -3324,6 +3644,8 @@ function persist(names) {
     else if (n === 'rebirth') storageSet(K.rebirth, JSON.stringify(sanitizeRebirth(S.rebirth)));
     else if (n === 'dust') storageSet(K.dust, JSON.stringify(sanitizeDust(S.dust)));
     else if (n === 'season') storageSet(K.season, JSON.stringify(sanitizeSeason(S.season)));
+    else if (n === 'sim') storageSet(K.sim, JSON.stringify(sanitizeSim(S.sim)));
+    else if (n === 'hof') storageSet(K.hof, JSON.stringify(sanitizeHof(S.hof)));
     else if (n.indexOf('lv:') === 0) storageSet(K.lvPrefix + n.slice(3), S.lv[n.slice(3)]);
   }
 }
@@ -3621,6 +3943,8 @@ var FX = {
   slash: { t: -1, dur: 0.32 },
   /* 8차: 모루 망치 타격 · 룬 마법진 파동 · 용광로 열기 펄스 */
   hammer: { t: -1, dur: 0.52, struck: false },
+  /* 18차(v19): 망치 타격 슬로모션 — 타격 순간 FX 시간을 잠깐 늦춘다 */
+  slowmo: { t: 0, dur: 0.16, factor: 0.32 },
   rune: { t: -1, dur: 0.9, col: '#ffd23f', col2: '#fff6c8', bolt: false, mythic: false, to: 0 },
   furnaceBoost: 0, record: 0,
   /* 13차(v14): 시련 보스 공격/피격 컷인 (레터박스 + 큰 글씨) */
@@ -3749,9 +4073,15 @@ function hammerImpactFx() {
   var ax = lay.ax || VIEW.W / 2, ay = lay.ay || (VIEW.H * 0.962 - 34);
   var cy = lay.iy || (VIEW.H * 0.42);
   FX.furnaceBoost = Math.max(FX.furnaceBoost || 0, 1);
-  FX.shake = Math.max(FX.shake, 0.55);
-  FX.flash = Math.max(FX.flash, 0.16); FX.flashCol = '#ffe2a8';
+  FX.shake = Math.max(FX.shake, 0.62);
+  FX.flash = Math.max(FX.flash, 0.18); FX.flashCol = '#ffe2a8';
+  /* 18차(v19): 타격 순간 짧은 슬로모션 — 스파크가 천천히 흩어지는 맛을 살린다 */
+  FX.slowmo = { t: 0.16, dur: 0.16, factor: 0.32 };
+  FX.pop = Math.max(FX.pop || 0, 0.35);
   spawnParts(ax, ay - 4, 26, { cols: ['#fff3c0', '#ffd23f', '#ffb347', '#ffffff'], spMin: 120, spMax: 430, grav: 520, szMin: 1.2, szMax: 3.4, shape: 'spark', lifeMin: 0.22, lifeMax: 0.5, drag: 0.96 });
+  /* 18차(v19): 슬로모션 동안 길게 번지는 대형 스파크 줄기 + 백열 심 */
+  spawnParts(ax, ay - 4, 16, { cols: ['#ffffff', '#fff3c0', '#ffd23f'], spMin: 220, spMax: 560, grav: 360, szMin: 1.6, szMax: 3.2, shape: 'spark', lifeMin: 0.34, lifeMax: 0.68, drag: 0.97 });
+  spawnParts(ax, ay - 4, 8, { cols: ['#fff6d0', '#ffd23f'], spMin: 90, spMax: 300, grav: 180, szMin: 2.0, szMax: 3.6, shape: 'star', lifeMin: 0.3, lifeMax: 0.55, drag: 0.95 });
   spawnParts(ax, ay - 6, 16, { cols: ['#ff8a2b', '#ffb347', '#ffd070', '#fff2c0'], spMin: 40, spMax: 220, grav: -90, up: 90, szMin: 1.4, szMax: 3.2, shape: 'ember', lifeMin: 0.35, lifeMax: 0.85, drag: 0.92 });
   spawnRing(0, ay - cy, '#ffd88a', 0.45, 0, 130);
   spawnRing(0, ay - cy, '#ffffff', 0.38, 0.03, 84);
@@ -5127,6 +5457,110 @@ function drawWeaponMotes(ctx, geom, tier, t) {
   ctx.restore();
 }
 
+
+/* 18차(v19): 전설/신화 전용 오라 — 회전 룬 링 + 상승 광선 (drawWeapon 뒤쪽 레이어) */
+function drawLegendAura(ctx, geom, t) {
+  var len = geom.bladeLen, hw = geom.bladeW / 2;
+  var cy = -len * 0.48;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  /* 호흡하는 금빛+청록 이중 아우라 */
+  var pulse = 0.82 + 0.18 * Math.sin(t * 2.4);
+  ctx.fillStyle = rg(ctx, 0, cy, 4, 0, cy, len * 0.95, [[0, rgba('#ffd76a', 0.26 * pulse)], [0.55, rgba('#39e7ff', 0.10 * pulse)], [1, rgba('#39e7ff', 0)]]);
+  circle(ctx, 0, cy, len * 0.95); ctx.fill();
+  /* 역회전하는 두 룬 링 */
+  for (var r = 0; r < 2; r++) {
+    var rx = len * (0.62 - r * 0.18), ry = len * (0.20 - r * 0.05);
+    ctx.save();
+    ctx.translate(0, cy);
+    ctx.rotate(t * (r ? -0.55 : 0.42));
+    ctx.strokeStyle = rgba(r ? '#39e7ff' : '#ffd76a', 0.62 * pulse);
+    ctx.lineWidth = r ? 1.3 : 1.8;
+    ctx.shadowColor = r ? '#39e7ff' : '#ffc94a'; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = rgba('#fff6d0', 0.35);
+    ctx.lineWidth = 0.9;
+    ctx.beginPath(); ctx.ellipse(0, 0, rx * 0.86, ry * 0.86, 0, Math.PI * 0.15, Math.PI * 0.85); ctx.stroke();
+    /* 궤도 룬 4개 */
+    for (var i = 0; i < 4; i++) {
+      var a = i * Math.PI / 2 + t * 0.3 * (r ? -1 : 1);
+      var px = Math.cos(a) * rx, py = Math.sin(a) * ry;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(a + Math.PI / 2);
+      drawRune(ctx, i + r * 2, 0, 0, 6.5, 10.5, '#fff6c8', '#ffc94a', 0.88 * pulse, 1.5);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  /* 위로 흐르는 금빛 실오라기 */
+  for (var s = 0; s < 10; s++) {
+    var f = ((t * 0.42 + s * 0.117) % 1);
+    var yy = -len * (0.05 + f * 1.02);
+    var xx = Math.sin(s * 2.1 + t * 1.2) * hw * 2.4;
+    var al = Math.sin(Math.PI * f) * 0.85;
+    ctx.strokeStyle = rgba(s % 2 ? '#ffe9a8' : '#7fe6ff', al);
+    ctx.lineWidth = 1.4;
+    ctx.shadowColor = s % 2 ? '#ffc94a' : '#39e7ff'; ctx.shadowBlur = 9;
+    ctx.beginPath(); ctx.moveTo(xx, yy); ctx.lineTo(xx + Math.sin(t + s) * 3, yy - 12); ctx.stroke();
+  }
+  ctx.restore();
+}
+function drawMythicAura(ctx, geom, t) {
+  var len = geom.bladeLen, hw = geom.bladeW / 2;
+  var cy = -len * 0.48;
+  ctx.save();
+  ctx.globalCompositeOperation = 'lighter';
+  var pulse = 0.84 + 0.16 * Math.sin(t * 2.7);
+  /* 프리즘 코어 글로우 */
+  ctx.fillStyle = rg(ctx, 0, cy, 4, 0, cy, len * 1.08, [[0, rgba('#ffffff', 0.30 * pulse)], [0.4, rgba('#ff9af0', 0.18 * pulse)], [0.75, rgba('#39e7ff', 0.12 * pulse)], [1, rgba('#39e7ff', 0)]]);
+  circle(ctx, 0, cy, len * 1.08); ctx.fill();
+  /* 세 겹 회전 프리즘 링 */
+  for (var r = 0; r < 3; r++) {
+    var rx = len * (0.74 - r * 0.16), ry = len * (0.24 - r * 0.045);
+    var col = PRISM[r % PRISM.length];
+    ctx.save();
+    ctx.translate(0, cy);
+    ctx.rotate(t * (r % 2 ? -0.62 : 0.5) + r * 0.7);
+    ctx.strokeStyle = rgba(col, 0.7 * pulse);
+    ctx.lineWidth = r === 0 ? 2.2 : 1.5;
+    ctx.shadowColor = col; ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = rgba('#ffffff', 0.4);
+    ctx.lineWidth = 0.8;
+    ctx.setLineDash([6, 5]);
+    ctx.beginPath(); ctx.ellipse(0, 0, rx * 0.9, ry * 0.9, 0, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    for (var i = 0; i < 5; i++) {
+      var a = i * Math.PI * 2 / 5 + t * 0.36 * (r % 2 ? -1 : 1);
+      ctx.save();
+      ctx.translate(Math.cos(a) * rx, Math.sin(a) * ry);
+      ctx.rotate(a + Math.PI / 2);
+      drawRune(ctx, i + r, 0, 0, 6.8, 11, '#ffffff', col, 0.92 * pulse, 1.6);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+  /* 왕관 별 + 위로 솟는 프리즘 광선 */
+  ctx.save();
+  ctx.translate(0, -len * 0.98);
+  ctx.fillStyle = rgba('#ffffff', 0.9 * pulse);
+  ctx.shadowColor = '#ffd6f5'; ctx.shadowBlur = 16;
+  poly(ctx, starPts(0, 0, 4, 10 + 2 * pulse, 2.6, t * 1.1)); ctx.fill();
+  ctx.restore();
+  for (var s = 0; s < 7; s++) {
+    var bx = (s - 3) * hw * 0.72;
+    var f2 = ((t * 0.5 + s * 0.137) % 1);
+    var yy2 = -len * (0.08 + f2 * 0.96);
+    var al2 = Math.sin(Math.PI * f2) * 0.55;
+    ctx.strokeStyle = rgba(PRISM[s % PRISM.length], al2);
+    ctx.lineWidth = 2.4;
+    ctx.shadowColor = PRISM[s % PRISM.length]; ctx.shadowBlur = 12;
+    ctx.beginPath(); ctx.moveTo(bx, yy2); ctx.lineTo(bx, yy2 - 22); ctx.stroke();
+  }
+  ctx.restore();
+}
+
 /* main weapon renderer. o = {w, lv, t (unused, FX.time is used), mini} */
 function drawWeapon(ctx, o) {
   var lv = clamp(o.lv | 0, 0, MAX_LV);
@@ -5134,6 +5568,11 @@ function drawWeapon(ctx, o) {
   var pal = TIER_PAL[tier];
   var geom = weaponGeom(o.w, lv);
   var t = FX.time;
+
+  /* 18차(v19): 전설/신화 전용 오라 */
+  var rank = weaponRank(lv);
+  if (rank === 'legend') drawLegendAura(ctx, geom, t);
+  else if (rank === 'mythic') drawMythicAura(ctx, geom, t);
 
   /* behind-the-weapon effects */
   if (tier === 4) {
@@ -6138,6 +6577,46 @@ function drawHammerStrike(ctx, W, H, t) {
     ctx.restore();
   }
   ctx.restore();
+  /* 18차(v19): 임팩트 섬광 · 방사 스파크 · SLOW 표시 (타격 직후 0.2초) */
+  var hitT = (k - 0.5) * h.dur;
+  if (hitT >= 0 && hitT < 0.2) {
+    var hk = hitT / 0.2;
+    var ha = (1 - hk) * (1 - hk);
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.translate(ax, ay - 4);
+    /* 백열 코어 */
+    ctx.fillStyle = rgba('#fff6d8', ha * 0.9);
+    circle(ctx, 0, 0, 10 + hk * 26); ctx.fill();
+    /* 원형 충격광 */
+    ctx.strokeStyle = rgba('#ffd88a', ha * 0.85);
+    ctx.lineWidth = 3.2 * (1 - hk) + 0.8;
+    ctx.shadowColor = '#ffc24a'; ctx.shadowBlur = 16;
+    ctx.beginPath(); ctx.ellipse(0, 0, 24 + hk * 92, (24 + hk * 92) * 0.42, 0, 0, Math.PI * 2); ctx.stroke();
+    /* 방사 스파크 줄기 14개 */
+    var nS = 14;
+    for (var i = 0; i < nS; i++) {
+      var ang = -Math.PI * 0.08 - i * (Math.PI * 0.84) / (nS - 1) + Math.sin(i * 2.3) * 0.06;
+      var r0 = 12 + hk * 46, r1 = r0 + 16 + (i % 3) * 10 + hk * 26;
+      ctx.strokeStyle = rgba(i % 2 ? '#fff3c0' : '#ffd23f', ha * 0.95);
+      ctx.lineWidth = 1.8 - hk * 0.8;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(ang) * r0, Math.sin(ang) * r0 * 0.85);
+      ctx.lineTo(Math.cos(ang) * r1, Math.sin(ang) * r1 * 0.85);
+      ctx.stroke();
+    }
+    ctx.restore();
+    /* SLOW 배지 */
+    ctx.save();
+    ctx.globalAlpha = Math.min(1, ha * 1.6);
+    ctx.font = '700 10px "JetBrains Mono", monospace';
+    ctx.textAlign = 'center';
+    ctx.fillStyle = '#fff3c0';
+    ctx.shadowColor = '#ff9a3c'; ctx.shadowBlur = 8;
+    ctx.fillText('SLOW ×0.32', ax, ay - 78 - hk * 10);
+    ctx.restore();
+  }
 }
 
 /* 8차: 룬 마법진 파동 — +70↑ 황금 번개 · +90↑ 신화 붉은 금빛 링 */
@@ -7149,6 +7628,7 @@ function onClick(ev) {
     updateUI();
     return;
   }
+  if (act === 'simRun') { doSimRun(); return; }
   if (act === 'seasonAll') {
     var sar = claimAllSeason(Date.now());
     if (sar.ok) { Sfx.buy(); toast('🎁 시즌 보상 ' + sar.count + '건 원탭 수령 완료!'); }
@@ -7565,7 +8045,9 @@ function resolveCharge() {
   UI.lastCmp = { w: w, from: lv, to: res.to, outcome: res.outcome };
   seasonAdd('d_attempt', 1);
   if (res.outcome === 'success' || res.outcome === 'great') seasonAdd('w_success', 1);
-  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex', 'luck', 'hist', 'ach', 'dust', 'season']);
+  /* 18차(v19): 명예의 전당 — 무기 최고 기록을 새로 쓰면 아카이브에 남긴다 */
+  UI.hofNew = recordHofEntry(res, w, lv, isRecord, Date.now());
+  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex', 'luck', 'hist', 'ach', 'dust', 'season', 'hof']);
   UI.busy = false;
   if (S.protect <= 0) UI.protectOn = false;
   if (S.bless <= 0) UI.blessOn = false;
@@ -8905,6 +9387,19 @@ function renderForge() {
   setText('lvBig', '+' + lv);
   setText('tierName', tierName(w, lv));
   setText('tierSub', (tier + 1) + '단계 진화 · ' + TIER_TAG[tier] + (lv >= MAX_LV ? ' · 최고 단계' : ''));
+  /* 18차(v19): 전설/신화 등급 배지 */
+  var rnk = weaponRank(lv);
+  var rkBadge = el('rankBadge'), rkChip = el('rankChip');
+  if (rkBadge) {
+    rkBadge.hidden = rnk === 'none';
+    rkBadge.className = 'rank-badge ' + rnk;
+    rkBadge.textContent = rnk === 'mythic' ? '✵ 신화' : (rnk === 'legend' ? '✦ 전설' : '');
+  }
+  if (rkChip) {
+    rkChip.hidden = rnk === 'none';
+    rkChip.className = 'rank-chip ' + rnk;
+    rkChip.textContent = rnk === 'mythic' ? '✵ 신화 등급 — 전용 오라 발동 중' : (rnk === 'legend' ? '✦ 전설 등급 — 전용 오라 발동 중' : '');
+  }
   setText('statPower', fmt(pw));
   setText('statSell', fmt(sellValue(w, lv)) + ' G');
   var nt = nextTierAt(lv);
@@ -9056,6 +9551,9 @@ function renderForge() {
   renderCompareCard();
   renderDustCard();
   renderSeasonCard();
+  /* 18차(v19): 시뮬레이션 히스토그램 · 명예의 전당 */
+  renderSimHistCard();
+  renderHofCard();
 }
 
 /* ---------- 17차(v18): 장비 비교 카드 렌더 ---------- */
@@ -9215,8 +9713,15 @@ function tickTimers(force) {
 }
 
 /* ---------- main loop ---------- */
+/* 18차(v19): 슬로모션 배율 — 타격 직후 짧게 FX 시간을 늦춘다 */
+function fxSlowFactor() { return (FX.slowmo && FX.slowmo.t > 0) ? FX.slowmo.factor : 1; }
 function frameStep(dt) {
-  stepFx(dt);
+  var fxDt = dt;
+  if (FX.slowmo && FX.slowmo.t > 0) {
+    FX.slowmo.t = Math.max(0, FX.slowmo.t - dt);
+    fxDt = dt * FX.slowmo.factor;
+  }
+  stepFx(fxDt);
   if (UI.trial) stepTrial(dt);
   if (FX.trial && FX.trial.resetAt && FX.time >= FX.trial.resetAt) {
     FX.trial.resetAt = 0;

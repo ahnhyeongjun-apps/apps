@@ -908,6 +908,75 @@ input[type="datetime-local"] {
   .tone-act, .dy-mood { font-size: 12px; }
 }
 
+/* ═══════════════════════════════════════════════════════════════
+   v6(r23): 성향·가치관 호환 매트릭스 · 첫 만남 아이스브레이킹 퀴즈 · 상대별 대화 노트 핀 고정
+   ═══════════════════════════════════════════════════════════════ */
+/* 상세 프로필 4축 호환 매트릭스 */
+.cmx-card { display: flex; flex-direction: column; gap: 8px; }
+.cmx-lead { margin: 0; font-size: 12px; color: var(--ink2); line-height: 1.55; word-break: keep-all; }
+.cmx-row { display: flex; flex-direction: column; gap: 4px; padding: 9px 10px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line); }
+.cmx-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.cmx-label { font-size: 12.5px; font-weight: 800; color: var(--ink); white-space: nowrap; }
+.cmx-pct { flex: none; font-size: 11.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.cmx-row.same .cmx-pct { color: var(--ok); }
+.cmx-row.diff .cmx-pct { color: var(--goldtx); }
+.cmx-bar { height: 10px; border-radius: 99px; background: var(--surface2); overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.cmx-bar i { display: block; height: 100%; border-radius: 99px; background: var(--line2); }
+.cmx-row.same .cmx-bar i { background: var(--ok); }
+.cmx-row.diff .cmx-bar i { background: var(--goldline); }
+.cmx-sub { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; flex-wrap: wrap; font-size: 11px; font-weight: 700; color: var(--quiet); line-height: 1.4; }
+.cmx-sum { padding: 9px 11px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; }
+.cmx-sum b { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.45; }
+.cmx-sum span { font-size: 11.5px; font-weight: 600; color: var(--ink2); line-height: 1.45; word-break: keep-all; }
+.cmx-go { width: 100%; min-height: 44px; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 800; font-family: inherit; }
+.cmx-go:active { transform: scale(.99); }
+
+/* 첫 만남 아이스브레이킹 퀴즈 3문항 */
+.ice-card { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.ice-lead { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.55; word-break: keep-all; }
+.ice-progress { font-size: 12px; font-weight: 800; color: var(--goldtx); line-height: 1.45; }
+.ice-body { display: flex; flex-direction: column; gap: 8px; }
+.ice-q { margin: 0; font-family: var(--serif); font-size: 15px; font-weight: 800; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+.ice-opts { display: flex; flex-direction: column; gap: 6px; }
+.ice-opt { min-height: 44px; padding: 9px 12px; text-align: left; border-radius: 12px; border: 1px solid var(--line2); background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 700; line-height: 1.45; font-family: inherit; word-break: keep-all; }
+.ice-opt:disabled { opacity: 1; cursor: default; }
+.ice-opt.correct { border-color: var(--ok); background: var(--okbg); color: var(--ok); font-weight: 800; }
+.ice-opt.wrong { border-color: var(--danger); background: var(--dangerbg); color: var(--danger); font-weight: 800; }
+.ice-exp { padding: 10px 11px; border-radius: 12px; background: var(--surface2); border: 1px solid var(--line); }
+.ice-exp b { display: block; font-size: 12.5px; font-weight: 800; margin-bottom: 3px; }
+.ice-exp b.ok { color: var(--ok); }
+.ice-exp b.no { color: var(--danger); }
+.ice-exp p { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.55; word-break: keep-all; }
+.ice-result:empty { display: none; }
+.ice-next { width: 100%; min-height: 44px; border-radius: 12px; border: 0; background: var(--btn); color: var(--onbtn); font-size: 13px; font-weight: 800; font-family: inherit; }
+.ice-next:active { transform: scale(.99); }
+.ice-done { display: flex; flex-direction: column; gap: 6px; }
+.ice-score { font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.2; }
+.ice-msg { margin: 0; font-size: 12.5px; color: var(--ink2); line-height: 1.55; word-break: keep-all; }
+.ice-review { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.ice-review li { font-size: 12px; color: var(--ink2); line-height: 1.45; word-break: keep-all; }
+.ice-mark { font-weight: 800; }
+.ice-review li.ok .ice-mark { color: var(--ok); }
+.ice-review li.no .ice-mark { color: var(--danger); }
+
+/* 상대방별 대화 노트 핀 고정 */
+.chat-pinned-note { flex: none; padding: 7px 12px; background: var(--goldbg); border-bottom: 1px solid var(--goldline); display: flex; flex-direction: column; gap: 1px; }
+.chat-pinned-note b { font-size: 10.5px; font-weight: 800; color: var(--goldtx); }
+.chat-pinned-note span { font-size: 12px; font-weight: 700; color: var(--ink); line-height: 1.45; word-break: keep-all; }
+.mpin { margin-top: 3px; font-size: 12px; font-weight: 700; color: var(--goldtx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cn-sheet { display: flex; flex-direction: column; gap: 8px; }
+.cnp-text { width: 100%; min-height: 78px; border-radius: 12px; border: 1px solid var(--line2); background: var(--bg); color: var(--ink); font-size: 13px; padding: 9px 11px; font-family: inherit; line-height: 1.5; resize: vertical; }
+.cnp-text::placeholder { color: var(--quiet); }
+.cnp-msg { margin: 0; min-height: 1.1em; font-size: 11.5px; font-weight: 700; color: var(--goldtx); line-height: 1.4; word-break: keep-all; }
+.cnp-acts { display: flex; gap: 6px; }
+.cnp-save, .cnp-pin, .cnp-del { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: 12px; font-size: 12px; font-weight: 800; white-space: nowrap; font-family: inherit; }
+.cnp-save { border: 0; background: var(--btn); color: var(--onbtn); }
+.cnp-pin { border: 1px solid var(--line2); background: var(--surface); color: var(--ink); }
+.cnp-pin.on { background: var(--goldbg); border-color: var(--goldline); color: var(--goldtx); }
+.cnp-del { border: 1px solid var(--line2); background: var(--surface); color: var(--danger); }
+.cnp-del:disabled { opacity: .45; }
+.chat-tools .tool-wide { grid-column: 1 / -1; }
+
 </style>
 </head>
 <body>
@@ -1068,6 +1137,20 @@ input[type="datetime-local"] {
         <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 실제 결제 없음 · 후기 메모는 이 기기에만 저장되며 누구에게도 전송되지 않습니다.</p>
       </div>
 
+      <!-- v6: 첫 만남 대화 아이스브레이킹 미니 퀴즈 3문항 (iy:ice) -->
+      <div class="section-head" id="iceHead">
+        <h2>첫 만남 아이스브레이킹 퀴즈</h2>
+        <span id="iceBadge" class="muted">1 / 3 문항</span>
+      </div>
+      <div class="card ice-card" id="iceCard" aria-label="첫 만남 대화 아이스브레이킹 미니 퀴즈 3문항">
+        <p class="ice-lead">첫 만남에서 대화를 이어 가는 3문항 퀴즈예요. 보기를 고르면 바로 해설이 나오고, 마지막에 점수를 알려 드려요.</p>
+        <p class="ice-progress" id="iceProgress" role="status" aria-live="polite"></p>
+        <div class="ice-body" id="iceBody"></div>
+        <div class="ice-result" id="iceResult"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="iceReset" data-act="ice-reset" hidden>퀴즈 다시 풀기</button>
+        <p class="mini-note">체험 시제품 · 가상 프로필 12인 · 실제 결제 없음 · 퀴즈 응답은 이 기기에만 저장됩니다.</p>
+      </div>
+
       <div class="section-head">
         <h2>이어진 인연</h2>
         <span id="matchCount" class="muted"></span>
@@ -1161,7 +1244,7 @@ input[type="datetime-local"] {
 
       <div class="card about-card">
         <h3>앱 정보</h3>
-        <p>인연의 결 — 체험 시제품 · 버전 5.0.0 (v5)</p>
+        <p>인연의 결 — 체험 시제품 · 버전 6.0.0 (v6)</p>
         <p>개발자 안형준 · 문의 <a href="mailto:a7203@daum.net">a7203@daum.net</a></p>
         <div class="about-links">
           <a class="btn btn-ghost btn-sm" href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>
@@ -1209,11 +1292,13 @@ input[type="datetime-local"] {
       <button type="button" class="icon-btn" id="chatSafety" data-act="chat-safety" aria-label="신고·차단 안전 메뉴">🛡</button>
     </header>
     <p class="chat-note">체험 대화 · 상대는 가상 인물이며 메시지는 이 기기에만 저장됩니다</p>
+    <div class="chat-pinned-note" id="chatPinnedNote" hidden></div>
     <div id="chatMsgs" class="chat-msgs" role="log" aria-live="polite"></div>
     <div id="quickRow" class="quick-row" aria-label="빠른 답장"></div>
     <div class="chat-tools" id="chatTools" aria-label="대화 도우미">
       <button type="button" class="tool-btn" id="topicRoulette" data-act="topic-roulette" aria-label="대화 주제 룰렛으로 입력창 채우기">✦ 대화 주제 룰렛</button>
       <button type="button" class="tool-btn" id="meetProposeBtn" data-act="meet-open" aria-label="만남 약속 제안 카드 보내기">♥ 만남 제안 카드</button>
+      <button type="button" class="tool-btn tool-wide" id="chatNoteBtn" data-act="note-open" aria-label="이 인연과의 대화 노트 열기">📝 대화 노트</button>
     </div>
     <button type="button" class="coach-open" id="coachOpenBtn" data-act="coach-open" aria-haspopup="dialog" aria-label="대화 분위기 코칭 팁 6종 열기">🎯 대화 분위기 코칭 · 첫인사</button>
     <form id="chatForm" class="chat-form" autocomplete="off">
@@ -1275,7 +1360,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   'use strict';
 
   var D = window.IY_DATA;
-  var VERSION = '5.0.0';
+  var VERSION = '6.0.0';
   var K = {
     profile: 'iy:profile', filters: 'iy:filters', likes: 'iy:likes', passes: 'iy:passes',
     matches: 'iy:matches', chats: 'iy:chats', quota: 'iy:quota', wallet: 'iy:wallet',
@@ -1283,7 +1368,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     balance: 'iy:balance', privacy: 'iy:privacy', checkin: 'iy:checkin',
     tagfilter: 'iy:tagfilter', board: 'iy:board', coursepick: 'iy:coursepick',
     activity: 'iy:activity', slots: 'iy:slots', coach: 'iy:coach',
-    tone: 'iy:tone', manner: 'iy:manner', budget: 'iy:budget', diary: 'iy:diary'
+    tone: 'iy:tone', manner: 'iy:manner', budget: 'iy:budget', diary: 'iy:diary', ice: 'iy:ice', notes: 'iy:notes'
   };
   var PB_KEY = 'pb:entitlements:kr.maker.inyeongyeol';
   var PROFILE_IDS = D.profiles.map(function (p) { return p.id; });
@@ -1427,6 +1512,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       manner: { checked: [] },
       budget: { budget: 100000, style: 'meal', tier: 'normal' },
       diary: { entries: [] }, dyMood: 'good', dyErr: '',
+      ice: { qi: 0, answers: [-1, -1, -1] }, notes: {},
       courseMood: 'all',
       boardFilter: 'all',
       ciDraft: { when: '', place: '', memo: '' },
@@ -2328,6 +2414,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     renderManner();
     renderBudgetSim();
     renderDiary();
+    renderIce();
     renderBoard();
     var ml = document.getElementById('matchList');
     document.getElementById('matchCount').textContent = S.matches.length ? S.matches.length + '명' : '';
@@ -2343,7 +2430,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
           '<div class="mrow-top">' +
             '<img class="mava" src="./avatars/' + id + '.jpg" alt="' + esc(p.name) + ' 프로필 일러스트">' +
             '<div class="mbody"><div class="mhead"><b>' + esc(p.name) + '</b><span class="mtime">' + (last ? fmtTime(last.ts) : '') + '</span></div>' +
-            '<p class="mlast">' + esc(lastText) + '</p></div>' +
+            '<p class="mlast">' + esc(lastText) + '</p>' + (noteFor(id) && noteFor(id).pinned ? '<p class="mpin">📌 ' + esc(noteFor(id).text) + '</p>' : '') + '</div>' +
           '</div>' +
           '<div class="mrow-actions">' +
             '<button type="button" class="btn btn-primary btn-xs" data-act="chat" data-id="' + id + '" aria-label="' + esc(p.name) + '님과 대화하기">대화하기</button>' +
@@ -2787,6 +2874,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       '<div class="dt-badges"><span class="badge badge-wine">' + maritalLabel(p.marital) + '</span>' + badges + '</div>' +
       (c ? '<div class="reasons">' + reasonChips(c, 6) + '</div>' : '') +
       reportHTML(p) +
+      compatMatrixHTML(p) +
       '<div class="dt-sec"><h3>한 줄 소개</h3><p>“' + esc(p.oneLiner) + '”</p></div>' +
       '<div class="dt-sec"><h3>가치관</h3><div class="chips">' + p.valuesTags.map(function (v) { return '<span class="chip static">' + esc(v) + '</span>'; }).join('') + '</div><p style="margin-top:8px">' + esc(p.valuesIntro) + '</p></div>' +
       '<div class="dt-sec"><h3>자기소개</h3><p>' + esc(p.about) + '</p></div>' +
@@ -2984,6 +3072,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       return '<button type="button" class="qchip" data-act="quick" data-text="' + esc(q) + '">' + esc(q) + '</button>';
     }).join('');
     renderCoachButton();
+    renderChatNote();
   }
   function sendChat(text) {
     var id = S.chatId; if (!id) return;
@@ -3587,6 +3676,15 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       case 'diary-mood': setDiaryMood(el.getAttribute('data-mood')); break;
       case 'diary-add': diaryAdd(); break;
       case 'diary-del': diaryDelete(el.getAttribute('data-id')); break;
+      /* v6: 성향·가치관 호환 매트릭스 · 아이스브레이킹 퀴즈 · 대화 노트 핀 고정 */
+      case 'cmx-balance': cmxGoBalance(); break;
+      case 'ice-pick': icePick(parseInt(el.getAttribute('data-opt'), 10)); break;
+      case 'ice-next': iceNext(); break;
+      case 'ice-reset': iceReset(); break;
+      case 'note-open': openNoteSheet(); break;
+      case 'note-save': noteSave(); break;
+      case 'note-pin': notePin(); break;
+      case 'note-del': noteDel(); break;
       default: break;
     }
   }
@@ -3716,6 +3814,8 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     S.manner = loadManner();
     S.budget = loadBudgetSim();
     S.diary = loadDiary();
+    S.ice = loadIce();
+    S.notes = loadNotes();
     if (S.checkin) S.ciDraft = { when: S.checkin.when, place: S.checkin.place, memo: S.checkin.memo };
 
     bindEvents();
@@ -4411,6 +4511,280 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     }).join('');
   }
 
+  /* ═══════════════════════════════════════════════════════════════
+     v6(r23): 성향·가치관 호환 매트릭스(상세 프로필 4축 막대) ·
+              첫 만남 아이스브레이킹 퀴즈 3문항(iy:ice) ·
+              상대방별 맞춤 대화 노트 핀 고정(iy:notes · 로컬 전용)
+     ═══════════════════════════════════════════════════════════════ */
+
+  /* ── v6 데이터: 성향 4축 · 아이스브레이킹 퀴즈 3문항 ── */
+  var COMPAT_AXES = [
+    { key: 'rhythm', q: 0, label: '생활 리듬', a: '홈베이스형', b: '탐험형' },
+    { key: 'talk', q: 1, label: '대화 스타일', a: '솔직 소통형', b: '차분 정리형' },
+    { key: 'money', q: 2, label: '살림·재정', a: '함께 살림형', b: '독립 재정형' },
+    { key: 'family', q: 3, label: '가족과의 거리', a: '온가족 온기형', b: '둘만의 시간형' }
+  ];
+  var ICE_QUIZ = [
+    { id: 'ice1', q: '첫 만남에서 상대가 좋아하는 일 이야기를 오래 하고 있어요. 어떻게 할까요?',
+      opts: ['바로 내 이야기로 화제를 바꾼다', '“그 얘기 더 듣고 싶어요” 하고 이어서 묻는다', '조언과 해결책을 먼저 알려 준다'],
+      ans: 1, exp: '상대가 신나서 말할 때는 더 묻고 공감해 주는 것이 대화를 오래 살리는 가장 좋은 방법이에요.' },
+    { id: 'ice2', q: '대화가 잠깐 멈칫하고 조용해졌어요. 어떤 말이 자연스러울까요?',
+      opts: ['“방금 말씀하신 거, 주로 언제 즐기세요?” 하고 앞 화제를 이어 묻는다', '“저는 이혼 사유가 어떻게 되세요?” 하고 바로 묻는다', '휴대폰을 꺼내 침묵을 채운다'],
+      ans: 0, exp: '침묵은 어색함이 아니라 쉼표예요. 방금 나눈 화제에서 가벼운 질문 하나를 고르면 대화가 자연스럽게 이어져요.' },
+    { id: 'ice3', q: '대화가 잘 통해서 다음 만남을 제안하고 싶어요. 가장 좋은 방식은?',
+      opts: ['“이번 주말에 우리 집으로 오세요” 하고 단정한다', '날짜와 장소를 정해서 통보한다', '상대가 편한 낮 시간·공공장소를 예로 들며 날짜를 함께 묻는다'],
+      ans: 2, exp: '첫 만남 뒤 제안은 낮 시간과 공공장소처럼 부담 없는 방식을 예로 들고, 날짜는 상대와 함께 정하는 것이 좋아요.' }
+  ];
+  var NOTE_MAX = 200;
+  function compatAxes(p) {
+    var me = S.balance || [];
+    var tend = p.tendency || [];
+    var rows = [], answered = 0, sum = 0;
+    for (var i = 0; i < COMPAT_AXES.length; i++) {
+      var ax = COMPAT_AXES[i];
+      var mine = (me[ax.q] === 'a' || me[ax.q] === 'b') ? me[ax.q] : null;
+      var theirs = (tend[ax.q] === 'a' || tend[ax.q] === 'b') ? tend[ax.q] : 'a';
+      var same = mine ? (mine === theirs) : null;
+      var compat = mine ? (same ? 92 : 48) : 50;
+      rows.push({ key: ax.key, label: ax.label, mine: mine, mineLabel: mine ? (mine === 'a' ? ax.a : ax.b) : '밸런스 미응답', theirsLabel: theirs === 'a' ? ax.a : ax.b, same: same, compat: compat });
+      if (mine) { answered++; sum += compat; }
+    }
+    var overall = answered ? Math.round(sum / answered) : null;
+    var mineVals = (S.profile && S.profile.values) ? S.profile.values : [];
+    var matched = [];
+    for (var j = 0; j < mineVals.length; j++) if (p.lifestyleTags && p.lifestyleTags.indexOf(mineVals[j]) >= 0) matched.push(mineVals[j]);
+    return { axes: rows, answered: answered, overall: overall, matchedValues: matched, valueTotal: mineVals.length };
+  }
+  function compatMatrixHTML(p) {
+    var f = compatAxes(p);
+    var axesHtml = f.axes.map(function (ax) {
+      var cls = ax.same === true ? 'same' : (ax.same === false ? 'diff' : 'unset');
+      var verdict = ax.same === true ? '잘 맞아요' : (ax.same === false ? '서로 달라요' : '밸런스 전');
+      var pctTxt = ax.mine ? (ax.compat + '% · ' + verdict) : '내 답변 전';
+      return '<div class="cmx-row ' + cls + '" data-cmx-axis="' + ax.key + '">' +
+        '<div class="cmx-top"><span class="cmx-label">' + esc(ax.label) + '</span><span class="cmx-pct">' + esc(pctTxt) + '</span></div>' +
+        '<div class="cmx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + ax.compat + '" aria-label="' + esc(ax.label) + ' 호환 ' + (ax.mine ? (ax.compat + '%') : '밸런스 게임 전') + '"><i style="width:' + ax.compat + '%"></i></div>' +
+        '<div class="cmx-sub"><span>나: ' + esc(ax.mineLabel) + '</span><span>상대: ' + esc(ax.theirsLabel) + '</span></div></div>';
+    }).join('');
+    var sumTxt = f.answered ? ('4축 중 ' + f.answered + '축 응답 · 평균 호환 ' + f.overall + '%') : '가치관 밸런스 게임을 하면 4축 호환도가 채워져요';
+    var valsTxt = f.valueTotal ? ('가치관 ' + f.matchedValues.length + ' / ' + f.valueTotal + '개 일치' + (f.matchedValues.length ? ' · ' + f.matchedValues.join(', ') : '')) : '';
+    return '<section class="dt-sec cmx-card" id="compatMatrix" aria-label="성향·가치관 호환 매트릭스">' +
+      '<h3>성향 · 가치관 호환 매트릭스</h3>' +
+      '<p class="cmx-lead">가치관 밸런스 4축에서 나와 이 인연이 얼마나 닮았는지 막대로 보여 드려요. 상대 성향은 가상 인물 설정값이에요.</p>' +
+      axesHtml +
+      '<div class="cmx-sum"><b id="cmxOverall">' + esc(sumTxt) + '</b>' + (valsTxt ? '<span id="cmxVals">' + esc(valsTxt) + '</span>' : '') + '</div>' +
+      (f.answered < 4 ? '<button type="button" class="cmx-go" data-act="cmx-balance">가치관 밸런스 게임 하러 가기 ›</button>' : '') +
+      '<p class="mini-note">체험 시제품 · 가상 프로필 12인 · 실제 결제 없음 · 호환도는 밸런스 답변을 바탕으로 계산한 참고 지표예요.</p>' +
+      '</section>';
+  }
+  function cmxGoBalance() {
+    closeDetail();
+    switchTab('profile');
+    var b = document.getElementById('balanceCard');
+    if (b) { try { var y = b.getBoundingClientRect().top + (window.pageYOffset || 0) - 96; window.scrollTo(0, Math.max(0, y)); } catch (e) {} }
+  }
+
+  /* ── v6-1: 첫 만남 아이스브레이킹 퀴즈 3문항 (iy:ice) ── */
+  function iceDefault() { return { qi: 0, answers: [-1, -1, -1] }; }
+  function sanitizeIce(v) {
+    var out = iceDefault();
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    var q = Number(v.qi);
+    out.qi = (isFinite(q) && q >= 0 && q <= ICE_QUIZ.length) ? Math.floor(q) : 0;
+    if (Array.isArray(v.answers)) {
+      for (var i = 0; i < ICE_QUIZ.length; i++) {
+        var a = Number(v.answers[i]);
+        out.answers[i] = (a === 0 || a === 1 || a === 2) ? a : -1;
+      }
+    }
+    if (out.qi < ICE_QUIZ.length && out.answers[out.qi] !== -1) {
+      var next = -1;
+      for (var j = 0; j < ICE_QUIZ.length; j++) if (out.answers[j] === -1) { next = j; break; }
+      out.qi = next === -1 ? ICE_QUIZ.length : next;
+    }
+    return out;
+  }
+  function loadIce() {
+    var raw = lsGetRaw(K.ice);
+    if (raw === null) return iceDefault();
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.ice, 'json'); return iceDefault(); }
+    var out = sanitizeIce(v);
+    var same = false;
+    try { same = JSON.stringify(out) === JSON.stringify(v); } catch (e2) { same = false; }
+    if (!same) { repairs.push(K.ice + '|filtered'); lsSet(K.ice, out); }
+    return out;
+  }
+  function saveIce() { lsSet(K.ice, S.ice); }
+  function iceScore() {
+    var sc = 0;
+    for (var i = 0; i < ICE_QUIZ.length; i++) if (S.ice.answers[i] === ICE_QUIZ[i].ans) sc++;
+    return sc;
+  }
+  function icePick(opt) {
+    var qi = S.ice.qi;
+    if (!(qi >= 0 && qi < ICE_QUIZ.length)) return;
+    if (S.ice.answers[qi] !== -1) return;
+    if (!(opt === 0 || opt === 1 || opt === 2)) return;
+    S.ice.answers[qi] = opt;
+    saveIce();
+    renderIce();
+  }
+  function iceNext() {
+    var qi = S.ice.qi;
+    if (!(qi >= 0 && qi < ICE_QUIZ.length)) return;
+    if (S.ice.answers[qi] === -1) return;
+    S.ice.qi = Math.min(ICE_QUIZ.length, qi + 1);
+    saveIce();
+    renderIce();
+  }
+  function iceReset() {
+    S.ice = iceDefault();
+    saveIce();
+    renderIce();
+    showToast('아이스브레이킹 퀴즈를 처음부터 다시 시작해요');
+  }
+  function renderIce() {
+    var body = document.getElementById('iceBody'); if (!body) return;
+    var n = ICE_QUIZ.length, qi = S.ice.qi, answers = S.ice.answers;
+    var done = qi >= n;
+    var correctCnt = iceScore();
+    var badge = document.getElementById('iceBadge');
+    if (badge) badge.textContent = done ? (correctCnt + ' / ' + n + ' 정답') : ((Math.min(qi, n - 1) + 1) + ' / ' + n + ' 문항');
+    var prog = document.getElementById('iceProgress');
+    if (prog) prog.textContent = done ? ('3문항을 모두 풀었어요 · 정답 ' + correctCnt + ' / ' + n) : ('문항 ' + (qi + 1) + ' / ' + n + ' · 보기를 고르면 바로 해설이 나와요');
+    var res = document.getElementById('iceResult');
+    var rst = document.getElementById('iceReset');
+    if (done) {
+      body.innerHTML = '<div class="ice-done"><b class="ice-score">' + correctCnt + ' / ' + n + ' 정답</b>' +
+        '<p class="ice-msg">' + (correctCnt === 3 ? '첫 만남 대화 감각이 아주 좋아요! 자신 있게 대화를 이어 가 보세요.' : (correctCnt >= 1 ? '좋아요! 해설을 한 번 더 읽으면 첫 만남 대화가 더 편해져요.' : '괜찮아요. 해설을 읽고 다시 한 번 풀어 보면 금방 감이 와요.')) + '</p>' +
+        '<ul class="ice-review">' + ICE_QUIZ.map(function (q, i) {
+          var ok = answers[i] === q.ans;
+          return '<li class="' + (ok ? 'ok' : 'no') + '"><span class="ice-mark">' + (ok ? '✓ 정답' : '✗ 오답') + '</span> · 정답: ' + esc(q.opts[q.ans]) + '</li>';
+        }).join('') + '</ul></div>';
+      if (res) res.innerHTML = '';
+      if (rst) rst.hidden = false;
+      return;
+    }
+    var q = ICE_QUIZ[qi];
+    var picked = answers[qi];
+    var opts = q.opts.map(function (o, i) {
+      var cls = 'ice-opt';
+      if (picked !== -1) {
+        if (i === q.ans) cls += ' correct';
+        else if (i === picked) cls += ' wrong';
+      }
+      return '<button type="button" class="' + cls + '" data-act="ice-pick" data-opt="' + i + '" aria-pressed="' + (picked === i ? 'true' : 'false') + '"' + (picked !== -1 ? ' disabled' : '') + '>' + esc(o) + '</button>';
+    }).join('');
+    body.innerHTML = '<p class="ice-q" id="iceQuestion">Q' + (qi + 1) + '. ' + esc(q.q) + '</p><div class="ice-opts" role="group" aria-label="보기 선택">' + opts + '</div>' +
+      (picked !== -1 ? '<div class="ice-exp" id="iceExp"><b class="' + (picked === q.ans ? 'ok' : 'no') + '">' + (picked === q.ans ? '✓ 정답이에요' : '✗ 아쉬워요 · 정답은 ' + (q.ans + 1) + '번') + '</b><p>' + esc(q.exp) + '</p></div>' : '');
+    if (res) {
+      if (picked !== -1) res.innerHTML = '<button type="button" class="ice-next" id="iceNextBtn" data-act="ice-next">' + (qi === n - 1 ? '결과 보기 ›' : '다음 문항 ›') + '</button>';
+      else res.innerHTML = '';
+    }
+    if (rst) rst.hidden = true;
+  }
+
+  /* ── v6-2: 상대방별 맞춤 대화 노트 핀 고정 (iy:notes · 로컬 전용) ── */
+  function sanitizeNotes(v) {
+    var out = {};
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    var keys = Object.keys(v);
+    for (var i = 0; i < keys.length; i++) {
+      var id = keys[i];
+      if (PROFILE_IDS.indexOf(id) < 0) continue;
+      var e = v[id];
+      if (!e || typeof e !== 'object' || Array.isArray(e)) continue;
+      var text = typeof e.text === 'string' ? e.text.replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX) : '';
+      if (!text) continue;
+      out[id] = { text: text, pinned: !!e.pinned, at: (isFinite(Number(e.at)) ? Number(e.at) : 0) };
+    }
+    return out;
+  }
+  function loadNotes() {
+    var raw = lsGetRaw(K.notes);
+    if (raw === null) return {};
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.notes, 'json'); return {}; }
+    var out = sanitizeNotes(v);
+    var same = false;
+    try { same = JSON.stringify(out) === JSON.stringify(v); } catch (e2) { same = false; }
+    if (!same) { repairs.push(K.notes + '|filtered'); lsSet(K.notes, out); }
+    return out;
+  }
+  function saveNotes() {
+    if (S.notes && Object.keys(S.notes).length) lsSet(K.notes, S.notes); else lsDel(K.notes);
+  }
+  function noteFor(id) { return (S.notes && S.notes[id]) ? S.notes[id] : null; }
+  function renderChatNote() {
+    var id = S.chatId; if (!id) return;
+    var note = noteFor(id);
+    var pinEl = document.getElementById('chatPinnedNote');
+    if (pinEl) {
+      if (note && note.pinned) {
+        pinEl.hidden = false;
+        pinEl.innerHTML = '<b>📌 고정된 대화 노트</b><span>' + esc(note.text) + '</span>';
+      } else { pinEl.hidden = true; pinEl.innerHTML = ''; }
+    }
+    var btn = document.getElementById('chatNoteBtn');
+    if (btn) btn.setAttribute('aria-label', (note ? '대화 노트 있음 · ' : '') + '이 인연과의 대화 노트 열기');
+  }
+  function openNoteSheet() {
+    var id = S.chatId; if (!id) return;
+    var p = byId(id); if (!p) return;
+    var note = noteFor(id);
+    openSheet('<div class="sheet-head"><h2>대화 노트 · ' + esc(p.name) + '</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead">이 인연과 이야기할 때 기억할 점을 적어 두세요. 핀으로 고정하면 대화 상단과 매칭 목록에 표시됩니다. (이 기기에만 저장 · 상대에게 전송되지 않음)</p>' +
+      '<div class="cn-sheet">' +
+        '<textarea id="chatNoteText" class="cnp-text" maxlength="200" rows="3" placeholder="예: 주말엔 등산을 좋아함 · 다음에 전시 이야기 꺼내기" aria-label="이 인연과의 대화 노트 (최대 200자)"></textarea>' +
+        '<p class="cnp-msg" id="chatNoteMsg" role="status" aria-live="polite"></p>' +
+        '<div class="cnp-acts">' +
+          '<button type="button" class="cnp-save" id="chatNoteSave" data-act="note-save">노트 저장</button>' +
+          '<button type="button" class="cnp-pin' + (note && note.pinned ? ' on' : '') + '" id="chatNotePin" data-act="note-pin" aria-pressed="' + (note && note.pinned ? 'true' : 'false') + '">' + (note && note.pinned ? '📌 핀 고정됨' : '📌 핀 고정') + '</button>' +
+          '<button type="button" class="cnp-del" id="chatNoteDel" data-act="note-del"' + (note ? '' : ' disabled') + '>삭제</button>' +
+        '</div>' +
+        '<p class="mini-note">체험 시제품 · 가상 프로필 12인 · 실제 결제 없음 · 대화 노트는 이 기기에만 저장되며 상대에게 전송되지 않습니다.</p>' +
+      '</div>');
+    var ta = document.getElementById('chatNoteText');
+    if (ta) ta.value = note ? note.text : '';
+  }
+  function noteSave() {
+    var id = S.chatId; if (!id) return;
+    var ta = document.getElementById('chatNoteText');
+    var st = document.getElementById('chatNoteMsg');
+    var text = String(ta && ta.value ? ta.value : '').replace(/\s+/g, ' ').trim().slice(0, NOTE_MAX);
+    if (!text) { if (st) st.textContent = '노트 내용을 입력해 주세요 (최대 200자).'; return; }
+    var prev = noteFor(id);
+    S.notes[id] = { text: text, pinned: prev ? !!prev.pinned : false, at: Date.now() };
+    saveNotes();
+    renderChat(); renderMatches();
+    openNoteSheet();
+    var st2 = document.getElementById('chatNoteMsg');
+    if (st2) st2.textContent = '대화 노트를 저장했어요 · 이 기기에만 저장됩니다';
+    showToast('대화 노트를 저장했어요 · 이 기기에만');
+  }
+  function notePin() {
+    var id = S.chatId; if (!id) return;
+    var note = noteFor(id);
+    var st = document.getElementById('chatNoteMsg');
+    if (!note) { if (st) st.textContent = '먼저 노트를 저장한 뒤 핀으로 고정할 수 있어요.'; return; }
+    note.pinned = !note.pinned; note.at = Date.now();
+    saveNotes();
+    renderChat(); renderMatches();
+    openNoteSheet();
+    var st2 = document.getElementById('chatNoteMsg');
+    if (st2) st2.textContent = note.pinned ? '노트를 핀으로 고정했어요 · 대화 상단과 매칭 목록에 표시됩니다' : '핀 고정을 해제했어요';
+    showToast(note.pinned ? '대화 노트를 핀으로 고정했어요' : '대화 노트 핀 고정을 해제했어요');
+  }
+  function noteDel() {
+    var id = S.chatId; if (!id) return;
+    if (!noteFor(id)) return;
+    delete S.notes[id]; saveNotes();
+    renderChat(); renderMatches();
+    openNoteSheet();
+    var st2 = document.getElementById('chatNoteMsg');
+    if (st2) st2.textContent = '대화 노트를 삭제했어요';
+    showToast('대화 노트를 삭제했어요');
+  }
+
   function bindV5Events() {
     var bd = document.getElementById('bdBudget');
     if (bd) bd.addEventListener('input', function (e) {
@@ -4425,7 +4799,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   /* 테스트·진단용 읽기 전용 훅 (쓰기 없음) */
   window.__iy = {
     version: VERSION,
-    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider, balance: S.balance, privacy: S.privacy, checkin: S.checkin, tagFilter: S.tagFilter, board: S.board, coursePick: S.coursePick, courseMood: S.courseMood, boardFilter: S.boardFilter, activity: S.activity, slots: S.slots, coach: S.coach, tone: S.tone, manner: S.manner, budget: S.budget, diary: S.diary })); },
+    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider, balance: S.balance, privacy: S.privacy, checkin: S.checkin, tagFilter: S.tagFilter, board: S.board, coursePick: S.coursePick, courseMood: S.courseMood, boardFilter: S.boardFilter, activity: S.activity, slots: S.slots, coach: S.coach, tone: S.tone, manner: S.manner, budget: S.budget, diary: S.diary, ice: S.ice, notes: S.notes })); },
     repairs: function () { return repairs.slice(); },
     compat: function (id) { var p = byId(id); return p ? compat(p) : null; },
     report: function (id) { var p = byId(id); return p ? report(p) : null; },
@@ -4439,6 +4813,9 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     manner: function () { return JSON.parse(JSON.stringify(S.manner)); },
     budgetSim: function () { return budgetFigures(); },
     diary: function () { return JSON.parse(JSON.stringify(S.diary)); },
+    ice: function () { return JSON.parse(JSON.stringify(S.ice)); },
+    notes: function () { return JSON.parse(JSON.stringify(S.notes)); },
+    compatAxes: function (id) { var p = byId(id); return p ? compatAxes(p) : null; },
     charmIdeas: function () { return S.profile ? charmIdeas(S.profile) : []; },
     balanceBadges: function () {
       var out = [], qs = D.balanceQuestions || [];

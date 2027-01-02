@@ -5,7 +5,7 @@
 | 파일 | 설명 |
 |---|---|
 | `index.html` | 게임 전체(HTML+CSS+JS 인라인). 캔버스 탑다운 아레나, 6인 브롤러, 3개 모드, 저장(`bb:save`), Web Audio 합성 효과음 |
-| `sw.js` | 서비스 워커 · `v1-playstore` 오프라인 앱 셸 캐시 |
+| `sw.js` | 서비스 워커 · `v3-playstore` 오프라인 앱 셸 캐시 |
 | `manifest.webmanifest` | PWA 매니페스트 |
 | `icons/` | 오리지널 생성 아이콘(SVG · PNG 192/512 · maskable · apple-touch · favicon) |
 | `privacy.html` · `terms.html` · `support.html` | 법적 고지 페이지(스크립트 없음) |
