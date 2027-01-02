@@ -1165,6 +1165,45 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   .rm-chip { padding: 0 10px; font-size: 12px; }
 }
 
+
+/* ── 10차(v9): 스마트 정렬 · 월간 외식 예산 목표 · 물가 요약 PNG/표 복사 ── */
+.goal-card { padding: 16px 18px 15px; }
+.goal-card.over { box-shadow: var(--sh-2), inset 0 0 0 1.5px var(--bad); }
+.goal-badge.over { background: var(--bad-bg); color: var(--bad); font-weight: 800; }
+.goal-badge.good { background: var(--good-bg); color: #0F5F2D; font-weight: 800; }
+@media (prefers-color-scheme: dark) { .goal-badge.good { color: var(--good); } }
+.goal-controls { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; }
+.goal-field { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.goal-field .input { min-height: 44px; }
+.goal-clear { flex: none; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 800; white-space: nowrap; }
+.goal-clear:disabled { opacity: .45; }
+.goal-presets { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+.goal-chip { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 800; white-space: nowrap; transition: transform 110ms ease-out; }
+.goal-chip:active { transform: scale(.97); }
+.goal-body { margin-top: 10px; }
+.goal-stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.goal-stat { min-width: 0; display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 12px; padding: 9px 11px; }
+.goal-stat.end { text-align: right; align-items: flex-end; }
+.goal-stat .cap { font-size: 11px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+.goal-stat b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; line-height: 1.3; word-break: keep-all; }
+.goal-stat .unit { font-size: 11.5px; font-weight: 700; margin-left: 2px; }
+.goal-bar { height: 10px; margin-top: 8px; border-radius: 999px; background: var(--fill); overflow: hidden; }
+.goal-bar > i { display: block; height: 100%; width: 0%; border-radius: 999px; background: var(--good); transition: width .2s ease; }
+.goal-bar.over > i { background: var(--bad); }
+.goal-line { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.goal-line.over { color: var(--bad); font-weight: 800; }
+.goal-tips-wrap { margin-top: 10px; background: var(--fill); border-radius: 12px; padding: 10px 12px; }
+.goal-tips-head { font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.goal-tips { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; line-height: 1.55; color: var(--text); }
+.goal-tips li + li { margin-top: 4px; }
+.goal-foot { display: flex; justify-content: flex-end; margin-top: 8px; }
+.report-acts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.report-act { flex: 1 1 auto; justify-content: center; }
+.report-msg { margin: 6px 0 0; min-height: 1.2em; }
+@media (max-width: 359px) {
+  .goal-stat b { font-size: 15.5px; }
+  .goal-clear { padding: 0 11px; }
+}
 </style>
 </head>
 <body>
@@ -1244,6 +1283,11 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         <p class="rchart-note" id="reportNote">연간 차이는 ‘주 1회 × 52주’ 단순 곱셈 추정치예요 · 실제 소비·가격 변동에 따라 달라질 수 있어요.</p>
         <button type="button" class="budget-copy report-share" id="btnShareReport" aria-label="외식 물가 리포트 한 줄 요약 복사·공유"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>리포트 복사·공유</button>
       </div>
+      <div class="report-acts">
+        <button type="button" class="budget-copy report-act" id="btnCopyTable" aria-label="지역 물가 표 클립보드 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>물가 표 복사</button>
+        <button type="button" class="budget-copy report-act" id="btnSaveSummaryPng" aria-label="지역 물가 요약 카드 PNG 저장"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg>요약 카드 PNG 저장</button>
+      </div>
+      <p class="rchart-note report-msg" id="summaryNote" role="status" aria-live="polite"></p>
     </section>
     <section class="card heat-card" id="heatCard" aria-labelledby="heatTitle">
       <div class="rc-head"><div><span class="rc-cap">품목별 물가 지수</span><h2 class="rc-title" id="heatTitle">8개 메뉴 물가 지수 히트 뷰</h2></div><span class="tag" id="heatTag">전국 평균 = 100</span></div>
@@ -1288,6 +1332,23 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         <p class="rchart-note" id="simNote">한 달은 52주 ÷ 12개월 = 약 4.33주 기준이에요.</p>
         <button type="button" class="budget-copy sim-copy" id="btnCopySim" aria-label="월간 외식비 시뮬레이션 한 줄 요약 복사"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>시뮬레이션 복사</button>
       </div>
+    </section>
+    <section class="card goal-card" id="goalCard" aria-labelledby="goalTitle">
+      <div class="rc-head"><div><span class="rc-cap">내 월간 외식 예산 목표</span><h2 class="rc-title" id="goalTitle">이번 달 외식비, 예산 안에서 쓸까요?</h2></div><span class="tag goal-badge" id="goalBadge">미설정</span></div>
+      <div class="goal-controls">
+        <label class="goal-field"><span class="cmp-sel-cap">월간 목표 금액 (원)</span>
+          <input type="number" id="goalInput" class="input" inputmode="numeric" min="0" step="10000" placeholder="예: 300000" aria-label="월간 외식 예산 목표 금액 (원)" autocomplete="off">
+        </label>
+        <button type="button" class="goal-clear" id="goalClear" disabled>지우기</button>
+      </div>
+      <div class="goal-presets" id="goalPresets" role="group" aria-label="월간 예산 빠른 선택">
+        <button type="button" class="goal-chip" data-goal-preset="200000">20만 원</button>
+        <button type="button" class="goal-chip" data-goal-preset="300000">30만 원</button>
+        <button type="button" class="goal-chip" data-goal-preset="500000">50만 원</button>
+      </div>
+      <div class="goal-body" id="goalBody" aria-live="polite"></div>
+      <div class="goal-tips-wrap"><div class="goal-tips-head">절약 팁 요약</div><ul class="goal-tips" id="goalTips"></ul></div>
+      <div class="goal-foot"><button type="button" class="budget-copy goal-copy" id="btnCopyGoal" aria-label="월간 예산·절약 팁 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>예산 요약 복사</button></div>
     </section>
     <div class="card list" id="food-list"></div>
     <p class="note">출처: <a href="https://www.price.go.kr/tprice/portal/servicepriceinfo/dineoutprice/dineOutPriceList.do" target="_blank" rel="noopener">한국소비자원 참가격 외식비</a>(행정안전부 지방물가정보) · 2026년 11월 공표 기준 · 16개 시도(세종 제외) · 조사 업소 평균 잠정치 · 삼겹살은 200g 환산 · *전국 평균은 16개 시도 값의 단순평균(계산값)이에요. 지역·시점마다 조사 업소가 달라 단순 비교에 주의하세요.</p>
@@ -2673,7 +2734,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       '</div>' +
       '<div class="hero-gap"><span class="cap">최고 − 최저 차이</span><span class="gap-num">' + won(st.max.price - st.min.price) + '</span></div>';
 
-    var sorts = [['asc', '낮은 가격순'], ['desc', '높은 가격순'], ['name', '지역명순']];
+    var sorts = [['name', '가나다'], ['asc', '저렴순'], ['desc', '비싼순'], ['avgdiff', '평균대비']];
     var sortHTML = '';
     for (var s = 0; s < sorts.length; s++) {
       sortHTML += '<button class="chip" type="button" data-food-sort="' + sorts[s][0] + '" aria-pressed="' + (state.foodSort === sorts[s][0] ? 'true' : 'false') + '">' + sorts[s][1] + '</button>';
@@ -2683,6 +2744,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     var rows = st.sorted.slice();
     if (state.foodSort === 'desc') rows.reverse();
     else if (state.foodSort === 'name') rows.sort(function (a, b) { return a.region.localeCompare(b.region, 'ko'); });
+    else if (state.foodSort === 'avgdiff') rows.sort(function (a, b) { return (Math.abs(a.price - st.avg) - Math.abs(b.price - st.avg)) || (a.price - b.price); });
     if (state.foodRegion) rows = rows.filter(function (r) { return r.region === state.foodRegion; });
 
     var listHTML = '';
@@ -2714,6 +2776,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     renderSim();
     renderReport();
     renderHeat();
+    renderGoal();
   }
 
   function renderCafe() {
@@ -2911,6 +2974,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   }
 
   function renderMine() {
+    renderGoal();
     var all = state.entries.slice().sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
     var q = (state.mineQ || '').trim().toLowerCase();
     var list = mineSortedList();
@@ -3242,6 +3306,332 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
      이벤트 연결
      ========================================================= */
 
+
+  /* =========================================================
+     10차(v9): 스마트 정렬(fp:sort) · 월간 외식 예산 목표(fp:goal) ·
+               지역 물가 요약 카드 PNG 저장 / 표 복사 (Canvas·텍스트 오프라인)
+     ========================================================= */
+
+  var FOOD_SORTS = ['asc', 'desc', 'name', 'avgdiff'];
+
+  function loadFoodSort() {
+    var raw = null, v = 'asc';
+    try { raw = localStorage.getItem('fp:sort'); } catch (e) { raw = null; }
+    if (raw !== null) {
+      try { var p = JSON.parse(raw); if (typeof p === 'string' && FOOD_SORTS.indexOf(p) >= 0) v = p; } catch (e2) { v = 'asc'; }
+    }
+    state.foodSort = v;
+    if (raw !== JSON.stringify(v)) { try { localStorage.setItem('fp:sort', JSON.stringify(v)); } catch (e3) { /* ignore */ } }
+  }
+  function saveFoodSort() {
+    try { localStorage.setItem('fp:sort', JSON.stringify(state.foodSort)); } catch (e) { /* ignore */ }
+  }
+
+  var GOAL_MAX = 10000000;
+  var goalAmount = 0;
+
+  function sanitizeGoal(v) {
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      var n = Number(v.amount);
+      if (isFinite(n) && n >= 0 && n <= GOAL_MAX) return Math.round(n);
+    }
+    return 0;
+  }
+  function loadGoal() {
+    var raw = null, parsed = null;
+    try { raw = localStorage.getItem('fp:goal'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    goalAmount = sanitizeGoal(parsed);
+    var same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify({ amount: goalAmount }); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('fp:goal', JSON.stringify({ amount: goalAmount })); } catch (e4) { /* ignore */ } }
+  }
+  function saveGoal() {
+    try { localStorage.setItem('fp:goal', JSON.stringify({ amount: goalAmount })); } catch (e) { /* ignore */ }
+  }
+  function parseGoalInput(raw) {
+    var digits = String(raw == null ? '' : raw).replace(/[^0-9]/g, '');
+    if (!digits) return 0;
+    var n = parseInt(digits, 10);
+    if (!isFinite(n) || n < 0) return 0;
+    if (n > GOAL_MAX) n = GOAL_MAX;
+    return n;
+  }
+  function onGoalInput(e) {
+    var v = parseGoalInput(e && e.target ? e.target.value : '');
+    goalAmount = v;
+    saveGoal();
+    renderGoal();
+  }
+  function monthKeyOf(d) {
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2);
+  }
+  function entryMonth(e) {
+    if (e && typeof e.date === 'string' && /^\d{4}-\d{2}/.test(e.date)) return e.date.slice(0, 7);
+    if (e && e.updatedAt) {
+      var d = new Date(e.updatedAt);
+      if (!isNaN(d.getTime())) return monthKeyOf(d);
+    }
+    return '';
+  }
+  function goalFigures() {
+    var now = new Date();
+    var mk = monthKeyOf(now);
+    var monthLabel = now.getFullYear() + '년 ' + (now.getMonth() + 1) + '월';
+    var spent = 0, count = 0, byName = {};
+    for (var i = 0; i < state.entries.length; i++) {
+      var e = state.entries[i];
+      if (entryMonth(e) !== mk) continue;
+      var p = Number(e.price);
+      if (!isFinite(p) || p <= 0) continue;
+      spent += p; count++;
+      var nm = e.name || '기록';
+      byName[nm] = (byName[nm] || 0) + p;
+    }
+    var topName = '', topSum = 0;
+    Object.keys(byName).forEach(function (k) { if (byName[k] > topSum) { topSum = byName[k]; topName = k; } });
+    var item = findFood(state.foodItem);
+    var st = item ? foodStats(item) : null;
+    return { month: mk, monthLabel: monthLabel, spent: spent, count: count, topName: topName, topSum: topSum, item: item, st: st };
+  }
+  function goalTips(f) {
+    var tips = [];
+    var item = f.item, st = f.st;
+    if (goalAmount > 0) {
+      if (f.spent > goalAmount) {
+        var cut = st ? Math.round(st.avg) : 0;
+        tips.push('이번 달 목표를 ' + fmt(f.spent - goalAmount) + '원 초과했어요. 남은 기간 외식을 1번 줄이면 약 ' + fmt(cut) + '원을 아낄 수 있어요.');
+      } else {
+        var remain = goalAmount - f.spent;
+        var times = (st && st.avg > 0) ? Math.floor(remain / st.avg) : 0;
+        tips.push('이번 달 목표까지 ' + fmt(remain) + '원 여유가 있어요. ' + (st ? (item.name + ' 기준 약 ' + times + '번 더 먹을 수 있는 금액이에요.') : ''));
+      }
+    } else {
+      tips.push('월간 목표 금액을 입력하면 이번 달 지출과 비교해 초과 경고와 절약 팁을 보여드려요.');
+    }
+    if (item && st) {
+      tips.push(item.name + '은(는) ' + st.min.region + '이 ' + fmt(st.min.price) + '원으로 가장 저렴해요. 전국 평균(' + fmt(st.avg) + '원)보다 ' + fmt(st.avg - st.min.price) + '원, 가장 비싼 ' + st.max.region + '(' + fmt(st.max.price) + '원)보다 ' + fmt(st.max.price - st.min.price) + '원 아껴요.');
+    }
+    if (f.count > 0) {
+      tips.push('이번 달 기록 ' + f.count + '건 중 가장 많이 쓴 곳은 ' + f.topName + '(' + fmt(f.topSum) + '원)이에요. 같은 메뉴를 더 싼 지역에서 고르면 차이를 줄일 수 있어요.');
+    } else {
+      tips.push('‘내가 비교’ 탭에서 가격을 기록하면 이번 달 지출이 자동으로 합산돼요. 날짜를 비워 두면 기록한 날 기준으로 계산해요.');
+    }
+    return tips;
+  }
+  function renderGoal() {
+    var card = $('goalCard');
+    if (!card || !$('goalBody')) return;
+    var f = goalFigures();
+    var over = goalAmount > 0 && f.spent > goalAmount;
+    card.classList.toggle('over', over);
+    var badge = $('goalBadge');
+    if (badge) {
+      badge.classList.remove('over', 'good');
+      if (goalAmount <= 0) badge.textContent = '미설정';
+      else if (over) { badge.textContent = '⚠ 목표 초과 +' + fmt(f.spent - goalAmount) + '원'; badge.classList.add('over'); }
+      else { badge.textContent = '여유 ' + fmt(goalAmount - f.spent) + '원'; badge.classList.add('good'); }
+    }
+    var clearBtn = $('goalClear');
+    if (clearBtn) clearBtn.disabled = goalAmount <= 0;
+    var input = $('goalInput');
+    if (input && document.activeElement !== input) input.value = goalAmount > 0 ? String(goalAmount) : '';
+    var spentLine = '<div class="goal-stats"><div class="goal-stat"><span class="cap">이번 달 지출 · ' + f.count + '건</span><b class="goal-spent">' + fmt(f.spent) + '<span class="unit">원</span></b></div>' +
+      '<div class="goal-stat end"><span class="cap">월간 목표</span><b>' + (goalAmount > 0 ? (fmt(goalAmount) + '<span class="unit">원</span>') : '미설정') + '</b></div></div>';
+    if (goalAmount <= 0) {
+      $('goalBody').innerHTML = spentLine + '<p class="goal-line">' + esc(f.monthLabel) + ' 기준이에요. 목표 금액을 입력하거나 아래 빠른 선택을 누르면 초과 여부를 알려드려요.</p>';
+    } else {
+      var pct = Math.round(f.spent / goalAmount * 100);
+      var w = Math.min(100, f.spent / goalAmount * 100);
+      var line;
+      if (over) line = '⚠ ' + f.monthLabel + ' 지출이 목표보다 ' + fmt(f.spent - goalAmount) + '원 많아요 (' + pct + '%). 남은 기간 지출을 줄여 보세요.';
+      else if (goalAmount - f.spent === 0) line = f.monthLabel + ' 지출이 목표와 정확히 같아요.';
+      else line = f.monthLabel + ' 지출은 목표의 ' + pct + '%예요. ' + fmt(goalAmount - f.spent) + '원 남았어요.';
+      $('goalBody').innerHTML = spentLine +
+        '<div class="goal-bar' + (over ? ' over' : '') + '" role="progressbar" aria-valuemin="0" aria-valuemax="' + goalAmount + '" aria-valuenow="' + f.spent + '" aria-label="월간 예산 사용률 ' + pct + '%"><i style="width:' + w.toFixed(1) + '%"></i></div>' +
+        '<p class="goal-line' + (over ? ' over' : '') + '">' + esc(line) + '</p>';
+    }
+    var tipsEl = $('goalTips');
+    if (tipsEl) {
+      tipsEl.innerHTML = goalTips(f).map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('');
+    }
+  }
+  function buildGoalLine() {
+    var f = goalFigures();
+    var head = '[전국 음식가격 비교 · 월간 외식 예산] ' + f.monthLabel + ' 지출 ' + fmt(f.spent) + '원 (' + f.count + '건)';
+    if (goalAmount > 0) {
+      head += ' / 목표 ' + fmt(goalAmount) + '원 · ' + (f.spent > goalAmount ? ('목표 초과 +' + fmt(f.spent - goalAmount) + '원') : ('여유 ' + fmt(goalAmount - f.spent) + '원'));
+    } else head += ' / 목표 미설정';
+    return head + '\n절약 팁: ' + goalTips(f).join(' ');
+  }
+
+  /* 지역 물가 요약 표 복사 + PNG 카드 (오프라인 순수 Canvas/텍스트) */
+  function regionSummaryData() {
+    var item = findFood(state.foodItem);
+    if (!item) return null;
+    var st = foodStats(item);
+    return { item: item, st: st, rows: st.sorted };
+  }
+  function buildRegionTableText() {
+    var d = regionSummaryData();
+    if (!d) return '';
+    var lines = ['[전국 음식가격 비교 · ' + d.item.name + ' 지역 물가 표] (' + SURVEY.month + ' · ' + d.item.unit + ')'];
+    lines.push('순위\t지역\t가격(원)\t평균 대비(원)');
+    for (var i = 0; i < d.rows.length; i++) {
+      var r = d.rows[i];
+      var diff = r.price - d.st.avg;
+      lines.push((i + 1) + '\t' + r.region + '\t' + r.price + '\t' + (diff > 0 ? '+' : '') + diff);
+    }
+    lines.push('전국 평균(16개 시도 단순평균)\t' + Math.round(d.st.avg) + '원 · 최저 ' + d.st.min.region + ' ' + d.st.min.price + '원 · 최고 ' + d.st.max.region + ' ' + d.st.max.price + '원');
+    return lines.join('\n');
+  }
+  function handleCopyTable() {
+    var text = buildRegionTableText();
+    if (!text) { showToast('복사할 물가 표가 없어요'); return; }
+    copyText(text).then(function (ok) {
+      var n = $('summaryNote');
+      if (n) n.textContent = ok ? '지역 물가 표(16개 시도)를 클립보드에 복사했어요' : '';
+      showToast(ok ? '지역 물가 표를 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+    });
+  }
+  function buildSummaryCanvas() {
+    var d = regionSummaryData();
+    if (!d) return null;
+    var canvas = document.createElement('canvas');
+    canvas.width = 1080; canvas.height = 1350;
+    var ctx = canvas.getContext('2d');
+    if (!ctx) throw new Error('canvas 2d unavailable');
+    function rr(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+    var W = 1080, H = 1350;
+    ctx.fillStyle = '#FBF6EC'; ctx.fillRect(0, 0, W, H);
+    rr(42, 42, W - 84, H - 84, 34);
+    ctx.fillStyle = '#FFFDF8'; ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = '#B8872F'; ctx.stroke();
+    rr(56, 56, W - 112, H - 112, 26);
+    ctx.lineWidth = 1.5; ctx.strokeStyle = '#E4D2A8'; ctx.stroke();
+
+    ctx.fillStyle = '#7C5C1B';
+    ctx.font = '800 26px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.fillText('전국 음식가격 비교 · 지역 물가 요약', 92, 126);
+    ctx.fillStyle = '#22304A';
+    ctx.font = '700 62px Hahmlet, "Noto Serif KR", Batang, serif';
+    ctx.fillText(d.item.name + ' 지역 물가', 92, 204);
+    ctx.fillStyle = '#766F60';
+    ctx.font = '600 26px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.fillText(SURVEY.month + ' 공표 · ' + d.item.unit + ' · 16개 시도 단순평균', 92, 248);
+
+    var st = d.st;
+    rr(92, 280, W - 184, 112, 18);
+    ctx.fillStyle = '#F7ECD2'; ctx.fill();
+    ctx.fillStyle = '#7C5C1B';
+    ctx.font = '700 24px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.fillText('전국 최저', 116, 322);
+    ctx.fillText('전국 평균', 470, 322);
+    ctx.fillText('전국 최고', 816, 322);
+    ctx.fillStyle = '#22304A';
+    ctx.font = '800 34px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.fillText(st.min.region + ' ' + fmt(st.min.price) + '원', 116, 366);
+    ctx.fillText(fmt(st.avg) + '원', 470, 366);
+    ctx.fillText(st.max.region + ' ' + fmt(st.max.price) + '원', 776, 366);
+
+    var rows = d.rows;
+    var startY = 424;
+    var rowH = 50;
+    var maxP = st.max.price || 1;
+    for (var i = 0; i < rows.length; i++) {
+      var r = rows[i];
+      var y = startY + i * rowH;
+      if (i % 2 === 0) { rr(92, y - 2, W - 184, rowH - 4, 10); ctx.fillStyle = '#FBF8F0'; ctx.fill(); }
+      ctx.fillStyle = '#7C5C1B';
+      ctx.font = '800 24px Pretendard, "Noto Sans KR", sans-serif';
+      ctx.fillText(String(i + 1), 110, y + 32);
+      ctx.fillStyle = '#22304A';
+      ctx.font = '800 26px Pretendard, "Noto Sans KR", sans-serif';
+      ctx.fillText(r.region, 152, y + 32);
+      var bw = Math.max(20, Math.round(r.price / maxP * 300));
+      rr(268, y + 10, 300, 22, 11);
+      ctx.fillStyle = '#F1E4C4'; ctx.fill();
+      rr(268, y + 10, bw, 22, 11);
+      ctx.fillStyle = (i === 0) ? '#0E9F6E' : (i === rows.length - 1 ? '#D9563F' : '#B8872F'); ctx.fill();
+      ctx.fillStyle = '#2F3440';
+      ctx.font = '800 26px Pretendard, "Noto Sans KR", sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(fmt(r.price) + '원', 860, y + 32);
+      var diff = r.price - st.avg;
+      ctx.fillStyle = diff > 0 ? '#B91C1C' : (diff < 0 ? '#15803D' : '#766F60');
+      ctx.font = '700 22px Pretendard, "Noto Sans KR", sans-serif';
+      ctx.fillText((diff > 0 ? '+' : '') + fmt(diff), 978, y + 31);
+      ctx.textAlign = 'left';
+    }
+    ctx.fillStyle = '#766F60';
+    ctx.font = '600 22px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.fillText('연간 차이는 주 1회 × 52주 단순 곱셈 추정치예요', 92, 1272);
+    ctx.fillStyle = '#7C5C1B';
+    ctx.font = '700 22px Pretendard, "Noto Sans KR", sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillText('오프라인 생성', W - 92, 1272);
+    ctx.textAlign = 'left';
+    return canvas;
+  }
+  function saveSummaryPng() {
+    var d = regionSummaryData();
+    if (!d) { showToast('저장할 물가 요약이 없어요'); return; }
+    var noteEl = $('summaryNote');
+    function note(msg) { if (noteEl) noteEl.textContent = msg; }
+    function fallback() {
+      copyText(buildRegionTableText()).then(function (ok) {
+        note(ok ? 'PNG 대신 지역 물가 표를 클립보드에 복사했어요' : 'PNG 저장과 복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+        showToast(ok ? '이미지 대신 물가 표를 복사했어요' : '요약 카드를 저장하지 못했어요');
+      });
+    }
+    var canvas = null;
+    try { canvas = buildSummaryCanvas(); } catch (e) { canvas = null; }
+    if (!canvas) { fallback(); return; }
+    var fname = 'food-price-' + d.item.id + '-summary.png';
+    function download(url, revoke) {
+      try {
+        var a = document.createElement('a');
+        a.href = url; a.download = fname;
+        document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        if (revoke) setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 1500);
+        return true;
+      } catch (e) { return false; }
+    }
+    function viaDataUrl() {
+      var url = '';
+      try { url = canvas.toDataURL('image/png'); } catch (e) { url = ''; }
+      if (!url || url === 'data:,') { fallback(); return; }
+      if (download(url, false)) { note('요약 카드 PNG를 저장했어요 (' + fname + ')'); showToast('요약 카드 PNG를 저장했어요'); }
+      else fallback();
+    }
+    if (typeof canvas.toBlob === 'function') {
+      var settled = false;
+      function finishBlob(blob) {
+        if (settled) return;
+        settled = true;
+        if (blob) {
+          if (download(URL.createObjectURL(blob), true)) { note('요약 카드 PNG를 저장했어요 (' + fname + ')'); showToast('요약 카드 PNG를 저장했어요'); }
+          else fallback();
+        } else viaDataUrl();
+      }
+      try {
+        canvas.toBlob(finishBlob, 'image/png');
+        setTimeout(function () { if (!settled) { settled = true; viaDataUrl(); } }, 1400);
+        return;
+      } catch (e) { if (!settled) { settled = true; viaDataUrl(); } return; }
+    }
+    viaDataUrl();
+  }
+  window.__fpSummary = { buildRegionTableText: buildRegionTableText, buildSummaryCanvas: buildSummaryCanvas, goalFigures: goalFigures };
+
   function bindEvents() {
     var tablist = document.querySelector('.tabs');
     tablist.addEventListener('click', function (e) {
@@ -3355,6 +3745,30 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       renderReport();
     });
     $('btnShareReport').addEventListener('click', handleShareReport);
+    $('btnCopyTable').addEventListener('click', handleCopyTable);
+    $('btnSaveSummaryPng').addEventListener('click', saveSummaryPng);
+    $('goalInput').addEventListener('input', onGoalInput);
+    $('goalInput').addEventListener('change', onGoalInput);
+    $('goalClear').addEventListener('click', function () {
+      goalAmount = 0; saveGoal();
+      var gi = $('goalInput'); if (gi) gi.value = '';
+      renderGoal(); showToast('월간 예산 목표를 지웠어요');
+    });
+    $('goalPresets').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-goal-preset]');
+      if (!b) return;
+      var n = parseInt(b.getAttribute('data-goal-preset'), 10);
+      if (!isFinite(n) || n < 0) return;
+      goalAmount = Math.min(GOAL_MAX, Math.round(n)); saveGoal();
+      var gi = $('goalInput'); if (gi) gi.value = String(goalAmount);
+      renderGoal(); showToast('월간 목표를 ' + fmt(goalAmount) + '원으로 설정했어요');
+    });
+    $('btnCopyGoal').addEventListener('click', function () {
+      var line = buildGoalLine();
+      copyText(line).then(function (ok) {
+        showToast(ok ? '월간 예산·절약 팁 요약을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+      });
+    });
     $('heatList').addEventListener('click', function (e) {
       var b = e.target.closest('[data-heat-item]');
       if (!b) return;
@@ -3370,7 +3784,10 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     $('food-sort').addEventListener('click', function (e) {
       var b = e.target.closest('[data-food-sort]');
       if (!b) return;
-      state.foodSort = b.getAttribute('data-food-sort');
+      var v = b.getAttribute('data-food-sort');
+      if (FOOD_SORTS.indexOf(v) < 0 || v === state.foodSort) return;
+      state.foodSort = v;
+      saveFoodSort();
       renderFood();
     });
 
@@ -3910,6 +4327,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     loadCmp();
     loadSim();
     loadReport();
+    loadFoodSort();
+    loadGoal();
     $('mine-q').value = state.mineQ;
     $('mine-q-clr').hidden = !state.mineQ;
     renderFood();

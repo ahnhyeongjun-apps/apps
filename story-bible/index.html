@@ -635,6 +635,63 @@ html[data-theme="dark"] .aud-repeat button.on { background: var(--gold); color: 
   .info-sheet { position: static !important; background: #fff !important; display: block !important; }
   .info-panel { max-height: none !important; overflow: visible !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
 }
+
+/* ── 11차(v10): 읽기 플랜 트래커 · 본문 검색 스니펫 · 가독성(아주 크게·줄 간격) ── */
+.plan-wrap { padding: 14px 20px 0; }
+.plan-card { background: var(--card); border: 1px solid var(--card-edge); border-radius: 18px; padding: 14px 14px 12px; box-shadow: var(--sh-2), var(--hi); }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.plan-cap { display: block; font-size: 11px; font-weight: 800; letter-spacing: .03em; color: var(--gold-d); }
+.plan-title { margin: 2px 0 0; font-family: var(--serif); font-size: 17px; font-weight: 700; color: var(--navy); line-height: 1.3; }
+.plan-pct { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 48px; min-height: 30px; padding: 0 10px; border-radius: 99px; background: var(--gold-bg); border: 1px solid var(--gold-l); color: var(--gold-d); font-size: 13px; font-weight: 800; }
+.plan-seg { display: flex; gap: 4px; margin-top: 10px; background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 3px; }
+.plan-tab { flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border-radius: 11px; font-size: 12.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.plan-tab.on { background: var(--navy); color: #FBF3E2; font-weight: 800; box-shadow: 0 3px 10px rgba(34,48,74,.22); }
+html[data-theme="dark"] .plan-tab.on { background: var(--gold); color: #1A1D24; }
+.plan-prog { margin-top: 10px; }
+.plan-bar { height: 8px; border-radius: 99px; background: var(--gold-bg); border: 1px solid var(--gold-l); overflow: hidden; }
+.plan-bar > i { display: block; height: 100%; width: 0%; border-radius: 99px; background: linear-gradient(90deg, var(--gold-d), var(--gold) 60%, #E8CE8E); transition: width .25s ease; }
+.plan-status { margin-top: 4px; font-size: 12px; font-weight: 700; color: var(--muted); }
+.plan-today { margin-top: 6px; padding: 8px 10px; border-radius: 11px; background: var(--teal-bg); color: var(--navy); font-size: 12.5px; font-weight: 700; line-height: 1.45; word-break: keep-all; }
+.plan-days { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.plan-day { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 48px; padding: 4px 2px; border-radius: 11px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); box-shadow: var(--sh-1); transition: transform 110ms ease-out; }
+.plan-day .pd-num { font-size: 12px; font-weight: 800; color: var(--navy); }
+.plan-day .pd-books { max-width: 100%; font-size: 9.5px; font-weight: 600; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.25; }
+.plan-day.on { background: var(--navy); border-color: var(--navy); }
+.plan-day.on .pd-num { color: #FBF3E2; }
+.plan-day.on .pd-books { color: #F3EAD6; }
+html[data-theme="dark"] .plan-day.on { background: var(--gold); border-color: var(--gold); }
+html[data-theme="dark"] .plan-day.on .pd-num { color: #1A1D24; }
+html[data-theme="dark"] .plan-day.on .pd-books { color: #2A1E05; }
+.plan-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.plan-note { flex: 1 1 auto; min-width: 0; font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+.plan-reset { flex: none; min-height: 40px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font-size: 11.5px; font-weight: 700; }
+
+/* 본문 키워드 검색 스니펫 */
+.snip-wrap { margin: 10px 20px 0; background: var(--card); border: 1px solid var(--card-edge); border-radius: 16px; padding: 10px 12px 10px; box-shadow: var(--sh-1), var(--hi); }
+.snip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.snip-title { font-size: 12px; font-weight: 800; color: var(--gold-d); letter-spacing: .02em; }
+.snip-count { font-size: 11.5px; font-weight: 800; color: var(--muted); }
+.snip-list { display: flex; flex-direction: column; gap: 6px; max-height: 264px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.snip-row { display: flex; flex-direction: column; align-items: stretch; gap: 3px; width: 100%; min-height: 44px; padding: 8px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg); text-align: left; box-shadow: var(--sh-1); transition: transform 110ms ease-out; }
+.snip-row:active { transform: scale(.99); }
+.snip-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.snip-book { font-family: var(--serif); font-size: 13.5px; font-weight: 700; color: var(--navy); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.snip-field { flex: none; display: inline-flex; align-items: center; min-height: 20px; padding: 1px 7px; border-radius: 99px; background: var(--gold-bg); border: 1px solid var(--gold-l); color: var(--gold-d); font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+.snip-text { font-family: var(--serif); font-size: 12.5px; color: var(--ink); line-height: 1.55; word-break: break-word; overflow-wrap: anywhere; }
+.snip-empty { padding: 10px 4px; font-size: 12.5px; color: var(--muted); line-height: 1.5; text-align: center; }
+
+/* 가독성: 줄 간격 + 아주 크게 */
+.line-seg { display: inline-flex; align-items: center; gap: 4px; background: var(--card); border: 1px solid var(--line); border-radius: 99px; padding: 3px; box-shadow: var(--sh-1), var(--hi); }
+.line-seg button { min-width: 52px; min-height: 40px; padding: 0 10px; border-radius: 99px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.line-seg button.on { background: var(--navy); color: #FBF3E2; font-weight: 700; }
+html[data-theme="dark"] .line-seg button.on { background: var(--gold); color: #1A1D24; }
+.r-tools-line { position: static; }
+@media (max-width: 359px) {
+  .row2 { flex-wrap: wrap; gap: 6px; }
+  .fs button { min-width: 40px; padding: 0 6px; font-size: 12px; }
+  .r-fs button { min-width: 40px; padding: 0 6px; font-size: 12px; }
+  .line-seg button { min-width: 46px; padding: 0 7px; font-size: 12px; }
+}
 </style>
 </head>
 <body>
@@ -717,6 +774,27 @@ html[data-theme="dark"] .aud-repeat button.on { background: var(--gold); color: 
       </div>
     </div>
 
+
+    <div class="plan-wrap" id="planWrap">
+      <div class="plan-card" id="planCard" aria-labelledby="planTitle">
+        <div class="plan-head">
+          <div><span class="plan-cap">읽기 플랜 트래커</span><h2 class="plan-title" id="planTitle">나만의 속도로 66권 읽기</h2></div>
+          <span class="plan-pct" id="planPct">0%</span>
+        </div>
+        <div class="plan-seg" id="planSeg" role="group" aria-label="읽기 플랜 선택">
+          <button type="button" class="plan-tab on" data-plan="7" aria-pressed="true">7일 핵심 코스</button>
+          <button type="button" class="plan-tab" data-plan="30" aria-pressed="false">30일 통독 코스</button>
+        </div>
+        <div class="plan-prog">
+          <div class="plan-bar" id="planBarWrap" role="progressbar" aria-valuemin="0" aria-valuemax="7" aria-valuenow="0" aria-label="읽기 플랜 진행률"><i id="planBar"></i></div>
+          <div class="plan-status" id="planStatus" role="status" aria-live="polite">0 / 7일 완료</div>
+        </div>
+        <div class="plan-today" id="planToday"></div>
+        <div class="plan-days" id="planDays" role="group" aria-label="일별 읽기 체크"></div>
+        <div class="plan-foot"><span class="plan-note" id="planNote">하루 분량을 읽고 체크하면 진행률이 쌓여요</span><button type="button" class="plan-reset" id="planReset" hidden>플랜 체크 초기화</button></div>
+      </div>
+    </div>
+
     <div class="controls">
       <label class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -729,6 +807,10 @@ html[data-theme="dark"] .aud-repeat button.on { background: var(--gold); color: 
         <button class="tab" role="tab" aria-selected="false" data-tab="nt">신약<span class="n">27</span></button>
         <button class="tab" role="tab" aria-selected="false" data-tab="bm">책갈피<span class="n" id="bmN">0</span></button>
       </div>
+    </div>
+    <div class="snip-wrap" id="snipWrap" hidden>
+      <div class="snip-head"><span class="snip-title" id="snipTitle">전체 66권 본문 검색 결과</span><span class="snip-count" id="snipCount"></span></div>
+      <div class="snip-list" id="snipList" role="group" aria-label="본문 검색 결과 · 탭하면 해당 권 열기"></div>
     </div>
     <div class="qbar" id="quickBar">
       <div class="q-lbl"><i></i>빠른 찾기 · 주제별 필터</div>
@@ -748,7 +830,7 @@ html[data-theme="dark"] .aud-repeat button.on { background: var(--gold); color: 
       <div class="row2">
         <span class="count" id="cnt" aria-live="polite" aria-atomic="true"></span>
         <div class="fs" role="group" aria-label="글자 크기">
-          <button data-fs="s">작게</button><button data-fs="m" class="on">보통</button><button data-fs="l">크게</button>
+          <button data-fs="s">작게</button><button data-fs="m" class="on">보통</button><button data-fs="l">크게</button><button data-fs="xl">아주 크게</button>
         </div>
       </div>
     </div>
@@ -779,7 +861,7 @@ html[data-theme="dark"] .aud-repeat button.on { background: var(--gold); color: 
     <div class="r-tools">
       <span class="lbl">글자 크기</span>
       <div class="r-fs" role="group" aria-label="읽기 화면 글자 크기">
-        <button type="button" data-rfs="s">작게</button><button type="button" data-rfs="m">보통</button><button type="button" data-rfs="l">크게</button>
+        <button type="button" data-rfs="s">작게</button><button type="button" data-rfs="m">보통</button><button type="button" data-rfs="l">크게</button><button type="button" data-rfs="xl">아주 크게</button>
       </div>
     </div>
     <div class="r-tools r-tools-theme">
@@ -788,6 +870,14 @@ html[data-theme="dark"] .aud-repeat button.on { background: var(--gold); color: 
         <button type="button" data-theme-set="light" aria-pressed="false">라이트</button>
         <button type="button" data-theme-set="dark" aria-pressed="false">다크</button>
         <button type="button" data-theme-set="sepia" aria-pressed="false">세피아</button>
+      </div>
+    </div>
+    <div class="r-tools r-tools-line">
+      <span class="lbl">줄 간격</span>
+      <div class="line-seg" role="group" aria-label="읽기 화면 줄 간격">
+        <button type="button" data-line="narrow" aria-pressed="false">촘촘</button>
+        <button type="button" data-line="normal" aria-pressed="true">보통</button>
+        <button type="button" data-line="wide" aria-pressed="false">넓게</button>
       </div>
     </div>
     <div class="r-tools r-tools-audio">
@@ -1084,7 +1174,14 @@ function toReadList(v){
 const savedRead = toReadList(LS.get('sb:read', []));
 let readSet = new Set(savedRead);
 let bmSet = new Set(toReadList(LS.get('sb:bookmarks', [])));
-let fontKey = (function(){ const f = LS.get('sb:font', 'm'); return (f === 's' || f === 'm' || f === 'l') ? f : 'm'; })();
+const SB_FONT_KEYS = ['s', 'm', 'l', 'xl'];
+let fontKey = (function(){ const f = LS.get('sb:font', 'm'); return SB_FONT_KEYS.indexOf(f) >= 0 ? f : 'm'; })();
+/* ── 11차(v10): 가독성 설정 — 줄 간격 (sb:line · 기본 1.86 리듬 유지) ── */
+const LINE_KEYS = ['narrow', 'normal', 'wide'];
+const LINE_LH = { narrow: 1.6, normal: 1.86, wide: 2.15 };
+let lineKey = (function(){ const v = LS.get('sb:line', 'normal'); return LINE_KEYS.indexOf(v) >= 0 ? v : 'normal'; })();
+(function(){ let rawLine = null; try { rawLine = localStorage.getItem('sb:line'); } catch (e) { rawLine = null; }
+  if (rawLine !== JSON.stringify(lineKey)) LS.set('sb:line', lineKey); })();
 let lastNo = (function(){ const n = Number(LS.get('sb:last', null)); return (Number.isInteger(n) && n >= 1 && n <= 66) ? n : null; })();
 // 책 번호별 마지막 읽기 스크롤 위치 — 손상 값은 자동 복구(정리 후 다시 저장)
 function toScrollMap(v){
@@ -1322,12 +1419,13 @@ function renderBmSheet(){
 function openBmSheet(){ renderBmSheet(); $('#bmSheet').hidden = false; }
 function closeBmSheet(){ $('#bmSheet').hidden = true; }
 
-const FS = { s: 15, m: 17, l: 20 };
+const FS = { s: 15, m: 17, l: 20, xl: 24 };
 function applyFont(){
   document.documentElement.style.setProperty('--fs', FS[fontKey] + 'px');
-  document.documentElement.style.setProperty('--lh', (fontKey === 'l' ? 1.74 : (fontKey === 's' ? 1.88 : 1.86)));
+  document.documentElement.style.setProperty('--lh', String(LINE_LH[lineKey]));
   document.querySelectorAll('.fs button').forEach(b => { const on = b.dataset.fs === fontKey; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   document.querySelectorAll('.r-fs button').forEach(b => { const on = b.dataset.rfs === fontKey; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  document.querySelectorAll('.line-seg button').forEach(b => { const on = b.dataset.line === lineKey; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
 }
 // 검색어 하이라이트 — 조각마다 esc()를 거쳐 XSS 안전
 function hi(text, q){
@@ -1496,6 +1594,7 @@ function applyQuickChip(key){
   setTab('all');
 }
 function renderList(){
+  renderSnippets();
   renderChips();
   renderQuickChips();
   const arr = filtered();
@@ -1799,6 +1898,10 @@ $('#btnCopyRead').addEventListener('click', () => {
 });
 document.querySelectorAll('.fs button, .r-fs button').forEach(b => b.addEventListener('click', () => {
   fontKey = b.dataset.fs || b.dataset.rfs; LS.set('sb:font', fontKey); applyFont();
+}));
+document.querySelectorAll('.line-seg button').forEach(b => b.addEventListener('click', () => {
+  if (LINE_KEYS.indexOf(b.dataset.line) < 0) return;
+  lineKey = b.dataset.line; LS.set('sb:line', lineKey); applyFont();
 }));
 $('#readerView').addEventListener('scroll', () => {
   if (scrollRestoring || $('#readerView').hidden) return;
@@ -3194,6 +3297,181 @@ $('#btnPrint').addEventListener('click', () => {
   try { window.print(); } catch (e) { showToastSafe('이 기기에서는 인쇄 창을 열 수 없어요. 화면을 길게 눌러 캡처해 주세요'); }
 });
 
+
+/* ── 11차(v10): 읽기 플랜 트래커 (sb:plan · 7일 핵심 코스 / 30일 통독 코스) ── */
+const PLAN_IDS = ['7', '30'];
+const PLAN_7_BOOKS = [1, 2, 9, 19, 23, 43, 45];
+function buildPlan30Days(){
+  const days = [];
+  let no = 1;
+  for (let d = 0; d < 30; d++) {
+    const take = d < 6 ? 3 : 2;
+    const books = [];
+    for (let k = 0; k < take && no <= 66; k++) books.push(no++);
+    days.push(books);
+  }
+  return days;
+}
+const PLAN_DEFS = {
+  '7': { id: '7', title: '7일 핵심 코스', total: 7, days: PLAN_7_BOOKS.map(no => [no]) },
+  '30': { id: '30', title: '30일 통독 코스', total: 30, days: buildPlan30Days() }
+};
+function planDayLabel(days){
+  return days.map(no => { const b = BOOKS[no - 1]; return b ? b.ko : ('권 ' + no); }).join(' · ');
+}
+function sanitizePlan(v){
+  const out = { plan: '7', done: { '7': [], '30': [] } };
+  if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+  if (PLAN_IDS.indexOf(v.plan) >= 0) out.plan = v.plan;
+  const src = (v.done && typeof v.done === 'object' && !Array.isArray(v.done)) ? v.done : {};
+  PLAN_IDS.forEach(id => {
+    const total = PLAN_DEFS[id].total;
+    const arr = Array.isArray(src[id]) ? src[id] : [];
+    const seen = [];
+    for (let i = 0; i < arr.length && seen.length < total; i++) {
+      const n = Number(arr[i]);
+      if (Number.isInteger(n) && n >= 1 && n <= total && seen.indexOf(n) === -1) seen.push(n);
+    }
+    seen.sort((a, b) => a - b);
+    out.done[id] = seen;
+  });
+  return out;
+}
+let rawPlan = null;
+try { rawPlan = localStorage.getItem('sb:plan'); } catch (e) { rawPlan = null; }
+let planParsed = null;
+try { planParsed = JSON.parse(rawPlan); } catch (e) { planParsed = null; }
+let planState = sanitizePlan(planParsed);
+(function(){
+  let same = false;
+  try { same = rawPlan === JSON.stringify(planState); } catch (e) { same = false; }
+  if (!same) LS.set('sb:plan', planState);
+})();
+function planDef(){ return PLAN_DEFS[planState.plan] || PLAN_DEFS['7']; }
+function savePlan(){ LS.set('sb:plan', planState); }
+function renderPlan(){
+  const seg = $('#planSeg'), daysEl = $('#planDays'), bar = $('#planBar'), wrap = $('#planBarWrap');
+  if (!seg || !daysEl) return;
+  const def = planDef();
+  const done = planState.done[def.id];
+  seg.querySelectorAll('.plan-tab').forEach(b => {
+    const on = b.dataset.plan === def.id;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  const cnt = done.length;
+  const pct = Math.round(cnt / def.total * 100);
+  const pctEl = $('#planPct'); if (pctEl) pctEl.textContent = pct + '%';
+  if (bar) bar.style.width = (cnt / def.total * 100).toFixed(1) + '%';
+  if (wrap) {
+    wrap.setAttribute('aria-valuemax', String(def.total));
+    wrap.setAttribute('aria-valuenow', String(cnt));
+    wrap.setAttribute('aria-label', def.title + ' 진행률 ' + cnt + '/' + def.total + '일 · ' + pct + '%');
+  }
+  const stEl = $('#planStatus'); if (stEl) stEl.textContent = cnt + ' / ' + def.total + '일 완료';
+  let todayIdx = -1;
+  for (let i = 0; i < def.total; i++) { if (done.indexOf(i + 1) < 0) { todayIdx = i; break; } }
+  const todayEl = $('#planToday');
+  if (todayEl) {
+    if (cnt >= def.total) todayEl.textContent = '🎉 ' + def.title + ' 완료! 66권을 모두 체험했어요';
+    else todayEl.textContent = '오늘의 분량 · ' + (todayIdx + 1) + '일차: ' + planDayLabel(def.days[todayIdx]);
+  }
+  let html = '';
+  for (let i = 0; i < def.total; i++) {
+    const d = i + 1, on = done.indexOf(d) >= 0;
+    const label = planDayLabel(def.days[i]);
+    html += '<button type="button" class="plan-day' + (on ? ' on' : '') + '" data-plan-day="' + d + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="' + esc(d + '일차 ' + label + (on ? ' 완료 취소' : ' 완료 체크')) + '">' +
+      '<span class="pd-num">' + (on ? '✓ ' : '') + d + '일</span>' +
+      '<span class="pd-books">' + esc(label) + '</span></button>';
+  }
+  daysEl.innerHTML = html;
+  const resetBtn = $('#planReset');
+  if (resetBtn) resetBtn.hidden = cnt === 0;
+  const noteEl = $('#planNote');
+  if (noteEl) noteEl.textContent = cnt === 0 ? '하루 분량을 읽고 체크하면 진행률이 쌓여요' : (cnt >= def.total ? '완독! 다른 코스에도 도전해 보세요' : '체크한 날은 이 기기에 자동 저장돼요');
+}
+function togglePlanDay(day){
+  const def = planDef();
+  if (!(day >= 1 && day <= def.total)) return;
+  const arr = planState.done[def.id];
+  const i = arr.indexOf(day);
+  let added = false;
+  if (i >= 0) arr.splice(i, 1); else { arr.push(day); arr.sort((a, b) => a - b); added = true; }
+  savePlan();
+  renderPlan();
+  showToastSafe(added ? (day + '일차 완료! ' + def.title + ' ' + arr.length + '/' + def.total + '일') : (day + '일차 체크를 해제했어요'));
+}
+function setPlan(id){
+  if (PLAN_IDS.indexOf(id) < 0) return;
+  planState.plan = id;
+  savePlan();
+  renderPlan();
+}
+$('#planSeg').addEventListener('click', e => {
+  const b = e.target.closest('.plan-tab');
+  if (b) setPlan(b.dataset.plan);
+});
+$('#planDays').addEventListener('click', e => {
+  const b = e.target.closest('.plan-day');
+  if (b) togglePlanDay(Number(b.dataset.planDay));
+});
+$('#planReset').addEventListener('click', () => {
+  planState.done[planState.plan] = [];
+  savePlan();
+  renderPlan();
+  showToastSafe('플랜 체크를 초기화했어요');
+});
+
+/* ── 11차(v10): 전체 66권 본문 키워드 검색 (스니펫 하이라이트 + 탭하면 해당 권 열기) ── */
+const SNIP_FIELDS = [['story', '쉬운 이야기'], ['bg', '배경 안내'], ['vm', '기억할 구절'], ['q', '생각 질문'], ['tag', '한 줄 요약']];
+function bodyMatch(b, ql){
+  for (let f = 0; f < SNIP_FIELDS.length; f++) {
+    const key = SNIP_FIELDS[f][0], label = SNIP_FIELDS[f][1];
+    const raw = String(b[key] == null ? '' : b[key]);
+    const low = raw.toLowerCase();
+    const idx = low.indexOf(ql);
+    if (idx >= 0) {
+      const start = Math.max(0, idx - 22);
+      const end = Math.min(raw.length, idx + ql.length + 34);
+      let snip = raw.slice(start, end);
+      if (start > 0) snip = '…' + snip;
+      if (end < raw.length) snip = snip + '…';
+      return { key: key, label: label, snippet: snip };
+    }
+  }
+  return null;
+}
+function renderSnippets(){
+  const wrap = $('#snipWrap'), list = $('#snipList'), cnt = $('#snipCount');
+  if (!wrap || !list) return;
+  const q = state.q.trim();
+  if (!q) { wrap.hidden = true; list.innerHTML = ''; if (cnt) cnt.textContent = ''; return; }
+  const ql = q.toLowerCase();
+  const hits = [];
+  for (let i = 0; i < BOOKS.length; i++) {
+    const m = bodyMatch(BOOKS[i], ql);
+    if (m) hits.push({ book: BOOKS[i], m: m });
+  }
+  wrap.hidden = false;
+  if (cnt) cnt.textContent = hits.length + '권';
+  if (!hits.length) {
+    list.innerHTML = '<div class="snip-empty">본문에서 ‘' + esc(q) + '’를 찾지 못했어요. 다른 키워드로 검색해 보세요.</div>';
+    return;
+  }
+  let html = '';
+  for (let i = 0; i < hits.length; i++) {
+    const h = hits[i], b = h.book, m = h.m;
+    html += '<button type="button" class="snip-row" data-snip-open="' + b.no + '" aria-label="' + esc(b.no + ' ' + b.ko + ' · ' + m.label + ' 본문에서 열기') + '">' +
+      '<span class="snip-top"><span class="snip-book">' + String(b.no).padStart(2, '0') + ' ' + esc(b.ko) + '</span><span class="snip-field">' + esc(m.label) + '</span></span>' +
+      '<span class="snip-text">' + hi(m.snippet, q) + '</span></button>';
+  }
+  list.innerHTML = html;
+}
+$('#snipList').addEventListener('click', e => {
+  const row = e.target.closest('[data-snip-open]');
+  if (row) openBook(Number(row.dataset.snipOpen));
+});
+
 window.__appBack = function(){
   if (!$('#bmSheet').hidden) { closeBmSheet(); return true; }
   if ($('#cardSheet') && !$('#cardSheet').hidden) { closeCardSheet(); return true; }
@@ -3211,6 +3489,7 @@ window.__appBack = function(){
 // ── 시작 ──
 applyTheme();
 applyFont();
+renderPlan();
 renderStreak();
 renderRec();
 renderList();

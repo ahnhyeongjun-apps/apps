@@ -955,7 +955,114 @@ body.no-crt .crt { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .sens-btn, .tbtn.danger-solid { transition: none; }
 }
-/* ===== 12차 STAR STRIKER v9 END ===== */
+/* ===== 14차 STAR STRIKER v11 — 격납고·일일 미션·스테이지·스킨 ===== */
+.ov-title { padding: 22% 1em .4em; gap: .7em; }
+.stage-row { display: flex; gap: .4em; justify-content: center; width: 100%; max-width: 17em; }
+.stage-chip {
+  flex: 1 1 0; min-width: 0; min-height: 36px; padding: .32em .22em .36em;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .18em;
+  border-radius: .5em; border: 1px solid rgba(243, 207, 135, .32);
+  background: linear-gradient(180deg, rgba(20, 28, 54, .9), rgba(6, 9, 22, .94));
+  color: #cfe2fa; font-family: "Galmuri11", monospace; font-size: .72em; line-height: 1.1; letter-spacing: -.01em;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.stage-chip b { font-family: "Press Start 2P", monospace; font-size: .82em; color: #9fc0e8; }
+.stage-chip span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+.stage-chip.on { border-color: rgba(255, 224, 102, .92); background: linear-gradient(180deg, rgba(58, 44, 16, .94), rgba(26, 18, 6, .95)); color: #fff3cf; box-shadow: 0 0 .7em rgba(255, 196, 60, .42); }
+.stage-chip.on b { color: #ffe066; }
+.stage-chip.locked { opacity: .78; border-style: dashed; border-color: rgba(159, 192, 232, .36); }
+.stage-chip.locked b { color: #8fa6cc; }
+.stage-chip:active { transform: scale(.97); }
+.hangar-open {
+  display: flex; width: 100%; max-width: 17em; align-items: center; justify-content: space-between; gap: .5em;
+  color: #ffe9a8; border-color: rgba(243, 207, 135, .62); font-size: .84em;
+}
+.hangar-open-meta { font-family: "JetBrains Mono", monospace; font-size: .9em; color: #d9ecff; white-space: nowrap; }
+.over-coins { font-family: "Galmuri11", monospace; font-size: .84em; color: #ffe066; min-height: 1.2em; text-shadow: 0 0 .4em rgba(255, 205, 90, .5); }
+
+/* 격납고 패널 (화면 안 전체 패널 · 스크롤) */
+.hangar-panel {
+  position: absolute; inset: 0; z-index: 30; overflow-y: auto; -webkit-overflow-scrolling: touch;
+  padding: 0 .72em 1.4em; text-align: left; color: #eef5ff;
+  background: linear-gradient(180deg, rgba(7, 10, 24, .985) 0%, rgba(3, 5, 14, .995) 100%);
+  font-family: "Galmuri11", monospace;
+}
+.hg-head {
+  position: sticky; top: 0; z-index: 3; margin: 0 -.72em .55em; padding: .42em .72em;
+  display: flex; align-items: center; gap: .45em;
+  background: linear-gradient(180deg, rgba(12, 17, 38, .99), rgba(7, 10, 24, .96));
+  border-bottom: 1px solid rgba(243, 207, 135, .34);
+}
+.hg-title { font-size: 1.02em; color: #ffe9bd; letter-spacing: .06em; }
+.hg-coins { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: .92em; color: #ffe066; white-space: nowrap; }
+.hg-close {
+  min-width: 44px; min-height: 44px; margin: -.3em -.35em -.3em 0; border-radius: .5em;
+  border: 1px solid rgba(243, 207, 135, .45); background: rgba(20, 26, 52, .9); color: #ffe9bd; font-size: .95em;
+}
+.hg-close:active { transform: scale(.95); background: rgba(57, 231, 255, .2); }
+.hg-sec { margin: 0 0 .62em; padding: .56em .6em .6em; border: 1px solid rgba(243, 207, 135, .24); border-radius: .6em; background: linear-gradient(180deg, rgba(16, 22, 46, .78), rgba(7, 10, 24, .82)); }
+.hg-h { display: flex; align-items: baseline; justify-content: space-between; gap: .4em; margin-bottom: .42em; }
+.hg-h > span { font-size: .88em; color: #ffe2a6; letter-spacing: .03em; }
+.hg-h small { font-size: .68em; color: #9fc0e8; text-align: right; }
+.hg-row { display: flex; align-items: center; gap: .45em; padding: .4em 0; border-top: 1px dashed rgba(243, 207, 135, .16); }
+.hg-row:first-of-type { border-top: 0; }
+.hg-row-main { display: flex; align-items: flex-start; gap: .42em; min-width: 0; flex: 1 1 auto; }
+.hg-ic { font-size: 1em; line-height: 1.1; flex: 0 0 auto; }
+.hg-row-txt { display: flex; flex-direction: column; gap: .15em; min-width: 0; flex: 1 1 auto; }
+.hg-row-txt b { font-size: .82em; color: #fff3d6; font-weight: 400; }
+.hg-row-txt small { font-size: .68em; color: #a9bede; line-height: 1.3; }
+.hg-row-txt .hg-prog { color: #9fc0e8; font-family: "JetBrains Mono", monospace; font-size: .66em; }
+.hg-bar { height: 5px; border-radius: 3px; background: rgba(3, 5, 14, .9); border: 1px solid rgba(127, 233, 255, .22); overflow: hidden; }
+.hg-bar i { display: block; height: 100%; background: linear-gradient(90deg, #1f8fd0, #39e7ff); border-radius: 3px; }
+.hg-row.done .hg-bar i { background: linear-gradient(90deg, #d99a2b, #ffe066); }
+.hg-row.claimed { opacity: .72; }
+.hg-btn {
+  flex: 0 0 auto; min-height: 36px; padding: .3em .55em; border-radius: .5em;
+  border: 1px solid rgba(243, 207, 135, .55); background: linear-gradient(180deg, #3562ac, #0b1c48);
+  color: #fff; font-family: "Galmuri11", monospace; font-size: .72em; white-space: nowrap;
+}
+.hg-btn:disabled { opacity: .42; background: rgba(20, 26, 44, .9); color: #8fa6cc; border-color: rgba(159, 192, 232, .25); }
+.hg-btn:not(:disabled):active { transform: scale(.96); }
+.hg-btn.done { background: rgba(24, 48, 36, .9); color: #8dffc0; border-color: rgba(141, 255, 192, .4); font-family: "Galmuri11", monospace; }
+.hg-all { width: 100%; min-height: 40px; margin-top: .42em; border-radius: .5em; border: 1px solid rgba(255, 224, 102, .55); background: linear-gradient(180deg, rgba(84, 58, 14, .95), rgba(30, 20, 4, .96)); color: #fff3cf; font-family: "Galmuri11", monospace; font-size: .78em; }
+.hg-all:disabled { opacity: .45; background: rgba(20, 26, 44, .9); color: #8fa6cc; border-color: rgba(159, 192, 232, .25); }
+.hg-note { margin: .35em 0 0; font-size: .66em; color: #8fa6cc; line-height: 1.4; }
+.hg-up { padding: .42em 0; border-top: 1px dashed rgba(243, 207, 135, .16); }
+.hg-up:first-of-type { border-top: 0; }
+.hg-up-head { display: flex; justify-content: space-between; align-items: baseline; font-size: .8em; color: #fff3d6; }
+.hg-up-head em { font-style: normal; font-family: "JetBrains Mono", monospace; font-size: .86em; color: #7fe9ff; }
+.hg-up-desc { font-size: .68em; color: #a9bede; margin: .12em 0 .28em; }
+.hg-up-foot { display: flex; align-items: center; justify-content: space-between; gap: .5em; }
+.hg-pips { display: inline-flex; gap: 3px; }
+.hg-pips i { width: 10px; height: 7px; border-radius: 2px; background: #12203f; border: 1px solid rgba(127, 233, 255, .28); }
+.hg-pips i.on { background: linear-gradient(180deg, #d6fdff, #39e7ff 60%, #0d7fb0); border-color: #bff4ff; box-shadow: 0 0 4px rgba(57, 231, 255, .6); }
+.hg-stage-btn {
+  display: flex; align-items: center; gap: .45em; width: 100%; margin-top: .32em; padding: .4em .5em; text-align: left;
+  border-radius: .5em; border: 1px solid rgba(243, 207, 135, .28); background: rgba(14, 20, 42, .86); color: #dbe8fb;
+}
+.hg-stage-btn.on { border-color: rgba(255, 224, 102, .9); background: linear-gradient(180deg, rgba(58, 44, 16, .94), rgba(26, 18, 6, .95)); box-shadow: 0 0 .6em rgba(255, 196, 60, .32); }
+.hg-stage-btn.locked { border-style: dashed; }
+.hg-stage-ic { font-size: 1em; flex: 0 0 auto; }
+.hg-stage-txt { display: flex; flex-direction: column; gap: .1em; min-width: 0; flex: 1 1 auto; }
+.hg-stage-txt b { font-size: .8em; font-weight: 400; color: #fff3d6; }
+.hg-stage-txt small { font-size: .66em; color: #a9bede; }
+.hg-stage-state { flex: 0 0 auto; font-size: .68em; color: #7fe9ff; }
+.hg-stage-btn.locked .hg-stage-state { color: #8fa6cc; }
+.hg-skins { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35em; }
+.hg-skin {
+  display: flex; flex-direction: column; align-items: center; gap: .2em; padding: .4em .18em .36em; border-radius: .5em;
+  border: 1px solid rgba(243, 207, 135, .28); background: rgba(14, 20, 42, .86); color: #dbe8fb;
+}
+.hg-skin b { font-size: .72em; font-weight: 400; color: #fff3d6; }
+.hg-skin small { font-size: .58em; color: #a9bede; white-space: nowrap; }
+.hg-skin.on { border-color: rgba(255, 224, 102, .92); background: linear-gradient(180deg, rgba(50, 40, 18, .94), rgba(20, 15, 6, .95)); box-shadow: 0 0 .5em rgba(255, 196, 60, .32); }
+.hg-skin.locked { opacity: .72; border-style: dashed; }
+.hg-swatch { width: 26px; height: 16px; border-radius: 5px; border: 1px solid rgba(255, 255, 255, .45); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35); }
+@media (prefers-reduced-motion: reduce) { .stage-chip, .hg-close, .hg-btn { transition: none; } }
+/* 타이틀에서 랭킹/업적 패널을 열면 스테이지·격납고 줄을 잠시 접어 패널이 화면 안에 들어오게 한다 */
+.ov-title.panel-open .stage-row, .ov-title.panel-open .hangar-open { display: none; }
+.ov-title.panel-open { gap: .55em; }
+/* ===== 14차 STAR STRIKER v11 END ===== */
 </style>
 </head>
 <body>
@@ -1018,6 +1125,11 @@ body.no-crt .crt { display: none; }
           <div class="hi"><span>BEST WAVE</span><b id="titleBestWave">0</b></div>
           <div class="hi pro-badge" id="proBadge" hidden><span>SEASON</span><b>★ PRO</b></div>
         </div>
+        <!-- 14차(v11): 스테이지 선택/해금 · 격납고 입구 -->
+        <div class="stage-row" id="stageRow" role="group" aria-label="스테이지 선택"></div>
+        <button class="tbtn hangar-open" id="btnHangar" type="button" aria-label="격납고 열기 — 일일 미션·영구 강화·스킨">
+          <span>🛠 격납고</span><span class="hangar-open-meta" id="hangarMeta">🪙 0 · 미션 0/3</span>
+        </button>
         <button class="tbtn title-gear" id="btnSettings" type="button" aria-label="설정 및 상점 열기">⚙</button>
         <button class="btn-play" id="btnPlay" type="button">
           <span class="play-en">PLAY</span>
@@ -1036,6 +1148,8 @@ body.no-crt .crt { display: none; }
         <div class="achpanel" id="achPanel" hidden>
           <ol id="achList" class="achlist"></ol>
         </div>
+        <!-- 14차(v11): 격납고 패널 (일일 미션 · 영구 강화 · 스테이지 · 기체 스킨) -->
+        <section class="hangar-panel" id="hangarPanel" hidden aria-label="격납고"></section>
       </section>
 
       <!-- PAUSE -->
@@ -1119,6 +1233,7 @@ body.no-crt .crt { display: none; }
           </div>
         </div>
         <div class="over-rank" id="overRank"></div>
+        <div class="over-coins" id="overCoins" hidden></div>
         <button class="btn-play" id="btnRetry" type="button">
           <span class="play-en">RETRY</span>
           <span class="play-kr">다시 출격</span>
@@ -1207,7 +1322,7 @@ SPR["boss3"] = { pal: {"A": "#9fb0d0", "B": "#5b6a92", "C": "#2a3352", "D": "#15
    ============================================================ */
 const W = 270, H = 480;
 const TAU = Math.PI * 2;
-const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach', sens: 'ss:sens' };
+const SS = { high: 'ss:high', wave: 'ss:bestWave', board: 'ss:board', muted: 'ss:muted', crt: 'ss:crt', ach: 'ss:ach', sens: 'ss:sens', coins: 'ss:coins', hangar: 'ss:hangar', daily: 'ss:daily', skin: 'ss:skin', stage: 'ss:stage' };
 /* 12차: 조작 감도 프리셋(드래그 이동 배율) — ss:sens 에 'low'|'mid'|'high' 저장 */
 const SENS_PRESETS = { low: 0.55, mid: 1, high: 1.6 };
 const SENS_NAMES = { low: '낮음', mid: '보통', high: '높음' };
@@ -1297,6 +1412,335 @@ function setSens(k) {
   lsSet(SS.sens, k);
   syncSensUI();
   showToast('조작 감도 · ' + SENS_NAMES[k]);
+}
+
+/* ============================================================
+   14차(v11): 격납고 · 일일 미션 · 스테이지 · 기체 스킨
+   ============================================================ */
+const V11_COIN_CAP = 9999999;
+const HANGAR_MAX = 5;
+const HANGAR_COSTS = [120, 200, 320, 480, 700];
+const HANGAR_TRACKS = [
+  { id: 'fire', icon: '🔥', name: '화력 강화', desc: '탄 피해량 +4% / 레벨' },
+  { id: 'shield', icon: '🛡', name: '실드 강화', desc: '출격 시 실드 장착 확률 +12%p / 레벨' },
+  { id: 'magnet', icon: '🧲', name: '자석 강화', desc: '아이템 흡인 반경 +18px / 레벨' }
+];
+const DAILY_MISSIONS = [
+  { id: 'kills', icon: '🎯', name: '적 격추', desc: '오늘 적 50기 격추', goal: 50, reward: 80 },
+  { id: 'combo', icon: '🔥', name: '콤보 달성', desc: '한 판에서 콤보 12 달성', goal: 12, reward: 80 },
+  { id: 'boss', icon: '☠', name: '보스 격파', desc: '오늘 보스 1기 격파', goal: 1, reward: 120 }
+];
+const STAGES = [
+  { id: 1, icon: '🌌', name: '성운 외곽', sub: 'W1–W3', start: 1, unlockWave: 0 },
+  { id: 2, icon: '☄', name: '소행성 회랑', sub: 'W4–W6', start: 4, unlockWave: 4 },
+  { id: 3, icon: '🔥', name: '코어 성역', sub: 'W7–W9', start: 7, unlockWave: 7 }
+];
+const SKINS = [
+  { id: 'cyan', name: '시안', c: '#39e7ff', r: '#ff4d6d', w: '#ffffff', o: '#ffb347', filter: 'none' },
+  { id: 'amber', name: '엠버', c: '#ff9f43', r: '#ffd23f', w: '#fff3e0', o: '#ffb347', filter: 'hue-rotate(200deg) saturate(1.25)' },
+  { id: 'violet', name: '바이올렛', c: '#b06bff', r: '#ff5cf0', w: '#f3e8ff', o: '#ffb347', filter: 'hue-rotate(95deg) saturate(1.2)' },
+  { id: 'phoenix', name: '불사조', paid: 'skin_phoenix', c: '#ff7a3d', r: '#ffd23f', w: '#fff1d6', o: '#ffb347', filter: 'hue-rotate(190deg) saturate(1.35) brightness(1.06)' }
+];
+
+let coins = 0, hangar = { fire: 0, shield: 0, magnet: 0 };
+let daily = { date: '', prog: { kills: 0, combo: 0, boss: 0 }, claimed: { kills: false, combo: false, boss: false } };
+let stageSel = 1, skinSel = 'cyan', skinChosen = false, hangarOpen = false;
+
+function todayKeyStr() {
+  const d = new Date();
+  const m = d.getMonth() + 1, dd = d.getDate();
+  return d.getFullYear() + '-' + (m < 10 ? '0' + m : m) + '-' + (dd < 10 ? '0' + dd : dd);
+}
+function isDateStr(s) { return typeof s === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(s); }
+
+/* ---- 코인 (ss:coins) : 손상 값 방어, 리셋 없음 ---- */
+function loadCoins() {
+  const raw = lsGet(SS.coins);
+  if (raw === null || raw === '') { coins = 0; if (raw === '') lsSet(SS.coins, '0'); return; }
+  const n = Number(raw);
+  if (!isFinite(n) || n <= 0) { coins = 0; if (raw !== '0') lsSet(SS.coins, '0'); return; }
+  coins = Math.min(V11_COIN_CAP, Math.floor(n));
+  if (String(coins) !== raw) lsSet(SS.coins, String(coins));
+}
+function saveCoins() { lsSet(SS.coins, String(Math.max(0, Math.min(V11_COIN_CAP, Math.floor(coins))))); }
+function addCoins(n) {
+  const add = Math.floor(Number(n) || 0);
+  if (!(add > 0)) return 0;
+  coins = Math.max(0, Math.min(V11_COIN_CAP, coins + add));
+  saveCoins();
+  return add;
+}
+
+/* ---- 격납고 영구 강화 (ss:hangar) ---- */
+function loadHangar() {
+  const out = { fire: 0, shield: 0, magnet: 0 };
+  const raw = lsGet(SS.hangar);
+  if (raw === null) { hangar = out; return; }
+  let o = null;
+  try { o = JSON.parse(raw); } catch (e) { o = null; }
+  let dirty = !o || typeof o !== 'object' || Array.isArray(o);
+  for (const k in out) {
+    const v = (o && typeof o === 'object' && !Array.isArray(o)) ? Number(o[k]) : 0;
+    out[k] = isFinite(v) ? Math.max(0, Math.min(HANGAR_MAX, Math.floor(v))) : 0;
+    if (o && typeof o === 'object' && o[k] !== undefined && o[k] !== out[k]) dirty = true;
+  }
+  hangar = out;
+  if (dirty) saveHangar();
+}
+function saveHangar() { lsSet(SS.hangar, JSON.stringify(hangar)); }
+function fireMul() { return 1 + 0.04 * (hangar.fire || 0); }
+function shieldStartChance() { return 0.12 * (hangar.shield || 0); }
+function magnetRadius() { return 18 * (hangar.magnet || 0); }
+function hangarTrack(id) { for (let i = 0; i < HANGAR_TRACKS.length; i++) if (HANGAR_TRACKS[i].id === id) return HANGAR_TRACKS[i]; return null; }
+function hangarCost(id) {
+  const lv = hangar[id] || 0;
+  return lv >= HANGAR_MAX ? null : HANGAR_COSTS[lv];
+}
+function buyHangar(id) {
+  if (!Object.prototype.hasOwnProperty.call(hangar, id)) return false;
+  const tr = hangarTrack(id);
+  const cost = hangarCost(id);
+  if (cost === null) { showToast('이미 최고 레벨입니다'); return false; }
+  if (coins < cost) { showToast('코인이 부족합니다 · 필요 🪙 ' + fmt(cost)); return false; }
+  coins -= cost;
+  hangar[id] = Math.min(HANGAR_MAX, (hangar[id] || 0) + 1);
+  saveCoins(); saveHangar();
+  sfx('power');
+  showToast('격납고 강화 · ' + (tr ? tr.name : id) + ' Lv.' + hangar[id]);
+  refreshHangarUI();
+  return true;
+}
+
+/* ---- 일일 미션 (ss:daily) : 날짜가 바뀌면 진행/수령 초기화 ---- */
+function defaultDaily() {
+  return { date: todayKeyStr(), prog: { kills: 0, combo: 0, boss: 0 }, claimed: { kills: false, combo: false, boss: false } };
+}
+function loadDaily() {
+  const today = todayKeyStr();
+  let d = null;
+  const raw = lsGet(SS.daily);
+  if (raw !== null) { try { d = JSON.parse(raw); } catch (e) { d = null; } }
+  const out = defaultDaily();
+  let dirty = raw === null || !d || typeof d !== 'object' || Array.isArray(d);
+  if (d && typeof d === 'object' && !Array.isArray(d) && isDateStr(d.date)) {
+    if (d.date === today) {
+      for (let i = 0; i < DAILY_MISSIONS.length; i++) {
+        const m = DAILY_MISSIONS[i];
+        const pv = (d.prog && typeof d.prog === 'object') ? Number(d.prog[m.id]) : 0;
+        out.prog[m.id] = isFinite(pv) ? Math.max(0, Math.min(m.goal, Math.floor(pv))) : 0;
+        out.claimed[m.id] = !!(d.claimed && d.claimed[m.id] === true);
+        if (d.prog && typeof d.prog === 'object' && d.prog[m.id] !== undefined && d.prog[m.id] !== out.prog[m.id]) dirty = true;
+      }
+    } else {
+      dirty = true;   /* 새 날짜 → 일일 미션 자동 리셋 */
+    }
+  }
+  daily = out;
+  if (dirty) saveDaily();
+}
+function saveDaily() { lsSet(SS.daily, JSON.stringify(daily)); }
+function dailyMission(id) { for (let i = 0; i < DAILY_MISSIONS.length; i++) if (DAILY_MISSIONS[i].id === id) return DAILY_MISSIONS[i]; return null; }
+function dailyAdd(id, n) {
+  const m = dailyMission(id); if (!m) return;
+  const cur = daily.prog[id] || 0;
+  const next = Math.min(m.goal, cur + Math.max(0, Math.floor(n || 0)));
+  if (next !== cur) { daily.prog[id] = next; saveDaily(); }
+}
+function dailySetMax(id, v) {
+  const m = dailyMission(id); if (!m) return;
+  const cur = daily.prog[id] || 0;
+  const next = Math.min(m.goal, Math.max(cur, Math.floor(Number(v) || 0)));
+  if (next !== cur) { daily.prog[id] = next; saveDaily(); }
+}
+function dailyDoneCount() {
+  let n = 0;
+  for (let i = 0; i < DAILY_MISSIONS.length; i++) { const m = DAILY_MISSIONS[i]; if ((daily.prog[m.id] || 0) >= m.goal) n++; }
+  return n;
+}
+function dailyClaimableCount() {
+  let n = 0;
+  for (let i = 0; i < DAILY_MISSIONS.length; i++) { const m = DAILY_MISSIONS[i]; if ((daily.prog[m.id] || 0) >= m.goal && !daily.claimed[m.id]) n++; }
+  return n;
+}
+function claimDaily(id) {
+  const m = dailyMission(id); if (!m) return false;
+  if ((daily.prog[id] || 0) < m.goal) { showToast('아직 미션을 완료하지 않았습니다'); return false; }
+  if (daily.claimed[id]) { showToast('이미 받은 보상입니다'); return false; }
+  daily.claimed[id] = true;
+  saveDaily();
+  addCoins(m.reward);
+  sfx('item');
+  showToast('일일 미션 보상 · +' + m.reward + ' 🪙');
+  refreshHangarUI();
+  return true;
+}
+function claimAllDaily() {
+  let got = 0, n = 0;
+  for (let i = 0; i < DAILY_MISSIONS.length; i++) {
+    const m = DAILY_MISSIONS[i];
+    if ((daily.prog[m.id] || 0) >= m.goal && !daily.claimed[m.id]) { daily.claimed[m.id] = true; got += m.reward; n++; }
+  }
+  if (!n) { showToast('받을 보상이 없습니다'); return 0; }
+  saveDaily(); addCoins(got);
+  sfx('power');
+  showToast('일일 미션 ' + n + '건 수령 · +' + got + ' 🪙');
+  refreshHangarUI();
+  return got;
+}
+
+/* ---- 스테이지 선택/해금 (ss:stage) ---- */
+function stageById(id) { return STAGES[id - 1] || STAGES[0]; }
+function isStageUnlocked(id) {
+  const st = STAGES[id - 1];
+  if (!st) return false;
+  if (st.unlockWave <= 0) return true;
+  return (bestWave || 0) >= st.unlockWave;
+}
+function loadStage() {
+  const raw = lsGet(SS.stage);
+  let id = parseInt(raw, 10);
+  if (!isFinite(id) || id < 1 || id > STAGES.length || !isStageUnlocked(id)) id = 1;
+  stageSel = id;
+  if (raw !== null && String(stageSel) !== raw) lsSet(SS.stage, String(stageSel));
+}
+function selectStage(id) {
+  const st = stageById(id);
+  if (!isStageUnlocked(st.id)) {
+    showToast('스테이지 잠김 · 최고 웨이브 W' + st.unlockWave + ' 도달 시 해금');
+    return false;
+  }
+  stageSel = st.id;
+  lsSet(SS.stage, String(stageSel));
+  refreshHangarUI();
+  showToast('스테이지 ' + st.id + ' · ' + st.name + ' 선택');
+  return true;
+}
+function newlyUnlockedStage(prevWave, newWave) {
+  for (let i = 0; i < STAGES.length; i++) {
+    const st = STAGES[i];
+    if (st.unlockWave > 0 && prevWave < st.unlockWave && newWave >= st.unlockWave) return st;
+  }
+  return null;
+}
+
+/* ---- 기체 스킨 (ss:skin) : 무료 3종 + 기존 skin_phoenix 결제 스킨 존중 ---- */
+function skinDef(id) { for (let i = 0; i < SKINS.length; i++) if (SKINS[i].id === id) return SKINS[i]; return null; }
+function skinUnlocked(sk) { return !!sk && (!sk.paid || psEntitled(sk.paid)); }
+function loadSkin() {
+  const raw = lsGet(SS.skin);
+  skinChosen = false;
+  const sk = raw !== null ? skinDef(raw) : null;
+  if (sk && skinUnlocked(sk)) { skinSel = sk.id; skinChosen = true; }
+  else {
+    skinSel = psEntitled('skin_phoenix') ? 'phoenix' : 'cyan';
+    if (raw !== null) lsSet(SS.skin, '');
+  }
+}
+function activeSkin() {
+  let sk = skinDef(skinSel);
+  if (sk && sk.paid && !psEntitled(sk.paid)) { skinSel = 'cyan'; sk = SKINS[0]; }
+  return sk || SKINS[0];
+}
+function selectSkin(id) {
+  const sk = skinDef(id);
+  if (!sk) return false;
+  if (!skinUnlocked(sk)) { showToast('결제 스킨 · 설정·상점에서 불사조 기체 획득'); return false; }
+  skinSel = sk.id; skinChosen = true;
+  lsSet(SS.skin, skinSel);
+  psApplyShipSkin();
+  refreshHangarUI();
+  sfx('item');
+  showToast('기체 스킨 · ' + sk.name);
+  return true;
+}
+
+/* ---- UI 렌더 ---- */
+function renderStageRow() {
+  const host = UI.stageRow;
+  if (!host) return;
+  let html = '';
+  for (let i = 0; i < STAGES.length; i++) {
+    const st = STAGES[i];
+    const un = isStageUnlocked(st.id);
+    const on = stageSel === st.id;
+    html += '<button class="stage-chip' + (on ? ' on' : '') + (un ? '' : ' locked') + '" type="button" data-stage="' + st.id + '" aria-pressed="' + (on ? 'true' : 'false') + '" aria-label="스테이지 ' + st.id + ' ' + st.name + (un ? '' : ' 잠김') + '">' +
+      '<b>' + (un ? st.icon + ' S' + st.id : '🔒 S' + st.id) + '</b><span>' + st.name + '</span></button>';
+  }
+  host.innerHTML = html;
+}
+function renderHangarPanel() {
+  const panel = UI.hangarPanel;
+  if (!panel) return;
+  const cl = dailyClaimableCount(), done = dailyDoneCount();
+  let html = '';
+  html += '<div class="hg-head"><span class="hg-title">🛠 격납고</span><span class="hg-coins">🪙 ' + fmt(coins) + '</span><button class="hg-close" type="button" id="btnHangarClose" aria-label="격납고 닫기">✕</button></div>';
+  /* 일일 미션 보드 */
+  html += '<div class="hg-sec" id="hgDaily"><div class="hg-h"><span>📅 일일 미션</span><small>' + done + '/3 완료 · ' + cl + '건 수령 가능</small></div>';
+  for (let i = 0; i < DAILY_MISSIONS.length; i++) {
+    const m = DAILY_MISSIONS[i];
+    const pv = Math.min(m.goal, daily.prog[m.id] || 0);
+    const isDone = pv >= m.goal, claimed = !!daily.claimed[m.id];
+    const pct = Math.round(pv / m.goal * 100);
+    html += '<div class="hg-row' + (isDone ? ' done' : '') + (claimed ? ' claimed' : '') + '" data-mission="' + m.id + '">' +
+      '<div class="hg-row-main"><span class="hg-ic" aria-hidden="true">' + m.icon + '</span><div class="hg-row-txt"><b>' + m.name + '</b><small>' + m.desc + '</small>' +
+      '<div class="hg-bar" role="progressbar" aria-label="' + m.name + ' 진행" aria-valuemin="0" aria-valuemax="' + m.goal + '" aria-valuenow="' + pv + '"><i style="width:' + pct + '%"></i></div>' +
+      '<small class="hg-prog">' + pv + ' / ' + m.goal + ' · 보상 🪙 ' + m.reward + '</small></div></div>' +
+      (claimed ? '<span class="hg-btn done">✓ 수령</span>' :
+        '<button class="hg-btn" type="button" data-act="claimDaily" data-id="' + m.id + '"' + (isDone ? '' : ' disabled') + '>' + (isDone ? '🪙 받기' : '진행 중') + '</button>') +
+      '</div>';
+  }
+  html += '<button class="hg-all" type="button" data-act="claimAllDaily"' + (cl > 0 ? '' : ' disabled') + '>완료된 미션 보상 모두 받기' + (cl > 0 ? (' (+' + cl + '건)') : '') + '</button>';
+  html += '<p class="hg-note">일일 미션은 매일 자정에 새로 시작됩니다. 적 격추·콤보는 대국 중 자동으로 쌓입니다.</p></div>';
+  /* 영구 강화 */
+  html += '<div class="hg-sec" id="hgUpgrade"><div class="hg-h"><span>⚙ 영구 강화</span><small>영구 적용 · 초기화 없음</small></div>';
+  for (let i = 0; i < HANGAR_TRACKS.length; i++) {
+    const tr = HANGAR_TRACKS[i]; const lv = hangar[tr.id] || 0; const cost = hangarCost(tr.id);
+    let pips = '';
+    for (let j = 0; j < HANGAR_MAX; j++) pips += '<i class="' + (j < lv ? 'on' : '') + '"></i>';
+    html += '<div class="hg-up" data-track="' + tr.id + '">' +
+      '<div class="hg-up-head"><span>' + tr.icon + ' <b>' + tr.name + '</b></span><em>Lv.' + lv + ' / ' + HANGAR_MAX + '</em></div>' +
+      '<div class="hg-up-desc">' + tr.desc + '</div>' +
+      '<div class="hg-up-foot"><span class="hg-pips" aria-hidden="true">' + pips + '</span>' +
+      (cost === null ? '<span class="hg-btn done">MAX</span>' : '<button class="hg-btn" type="button" data-act="buyHangar" data-id="' + tr.id + '">🪙 ' + fmt(cost) + ' 강화</button>') +
+      '</div></div>';
+  }
+  html += '</div>';
+  /* 스테이지 */
+  html += '<div class="hg-sec" id="hgStage"><div class="hg-h"><span>🌌 스테이지</span><small>최고 웨이브 W' + (bestWave || 0) + '</small></div>';
+  for (let i = 0; i < STAGES.length; i++) {
+    const st = STAGES[i]; const un = isStageUnlocked(st.id); const on = stageSel === st.id;
+    html += '<button class="hg-stage-btn' + (on ? ' on' : '') + (un ? '' : ' locked') + '" type="button" data-act="pickStage" data-stage="' + st.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="hg-stage-ic" aria-hidden="true">' + (un ? st.icon : '🔒') + '</span><span class="hg-stage-txt"><b>S' + st.id + ' · ' + st.name + '</b><small>' + st.sub + (un ? '' : ' · 최고 웨이브 W' + st.unlockWave + ' 도달 시 해금') + '</small></span><span class="hg-stage-state">' + (on ? '선택됨' : (un ? '선택' : '잠김')) + '</span></button>';
+  }
+  html += '</div>';
+  /* 스킨 */
+  html += '<div class="hg-sec" id="hgSkin"><div class="hg-h"><span>🚀 기체 스킨</span><small>무료 3종 + 결제 스킨</small></div><div class="hg-skins">';
+  for (let i = 0; i < SKINS.length; i++) {
+    const sk = SKINS[i]; const un = skinUnlocked(sk); const on = activeSkin().id === sk.id;
+    html += '<button class="hg-skin' + (on ? ' on' : '') + (un ? '' : ' locked') + '" type="button" data-act="pickSkin" data-id="' + sk.id + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+      '<span class="hg-swatch" style="background:linear-gradient(135deg,' + sk.c + ',' + sk.r + ')" aria-hidden="true"></span><b>' + sk.name + '</b><small>' + (un ? (sk.paid ? '보유 스킨' : '무료') : '🔒 결제 스킨') + '</small></button>';
+  }
+  html += '</div><p class="hg-note">불사조는 기존 결제 스킨(skin_phoenix) 특전입니다. 보유하면 그대로 적용되고 목록에서 선택할 수도 있습니다.</p></div>';
+  panel.innerHTML = html;
+}
+function refreshHangarUI() {
+  if (UI.hangarMeta) UI.hangarMeta.textContent = '🪙 ' + fmt(coins) + ' · 미션 ' + dailyDoneCount() + '/3' + (dailyClaimableCount() > 0 ? ' 🎁' : '');
+  renderStageRow();
+  if (hangarOpen) renderHangarPanel();
+}
+function openHangar() {
+  if (!UI.hangarPanel) return;
+  hangarOpen = true;
+  renderHangarPanel();
+  UI.hangarPanel.hidden = false;
+  UI.hangarPanel.scrollTop = 0;
+  if (UI.rankPanel) UI.rankPanel.hidden = true;
+  if (UI.achPanel) UI.achPanel.hidden = true;
+  if (UI.ovTitle && UI.ovTitle.classList) UI.ovTitle.classList.remove('panel-open');
+}
+function closeHangar() {
+  hangarOpen = false;
+  if (UI.hangarPanel) UI.hangarPanel.hidden = true;
 }
 
 /* ---------------- 12차: 전투 리포트 · 일시정지 컨트롤 헬퍼 ---------------- */
@@ -1646,14 +2090,43 @@ function makeArtFlash(img) {
     bm.src = 'art/sprite-boss.png';
   } catch (e) { /* ignore */ }
 })();
+/* 14차(v11): 기체 스킨 — 고해상도 스프라이트를 스킨 색으로 물들인 캔버스를 캐시해 그린다 */
+const SKIN_ART_CACHE = {};
+function skinSprite(img, sk) {
+  const key = (sk && sk.id) || 'cyan';
+  if (SKIN_ART_CACHE[key]) return SKIN_ART_CACHE[key];
+  try {
+    const w = img.naturalWidth || img.width || 0, h = img.naturalHeight || img.height || 0;
+    if (!w || !h) return img;
+    const c = makeCanvas(w, h);
+    const g2 = c.getContext('2d');
+    if (!g2) return img;
+    g2.drawImage(img, 0, 0, w, h);
+    if (sk && sk.id !== 'cyan') {
+      g2.globalCompositeOperation = 'source-atop';
+      g2.globalAlpha = 0.58;
+      g2.fillStyle = sk.c;
+      g2.fillRect(0, 0, w, h);
+      g2.globalAlpha = 0.22;
+      g2.fillStyle = sk.r;
+      g2.fillRect(0, 0, w, h);
+      g2.globalAlpha = 1;
+      g2.globalCompositeOperation = 'source-over';
+    }
+    SKIN_ART_CACHE[key] = c;
+    return c;
+  } catch (e) { return img; }
+}
 function drawPlayerArt(g, px, py, tilt) {
   const img = SPR_ART.player.img;
   if (!img) return false;
   const S = 24;   /* 논리 좌표 기준 표시 크기(내용 폭 18.9 · 높이 22.7) */
+  const sk = activeSkin();
+  const src = skinSprite(img, sk);
   g.save();
   g.translate(px, py + 0.5);
   g.rotate(clamp(tilt || 0, -1, 1) * 0.18);
-  g.drawImage(img, -S / 2, -S / 2, S, S);
+  g.drawImage(src, -S / 2, -S / 2, S, S);
   g.restore();
   return true;
 }
@@ -2473,6 +2946,9 @@ function registerKill(x, y, base) {
   combo++;
   comboTimer = COMBO_TIME;
   if (combo > maxCombo) maxCombo = combo;
+  /* 14차(v11): 일일 미션 — 적 격추 +1 · 최고 콤보 갱신 */
+  dailyAdd('kills', 1);
+  dailySetMax('combo', combo);
   /* 11차: 콤보 15 돌파 · 누적 100기 격추 업적 */
   if (combo >= 15) unlockAch('combo15');
   ach.kills = Math.min(99999999, (ach.kills || 0) + 1);
@@ -2526,9 +3002,11 @@ function psConsume(sku) {
 /* 시즌 패스 = 골드 파일럿 기체, 불사조 스킨 = 주황·금색 기체 (스킨이 우선) */
 function psApplyShipSkin() {
   if (typeof SPR === 'undefined') return;
-  var c = '#39e7ff', r = '#ff4d6d', w = '#ffffff', o = '#ffb347';
-  if (psEntitled('skin_phoenix')) { c = '#ff7a3d'; r = '#ffd23f'; w = '#fff1d6'; o = '#ffb347'; }
-  else if (psEntitled('season_pass')) { c = '#ffd23f'; r = '#ff8a2b'; w = '#fffbe8'; o = '#ffe066'; }
+  /* 14차(v11): 선택한 기체 스킨(무료 3종) + 기존 결제 스킨(불사조·시즌 패스) 존중 */
+  if (!skinChosen && psEntitled('skin_phoenix')) skinSel = 'phoenix';
+  var sk = activeSkin();
+  var c = sk.c, r = sk.r, w = sk.w, o = sk.o;
+  if (!skinChosen && sk.id === 'cyan' && !psEntitled('skin_phoenix') && psEntitled('season_pass')) { c = '#ffd23f'; r = '#ff8a2b'; w = '#fffbe8'; o = '#ffe066'; }
   var names = ['player', 'playerL', 'playerR'];
   for (var i = 0; i < names.length; i++) {
     var def = SPR[names[i]];
@@ -2539,12 +3017,14 @@ function psApplyShipSkin() {
 function applyPlayStorePerks() {
   psApplyShipSkin();
   if (UI.proBadge) UI.proBadge.hidden = !psEntitled('season_pass');
+  if (UI.stageRow) refreshHangarUI();
 }
 function openPlaySettings() {
   try { if (window.PlayStoreShell) window.PlayStoreShell.open(); } catch (e) { /* ignore */ }
 }
 window.PlayStoreGrants = function (sku) {
   applyPlayStorePerks();
+  refreshHangarUI();
   if (sku === 'starter_pack') showToast('스타터 파일럿 팩 적용: 라이프 +1 · 폭탄 +1');
   else if (sku === 'season_pass') showToast('시즌 패스 적용: 골드 기체 · PRO 뱃지');
   else if (sku === 'skin_phoenix') showToast('불사조 기체 스킨 적용');
@@ -2560,6 +3040,8 @@ function newPlayer() {
     tilt: 0, dead: false, fireAnim: 0
   };
   if (psEntitled('starter_pack')) { p.hp = Math.min(p.maxHp, p.hp + 1); p.bombs = Math.min(p.maxBombs, p.bombs + 1); }
+  /* 14차(v11): 격납고 실드 강화 — 확률로 출격 시 실드 장착 */
+  if ((hangar.shield || 0) > 0 && Math.random() < shieldStartChance()) p.shield = true;
   return p;
 }
 function clampPlayerTarget() {
@@ -2568,7 +3050,8 @@ function clampPlayerTarget() {
   player.ty = clamp(player.ty, H * 0.42, H - 14);
 }
 function addPB(x, y, vx, vy, dmg, r, kind) {
-  pBullets.push({ x: x, y: y, vx: vx, vy: vy, dmg: dmg, r: r, kind: kind || 'shot', t: 0, target: null });
+  /* 14차(v11): 격납고 화력 강화 — 탄 피해량에 배율 적용 (기본 1.0) */
+  pBullets.push({ x: x, y: y, vx: vx, vy: vy, dmg: dmg * fireMul(), r: r, kind: kind || 'shot', t: 0, target: null });
 }
 function playerShoot(dt) {
   const p = player;
@@ -3321,6 +3804,19 @@ function updateItems(dt) {
     it.y += it.vy * dt;
     it.x += Math.sin(it.t * 0.07) * 0.35 * dt;
     if (it.y > H + 12) { items.splice(i, 1); continue; }
+    /* 14차(v11): 격납고 자석 강화 — 반경 안의 아이템을 플레이어 쪽으로 끌어당긴다 */
+    if (player && !player.dead) {
+      const mr = magnetRadius();
+      if (mr > 0) {
+        const dxm = player.x - it.x, dym = player.y - it.y;
+        const dm = Math.sqrt(dxm * dxm + dym * dym);
+        const reach = 15 + mr;
+        if (dm < reach && dm > 2) {
+          const pull = Math.min(dm, (1.5 + 2.6 * (1 - dm / reach)) * dt);
+          it.x += dxm / dm * pull; it.y += dym / dm * pull;
+        }
+      }
+    }
     if (player && !player.dead && Math.abs(it.x - player.x) < 15 && Math.abs(it.y - player.y) < 16) {
       collectItem(it);
       items.splice(i, 1);
@@ -3682,6 +4178,7 @@ function bossDie(b) {
   b.deathT = 0;
   b.recoil = 6;
   bossKills++;   /* 12차: 전투 리포트 — 보스 처치 수 */
+  dailyAdd('boss', 1);   /* 14차(v11): 일일 미션 — 보스 격파 */
   /* 11차: 첫 보스 격파 업적 · 남은 예고선 정리 */
   clearTelegraphs();
   unlockAch('boss');
@@ -3860,7 +4357,11 @@ function startWave(w) {
   eliteAnnounced = false;
   eliteCount = 0;
   const total = totalWaveNum();
+  const prevBW = bestWave;
   if (total > bestWave) { bestWave = total; lsSet(SS.wave, String(bestWave)); }
+  /* 14차(v11): 새 스테이지 해금 알림 */
+  const nuStage = newlyUnlockedStage(prevBW, bestWave);
+  if (nuStage) { showToast('스테이지 ' + nuStage.id + ' · ' + nuStage.name + ' 해금!'); refreshHangarUI(); }
   /* 11차: 웨이브 5 도달 업적 */
   if (total >= 5) unlockAch('wave5');
   const ev = waveEvents(wave, loop);
@@ -3940,6 +4441,7 @@ function resetAttract() {
 function enterTitle() {
   state = 'title';
   armRestart(false);
+  closeHangar();
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
   flashes = []; puffs = []; pillars = []; pendingBooms = []; phaseFx = [];
   boss = null; player = null; clearTelegraphs();
@@ -3954,8 +4456,9 @@ function enterTitle() {
   hideOverlays();
   if (UI.ovTitle) UI.ovTitle.hidden = false;
   if (UI.rankPanel) UI.rankPanel.hidden = true;
-  if (UI.btnRank) UI.btnRank.textContent = 'TOP 5 랭킹';
+  if (UI.btnRank) { UI.btnRank.textContent = 'TOP 5 랭킹'; UI.btnRank.setAttribute('aria-expanded', 'false'); }
   if (UI.achPanel) UI.achPanel.hidden = true;
+  if (UI.ovTitle && UI.ovTitle.classList) UI.ovTitle.classList.remove('panel-open');
   refreshAchUI();
   if (UI.titleHigh) UI.titleHigh.textContent = fmt(highScore);
   if (UI.titleBestWave) UI.titleBestWave.textContent = String(bestWave || 0);
@@ -3964,11 +4467,14 @@ function enterTitle() {
   setAppState('title');
   syncToggles();
   syncHud();
+  refreshHangarUI();
+  if (UI.btnHangar) UI.btnHangar.setAttribute('aria-expanded', 'false');
 }
 function startGame() {
   initAudio();
   state = 'playing';
   armRestart(false);
+  closeHangar();
   score = 0; wave = 1; loop = 1; kills = 0; bossKills = 0;
   maxCombo = 0; maxMult = 1; combo = 0; comboTimer = 0; comboMult = 1;
   volleyCount = 0; shootAlt = 0;
@@ -3991,7 +4497,8 @@ function startGame() {
     showToast('EMP 폭탄 팩 사용: 폭탄 +2');
   }
   hideOverlays();
-  startWave(1);
+  /* 14차(v11): 선택한 스테이지의 시작 웨이브에서 출격 */
+  startWave(stageById(stageSel).start);
   setAppState('playing');
   syncToggles();
   syncHud();
@@ -4115,6 +4622,14 @@ function endGame() {
     }
   }
   if (UI.recordToast && UI.recordToast.classList) UI.recordToast.classList.remove('show');
+  /* 14차(v11): 게임 내 코인 획득 — 격추 + 보스 + 점수 기반 */
+  const earnedCoins = Math.max(0, Math.floor(kills * 1 + bossKills * 30 + Math.floor(score / 1000) * 3));
+  if (earnedCoins > 0) addCoins(earnedCoins);
+  if (UI.overCoins) {
+    UI.overCoins.hidden = !(earnedCoins > 0 || coins > 0);
+    UI.overCoins.textContent = '🪙 획득 +' + fmt(earnedCoins) + ' · 보유 ' + fmt(coins) + ' — 격납고에서 영구 강화';
+  }
+  refreshHangarUI();
   if (UI.ovTitle) UI.ovTitle.hidden = true;
   if (UI.ovPause) UI.ovPause.hidden = true;
   if (UI.ovOver) UI.ovOver.hidden = false;
@@ -4361,6 +4876,20 @@ function drawPlayer(g) {
     g.fillRect(px - 1, py - 10, 2, 4);
     g.fillStyle = 'rgba(200,250,255,0.85)';
     g.fillRect(px - 3, py - 8, 6, 1);
+  }
+  // 14차(v11): 자석 강화 범위 — 옅은 자기장 링
+  if (magnetRadius() > 0) {
+    g.save();
+    g.globalAlpha = 0.2 + 0.06 * Math.sin(time * 0.18);
+    g.strokeStyle = '#7fe9ff';
+    g.lineWidth = 0.8;
+    g.setLineDash([3, 4]);
+    g.lineDashOffset = time * 0.4;
+    g.beginPath();
+    g.arc(px, py, 15 + magnetRadius(), 0, TAU);
+    g.stroke();
+    g.setLineDash([]);
+    g.restore();
   }
   // shield bubble
   if (p.shield) {
@@ -5475,21 +6004,44 @@ function bindEvents() {
   click(UI.btnBomb, function () { useBomb(); });
   click(UI.btnSettings, function () { openPlaySettings(); });
   click(UI.btnSettingsP, function () { openPlaySettings(); });
+  /* 14차(v11): 격납고 · 스테이지 선택 이벤트 */
+  click(UI.btnHangar, function () { openHangar(); });
+  on(UI.stageRow, 'click', function (e) {
+    const t = e.target && e.target.closest ? e.target.closest('[data-stage]') : null;
+    if (!t) return;
+    initAudio();
+    selectStage(parseInt(t.getAttribute('data-stage'), 10));
+  });
+  on(UI.hangarPanel, 'click', function (e) {
+    const t = e.target && e.target.closest ? e.target.closest('#btnHangarClose, [data-act]') : null;
+    if (!t) return;
+    if (t.id === 'btnHangarClose') { initAudio(); closeHangar(); return; }
+    const act = t.getAttribute('data-act');
+    if (act === 'claimDaily') { initAudio(); claimDaily(t.getAttribute('data-id')); return; }
+    if (act === 'claimAllDaily') { initAudio(); claimAllDaily(); return; }
+    if (act === 'buyHangar') { initAudio(); buyHangar(t.getAttribute('data-id')); return; }
+    if (act === 'pickStage') { initAudio(); selectStage(parseInt(t.getAttribute('data-stage'), 10)); return; }
+    if (act === 'pickSkin') { initAudio(); selectSkin(t.getAttribute('data-id')); return; }
+  });
   click(UI.btnShare, function () { shareScore(); });
   click(UI.btnRank, function () {
     if (!UI.rankPanel) return;
+    closeHangar();
     UI.rankPanel.hidden = !UI.rankPanel.hidden;
     UI.btnRank.textContent = UI.rankPanel.hidden ? 'TOP 5 랭킹' : 'TOP 5 랭킹 ▲';
     if (!UI.rankPanel.hidden && UI.achPanel) { UI.achPanel.hidden = true; refreshAchUI(); }
+    if (UI.ovTitle && UI.ovTitle.classList) UI.ovTitle.classList.toggle('panel-open', !UI.rankPanel.hidden || !!(UI.achPanel && !UI.achPanel.hidden));
   });
   click(UI.btnAch, function () {
     if (!UI.achPanel) return;
+    closeHangar();
     UI.achPanel.hidden = !UI.achPanel.hidden;
     if (!UI.achPanel.hidden && UI.rankPanel) {
       UI.rankPanel.hidden = true;
       if (UI.btnRank) UI.btnRank.textContent = 'TOP 5 랭킹';
     }
     refreshAchUI();
+    if (UI.ovTitle && UI.ovTitle.classList) UI.ovTitle.classList.toggle('panel-open', !UI.achPanel.hidden || !!(UI.rankPanel && !UI.rankPanel.hidden));
   });
   on(UI.game, 'pointerdown', onPointerDown);
   on(UI.game, 'pointermove', onPointerMove);
@@ -5518,7 +6070,8 @@ function cacheUI() {
     'sideScore', 'sideWave', 'sidePower', 'sideCombo', 'sideBoard', 'btnBomb', 'bombCount', 'controls', 'btnShare', 'toast',
     'btnSettings', 'btnSettingsP', 'proBadge', 'recordToast', 'pauseSummary', 'pauseWaveProg', 'pausePower', 'pauseShield',
     'pauseShieldCell', 'pauseLife', 'pauseBomb', 'pauseCombo', 'pauseComboCell', 'pauseNext',
-    'btnAch', 'achBadgeN', 'achPanel', 'achList', 'pauseAch', 'pauseAchN', 'pauseAchPips', 'achToast'];
+    'btnAch', 'achBadgeN', 'achPanel', 'achList', 'pauseAch', 'pauseAchN', 'pauseAchPips', 'achToast',
+    'stageRow', 'btnHangar', 'hangarMeta', 'hangarPanel', 'overCoins'];
   for (let i = 0; i < ids.length; i++) {
     UI[ids[i]] = document.getElementById(ids[i]);
   }
@@ -5529,6 +6082,12 @@ function boot() {
   loadRecords();
   loadAch();
   loadSens();
+  /* 14차(v11): 격납고·일일 미션·스테이지·스킨 저장값 로드(손상 값 자동 복구) */
+  loadCoins();
+  loadHangar();
+  loadDaily();
+  loadSkin();
+  loadStage();
   const canvas = UI.game;
   if (canvas && canvas.getContext) {
     ctx = canvas.getContext('2d');
@@ -5562,6 +6121,7 @@ if (document.readyState === 'loading' && document.addEventListener) {
 /* ---------------- Android 하드웨어 뒤로가기 ----------------
    뒤로가기: 설정 모달(공통 셸) → 랭킹 패널 → 일시정지/재개 → 타이틀 → 앱 종료 순으로 처리한다. */
 window.__hsBackGame = function () {
+  if (hangarOpen) { closeHangar(); return true; }
   if (state === 'paused' && restartArm) { armRestart(false); return true; }
   if (UI.achPanel && !UI.achPanel.hidden) {
     UI.achPanel.hidden = true;

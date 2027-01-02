@@ -1383,6 +1383,67 @@ a { color: inherit; }
   .tier-cutin.show, .reward-pop.show { animation: none; opacity: 1; transform: translate(-50%, 0); }
 }
 /* ===== 13차 WEAPON FORGE v14 END ===== */
+/* ===== 14차(v15) 전설의 무기 강화소 — 장비 잠금 · 행운 게이지 · 백업/복구 · 이력 필터 ===== */
+.lock-bar {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px; padding: 8px 12px;
+  text-align: left; border-radius: 14px; border: 1px solid rgba(255, 206, 116, .34);
+  background: linear-gradient(180deg, rgba(32, 24, 42, .92), rgba(14, 10, 20, .94));
+  box-shadow: inset 0 1px 0 rgba(255, 228, 180, .12), 0 2px 6px rgba(0, 0, 0, .4);
+  color: #f1e4d2;
+}
+.lock-ico { font-size: 20px; flex: 0 0 auto; filter: grayscale(1) opacity(.75); }
+.lock-txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.lock-txt b { font-family: "Galmuri11", monospace; font-size: 14px; font-weight: 400; color: #ffe2bd; }
+.lock-txt em { font-style: normal; font-size: 11.5px; color: #b3a394; line-height: 1.35; }
+.lock-state {
+  flex: 0 0 auto; min-width: 46px; text-align: center; padding: 4px 8px; border-radius: 999px;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #9a8b7c;
+  background: #1a1424; border: 1px solid rgba(255, 255, 255, .1);
+}
+.lock-bar.is-on { border-color: rgba(255, 214, 120, .9); background: linear-gradient(180deg, rgba(62, 42, 16, .95), rgba(26, 16, 6, .96)); box-shadow: inset 0 1px 0 rgba(255, 236, 190, .26), 0 0 14px rgba(255, 190, 80, .28); }
+.lock-bar.is-on .lock-ico { filter: none; }
+.lock-bar.is-on .lock-txt b { color: #fff0c4; }
+.lock-bar.is-on .lock-state { color: #2a1602; background: linear-gradient(180deg, #ffe98a, #ffb81f); border-color: #ffe9a0; }
+.lock-bar:active { transform: translateY(1px); }
+
+.luck-card { padding: 9px 11px 10px; }
+.luck-pips { display: flex; gap: 5px; margin: 2px 0 6px; }
+.luck-pips i { flex: 1 1 0; height: 9px; border-radius: 4px; background: #1b2236; border: 1px solid rgba(125, 255, 176, .24); box-shadow: inset 0 1px 2px rgba(0, 0, 0, .5); }
+.luck-pips i.on { background: linear-gradient(180deg, #d6ffe6, #4ade80 55%, #1c8a4c); border-color: #b6ffd0; box-shadow: 0 0 8px rgba(74, 222, 128, .55); }
+.luck-card.is-hot { border-color: rgba(125, 255, 176, .55); }
+.luck-note { margin: 0; font-size: 11px; line-height: 1.5; color: #b9cdb9; }
+.luck-note b { font-family: "JetBrains Mono", monospace; color: #a8f5c4; }
+.luck-gain { font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #a8f5c4; font-weight: 700; }
+
+.wbtn.is-sealed { border-color: rgba(255, 214, 120, .8); }
+.wbtn.is-sealed .wbtn-sub, .wbtn.is-sealed span { color: #ffd98a; }
+.btn-forge.is-lockblock { background: linear-gradient(180deg, #4a3c22, #241a0c 60%, #120c04); border-color: rgba(255, 214, 120, .7); filter: saturate(.72); }
+.btn-forge.is-lockblock .bf-label { color: #ffe9b0; }
+
+.hist-card { padding: 9px 11px 10px; }
+.hist-filter { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+.hist-chip {
+  min-height: 32px; padding: 4px 10px; border-radius: 999px; font-family: "Galmuri11", monospace; font-size: 11.5px;
+  color: #cdbfae; background: #1a1322; border: 1px solid rgba(255, 255, 255, .12);
+}
+.hist-chip.is-on { color: #2a1602; background: linear-gradient(180deg, #ffe98a, #ffb81f); border-color: #ffe9a0; font-weight: 700; }
+.hist-chip:active { transform: translateY(1px); }
+.hist-list li.fl-row { align-items: center; }
+.hist-up { font-size: 10px; font-weight: 700; padding: 1px 5px; border-radius: 999px; white-space: nowrap; color: #2a1602; background: linear-gradient(180deg, #f0dcff, #b06bff); border: 1px solid #dcc2ff; }
+.hist-num { font-family: "JetBrains Mono", monospace; font-size: 10px; color: #8f8273; white-space: nowrap; }
+
+.backup-note { margin: 0 0 8px; font-size: 12px; line-height: 1.55; color: #c9b9a6; }
+.backup-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.bk-text {
+  width: 100%; min-height: 120px; resize: vertical; box-sizing: border-box; padding: 8px 9px; border-radius: 10px;
+  border: 1px solid rgba(255, 206, 116, .32); background: #120d18; color: #eadfce;
+  font-family: "JetBrains Mono", monospace; font-size: 11px; line-height: 1.45;
+}
+.bk-meta { margin: 6px 0 0; font-size: 11.5px; color: #b3a394; }
+.bk-msg { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #ffb08a; }
+.bk-msg.ok { color: #9fe6ff; }
+@media (prefers-reduced-motion: reduce) { .lock-bar, .hist-chip { transition: none; } }
+/* ===== 14차(v15) END ===== */
 </style>
 </head>
 <body>
@@ -1502,6 +1563,20 @@ a { color: inherit; }
         </button>
       </div>
 
+      <!-- 14차(v15): 장비 잠금 — 소중한 고강화 무기를 실수로 파괴·초기화하지 않게 보호 -->
+      <button class="lock-bar" id="tgLock" type="button" data-act="tgLock" aria-pressed="false">
+        <span class="lock-ico" aria-hidden="true">🔒</span>
+        <span class="lock-txt"><b>장비 잠금</b><em id="lockNote">잠그면 이 무기의 강화·판매를 막아 실수로 파괴·초기화되지 않습니다</em></span>
+        <span class="lock-state" id="lockState">OFF</span>
+      </button>
+
+      <!-- 14차(v15): 행운 게이지 — 연속 실패 시 성공 확률 +1%p 누적(최대 +5%p) · 실제 확률표에 그대로 반영 -->
+      <div class="card luck-card" id="luckCard" aria-label="행운 게이지">
+        <div class="card-head"><span>🍀 행운 게이지</span><span class="costline" id="luckState">연속 실패 0 · +0%p</span></div>
+        <div class="luck-pips" id="luckPips" role="progressbar" aria-label="행운 게이지" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="luck-note" id="luckNote"></p>
+      </div>
+
       <!-- 9차: 강화 확률·보호석/파괴 위험 상세 미니 카드 -->
       <div class="card mini-card" id="miniDetail" aria-label="강화 확률과 보호석·파괴 위험 상세">
         <div class="md-head">
@@ -1573,6 +1648,19 @@ a { color: inherit; }
       <div class="card log-card" id="forgeLogCard">
         <div class="card-head"><span>최근 강화 기록</span><span class="costline" id="logCount">최근 0줄</span></div>
         <ol class="forge-log" id="forgeLog"></ol>
+      </div>
+
+      <!-- 14차(v15): 강화 이력 필터 — 성공/실패/파괴/승급 · 최대 60줄 보관(wf:hist) -->
+      <div class="card hist-card" id="histCard" aria-label="강화 이력">
+        <div class="card-head"><span>📜 강화 이력</span><span class="costline" id="histCount">전체 0줄</span></div>
+        <div class="hist-filter" id="histFilter" role="group" aria-label="강화 이력 필터">
+          <button class="hist-chip is-on" type="button" data-act="histFilter" data-f="all" aria-pressed="true">전체</button>
+          <button class="hist-chip" type="button" data-act="histFilter" data-f="ok" aria-pressed="false">성공</button>
+          <button class="hist-chip" type="button" data-act="histFilter" data-f="fail" aria-pressed="false">실패</button>
+          <button class="hist-chip" type="button" data-act="histFilter" data-f="dest" aria-pressed="false">파괴</button>
+          <button class="hist-chip" type="button" data-act="histFilter" data-f="tier" aria-pressed="false">승급</button>
+        </div>
+        <ol class="forge-log hist-list" id="histList"></ol>
       </div>
       <p class="note" id="forgeNote">보호석은 하락·파괴가 예정될 때만 1개 소모됩니다. 축복의 돌은 시도할 때마다 1개 소모됩니다. 골드가 부족하면 시련이나 무료 보급소를 이용하세요.</p>
     </div>
@@ -1654,8 +1742,12 @@ var MAX_LV = 100;
 var K = {
   gold: 'wf:gold', gem: 'wf:gem', protect: 'wf:protect', bless: 'wf:bless', weapon: 'wf:weapon',
   lvPrefix: 'wf:lv:', unlocked: 'wf:unlocked', best: 'wf:best', stats: 'wf:stats',
-  quests: 'wf:quests', muted: 'wf:muted', log: 'wf:log', dex: 'wf:dex'
+  quests: 'wf:quests', muted: 'wf:muted', log: 'wf:log', dex: 'wf:dex',
+  /* 14차(v15): 장비 잠금 · 행운 게이지 · 강화 이력 */
+  luck: 'wf:luck', lock: 'wf:lock', hist: 'wf:hist'
 };
+var LUCK_MAX = 5;        /* 연속 실패 1회 = 성공 확률 +1%p · 최대 +5%p */
+var HIST_CAP = 60;       /* 강화 이력 보관 줄 수 */
 
 var WEAPON_ORDER = ['sword', 'greatsword', 'spear'];
 var WEAPONS = {
@@ -1818,26 +1910,31 @@ function sellValue(w, lv) {
 }
 
 /* ---------------- enhancement odds ---------------- */
-function ratesFor(lv, bless) {
+/* 14차(v15): luck = 행운 게이지(0..LUCK_MAX). 성공 확률에 정확히 +luck%p만 더하고
+   실패 풀(유지·하락·파괴)에서 같은 비율로 덜어낸다 — 과장·왜곡 없음. 생략 시 0(기존과 동일). */
+function ratesFor(lv, bless, luck) {
   if (lv >= MAX_LV) return { great: 0, success: 0, maintain: 100, drop: 0, destroy: 0 };
   var b = RATES[lv];
   var succ = b[0], main = b[1], drop = b[2], dest = b[3];
-  if (bless) {
-    var add = Math.min(BLESS_BONUS, 100 - succ);
+  function addPoints(pts) {
+    var add = Math.min(pts, 100 - succ);
     var ft = main + drop + dest;
-    if (ft > 0) {
+    if (ft > 0 && add > 0) {
       var keep = (ft - add) / ft;
       main *= keep; drop *= keep; dest *= keep;
     }
     succ += add;
   }
+  if (bless) addPoints(BLESS_BONUS);
+  var lk = Math.max(0, Math.min(LUCK_MAX, Math.floor(Number(luck) || 0)));
+  if (lk > 0) addPoints(lk);
   var great = GREAT[lv];
   if (great > succ) great = succ;
   return { great: great, success: succ - great, maintain: main, drop: drop, destroy: dest };
 }
 
-function rollOutcome(lv, bless, r) {
-  var p = ratesFor(lv, bless);
+function rollOutcome(lv, bless, r, luck) {
+  var p = ratesFor(lv, bless, luck);
   var x = (r - Math.floor(r)) * 100;
   if (x < p.great) return 'great';
   x -= p.great;
@@ -1850,8 +1947,8 @@ function rollOutcome(lv, bless, r) {
 }
 
 /* Pure outcome resolution. protectAvail = a protect stone is toggled on AND owned. */
-function resolveEnhance(lv, blessUsed, protectAvail, r) {
-  var roll = rollOutcome(lv, blessUsed, r);
+function resolveEnhance(lv, blessUsed, protectAvail, r, luck) {
+  var roll = rollOutcome(lv, blessUsed, r, luck);
   var res = { from: lv, to: lv, outcome: roll, preOutcome: roll, blessUsed: !!blessUsed, protectUsed: false };
   if (roll === 'great') res.to = Math.min(MAX_LV, lv + 2);
   else if (roll === 'success') res.to = Math.min(MAX_LV, lv + 1);
@@ -1889,11 +1986,15 @@ function commitEnhance(s, w, res) {
   if (res.to > s.best.overall) s.best.overall = res.to;
   var tr = tierOf(res.to) + 1;
   if (tr > (s.best.tier[w] || 0)) s.best.tier[w] = tr;
+  /* 14차(v15): 행운 게이지 — 성공/대성공은 0으로 초기화, 그 외(유지·하락·파괴·보호)는 +1 (최대 LUCK_MAX) */
+  if (res.outcome === 'great' || res.outcome === 'success') s.luck = 0;
+  else s.luck = Math.min(LUCK_MAX, Math.max(0, (typeof s.luck === 'number' && isFinite(s.luck) ? Math.floor(s.luck) : 0) + 1));
   return res;
 }
 
 function sellWeapon(s, w) {
   var lv = s.lv[w];
+  if (s.lock && s.lock[w]) return { ok: false, msg: '🔒 잠긴 무기는 판매할 수 없습니다. 잠금을 먼저 해제하세요.' };
   if (lv <= 0) return { ok: false, msg: '+0 무기는 판매할 수 없습니다.' };
   var price = sellValue(w, lv);
   s.gold += price;
@@ -2053,7 +2154,11 @@ function defaultState() {
     quests: { dailyDate: '', dailyStreak: 0, freeAt: 0, bossGemDate: '', bossGemCount: 0, claimed: {} },
     muted: false,
     log: [],
-    dex: defaultDex()
+    dex: defaultDex(),
+    /* 14차(v15): 행운 게이지 · 장비 잠금 · 강화 이력 (기존 키는 그대로) */
+    luck: 0,
+    lock: { sword: false, greatsword: false, spear: false },
+    hist: []
   };
 }
 
@@ -2116,6 +2221,31 @@ function fillBoolMap(keys, val) {
 function fillClaimed(val) {
   var out = {};
   if (val && typeof val === 'object') { for (var k in val) if (val[k]) out[k] = true; }
+  return out;
+}
+
+/* 14차(v15): 행운 게이지(0..LUCK_MAX) · 장비 잠금 · 강화 이력 정규화 */
+function sanitizeLuck(v) {
+  var n = pnum(v, 0);
+  return clamp(Math.floor(isFinite(n) ? n : 0), 0, LUCK_MAX);
+}
+function sanitizeHist(arr) {
+  var out = [];
+  if (!Array.isArray(arr)) return out;
+  for (var i = 0; i < arr.length && out.length < HIST_CAP; i++) {
+    var e = arr[i];
+    if (!e || typeof e !== 'object') continue;
+    var o = String(e.o || '');
+    if (!isLogOutcome(o)) continue;
+    out.push({
+      o: o,
+      f: clamp(Math.floor(pnum(e.f, 0)), 0, MAX_LV),
+      t: clamp(Math.floor(pnum(e.t, 0)), 0, MAX_LV),
+      w: WEAPON_ORDER.indexOf(e.w) >= 0 ? e.w : 'sword',
+      u: e.u === true,
+      s: clamp(Math.floor(pnum(e.s, 0)), 0, 9999)
+    });
+  }
   return out;
 }
 
@@ -2203,6 +2333,17 @@ function loadState() {
   v = storageGet(K.dex);
   s.dex = sanitizeDex(pjson(v, null));
   if (dexRegister(s, s.dex) > 0 || v === null) storageSet(K.dex, JSON.stringify(dexToJSON(s.dex)));
+
+  /* 14차(v15): 행운 게이지(wf:luck) · 장비 잠금(wf:lock) · 강화 이력(wf:hist) — 손상 값 자동 복구 */
+  v = storageGet(K.luck);
+  if (v === null) storageSet(K.luck, '0');
+  else { s.luck = sanitizeLuck(v); if (String(s.luck) !== v) storageSet(K.luck, String(s.luck)); }
+  v = storageGet(K.lock);
+  s.lock = fillBoolMap(WEAPON_ORDER, pjson(v, null));
+  if (v === null || JSON.stringify(s.lock) !== v) storageSet(K.lock, JSON.stringify(s.lock));
+  v = storageGet(K.hist);
+  s.hist = sanitizeHist(pjson(v, null));
+  if (v === null) storageSet(K.hist, '[]');
 
   if (!s.unlocked[s.weapon]) s.weapon = 'sword';
   return s;
@@ -2330,6 +2471,9 @@ function persist(names) {
     else if (n === 'muted') storageSet(K.muted, S.muted ? '1' : '0');
     else if (n === 'log') storageSet(K.log, JSON.stringify(Array.isArray(S.log) ? S.log : []));
     else if (n === 'dex') storageSet(K.dex, JSON.stringify(dexToJSON(S.dex)));
+    else if (n === 'luck') storageSet(K.luck, String(sanitizeLuck(S.luck)));
+    else if (n === 'lock') storageSet(K.lock, JSON.stringify(fillBoolMap(WEAPON_ORDER, S.lock)));
+    else if (n === 'hist') storageSet(K.hist, JSON.stringify(Array.isArray(S.hist) ? S.hist.slice(0, HIST_CAP) : []));
     else if (n.indexOf('lv:') === 0) storageSet(K.lvPrefix + n.slice(3), S.lv[n.slice(3)]);
   }
 }
@@ -6049,6 +6193,7 @@ function boot() {
   UI.protectOn = S.protect > 0;
   UI.blessOn = false;
   UI.tab = 'forge';
+  UI.histFilter = 'all';
   UI.autoGoal = defaultAutoGoal(S.lv[S.weapon]);
   UI.autoRun = { active: false, mode: '', remaining: 0, goal: 0, attempts: 0, success: 0, destroyed: 0, spent: 0, stop: false, reason: '' };
   Sfx.applyMute();
@@ -6118,6 +6263,14 @@ function onClick(ev) {
   if (act === 'mute') { toggleMute(); return; }
   if (act === 'open-store') { openPlaySettings(); return; }
   if (act === 'share') { shareForge(); return; }
+  /* 14차(v15): 장비 잠금 · 이력 필터 · 백업/복구 */
+  if (act === 'tgLock') { toggleLock(); return; }
+  if (act === 'histFilter') { setHistFilter(node.dataset.f); return; }
+  if (act === 'backupExport') { openBackupSheet('export'); return; }
+  if (act === 'backupImport') { openBackupSheet('import'); return; }
+  if (act === 'bkCopy') { copyBackupText(); return; }
+  if (act === 'bkRestore') { doBackupRestore(); return; }
+  if (act === 'sheetClose') { closeSheet(); return; }
 }
 
 function onStageDown(ev) {
@@ -6225,6 +6378,8 @@ function setAutoGoal(delta) {
 function startAuto(mode) {
   if (UI.busy || FX.charge.active) { toast('강화가 진행 중입니다. 잠시 후 다시 시도해 주세요.'); return; }
   var w = S.weapon, lv = S.lv[w];
+  /* 14차(v15): 잠긴 무기는 자동 강화도 차단 */
+  if (S.lock && S.lock[w]) { toast('🔒 잠긴 무기입니다 — 자동 강화를 막았어요. 잠금을 해제한 뒤 시도하세요.'); Sfx.deny(); return; }
   if (lv >= MAX_LV) { toast('이미 최고 강화 단계(+' + MAX_LV + ')입니다!'); Sfx.deny(); return; }
   var goal = 0;
   if (mode === 'goal') {
@@ -6457,7 +6612,7 @@ function renderSimCard() {
   var foot = el('simFoot');
   if (foot) {
     var cur = simulateEnhance(lv, Math.min(MAX_LV, lv + 1), protOn);
-    foot.innerHTML = '지금 한 번(+' + lv + '→+' + Math.min(MAX_LV, lv + 1) + ')의 기대 비용 <b>' + shortGold(cur.gold) + '</b> · 현재 확률표와 보호석 동작을 계산한 기대값입니다. 실제 결과는 확률에 따라 달라집니다.';
+    foot.innerHTML = '지금 한 번(+' + lv + '→+' + Math.min(MAX_LV, lv + 1) + ')의 기대 비용 <b>' + shortGold(cur.gold) + '</b> · 현재 확률표와 보호석 동작을 계산한 기대값입니다(행운 게이지 보너스는 제외). 실제 결과는 확률에 따라 달라집니다.';
   }
 }
 
@@ -6465,6 +6620,8 @@ function renderSimCard() {
 function startEnhance() {
   if (UI.busy || FX.charge.active) return;
   var w = S.weapon, lv = S.lv[w];
+  /* 14차(v15): 장비 잠금 — 잠긴 무기는 강화를 경고와 함께 차단 */
+  if (S.lock && S.lock[w]) { toast('🔒 잠긴 무기입니다 — 실수로 파괴·초기화되지 않게 강화를 막았어요. 잠금을 해제한 뒤 시도하세요.'); Sfx.deny(); return; }
   if (lv >= MAX_LV) { toast('이미 최고 강화 단계(+' + MAX_LV + ')입니다!'); return; }
   if (lv >= MAX_LV) { toast('이미 최고 강화 단계(+' + MAX_LV + ')입니다!'); return; }
   var cost = costFor(lv);
@@ -6492,7 +6649,10 @@ function resolveCharge() {
   var w = c.w, lv = c.lv;
   var blessUse = c.bless && S.bless > 0;
   var protUse = c.protect && S.protect > 0;
-  var res = resolveEnhance(lv, blessUse, protUse, rng());
+  /* 14차(v15): 현재 행운 게이지를 실제 확률 판정에 그대로 넘긴다 */
+  var luckUse = S.luck || 0;
+  var res = resolveEnhance(lv, blessUse, protUse, rng(), luckUse);
+  res.luckUsed = luckUse;
   res.cost = c.cost;
   res.w = w;
   /* 8차: 최고 강화 기록 갱신 여부 (커밋 전 기록으로 비교) */
@@ -6503,10 +6663,12 @@ function resolveCharge() {
   var msHit = (res.to > prevBest) ? msCrossed(prevBest, res.to) : 0;
   /* 13차(v14): 등급(티어) 승급 컷인 — 성공/대성공으로 10단위 경계를 넘을 때 */
   var newTier = tierOf(res.to);
-  if (newTier > tierOf(lv) && res.to >= 10) { S.stats.tierUps = (S.stats.tierUps || 0) + 1; }
+  var tierUp = (newTier > tierOf(lv) && res.to >= 10);
+  if (tierUp) { S.stats.tierUps = (S.stats.tierUps || 0) + 1; }
   recordEnhanceLog(res, w, msHit);
+  recordEnhanceHist(res, w, tierUp);
   dexRegister(S, S.dex);
-  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex']);
+  persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex', 'luck', 'hist']);
   UI.busy = false;
   if (S.protect <= 0) UI.protectOn = false;
   if (S.bless <= 0) UI.blessOn = false;
@@ -6572,6 +6734,104 @@ function renderForgeLog() {
   }
   host.innerHTML = html;
 }
+/* 14차(v15): 강화 이력(wf:hist, 최대 60줄) — 성공/실패/파괴/승급 필터 */
+function recordEnhanceHist(res, w, tierUp) {
+  if (!Array.isArray(S.hist)) S.hist = [];
+  S.hist.unshift({
+    o: res.outcome, f: res.from, t: res.to, w: w,
+    u: !!tierUp, s: (S.stats && S.stats.streak) || 0
+  });
+  if (S.hist.length > HIST_CAP) S.hist.length = HIST_CAP;
+}
+function setHistFilter(f) {
+  if (f !== 'all' && f !== 'ok' && f !== 'fail' && f !== 'dest' && f !== 'tier') f = 'all';
+  UI.histFilter = f;
+  Sfx.click();
+  renderHistCard();
+}
+function histMatch(e, f) {
+  if (f === 'ok') return e.o === 'great' || e.o === 'success';
+  if (f === 'fail') return e.o === 'maintain' || e.o === 'drop' || e.o === 'protected';
+  if (f === 'dest') return e.o === 'destroy';
+  if (f === 'tier') return e.u === true;
+  return true;
+}
+function renderHistCard() {
+  var host = el('histList');
+  if (!host) return;
+  var f = UI.histFilter || 'all';
+  var all = Array.isArray(S.hist) ? S.hist : [];
+  var list = [];
+  for (var k = 0; k < all.length; k++) if (histMatch(all[k], f)) list.push(all[k]);
+  var chips = document.querySelectorAll ? document.querySelectorAll('#histFilter .hist-chip') : [];
+  for (var c = 0; c < chips.length; c++) {
+    var on = chips[c].getAttribute('data-f') === f;
+    chips[c].classList.toggle('is-on', on);
+    chips[c].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var label = { all: '전체', ok: '성공', fail: '실패', dest: '파괴', tier: '승급' }[f] || '전체';
+  setText('histCount', (f === 'all' ? ('전체 ' + all.length + '줄') : (label + ' ' + list.length + ' / 전체 ' + all.length + '줄 · 최대 ' + HIST_CAP + '줄')));
+  if (!list.length) {
+    host.innerHTML = '<li class="fl-empty">' + (all.length ? (label + ' 필터에 해당하는 이력이 없습니다. 다른 필터를 눌러 보세요.') : '아직 강화 이력이 없습니다. 강화를 시도하면 성공·실패·파괴·승급이 여기에 쌓입니다.') + '</li>';
+    return;
+  }
+  var html = '';
+  for (var i = 0; i < list.length && i < 30; i++) {
+    var e = list[i] || {};
+    var m = logOutcomeMeta(e.o);
+    var wn = (WEAPONS[e.w] && WEAPONS[e.w].name) || '';
+    html += '<li class="fl-row fl-' + m.cls + (e.u ? ' fl-up' : '') + '" data-o="' + e.o + '"' + (e.u ? ' data-u="1"' : '') + '><i class="fl-dot"></i>' +
+      '<span class="fl-mv">+' + fmt(e.f) + ' → +' + fmt(e.t) + '</span>' +
+      '<span class="fl-tag">' + m.tag + '</span>' +
+      (e.o === 'protected' ? '<span class="fl-note">🛡 방어</span>' : '') +
+      (e.u ? '<span class="hist-up">👑 승급</span>' : '') +
+      ((e.s || 0) >= 2 ? '<span class="fl-streak">🔥' + e.s + '</span>' : '') +
+      '<span class="fl-w">' + wn + '</span></li>';
+  }
+  host.innerHTML = html;
+}
+
+/* 14차(v15): 행운 게이지 · 장비 잠금 렌더 */
+function renderLuckCard(lv, r) {
+  var luck = sanitizeLuck(S.luck || 0);
+  var card = el('luckCard');
+  if (card && card.classList) card.classList.toggle('is-hot', luck > 0);
+  var pips = el('luckPips');
+  if (pips) {
+    pips.setAttribute('aria-valuenow', String(luck));
+    var kids = pips.children || [];
+    for (var i = 0; i < kids.length; i++) if (kids[i].classList) kids[i].classList.toggle('on', i < luck);
+  }
+  var st = el('luckState');
+  var note = el('luckNote');
+  if (lv >= MAX_LV) {
+    if (st) st.textContent = 'MAX 도달 · 적용 없음';
+    if (note) note.innerHTML = '최고 강화 단계(+' + MAX_LV + ')에서는 행운 보너스가 필요 없습니다.';
+    return;
+  }
+  var baseP = ratesFor(lv, false, 0);
+  var baseSucc = baseP.great + baseP.success;
+  var withSucc = r.great + r.success;
+  if (st) st.textContent = '연속 실패 ' + luck + ' / ' + LUCK_MAX + ' · 성공 확률 +' + luck + '%p';
+  if (note) {
+    note.innerHTML = '연속으로 실패(유지·하락·파괴·보호)하면 <b>+1%p</b>씩 누적, 최대 <b>+' + LUCK_MAX + '%p</b>. 성공하면 0으로 초기화됩니다. ' +
+      '지금 실제 확률표에 반영: 성공 <b>' + pctStr(baseSucc) + '</b>' + (luck > 0 ? ' → <b>' + pctStr(withSucc) + '</b> <span class="luck-gain">(+' + pctStr(withSucc - baseSucc) + 'p)</span>' : '') + '.';
+  }
+}
+function renderLockUI(w) {
+  var locked = !!(S.lock && S.lock[w]);
+  var bar = el('tgLock');
+  if (bar) {
+    if (bar.classList) bar.classList.toggle('is-on', locked);
+    bar.setAttribute('aria-pressed', locked ? 'true' : 'false');
+  }
+  setText('lockState', locked ? 'ON' : 'OFF');
+  var note = el('lockNote');
+  if (note) note.textContent = locked
+    ? (WEAPONS[w].name + ' 잠금 중 — 강화·판매가 차단됩니다. 잠금을 풀어야 다시 강화할 수 있어요.')
+    : '잠그면 이 무기의 강화·판매를 막아 실수로 파괴·초기화되지 않습니다';
+}
+
 /* 9차: 강화 확률·보호석/파괴 위험 상세 미니 카드 (연속 성공 스트릭 배지 포함) */
 function renderMiniDetail(r, blessOn, protOn, lv) {
   var st = S.stats || {};
@@ -6585,7 +6845,7 @@ function renderMiniDetail(r, blessOn, protOn, lv) {
   var od = el('mdOdds');
   if (od) {
     if (lv >= MAX_LV) od.innerHTML = '<b>+' + MAX_LV + '</b> 최고 강화 단계 — 더 이상 강화할 수 없습니다.';
-    else od.innerHTML = '성공 <b>' + pctStr(r.great + r.success) + '</b> <span>(대성공 ' + pctStr(r.great) + ' 포함)</span> · 유지 <b>' + pctStr(r.maintain) + '</b> · 하락 <b>' + pctStr(r.drop) + '</b> · 파괴 <b>' + pctStr(r.destroy) + '</b>' + (blessOn ? ' · <em>✨ 축복 적용</em>' : '');
+    else od.innerHTML = '성공 <b>' + pctStr(r.great + r.success) + '</b> <span>(대성공 ' + pctStr(r.great) + ' 포함)</span> · 유지 <b>' + pctStr(r.maintain) + '</b> · 하락 <b>' + pctStr(r.drop) + '</b> · 파괴 <b>' + pctStr(r.destroy) + '</b>' + (blessOn ? ' · <em>✨ 축복 적용</em>' : '') + ((S.luck || 0) > 0 ? ' · <em>🍀 행운 +' + sanitizeLuck(S.luck) + '%p</em>' : '');
   }
   var gc = el('mdGuardCell'), gs = el('mdGuardState'), gb = el('mdGuardBig'), gsub = el('mdGuardSub');
   var guardEffective = protOn && (r.destroy > 0 || r.drop > 0);
@@ -6785,9 +7045,24 @@ function playOutcomeFx(res, w, lv, prevBest, isRecord, msHit) {
 }
 
 /* ---------- selling ---------- */
+/* 14차(v15): 장비 잠금 토글 — 잠그면 강화·판매 차단, 해제하면 다시 가능 */
+function toggleLock() {
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중일 때는 잠금을 바꿀 수 없습니다.'); Sfx.deny(); return; }
+  if (UI.autoRun && UI.autoRun.active) { toast('자동 강화 중에는 잠금을 바꿀 수 없습니다.'); Sfx.deny(); return; }
+  var w = S.weapon;
+  if (!S.lock || typeof S.lock !== 'object') S.lock = { sword: false, greatsword: false, spear: false };
+  S.lock[w] = !S.lock[w];
+  persist(['lock']);
+  if (S.lock[w]) { Sfx.click(); toast('🔒 ' + WEAPONS[w].name + ' 잠금 — 강화·판매가 차단됩니다.'); }
+  else { Sfx.click(); toast('🔓 ' + WEAPONS[w].name + ' 잠금 해제 — 다시 강화할 수 있습니다.'); }
+  updateUI();
+}
+
 function openSellSheet() {
   if (UI.busy || FX.charge.active) return;
   var w = S.weapon, lv = S.lv[w];
+  /* 14차(v15): 잠긴 무기는 판매도 차단 */
+  if (S.lock && S.lock[w]) { toast('🔒 잠긴 무기는 판매할 수 없습니다. 잠금을 먼저 해제하세요.'); Sfx.deny(); return; }
   if (lv <= 0) { toast('+0 무기는 판매할 수 없습니다.'); Sfx.deny(); return; }
   var price = sellValue(w, lv);
   var card = el('sheetCard');
@@ -6809,6 +7084,7 @@ function closeSheet() { var sh = el('sheet'); if (sh) sh.hidden = true; }
 function doSell() {
   closeSheet();
   var w = S.weapon;
+  if (S.lock && S.lock[w]) { toast('🔒 잠긴 무기는 판매할 수 없습니다.'); Sfx.deny(); return; }
   var r = sellWeapon(S, w);
   if (!r.ok) { toast(r.msg); return; }
   persist(['gold', 'lv:' + w, 'stats']);
@@ -7154,6 +7430,15 @@ function renderShop() {
     html += '</div>';
   }
 
+  /* ---------- 14차(v15): 백업 · 복구 (JSON 복사/붙여넣기) ---------- */
+  html += '<div class="card riveted shop-sec backup-card" id="backupCard">' +
+    '<div class="card-head"><span>💾 백업 · 복구</span><span class="sec-sub">JSON 복사 · 붙여넣기</span></div>' +
+    '<p class="backup-note">골드·크리스탈·강화 단계·도감·기록·잠금 설정을 JSON으로 복사해 두고, 다른 기기나 초기화 후에 그대로 되돌릴 수 있습니다.</p>' +
+    '<div class="backup-row">' +
+    '<button class="claim-btn" type="button" data-act="backupExport" id="btnBackupExport">⬆ 백업 내보내기</button>' +
+    '<button class="claim-btn" type="button" data-act="backupImport" id="btnBackupImport">⬇ 백업 복구</button>' +
+    '</div></div>';
+
   /* ---------- mandatory honest notice ---------- */
   html += '<div class="disclaimer"><b>게임 내 가상 화폐 전용 · 현금 환불 불가</b><br>' +
     '골드(G)와 크리스탈(💎)은 이 게임 안에서만 쓰이는 가상 화폐이며 현금 가치가 없습니다. ' +
@@ -7161,6 +7446,143 @@ function renderShop() {
     '현재 스토어 상품은 <b>체험 모드</b>로 실제 결제가 일어나지 않습니다.</div>';
 
   host.innerHTML = html;
+}
+
+/* ============================================================
+   14차(v15): 백업 · 복구 (JSON 복사/붙여넣기) — 기존 sanitize 함수 재사용
+   ============================================================ */
+function buildBackup() {
+  var data = {
+    app: 'weapon-forge', kind: 'backup', v: 1, exportedAt: Date.now(),
+    gold: S.gold, gem: S.gem, protect: S.protect, bless: S.bless, weapon: S.weapon,
+    lv: { sword: S.lv.sword, greatsword: S.lv.greatsword, spear: S.lv.spear },
+    unlocked: { sword: true, greatsword: !!S.unlocked.greatsword, spear: !!S.unlocked.spear },
+    best: S.best, stats: S.stats, quests: S.quests, muted: !!S.muted,
+    log: S.log, dex: dexToJSON(S.dex), luck: sanitizeLuck(S.luck || 0),
+    lock: { sword: !!(S.lock && S.lock.sword), greatsword: !!(S.lock && S.lock.greatsword), spear: !!(S.lock && S.lock.spear) },
+    hist: Array.isArray(S.hist) ? S.hist.slice(0, HIST_CAP) : []
+  };
+  return JSON.stringify(data);
+}
+function restoreBackup(txt) {
+  var out = { ok: false, msg: '' };
+  if (typeof txt !== 'string' || !txt.replace(/\s+/g, '')) { out.msg = '붙여넣은 백업 JSON이 비어 있습니다.'; return out; }
+  if (txt.length > 200000) { out.msg = '백업 JSON이 너무 큽니다 (최대 200,000자).'; return out; }
+  var d;
+  try { d = JSON.parse(txt); } catch (e) { out.msg = '백업 JSON을 읽을 수 없습니다. 형식을 확인해 주세요.'; return out; }
+  if (!d || typeof d !== 'object' || Array.isArray(d) || d.app !== 'weapon-forge' || d.kind !== 'backup') {
+    out.msg = '전설의 무기 강화소 백업 형식이 아닙니다. (app: weapon-forge, kind: backup)';
+    return out;
+  }
+  var def = defaultState();
+  var ns = defaultState();
+  var RES_CAP = 1000000000000;
+  ns.gold = clamp(Math.floor(pnum(d.gold, def.gold)), 0, RES_CAP);
+  ns.gem = clamp(Math.floor(pnum(d.gem, def.gem)), 0, RES_CAP);
+  ns.protect = clamp(Math.floor(pnum(d.protect, def.protect)), 0, RES_CAP);
+  ns.bless = clamp(Math.floor(pnum(d.bless, def.bless)), 0, RES_CAP);
+  ns.weapon = (WEAPON_ORDER.indexOf(d.weapon) >= 0) ? d.weapon : 'sword';
+  for (var i = 0; i < WEAPON_ORDER.length; i++) {
+    var w = WEAPON_ORDER[i];
+    ns.lv[w] = clamp(Math.floor(pnum(d.lv && d.lv[w], 0)), 0, MAX_LV);
+  }
+  ns.unlocked = fillBoolMap(WEAPON_ORDER, d.unlocked);
+  ns.unlocked.sword = true;
+  if (!ns.unlocked[ns.weapon]) ns.weapon = 'sword';
+  var b = (d.best && typeof d.best === 'object' && !Array.isArray(d.best)) ? d.best : {};
+  ns.best.overall = clamp(Math.floor(pnum(b.overall, 0)), 0, MAX_LV);
+  for (var wi = 0; wi < WEAPON_ORDER.length; wi++) {
+    var wn = WEAPON_ORDER[wi];
+    ns.best.weapon[wn] = clamp(Math.floor(pnum(b.weapon ? b.weapon[wn] : 0, 0)), 0, MAX_LV);
+    ns.best.tier[wn] = clamp(Math.floor(pnum(b.tier ? b.tier[wn] : 0, 0)), 0, TIER_NAMES.length);
+    if (ns.unlocked[wn] && ns.best.tier[wn] < 1) ns.best.tier[wn] = 1;
+    if (ns.lv[wn] > ns.best.weapon[wn]) ns.best.weapon[wn] = ns.lv[wn];
+  }
+  if (ns.best.overall < ns.best.weapon[ns.weapon]) ns.best.overall = ns.best.weapon[ns.weapon];
+  ns.stats = sanitizeStats(fillNums(def.stats, (d.stats && typeof d.stats === 'object' && !Array.isArray(d.stats)) ? d.stats : null), def.stats);
+  var q = (d.quests && typeof d.quests === 'object' && !Array.isArray(d.quests)) ? d.quests : {};
+  ns.quests = fillNums(def.quests, q);
+  ns.quests.claimed = {};
+  for (var ai = 0; ai < ACH.length; ai++) if (q.claimed && typeof q.claimed === 'object' && q.claimed[ACH[ai].id] === true) ns.quests.claimed[ACH[ai].id] = true;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ns.quests.dailyDate)) ns.quests.dailyDate = '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(ns.quests.bossGemDate)) ns.quests.bossGemDate = '';
+  ns.quests.freeAt = clamp(Math.floor(pnum(ns.quests.freeAt, 0)), 0, 9999999999999);
+  ns.quests.dailyStreak = clamp(Math.floor(pnum(ns.quests.dailyStreak, 0)), 0, 100000);
+  ns.quests.bossGemCount = clamp(Math.floor(pnum(ns.quests.bossGemCount, 0)), 0, 1000);
+  ns.muted = d.muted === true;
+  ns.log = sanitizeLog(d.log);
+  ns.dex = sanitizeDex(d.dex);
+  dexRegister(ns, ns.dex);
+  ns.luck = sanitizeLuck(d.luck);
+  ns.lock = fillBoolMap(WEAPON_ORDER, d.lock);
+  ns.hist = sanitizeHist(d.hist);
+  S = ns;
+  persist(['gold', 'gem', 'protect', 'bless', 'weapon', 'unlocked', 'best', 'stats', 'quests', 'muted', 'log', 'dex', 'luck', 'lock', 'hist', 'lv:sword', 'lv:greatsword', 'lv:spear']);
+  UI.protectOn = S.protect > 0;
+  UI.blessOn = false;
+  UI.autoGoal = defaultAutoGoal(S.lv[S.weapon]);
+  UI.lastTrial = null;
+  UI.autoRun = { active: false, mode: '', remaining: 0, goal: 0, attempts: 0, success: 0, destroyed: 0, spent: 0, stop: false, reason: '' };
+  out.ok = true;
+  out.msg = '백업 복구 완료 · ' + tierName(S.weapon, S.lv[S.weapon]) + ' (+' + S.lv[S.weapon] + ') · ' + fmt(S.gold) + ' G · 💎 ' + fmt(S.gem);
+  return out;
+}
+function openBackupSheet(kind) {
+  if (UI.busy || FX.charge.active) { toast('강화가 진행 중입니다. 잠시 후 다시 시도해 주세요.'); return; }
+  var card = el('sheetCard');
+  if (!card) return;
+  if (kind === 'export') {
+    var txt = buildBackup();
+    card.innerHTML =
+      '<h3>⬆ 백업 내보내기</h3>' +
+      '<p>아래 JSON을 복사해 보관하세요. 골드·크리스탈·무기 단계·도감·기록·잠금·행운까지 모두 담깁니다.</p>' +
+      '<textarea class="bk-text" id="bkText" readonly aria-label="백업 JSON">' + txt.replace(/</g, '&lt;') + '</textarea>' +
+      '<p class="bk-meta">' + txt.length + '자 · ' + tierName(S.weapon, S.lv[S.weapon]) + ' (+' + S.lv[S.weapon] + ') · ' + fmt(S.gold) + ' G</p>' +
+      '<div class="sheet-row"><button class="btn-ghost" data-act="sheetClose">닫기</button><button class="btn-sell-go" data-act="bkCopy" id="bkCopyBtn">JSON 복사</button></div>';
+  } else {
+    card.innerHTML =
+      '<h3>⬇ 백업 복구</h3>' +
+      '<p>내보낸 백업 JSON을 붙여넣고 <b>복구하기</b>를 누르세요. 형식이 잘못된 값은 안전하게 기본값으로 정리합니다.</p>' +
+      '<textarea class="bk-text" id="bkText" placeholder=\'{"app":"weapon-forge","kind":"backup",...}\' aria-label="복구할 백업 JSON"></textarea>' +
+      '<p class="bk-meta">현재 상태는 백업 내용으로 바뀝니다.</p>' +
+      '<div class="sheet-row"><button class="btn-ghost" data-act="sheetClose">닫기</button><button class="btn-sell-go" data-act="bkRestore" id="bkRestoreBtn">복구하기</button></div>';
+  }
+  var sh = el('sheet');
+  if (sh) sh.hidden = false;
+  Sfx.click();
+}
+function copyBackupText() {
+  var ta = el('bkText');
+  if (!ta) return;
+  var txt = ta.value || '';
+  var fallback = function () {
+    try {
+      ta.focus();
+      try { ta.select(); ta.setSelectionRange(0, txt.length); } catch (e1) { }
+      var ok = false;
+      try { ok = !!(document.execCommand && document.execCommand('copy')); } catch (e2) { ok = false; }
+      toast(ok ? '백업 JSON을 복사했습니다 (' + txt.length + '자)' : '복사가 차단되었어요. 직접 선택해 복사해 주세요.');
+    } catch (e) { toast('복사가 차단되었어요. 직접 선택해 복사해 주세요.'); }
+  };
+  try {
+    if (navigator && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { toast('백업 JSON을 복사했습니다 (' + txt.length + '자)'); }, fallback);
+      return;
+    }
+  } catch (e) { /* fallback */ }
+  fallback();
+}
+function doBackupRestore() {
+  var ta = el('bkText');
+  var txt = ta ? ta.value : '';
+  var res = restoreBackup(txt);
+  if (!res.ok) { toast(res.msg); Sfx.deny(); return; }
+  closeSheet();
+  Sfx.buy();
+  toast(res.msg);
+  updateUI();
+  if (UI.tab === 'codex') renderCodex();
+  if (UI.tab === 'shop') renderShop();
 }
 
 function buyItem(id, cur) {
@@ -7350,21 +7772,24 @@ function renderForge() {
     if (b) {
       b.classList.toggle('is-on', wn === w);
       b.classList.toggle('is-locked', !S.unlocked[wn]);
+      b.classList.toggle('is-sealed', !!(S.lock && S.lock[wn]));
       b.setAttribute('aria-pressed', wn === w ? 'true' : 'false');
     }
     var s = el(subs[wn]);
     if (s) {
       if (!S.unlocked[wn]) s.textContent = '🔒 ' + WEAPONS[wn].unlockGem + '💎';
+      else if (S.lock && S.lock[wn]) s.textContent = '🔒 잠금 +' + S.lv[wn];
       else if (wn === 'sword') s.textContent = '균형';
       else s.textContent = '최고 +' + (S.best.weapon[wn] || 0);
     }
   }
 
-  /* odds */
+  /* odds — 14차(v15): 행운 게이지를 실제 확률표에 포함해 표시(실제 판정과 동일) */
   var blessOn = UI.blessOn && S.bless > 0;
   var protOn = UI.protectOn && S.protect > 0;
-  var r = ratesFor(lv, blessOn);
-  var baseR = ratesFor(lv, false);
+  var luckNow = sanitizeLuck(S.luck || 0);
+  var r = ratesFor(lv, blessOn, luckNow);
+  var baseR = ratesFor(lv, false, 0);
   var blessGain = (r.great + r.success) - (baseR.great + baseR.success);
   var segW = { segGreat: r.great, segOk: r.success, segMaint: r.maintain, segDrop: r.drop, segDest: r.destroy };
   for (var sid in segW) {
@@ -7378,7 +7803,9 @@ function renderForge() {
       orow.hidden = true;
     } else {
       orow.hidden = false;
-      setHtml('pillOk', '성공 <b>' + pctStr(r.great + r.success) + '</b>' + (blessOn && blessGain > 0.05 ? ' <em>+' + pctStr(blessGain) + 'p</em>' : ''));
+      var noLuckR = ratesFor(lv, blessOn, 0);
+      var luckGain = (r.great + r.success) - (noLuckR.great + noLuckR.success);
+      setHtml('pillOk', '성공 <b>' + pctStr(r.great + r.success) + '</b>' + (luckGain > 0.05 ? ' <em>+' + pctStr(luckGain) + 'p 🍀</em>' : '') + (blessOn && blessGain > 0.05 ? ' <em>+' + pctStr(blessGain) + 'p</em>' : ''));
       var pd = el('pillDest');
       if (pd) {
         if (r.destroy > 0) {
@@ -7402,7 +7829,8 @@ function renderForge() {
       '<span><i style="background:#667089"></i>유지 <b>' + pctStr(r.maintain) + '</b></span>' +
       '<span><i style="background:#e06a1f"></i>하락 <b>' + pctStr(r.drop) + '</b></span>' +
       '<span><i style="background:#c2202c"></i>파괴 <b>' + pctStr(r.destroy) + '</b></span>' +
-      (blessOn ? '<span style="color:#ffd23f">✨ 축복 +' + pctStr(blessGain) + 'p 적용 (' + pctStr(baseR.great + baseR.success) + ' → ' + pctStr(r.great + r.success) + ')</span>' : ''));
+      (blessOn ? '<span style="color:#ffd23f">✨ 축복 +' + pctStr(blessGain) + 'p 적용 (' + pctStr(baseR.great + baseR.success) + ' → ' + pctStr(r.great + r.success) + ')</span>' : '') +
+      (luckNow > 0 ? '<span style="color:#8dffc0">🍀 행운 +' + luckNow + '%p 적용 (기본 ' + pctStr(ratesFor(lv, blessOn, 0).great + ratesFor(lv, blessOn, 0).success) + ' → ' + pctStr(r.great + r.success) + ')</span>' : ''));
   }
   var cost = costFor(lv);
   setHtml('costLine', lv >= MAX_LV ? '비용 <b>—</b>' : '비용 <b>' + fmt(cost) + ' G</b>');
@@ -7423,12 +7851,14 @@ function renderForge() {
   }
   setText('cntBless', String(S.bless));
 
-  /* enhance button */
+  /* enhance button — 14차(v15): 잠긴 무기는 경고 문구와 함께 차단(클릭 시 경고 토스트) */
   var btn = el('btnEnhance');
   var label = el('bfLabel'), bfc = el('bfCost');
   var charging = UI.busy || FX.charge.active;
+  var sealed = !!(S.lock && S.lock[w]);
   if (btn && label && bfc) {
     btn.classList.toggle('is-charging', charging);
+    btn.classList.toggle('is-lockblock', sealed && !charging);
     if (charging) {
       btn.disabled = true;
       label.textContent = '에너지 수렴 중…';
@@ -7437,6 +7867,10 @@ function renderForge() {
       btn.disabled = true;
       label.textContent = '최고 강화 완료';
       bfc.textContent = 'MAX';
+    } else if (sealed) {
+      btn.disabled = false;
+      label.textContent = '🔒 잠금된 무기';
+      bfc.textContent = '해제 후 강화';
     } else {
       label.textContent = '⚒ 강화하기';
       bfc.textContent = fmt(cost) + ' G';
@@ -7444,11 +7878,16 @@ function renderForge() {
     }
   }
   var sb = el('btnSell');
-  if (sb) sb.disabled = (lv <= 0 || charging);
+  if (sb) sb.disabled = (lv <= 0 || charging || sealed);
+
+  /* 14차(v15): 장비 잠금 · 행운 게이지 렌더 */
+  renderLockUI(w);
+  renderLuckCard(lv, r);
 
   /* 9차: 상세 미니 카드 + 최근 강화 기록 로그 */
   renderMiniDetail(r, blessOn, protOn, lv);
   renderForgeLog();
+  renderHistCard();
   /* 11차: 마일스톤 진행 바 + 무기 도감 수집률 */
   renderDexUI();
   /* 12차: 자동 강화 컨트롤 + 대장간 통계 요약 카드 */

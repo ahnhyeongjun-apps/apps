@@ -3,10 +3,10 @@
  * · 설치 시 앱 셸(HTML·매니페스트·아이콘)을 캐시해 인터넷 없이도 계산·비교가 됩니다.
  * · 페이지(index.html)는 "네트워크 우선 → 실패 시 캐시"라서 새 버전이 올라오면 바로 반영됩니다.
  * · 아이콘 같은 정적 파일은 "캐시 우선 + 뒤에서 갱신"입니다.
- * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v8-playstore — 9차 실구매 단가 가이드·가격 히스토리 포함)
+ * · 파일을 크게 바꿨다면 아래 CACHE_VERSION의 숫자를 올려 주세요. (현재: v9-playstore — 10차 단위당 계산 도우미·최적 분할 비교·목표가/절약 요약 포함)
  */
 const CACHE_PREFIX = 'lowest-price-';
-const CACHE_VERSION = 'v8-playstore';
+const CACHE_VERSION = 'v9-playstore';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const APP_SHELL = [

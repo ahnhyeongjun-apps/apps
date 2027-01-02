@@ -537,6 +537,104 @@ input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
 }
 .toast-act { flex: none; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 9px; padding: 3px 8px; font-size: 12px; font-weight: 800; }
 
+/* ═══ v2 벤치마크 대개편: 밸런스 배너 · 밸런스 게임 · 사진 공개 · 궁합 리포트 · 대화 도구 · 체크인 ═══ */
+.bal-banner {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 52px;
+  margin-bottom: 10px; padding: 9px 12px; text-align: left;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--goldline); border-radius: 16px; box-shadow: var(--shadow2);
+}
+.bal-banner-mark {
+  flex: none; width: 32px; height: 32px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--goldbg); color: var(--goldtx); border: 1px solid var(--goldline);
+  font-size: 15px; font-weight: 800; line-height: 1;
+}
+.bal-banner-t { flex: 1; min-width: 0; display: block; }
+.bal-banner-t b { display: block; font-family: var(--serif); font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.bal-banner-t small { display: block; font-size: 11.5px; color: var(--quiet); line-height: 1.4; margin-top: 1px; }
+.bal-banner-go { flex: none; font-size: 20px; font-weight: 800; color: var(--accent); line-height: 1; }
+
+.bal-lead { font-size: 12.5px; color: var(--ink2); line-height: 1.55; }
+.bal-q { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.bal-q:first-child { margin-top: 8px; padding-top: 0; border-top: 0; }
+.bal-qhead { display: flex; align-items: baseline; gap: 6px; margin-bottom: 7px; }
+.bal-num {
+  flex: none; font-size: 11px; font-weight: 800; color: var(--goldtx); background: var(--goldbg);
+  border: 1px solid var(--goldline); border-radius: 999px; padding: 1px 7px; line-height: 1.4;
+}
+.bal-title { font-size: 13.5px; font-weight: 800; color: var(--ink); line-height: 1.4; }
+.bal-opts { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.bal-opt {
+  display: flex; align-items: center; gap: 8px; width: 100%; min-height: 48px; padding: 8px 10px;
+  text-align: left; background: var(--surface); color: var(--ink);
+  border: 1px solid var(--line2); border-radius: 13px;
+}
+.bal-opt-k {
+  flex: none; width: 24px; height: 24px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--surface2); color: var(--ink2); border: 1px solid var(--line2);
+  font-size: 11px; font-weight: 800; line-height: 1;
+}
+.bal-opt-t { flex: 1; min-width: 0; font-size: 13px; font-weight: 700; line-height: 1.35; }
+.bal-opt-b {
+  flex: none; font-size: 11px; font-weight: 800; color: var(--goldtx); background: var(--goldbg);
+  border: 1px solid var(--goldline); border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+}
+.bal-opt.on { background: var(--btn); border-color: var(--btn); color: var(--onbtn); }
+.bal-opt.on .bal-opt-k { background: var(--btn); color: var(--onbtn); border-color: var(--onbtn); }
+.bal-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
+.bal-badges-k { font-size: 11.5px; font-weight: 800; color: var(--goldtx); }
+.bal-top { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); }
+.bal-top-k { font-size: 11.5px; font-weight: 800; color: var(--goldtx); margin-bottom: 4px; }
+.bal-top-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+.bal-top-row:last-child { border-bottom: 0; }
+.bal-top-row b { font-family: var(--serif); font-size: 13.5px; font-weight: 800; color: var(--ink); }
+.bal-top-s { font-size: 12px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+
+.seg.two { grid-template-columns: repeat(2, 1fr); }
+.photo-note { margin-top: 8px; font-size: 12px; color: var(--ink2); line-height: 1.5; }
+
+.cr-lead { font-size: 12px; color: var(--quiet); margin-bottom: 8px; line-height: 1.5; }
+.cr-row {
+  display: grid; grid-template-columns: 70px 1fr 40px; align-items: center;
+  column-gap: 7px; row-gap: 3px; padding: 8px 0; border-bottom: 1px solid var(--line);
+}
+.cr-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.cr-k { font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.cr-bar { height: 9px; background: var(--surface2); border: 1px solid var(--line); border-radius: 999px; overflow: hidden; }
+.cr-bar i { display: block; height: 100%; background: var(--btn); border-radius: 999px; }
+.cr-v { font-size: 12px; font-weight: 800; color: var(--accent); text-align: right; white-space: nowrap; }
+.cr-c { grid-column: 1 / -1; font-size: 11.5px; color: var(--ink2); line-height: 1.45; }
+
+.chat-tools { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; padding: 0 12px 8px; }
+.tool-btn {
+  min-height: 40px; padding: 0 6px; border-radius: 12px;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--line2);
+  font-size: 12.5px; font-weight: 800; line-height: 1.2;
+}
+.meet-card {
+  background: var(--btn); color: var(--onbtn); border-radius: 16px; border-bottom-right-radius: 5px;
+  padding: 10px 12px; display: flex; flex-direction: column; gap: 3px; max-width: 100%;
+  word-break: keep-all; overflow-wrap: anywhere;
+}
+.meet-k { font-size: 10.5px; font-weight: 800; color: var(--onbtn); letter-spacing: .03em; line-height: 1.4; }
+.meet-title { font-family: var(--serif); font-size: 15px; font-weight: 800; color: var(--onbtn); line-height: 1.35; }
+.meet-line { font-size: 12px; font-weight: 700; color: var(--onbtn); line-height: 1.45; }
+
+.checkin-card .field { margin-top: 10px; }
+.checkin-card .field:first-child { margin-top: 0; }
+input[type="datetime-local"] {
+  width: 100%; min-width: 0; font-family: inherit; font-size: 15px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line2); border-radius: 12px;
+  padding: 10px 12px; min-height: 46px;
+}
+.ci-saved { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--goldline); background: var(--goldbg); border-radius: 14px; }
+.ci-saved b { display: block; font-size: 12.5px; font-weight: 800; color: var(--goldtx); margin-bottom: 3px; }
+.ci-saved p { font-size: 12.5px; color: var(--ink); line-height: 1.55; word-break: break-word; }
+.ci-saved .ci-time { font-size: 11px; color: var(--quiet); margin-top: 3px; }
+.ci-saved .btn { margin-top: 8px; }
+
 /* 아주 좁은 화면(320px) 보정 */
 @media (max-width: 340px) {
   .brand-name { font-size: 17px; }
@@ -549,6 +647,10 @@ input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
   .act { font-size: 11.5px; }
   .about-links { grid-template-columns: 1fr; }
   .want-grid { grid-template-columns: 1fr; }
+  .cr-row { grid-template-columns: 64px 1fr 38px; }
+  .bal-opt { padding: 8px 8px; gap: 6px; }
+  .bal-opt-b { padding: 2px 5px; font-size: 10.5px; }
+  .tool-btn { font-size: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero-card { transition: none; }
@@ -580,6 +682,12 @@ input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
         <span class="quota"><span class="heart-ico" aria-hidden="true">♥</span><span id="quotaText">오늘 관심 0/5</span></span>
         <span class="plan-pill" id="planPill">무료 회원</span>
       </div>
+
+      <button type="button" class="bal-banner" id="balBanner" data-act="goto-balance" aria-label="가치관 밸런스 게임 하러 가기">
+        <span class="bal-banner-mark" aria-hidden="true">✦</span>
+        <span class="bal-banner-t"><b>가치관 밸런스 게임</b><small id="balBannerSub">5문항 · 완료 0/5 · 호환도 정밀 추천</small></span>
+        <span class="bal-banner-go" aria-hidden="true">›</span>
+      </button>
 
       <div class="seg" id="maritalSeg" role="group" aria-label="혼인 구분 필터">
         <button type="button" class="seg-btn on" data-marital="all" aria-pressed="true">전체</button>
@@ -627,7 +735,7 @@ input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
     <section id="view-shop" class="view" aria-label="멤버십과 상점" hidden>
       <div class="notice-box" id="shopNotice">
         <strong>체험 모드 · 실제 결제 없음</strong><br>
-        Google Play 결제 연동 전 시제품입니다. 구매 버튼을 눌러도 실제 결제가 이루어지지 않으며, 이 기기에만 가상 혜택이 적용됩니다. 표시된 가격은 예시입니다.
+        체험 시제품 · 가상 프로필 12인 · 실제 회원/본인인증 없음. Google Play 결제 연동 전 시제품입니다. 구매 버튼을 눌러도 실제 결제가 이루어지지 않으며, 이 기기에만 가상 혜택이 적용됩니다. 표시된 가격은 예시입니다.
       </div>
 
       <div class="card wallet-card">
@@ -674,6 +782,9 @@ input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
       </div>
       <div class="card" id="ckList"></div>
       <button type="button" class="btn btn-ghost btn-block" id="ckReset" data-act="ck-reset">체크 초기화</button>
+
+      <div class="section-head"><h2>안심 만남 체크인 메모</h2><span class="muted">이 기기에만 저장</span></div>
+      <div class="card checkin-card" id="checkinCard"></div>
 
       <div class="section-head"><h2>안심 데이트 가이드</h2></div>
       <div id="guideList" class="list"></div>
@@ -745,6 +856,10 @@ input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
     <p class="chat-note">체험 대화 · 상대는 가상 인물이며 메시지는 이 기기에만 저장됩니다</p>
     <div id="chatMsgs" class="chat-msgs" role="log" aria-live="polite"></div>
     <div id="quickRow" class="quick-row" aria-label="빠른 답장"></div>
+    <div class="chat-tools" id="chatTools" aria-label="대화 도우미">
+      <button type="button" class="tool-btn" id="topicRoulette" data-act="topic-roulette" aria-label="대화 주제 룰렛으로 입력창 채우기">✦ 대화 주제 룰렛</button>
+      <button type="button" class="tool-btn" id="meetProposeBtn" data-act="meet-open" aria-label="만남 약속 제안 카드 보내기">♥ 만남 제안 카드</button>
+    </div>
     <form id="chatForm" class="chat-form" autocomplete="off">
       <input id="chatInput" type="text" maxlength="200" placeholder="메시지를 입력하세요" aria-label="메시지 입력">
       <button type="submit" id="chatSend" class="btn btn-primary">전송</button>
@@ -786,23 +901,26 @@ input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
 
 <script src="./play-billing.js"></script>
 <script>
-window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":37,"height":167,"region":"서울","district":"서초구","marital":"first","child":null,"job":"변호사","org":"법무법인 파트너","edu":"법학전문대학원 졸업","oneLiner":"하루의 끝을 함께 정리해 줄 사람을 기다립니다.","tags":["클래식 공연","와인","주말 산책","독서"],"valuesIntro":"서로의 시간을 존중하는 관계가 오래 간다고 믿어요. 솔직함이 곧 다정함이라고 생각합니다.","valuesTags":["시간 존중","솔직한 대화","느긋한 저녁"],"about":"법무법인에서 가사·가족 분쟁을 주로 다루며 일곱 해째 일하고 있어요. 사람의 사연을 가만히 듣는 일이 제 일의 절반이라, 자연스레 경청하는 사람이 되었습니다. 소란스럽기보다는 잔잔하게 오래 이어지는 관계를 꿈꿔요.","lifestyle":[{"label":"평일 저녁","text":"요가로 몸을 풀고, 읽다 만 책을 마저 덮어요."},{"label":"주말","text":"예술의전당 공연이나 성수동의 작은 전시를 찾아가요."},{"label":"음식","text":"집밥을 좋아해요. 제철 재료로 한 접시 정도는 괜찮게 만듭니다."}],"ideal":"대화가 통해 웃을 수 있는 분. 지친 날의 침묵도 편안하게 나눌 수 있는 분이면 좋겠어요.","qa":[{"q":"결혼을 결심하게 될 순간은?","a":"이 사람과 아무 일 없는 주말이 가장 기대될 때일 것 같아요."},{"q":"나의 약속 방식","a":"중요한 날은 1년 전 캘린더에 적어두는 편입니다."}],"badges":["marriage","job","edu"],"instant":true,"lifestyleTags":["서로의 시간 존중","솔직한 대화","정적인 저녁"],"meetStyle":["문화생활(공연·전시)","조용한 카페 대화"],"fictional":true},{"id":"s02","name":"한도윤","gender":"m","age":38,"height":178,"region":"서울","district":"송파구","marital":"first","child":null,"job":"건축가","org":"1인 건축 스튜디오 운영","edu":"공과대 건축학과 졸업","oneLiner":"빈 공간에 사람의 온기를 설계하듯, 관계도 천천히 짓고 싶습니다.","tags":["건축 답사","필름카메라","러닝","재즈"],"valuesIntro":"천천히 쌓는 신뢰가 결국 가장 단단하다고 생각합니다. 집보다 밥상이 중요한 가정을 꿈꿔요.","valuesTags":["천천히 쌓는 신뢰","함께하는 밥상","서로의 꿈"],"about":"작은 건축 스튜디오를 혼자 꾸려 주거 공간을 설계하고 있어요. 좋은 집은 화려함이 아니라 빛이 머무는 시간에서 나온다고 믿습니다. 주말이면 오래된 동네를 걸으며 오래된 건물의 처마를 올려다봅니다.","lifestyle":[{"label":"아침","text":"해 뜨기 전 한강을 30분 달려요."},{"label":"주말","text":"필름카메라 한 대 메고 서울 구석구석을 답사합니다."},{"label":"저녁","text":"재즈 한 장 틀어두고 파스타나 국물 요리를 해요."}],"ideal":"자기 세계가 있는 분. 각자의 방이 있고, 그 사이를 오가는 복도가 따뜻한 분이면 좋겠습니다.","qa":[{"q":"나를 설명하는 한 단어","a":"낮은 목소리의 '괜찮아'라고 생각합니다."},{"q":"요즘 빠져 있는 것","a":"1960년대 서울의 주택 도면을 모으는 일이에요."}],"badges":["marriage","job","edu"],"instant":false,"lifestyleTags":["함께하는 식사","서로의 시간 존중","취향 존중"],"meetStyle":["주말 반나절 나들이","집에서 함께 요리","문화생활(공연·전시)"],"fictional":true},{"id":"s03","name":"윤채린","gender":"f","age":36,"height":163,"region":"경기","district":"성남시 분당구","marital":"first","child":null,"job":"소아청소년과 전문의","org":"대학병원 소속","edu":"의과대학 졸업","oneLiner":"아이들의 웃음을 지켜온 만큼, 우리 가정의 웃음도 정성껏 지키고 싶어요.","tags":["등산","베이킹","첼로","반려식물"],"valuesIntro":"작은 약속을 지키는 사람이 주는 안정감을 믿어요. 서로의 건강을 진심으로 챙기는 가족이 되고 싶습니다.","valuesTags":["약속을 지키는 다정함","건강한 일상","함께 웃는 저녁"],"about":"대학병원에서 아이들을 진료하고 있어요. 힘든 순간에도 부모님과 아이가 웃는 얼굴로 돌아가는 걸 볼 때 가장 보람차요. 퇴근 후에는 첼로를 조금씩 배우며, 연습이라기보다 마음을 고요히 다스리는 시간을 가집니다.","lifestyle":[{"label":"휴일 아침","text":"분당의 산책로를 걷고, 돌아와 식빵을 구워요."},{"label":"주말","text":"한 달에 한 번은 가까운 산을 오릅니다."},{"label":"저녁","text":"식물들의 물을 주며 오늘 진료를 정리해요."}],"ideal":"유머 감각이 있고 건강한 생활을 즐기는 분. 병원 일정이 고되어도 이해해 줄 수 있는 마음의 여유가 있다면 더 좋아요.","qa":[{"q":"나만의 스트레스 해소법","a":"반죽을 치대고 오븐 앞에 서 있는 시간이에요."},{"q":"첼로 연습을 하며 든 생각","a":"음이 겹쳐서 울리는 순간, 사람 사이도 그렇다고 생각했어요."}],"badges":["marriage","job","edu","income"],"instant":true,"lifestyleTags":["건강한 생활","가족 중심","함께하는 식사"],"meetStyle":["함께 운동·산책","집에서 함께 요리","조용한 카페 대화"],"fictional":true},{"id":"s04","name":"강태우","gender":"m","age":40,"height":180,"region":"서울","district":"마포구","marital":"first","child":null,"job":"데이터 사이언스 팀장","org":"IT 기업","edu":"컴퓨터공학 석사","oneLiner":"주말엔 커피 한 잔을 직접 볶아드릴 수 있는, 재미있는 사람입니다.","tags":["자전거","캠핑","커피 로스팅","SF소설"],"valuesIntro":"웃음이 잘 떠나지 않게 하는 것, 그리고 서로의 취향을 존중하는 것이 결혼의 기본이라 생각해요.","valuesTags":["유머","취향 존중","집에서 보내는 시간"],"about":"IT 기업에서 데이터 사이언스 팀을 이끌고 있어요. 일할 때는 꼼꼼하지만 집에서는 퍽 느긋한 편입니다. 커피 생두를 조금씩 볶다 보니 집에 미니 로스터가 생겼고, 주말 손님마다 취향을 물어 한 잔씩 내려줍니다.","lifestyle":[{"label":"출퇴근","text":"자전거로 30분, 한강 바람을 맞으며 다녀요."},{"label":"주말","text":"한 달에 한 번은 텐트를 치고 캠핑을 갑니다."},{"label":"밤","text":"SF소설 한 챕터 읽다가 잠드는 게 낙이에요."}],"ideal":"표정이 밝고 솔직하게 말하는 분. 제가 커피를 잘 내리는지 지적해 줄 만큼 편안한 사이면 좋겠습니다.","qa":[{"q":"오늘 아침 커피는?","a":"에티오피아 구지, 안목이 조금 생겼어요."},{"q":"결혼 후 가장 해보고 싶은 것","a":"주말마다 함께 차려 먹는 집밥 일기예요."}],"badges":["marriage","job","income"],"instant":false,"lifestyleTags":["취향 존중","주말 나들이","정적인 저녁"],"meetStyle":["주말 반나절 나들이","조용한 카페 대화","함께 운동·산책"],"fictional":true},{"id":"s05","name":"임수아","gender":"f","age":39,"height":165,"region":"부산","district":"해운대구","marital":"first","child":null,"job":"국문학과 교수","org":"국립대학교","edu":"문학 박사","oneLiner":"바다를 닮은 마음으로, 오래 읽히는 관계를 쓰고 싶습니다.","tags":["고전문학","바다 산책","다도","오페라"],"valuesIntro":"말로 다 설명되지 않는 순간에도 신뢰를 지키는 게 사랑이라고 생각합니다.","valuesTags":["깊이 읽는 마음","바다 같은 여유","예의 있는 다정함"],"about":"국문학과에서 고전소설을 가르치고 있어요. 옛 이야기 속 사람들이 왜 그렇게 사랑하고 갈등했는지 파헤치는 일이 취미이자 직업입니다. 저녁에는 광안대교가 보이는 산책길을 걷고, 집에 돌아오면 차를 한 잔 우립니다.","lifestyle":[{"label":"아침","text":"해운대 바닷바람을 맞으며 20분을 걸어요."},{"label":"수업 후","text":"학생들의 질문을 노트에 적어두고 오래 생각해요."},{"label":"주말","text":"다도를 배우러 부산 곳곳의 찻집을 다닙니다."}],"ideal":"대화의 온도가 따뜻한 분. 부산에 머물 수 있거나, 두 도시를 오가며 서로의 일을 응원할 수 있는 분이면 좋겠어요.","qa":[{"q":"좋아하는 문장","a":"'천천히 가는 물은 제 길을 잃지 않는다.'"},{"q":"인연을 만나는 나의 방식","a":"첫인상보다 세 번째 만남을 더 믿습니다."}],"badges":["marriage","job","edu"],"instant":false,"lifestyleTags":["정적인 저녁","솔직한 대화","여행과 탐험"],"meetStyle":["조용한 카페 대화","문화생활(공연·전시)","여행 함께 가기"],"fictional":true},{"id":"s06","name":"정우진","gender":"m","age":35,"height":176,"region":"대구","district":"수성구","marital":"first","child":null,"job":"공인회계사","org":"회계법인 시니어 매니저","edu":"경영학과 졸업","oneLiner":"숫자에 강하지만 마음에는 유연한, 약속을 지키는 사람입니다.","tags":["테니스","와인","피아노","여행"],"valuesIntro":"작은 약속을 지키는 게 큰 신뢰를 만든다고 배웠습니다. 서로의 가족에게도 다정한 사람이 되고 싶어요.","valuesTags":["약속","성실","따뜻한 유머"],"about":"회계법인에서 기업 감사를 하고 있어요. 숫자를 다루지만 사람을 다루는 일이 더 즐겁습니다. 어릴 때 배운 피아노를 지금도 주말마다 치고, 분기마다 한 번씩은 낯선 도시를 걸으며 마음을 환기합니다.","lifestyle":[{"label":"아침","text":"구장에서 테니스 한 게임, 땀 흘리면 하루가 가볍습니다."},{"label":"주말","text":"피아노로 재즈 발라드 한 곡을 연습해요."},{"label":"저녁","text":"와인 한 잔과 함께 여행 사진을 정리합니다."}],"ideal":"표현이 솔직하고 웃음이 많은 분. 대구에서의 생활을 함께 꾸려갈 수 있는 분이면 좋겠어요.","qa":[{"q":"감사할 줄 아는 마음","a":"일이 끝나면 꼭 상사에게도 고맙다고 인사합니다."},{"q":"서운해진 날의 해결법","a":"하는 말을 종이에 적어보고, 꼭 필요한 한 가지만 꺼냅니다."}],"badges":["marriage","job","edu","income"],"instant":false,"lifestyleTags":["건강한 생활","여행과 탐험","일과 삶의 균형"],"meetStyle":["함께 운동·산책","여행 함께 가기","주 1~2회 저녁 데이트"],"fictional":true},{"id":"s07","name":"김서현","gender":"f","age":44,"height":164,"region":"서울","district":"용산구","marital":"remarry","child":{"count":1,"school":"elementary","living":"with","desc":"초등 4학년 아들과 함께 살아요"},"job":"브랜드 마케팅 디렉터","org":"리빙 브랜드","edu":"불문학·경영학 학사","oneLiner":"한 번의 계절을 지나 다시 피어난 사람, 이번엔 더 다정하게 사랑하고 싶어요.","tags":["전시회","플라워 클래스","요리","캠핑"],"valuesIntro":"서로의 아이를 소중히 여기는 마음이 두 가족을 하나로 묶는다고 믿어요. 부모로서 서로의 시간을 존중해 주는 분이면 좋겠습니다.","valuesTags":["아이를 함께 아끼는 마음","투명한 소통","각자의 공간"],"about":"생활용품 브랜드에서 마케팅을 이끌고 있어요. 일이 바쁘지만 아들과의 저녁 시간은 지키려고 해요. 이혼 후 몇 해를 보내며 혼자서도 잘 살 수 있다는 걸 알았고, 그래서 이번엔 더 이상 다정해질 수 있는 사람을 만나고 싶어요.","lifestyle":[{"label":"평일 저녁","text":"아이 숙제를 곁에 앉아 함께 봐요."},{"label":"주말","text":"전시회를 찾거나, 집에서 플라워 클래스를 배워요."},{"label":"한 달에 한 번","text":"차로 한 시간 거리로 캠핑을 다녀옵니다."}],"ideal":"아이에게 따뜻하게 웃어줄 수 있는 분. 서로의 전 혼인 생활을 존중하고, 서두르지 않고 천천히 가까워질 수 있는 분이면 좋겠어요.","qa":[{"q":"다시 결혼을 결심하게 된 순간","a":"아이에게도, 나에게도 '평안한 저녁'이 필요하다는 걸 알았을 때예요."},{"q":"인연에게 먼저 약속해주고 싶은 것","a":"일주일에 한 번은 셋이서 식탁에 함께 앉는 것."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","솔직한 대화","주말 나들이"],"meetStyle":["주말 반나절 나들이","집에서 함께 요리","조용한 카페 대화"],"fictional":true},{"id":"s08","name":"박진호","gender":"m","age":47,"height":177,"region":"경기","district":"성남시 분당구","marital":"remarry","child":{"count":1,"school":"teen","living":"with","desc":"중학교 2학년 딸과 함께 살아요"},"job":"임상개발 본부장","org":"제약회사","edu":"약학대학 졸업","oneLiner":"서두르지 않되 나아가지 못하지는 않는 사람이 되고 싶습니다.","tags":["골프","등산","오디오","와인"],"valuesIntro":"지난 삶에서 배운 것은 결국 '꾸준함'이었습니다. 아이와 나의 생활 리듬을 이해해 줄 분과 편안한 가정을 꾸리고 싶어요.","valuesTags":["꾸준함","가정의 리듬 존중","솔직한 대화"],"about":"제약회사에서 신약 임상개발을 총괄하고 있어요. 직장에서는 냉정한 편이지만 집에서는 딸에게 한없이 무른 아빠입니다. 주말 아침에는 오래된 LP를 틀어두고 커피를 내리며, 한 달에 한 번은 산에 오릅니다.","lifestyle":[{"label":"아침","text":"딸을 학교에 태워주고 난 뒤 LP 한 면을 듣습니다."},{"label":"주말","text":"한 달에 한 번 북한산이나 청계산을 오릅니다."},{"label":"저녁","text":"요즘은 간단한 파스타와 와인 한 잔으로 하루를 마무리해요."}],"ideal":"자신의 일과 삶을 사랑하는 분. 아이의 존재를 부담이 아닌 기쁨으로 받아들일 수 있는 마음이면 좋겠어요.","qa":[{"q":"딸과의 약속","a":"매달 한 번은 함께 새 책을 사러 가기로 했어요."},{"q":"재혼 후 꿈꾸는 저녁","a":"거실에 세 사람의 웃음이 오래 남아 있는 저녁이요."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","건강한 생활","솔직한 대화"],"meetStyle":["함께 운동·산책","주 1~2회 저녁 데이트","주말 반나절 나들이"],"fictional":true},{"id":"s09","name":"이하경","gender":"f","age":50,"height":161,"region":"서울","district":"송파구","marital":"remarry","child":{"count":2,"school":"adult","living":"separate","desc":"대학생 자녀 둘, 각자의 생활을 하고 있어요"},"job":"플로리스트·가든 디자이너","org":"아틀리에 운영","edu":"원예학 학사","oneLiner":"꽃이 피는 데는 계절이 걸립니다. 마음도 그렇게 천천히 피어나길 바라요.","tags":["가드닝","수채화","클래식","여행"],"valuesIntro":"돌아보면 늘 식물처럼 조용히 곁을 지키는 사람이 소중했습니다. 이제는 저도 누군가의 곁에 그런 사람이 되고 싶어요.","valuesTags":["조용한 곁","자연 같은 리듬","서로의 자녀 존중"],"about":"작은 가든 아틀리에를 운영하며 정원을 설계하고 꽃을 다듬고 있어요. 아이 둘이 각자의 길을 걷기 시작하니, 문득 비어 버린 식탁이 외로워졌습니다. 그래도 여전히 꽃과 사람을 좋아하는 마음은 예전 그대로입니다.","lifestyle":[{"label":"아침","text":"옥상 정원의 꽃들을 살펴보며 물을 줘요."},{"label":"평일 낮","text":"고객의 정원을 다듬고, 틈틈이 수채화를 그립니다."},{"label":"주말","text":"클래식 공연을 찾거나, 가까운 시골로 꽃 구경을 갑니다."}],"ideal":"자신의 자녀를 서로의 자녀로 부담 없이 응원해 줄 수 있는 분. 조용한 저녁을 함께 부담 없이 나눌 수 있는 분이면 좋겠어요.","qa":[{"q":"제가 행복해지는 순간","a":"아침에 새로 핀 꽃을 발견했을 때요."},{"q":"다음 계절에 함께 하고픈 것","a":"작은 정원을 함께 가꾸는 일이에요."}],"badges":["marriage","edu"],"instant":false,"lifestyleTags":["정적인 저녁","가족 중심","여행과 탐험"],"meetStyle":["문화생활(공연·전시)","주말 반나절 나들이","조용한 카페 대화"],"fictional":true},{"id":"s10","name":"최민석","gender":"m","age":51,"height":175,"region":"인천","district":"연수구 (송도)","marital":"remarry","child":null,"job":"해양플랜트 컨설팅 대표","org":"엔지니어링 컨설팅","edu":"조선해양공학 석사","oneLiner":"파도처럼 왔다 가는 날들 사이에서, 머물러 줄 사람을 찾습니다.","tags":["요트","사진","재즈","와인"],"valuesIntro":"젊을 때는 성취가 전부인 줄 알았는데, 지금은 누구와 저녁을 보내는지가 삶의 질을 결정하더군요.","valuesTags":["여유","경청","함께하는 저녁"],"about":"해양플랜트 분야에서 십여 년을 보내고 지금은 작은 컨설팅 회사를 꾸리고 있어요. 전 혼인에서는 아이가 없었습니다. 요트를 좋아해 주말이면 송도 앞바다에 배를 띄우고, 필름카메라로 항구의 풍경을 담습니다.","lifestyle":[{"label":"아침","text":"송도 센트럴파크를 한 바퀴 걸어요."},{"label":"주말","text":"바람이 좋으면 요트를 띄우고, 아니면 항구를 사진에 담습니다."},{"label":"저녁","text":"재즈 한 곡 틀어두고 와인을 한 잔 기울입니다."}],"ideal":"자기 삶의 속도를 알고 있는 분. 바다나 여행을 좋아하고, 서로의 지난 시간을 판단하지 않고 안아줄 수 있는 분이면 좋겠습니다.","qa":[{"q":"지금 가장 아끼는 것","a":"오래된 친구들과의 주말 아침이요."},{"q":"제가 바라는 결혼","a":"매일 같은 식탁에 앉아 안부를 묻는 일상이에요."}],"badges":["marriage","job","income"],"instant":false,"lifestyleTags":["여행과 탐험","함께하는 식사","일과 삶의 균형"],"meetStyle":["여행 함께 가기","주 1~2회 저녁 데이트","문화생활(공연·전시)"],"fictional":true},{"id":"s11","name":"오세린","gender":"f","age":45,"height":162,"region":"대전","district":"유성구","marital":"remarry","child":{"count":1,"school":"teen","living":"with","desc":"고등학교 1학년 딸과 함께 살아요"},"job":"약사","org":"지역 약국 운영","edu":"약학대학 졸업","oneLiner":"좋은 약은 몸을 낫게 하고, 좋은 사람은 마음을 낫게 하더라고요.","tags":["제빵","필라테스","북클럽","반려견"],"valuesIntro":"서로의 하루를 세세히 챙기지 않아도, 안부 한마디로 마음을 놓을 수 있는 사이가 좋아요.","valuesTags":["안부의 힘","성실한 일상","아이 존중"],"about":"유성구에서 작은 약국을 십년 넘게 운영하고 있어요. 이웃의 얼굴을 기억하며 조제하는 일이 제겐 큰 기쁨입니다. 재혼 후 함께 살고 있는 중학생 딸과 작은 강아지가 제 하루의 중심이에요.","lifestyle":[{"label":"아침","text":"반려견과 함께 해 뜨는 길을 걸어요."},{"label":"주말","text":"제빵을 하거나 북클럽 모임에서 책 이야기를 나눕니다."},{"label":"저녁","text":"필라테스 한 시간으로 몸을 풀어요."}],"ideal":"아이와의 시간을 아껴줄 수 있는 분. 대전에 뿌리를 내리거나 두 도시를 오갈 수 있는 분이면 좋겠어요.","qa":[{"q":"약국에서 배운 것","a":"사람은 결국 말 한마디에 힘을 얻는다는 것."},{"q":"가장 좋아하는 주말","a":"딸과 강아지 셋이서 느긋하게 늦잠 자는 주말이요."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","건강한 생활","반려동물"],"meetStyle":["조용한 카페 대화","함께 운동·산책","집에서 함께 요리"],"fictional":true},{"id":"s12","name":"배성훈","gender":"m","age":46,"height":174,"region":"전북","district":"전주시","marital":"remarry","child":{"count":1,"school":"elementary","living":"with","desc":"초등 2학년 딸과 함께 살아요"},"job":"한식 셰프","org":"로컬 다이닝 운영","edu":"조리학 전공","oneLiner":"제철 밥상처럼, 그때그때 가장 따뜻한 한 끼를 내어드리고 싶습니다.","tags":["요리","자전거","국악","텃밭"],"valuesIntro":"식탁에 앉기 전 서로의 하루에 먼저 귀 기울이는 가정을 꿈꿔요.","valuesTags":["귀 기울임","제철의 일상","아이와의 약속"],"about":"전주에서 한식을 다루는 작은 다이닝을 운영해요. 이혼 후 딸과 함께 살며 한 끼라도 정성껏 차려주려 애쓰고 있습니다. 이따금 국악 공연을 찾아가고, 가게 뒤 작은 텃밭에서 상추와 고추를 기릅니다.","lifestyle":[{"label":"아침","text":"딸을 학교에 보낸 뒤 장을 보러 시장에 갑니다."},{"label":"이른 오후","text":"자전거로 전주천을 한 바퀴 달려요."},{"label":"저녁","text":"딸이 잠들면 국악 방송을 틀어두고 내일 메뉴를 고민합니다."}],"ideal":"음식을 함께 나누며 대화를 즐기는 분. 아이에게 한 사람의 어른으로 다가와 주실 수 있는 분이면 좋겠습니다.","qa":[{"q":"제가 자신 있는 요리","a":"제철 나물 한 상차림이요."},{"q":"딸이 가장 좋아하는 건","a":"아빠가 끓여주는 미역국이에요."}],"badges":["marriage","job"],"instant":false,"lifestyleTags":["함께하는 식사","가족 중심","알뜰한 살림"],"meetStyle":["집에서 함께 요리","주말 반나절 나들이","주 1~2회 저녁 데이트"],"fictional":true}],"badges":{"marriage":{"label":"혼인관계 확인(예시)","short":"혼인관계","desc":"혼인관계증명서로 혼인 이력을 확인한 프로필 (상용화 시 공식 서류 심사 연동)"},"job":{"label":"직장 인증(예시)","short":"직장","desc":"재직·경력 정보를 확인한 프로필 (상용화 시 재직 증명 심사 연동)"},"edu":{"label":"학력 인증(예시)","short":"학력","desc":"최종 학력을 확인한 프로필"},"income":{"label":"소득 확인(예시)","short":"소득","desc":"소득 수준을 확인한 프로필 (상용화 시 서류 심사 연동)"}},"regions":["서울","경기","인천","부산","대구","대전","전북"],"childSchoolLabel":{"elementary":"초등","teen":"중·고등","adult":"성인"},"childLivingLabel":{"with":"함께 양육","separate":"별거·독립"},"plans":[{"id":"free","name":"무료","price":0,"badge":"Basic","tagline":"가볍게 마음을 열어보세요","perks":["관심 보내기 하루 5회","기본 필터(지역·연령·자녀)","슈퍼 하트 체험 1개"],"superHearts":0},{"id":"silver","name":"실버","price":29000,"badge":"Silver","tagline":"대화의 온도를 높여보세요","perks":["관심 보내기 무제한","상대방 읽음 확인","재혼·자녀 상세 필터","슈퍼 하트 월 2개","프로필 부스트 주 1회"],"superHearts":2},{"id":"gold","name":"골드 VIP","price":59000,"badge":"Gold","tagline":"가장 품격 있는 매칭을","perks":["실버 혜택 전부","슈퍼 하트 월 5개","매칭 우선 노출","큐레이터 1:1 상담 월 1회"],"superHearts":5}],"packages":[{"id":"h10","hearts":10,"bonus":0,"super":0,"price":3900,"note":"가볍게 한 번"},{"id":"h30","hearts":30,"bonus":5,"super":0,"price":9900,"note":"가장 많이 찾는 구성"},{"id":"h100","hearts":100,"bonus":0,"super":3,"price":29000,"note":"슈퍼 하트 3개 포함"}],"freeDailyLikes":5,"welcomeSuperHearts":1,"lifestyleTags":["가족 중심","서로의 시간 존중","솔직한 대화","정적인 저녁","주말 나들이","건강한 생활","함께하는 식사","여행과 탐험","반려동물","취향 존중","알뜰한 살림","일과 삶의 균형"],"meetStyles":["조용한 카페 대화","주 1~2회 저녁 데이트","주말 반나절 나들이","함께 운동·산책","문화생활(공연·전시)","여행 함께 가기","집에서 함께 요리"],"interests":["독서","와인","재즈","등산","러닝","자전거","캠핑","사진","요리","여행","전시회","클래식 공연","피아노","반려견","가드닝","테니스"],"ageBands":[{"id":"30s","label":"30대"},{"id":"40s","label":"40대"},{"id":"50s","label":"50대 이상"}],"reportReasons":["불쾌한 언행·성희롱","사기·금전 요구 의심","허위 프로필 의심","자녀·혼인 정보 불일치","기타"]};
+window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":37,"height":167,"region":"서울","district":"서초구","marital":"first","child":null,"job":"변호사","org":"법무법인 파트너","edu":"법학전문대학원 졸업","oneLiner":"하루의 끝을 함께 정리해 줄 사람을 기다립니다.","tags":["클래식 공연","와인","주말 산책","독서"],"valuesIntro":"서로의 시간을 존중하는 관계가 오래 간다고 믿어요. 솔직함이 곧 다정함이라고 생각합니다.","valuesTags":["시간 존중","솔직한 대화","느긋한 저녁"],"about":"법무법인에서 가사·가족 분쟁을 주로 다루며 일곱 해째 일하고 있어요. 사람의 사연을 가만히 듣는 일이 제 일의 절반이라, 자연스레 경청하는 사람이 되었습니다. 소란스럽기보다는 잔잔하게 오래 이어지는 관계를 꿈꿔요.","lifestyle":[{"label":"평일 저녁","text":"요가로 몸을 풀고, 읽다 만 책을 마저 덮어요."},{"label":"주말","text":"예술의전당 공연이나 성수동의 작은 전시를 찾아가요."},{"label":"음식","text":"집밥을 좋아해요. 제철 재료로 한 접시 정도는 괜찮게 만듭니다."}],"ideal":"대화가 통해 웃을 수 있는 분. 지친 날의 침묵도 편안하게 나눌 수 있는 분이면 좋겠어요.","qa":[{"q":"결혼을 결심하게 될 순간은?","a":"이 사람과 아무 일 없는 주말이 가장 기대될 때일 것 같아요."},{"q":"나의 약속 방식","a":"중요한 날은 1년 전 캘린더에 적어두는 편입니다."}],"badges":["marriage","job","edu"],"instant":true,"lifestyleTags":["서로의 시간 존중","솔직한 대화","정적인 저녁"],"meetStyle":["문화생활(공연·전시)","조용한 카페 대화"],"tendency":["a","a","a","b","b"],"fictional":true},{"id":"s02","name":"한도윤","gender":"m","age":38,"height":178,"region":"서울","district":"송파구","marital":"first","child":null,"job":"건축가","org":"1인 건축 스튜디오 운영","edu":"공과대 건축학과 졸업","oneLiner":"빈 공간에 사람의 온기를 설계하듯, 관계도 천천히 짓고 싶습니다.","tags":["건축 답사","필름카메라","러닝","재즈"],"valuesIntro":"천천히 쌓는 신뢰가 결국 가장 단단하다고 생각합니다. 집보다 밥상이 중요한 가정을 꿈꿔요.","valuesTags":["천천히 쌓는 신뢰","함께하는 밥상","서로의 꿈"],"about":"작은 건축 스튜디오를 혼자 꾸려 주거 공간을 설계하고 있어요. 좋은 집은 화려함이 아니라 빛이 머무는 시간에서 나온다고 믿습니다. 주말이면 오래된 동네를 걸으며 오래된 건물의 처마를 올려다봅니다.","lifestyle":[{"label":"아침","text":"해 뜨기 전 한강을 30분 달려요."},{"label":"주말","text":"필름카메라 한 대 메고 서울 구석구석을 답사합니다."},{"label":"저녁","text":"재즈 한 장 틀어두고 파스타나 국물 요리를 해요."}],"ideal":"자기 세계가 있는 분. 각자의 방이 있고, 그 사이를 오가는 복도가 따뜻한 분이면 좋겠습니다.","qa":[{"q":"나를 설명하는 한 단어","a":"낮은 목소리의 '괜찮아'라고 생각합니다."},{"q":"요즘 빠져 있는 것","a":"1960년대 서울의 주택 도면을 모으는 일이에요."}],"badges":["marriage","job","edu"],"instant":false,"lifestyleTags":["함께하는 식사","서로의 시간 존중","취향 존중"],"meetStyle":["주말 반나절 나들이","집에서 함께 요리","문화생활(공연·전시)"],"tendency":["a","b","b","a","a"],"fictional":true},{"id":"s03","name":"윤채린","gender":"f","age":36,"height":163,"region":"경기","district":"성남시 분당구","marital":"first","child":null,"job":"소아청소년과 전문의","org":"대학병원 소속","edu":"의과대학 졸업","oneLiner":"아이들의 웃음을 지켜온 만큼, 우리 가정의 웃음도 정성껏 지키고 싶어요.","tags":["등산","베이킹","첼로","반려식물"],"valuesIntro":"작은 약속을 지키는 사람이 주는 안정감을 믿어요. 서로의 건강을 진심으로 챙기는 가족이 되고 싶습니다.","valuesTags":["약속을 지키는 다정함","건강한 일상","함께 웃는 저녁"],"about":"대학병원에서 아이들을 진료하고 있어요. 힘든 순간에도 부모님과 아이가 웃는 얼굴로 돌아가는 걸 볼 때 가장 보람차요. 퇴근 후에는 첼로를 조금씩 배우며, 연습이라기보다 마음을 고요히 다스리는 시간을 가집니다.","lifestyle":[{"label":"휴일 아침","text":"분당의 산책로를 걷고, 돌아와 식빵을 구워요."},{"label":"주말","text":"한 달에 한 번은 가까운 산을 오릅니다."},{"label":"저녁","text":"식물들의 물을 주며 오늘 진료를 정리해요."}],"ideal":"유머 감각이 있고 건강한 생활을 즐기는 분. 병원 일정이 고되어도 이해해 줄 수 있는 마음의 여유가 있다면 더 좋아요.","qa":[{"q":"나만의 스트레스 해소법","a":"반죽을 치대고 오븐 앞에 서 있는 시간이에요."},{"q":"첼로 연습을 하며 든 생각","a":"음이 겹쳐서 울리는 순간, 사람 사이도 그렇다고 생각했어요."}],"badges":["marriage","job","edu","income"],"instant":true,"lifestyleTags":["건강한 생활","가족 중심","함께하는 식사"],"meetStyle":["함께 운동·산책","집에서 함께 요리","조용한 카페 대화"],"tendency":["a","a","a","a","a"],"fictional":true},{"id":"s04","name":"강태우","gender":"m","age":40,"height":180,"region":"서울","district":"마포구","marital":"first","child":null,"job":"데이터 사이언스 팀장","org":"IT 기업","edu":"컴퓨터공학 석사","oneLiner":"주말엔 커피 한 잔을 직접 볶아드릴 수 있는, 재미있는 사람입니다.","tags":["자전거","캠핑","커피 로스팅","SF소설"],"valuesIntro":"웃음이 잘 떠나지 않게 하는 것, 그리고 서로의 취향을 존중하는 것이 결혼의 기본이라 생각해요.","valuesTags":["유머","취향 존중","집에서 보내는 시간"],"about":"IT 기업에서 데이터 사이언스 팀을 이끌고 있어요. 일할 때는 꼼꼼하지만 집에서는 퍽 느긋한 편입니다. 커피 생두를 조금씩 볶다 보니 집에 미니 로스터가 생겼고, 주말 손님마다 취향을 물어 한 잔씩 내려줍니다.","lifestyle":[{"label":"출퇴근","text":"자전거로 30분, 한강 바람을 맞으며 다녀요."},{"label":"주말","text":"한 달에 한 번은 텐트를 치고 캠핑을 갑니다."},{"label":"밤","text":"SF소설 한 챕터 읽다가 잠드는 게 낙이에요."}],"ideal":"표정이 밝고 솔직하게 말하는 분. 제가 커피를 잘 내리는지 지적해 줄 만큼 편안한 사이면 좋겠습니다.","qa":[{"q":"오늘 아침 커피는?","a":"에티오피아 구지, 안목이 조금 생겼어요."},{"q":"결혼 후 가장 해보고 싶은 것","a":"주말마다 함께 차려 먹는 집밥 일기예요."}],"badges":["marriage","job","income"],"instant":false,"lifestyleTags":["취향 존중","주말 나들이","정적인 저녁"],"meetStyle":["주말 반나절 나들이","조용한 카페 대화","함께 운동·산책"],"tendency":["b","b","b","b","b"],"fictional":true},{"id":"s05","name":"임수아","gender":"f","age":39,"height":165,"region":"부산","district":"해운대구","marital":"first","child":null,"job":"국문학과 교수","org":"국립대학교","edu":"문학 박사","oneLiner":"바다를 닮은 마음으로, 오래 읽히는 관계를 쓰고 싶습니다.","tags":["고전문학","바다 산책","다도","오페라"],"valuesIntro":"말로 다 설명되지 않는 순간에도 신뢰를 지키는 게 사랑이라고 생각합니다.","valuesTags":["깊이 읽는 마음","바다 같은 여유","예의 있는 다정함"],"about":"국문학과에서 고전소설을 가르치고 있어요. 옛 이야기 속 사람들이 왜 그렇게 사랑하고 갈등했는지 파헤치는 일이 취미이자 직업입니다. 저녁에는 광안대교가 보이는 산책길을 걷고, 집에 돌아오면 차를 한 잔 우립니다.","lifestyle":[{"label":"아침","text":"해운대 바닷바람을 맞으며 20분을 걸어요."},{"label":"수업 후","text":"학생들의 질문을 노트에 적어두고 오래 생각해요."},{"label":"주말","text":"다도를 배우러 부산 곳곳의 찻집을 다닙니다."}],"ideal":"대화의 온도가 따뜻한 분. 부산에 머물 수 있거나, 두 도시를 오가며 서로의 일을 응원할 수 있는 분이면 좋겠어요.","qa":[{"q":"좋아하는 문장","a":"'천천히 가는 물은 제 길을 잃지 않는다.'"},{"q":"인연을 만나는 나의 방식","a":"첫인상보다 세 번째 만남을 더 믿습니다."}],"badges":["marriage","job","edu"],"instant":false,"lifestyleTags":["정적인 저녁","솔직한 대화","여행과 탐험"],"meetStyle":["조용한 카페 대화","문화생활(공연·전시)","여행 함께 가기"],"tendency":["b","a","b","b","b"],"fictional":true},{"id":"s06","name":"정우진","gender":"m","age":35,"height":176,"region":"대구","district":"수성구","marital":"first","child":null,"job":"공인회계사","org":"회계법인 시니어 매니저","edu":"경영학과 졸업","oneLiner":"숫자에 강하지만 마음에는 유연한, 약속을 지키는 사람입니다.","tags":["테니스","와인","피아노","여행"],"valuesIntro":"작은 약속을 지키는 게 큰 신뢰를 만든다고 배웠습니다. 서로의 가족에게도 다정한 사람이 되고 싶어요.","valuesTags":["약속","성실","따뜻한 유머"],"about":"회계법인에서 기업 감사를 하고 있어요. 숫자를 다루지만 사람을 다루는 일이 더 즐겁습니다. 어릴 때 배운 피아노를 지금도 주말마다 치고, 분기마다 한 번씩은 낯선 도시를 걸으며 마음을 환기합니다.","lifestyle":[{"label":"아침","text":"구장에서 테니스 한 게임, 땀 흘리면 하루가 가볍습니다."},{"label":"주말","text":"피아노로 재즈 발라드 한 곡을 연습해요."},{"label":"저녁","text":"와인 한 잔과 함께 여행 사진을 정리합니다."}],"ideal":"표현이 솔직하고 웃음이 많은 분. 대구에서의 생활을 함께 꾸려갈 수 있는 분이면 좋겠어요.","qa":[{"q":"감사할 줄 아는 마음","a":"일이 끝나면 꼭 상사에게도 고맙다고 인사합니다."},{"q":"서운해진 날의 해결법","a":"하는 말을 종이에 적어보고, 꼭 필요한 한 가지만 꺼냅니다."}],"badges":["marriage","job","edu","income"],"instant":false,"lifestyleTags":["건강한 생활","여행과 탐험","일과 삶의 균형"],"meetStyle":["함께 운동·산책","여행 함께 가기","주 1~2회 저녁 데이트"],"tendency":["b","b","b","b","b"],"fictional":true},{"id":"s07","name":"김서현","gender":"f","age":44,"height":164,"region":"서울","district":"용산구","marital":"remarry","child":{"count":1,"school":"elementary","living":"with","desc":"초등 4학년 아들과 함께 살아요"},"job":"브랜드 마케팅 디렉터","org":"리빙 브랜드","edu":"불문학·경영학 학사","oneLiner":"한 번의 계절을 지나 다시 피어난 사람, 이번엔 더 다정하게 사랑하고 싶어요.","tags":["전시회","플라워 클래스","요리","캠핑"],"valuesIntro":"서로의 아이를 소중히 여기는 마음이 두 가족을 하나로 묶는다고 믿어요. 부모로서 서로의 시간을 존중해 주는 분이면 좋겠습니다.","valuesTags":["아이를 함께 아끼는 마음","투명한 소통","각자의 공간"],"about":"생활용품 브랜드에서 마케팅을 이끌고 있어요. 일이 바쁘지만 아들과의 저녁 시간은 지키려고 해요. 이혼 후 몇 해를 보내며 혼자서도 잘 살 수 있다는 걸 알았고, 그래서 이번엔 더 이상 다정해질 수 있는 사람을 만나고 싶어요.","lifestyle":[{"label":"평일 저녁","text":"아이 숙제를 곁에 앉아 함께 봐요."},{"label":"주말","text":"전시회를 찾거나, 집에서 플라워 클래스를 배워요."},{"label":"한 달에 한 번","text":"차로 한 시간 거리로 캠핑을 다녀옵니다."}],"ideal":"아이에게 따뜻하게 웃어줄 수 있는 분. 서로의 전 혼인 생활을 존중하고, 서두르지 않고 천천히 가까워질 수 있는 분이면 좋겠어요.","qa":[{"q":"다시 결혼을 결심하게 된 순간","a":"아이에게도, 나에게도 '평안한 저녁'이 필요하다는 걸 알았을 때예요."},{"q":"인연에게 먼저 약속해주고 싶은 것","a":"일주일에 한 번은 셋이서 식탁에 함께 앉는 것."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","솔직한 대화","주말 나들이"],"meetStyle":["주말 반나절 나들이","집에서 함께 요리","조용한 카페 대화"],"tendency":["a","a","a","a","a"],"fictional":true},{"id":"s08","name":"박진호","gender":"m","age":47,"height":177,"region":"경기","district":"성남시 분당구","marital":"remarry","child":{"count":1,"school":"teen","living":"with","desc":"중학교 2학년 딸과 함께 살아요"},"job":"임상개발 본부장","org":"제약회사","edu":"약학대학 졸업","oneLiner":"서두르지 않되 나아가지 못하지는 않는 사람이 되고 싶습니다.","tags":["골프","등산","오디오","와인"],"valuesIntro":"지난 삶에서 배운 것은 결국 '꾸준함'이었습니다. 아이와 나의 생활 리듬을 이해해 줄 분과 편안한 가정을 꾸리고 싶어요.","valuesTags":["꾸준함","가정의 리듬 존중","솔직한 대화"],"about":"제약회사에서 신약 임상개발을 총괄하고 있어요. 직장에서는 냉정한 편이지만 집에서는 딸에게 한없이 무른 아빠입니다. 주말 아침에는 오래된 LP를 틀어두고 커피를 내리며, 한 달에 한 번은 산에 오릅니다.","lifestyle":[{"label":"아침","text":"딸을 학교에 태워주고 난 뒤 LP 한 면을 듣습니다."},{"label":"주말","text":"한 달에 한 번 북한산이나 청계산을 오릅니다."},{"label":"저녁","text":"요즘은 간단한 파스타와 와인 한 잔으로 하루를 마무리해요."}],"ideal":"자신의 일과 삶을 사랑하는 분. 아이의 존재를 부담이 아닌 기쁨으로 받아들일 수 있는 마음이면 좋겠어요.","qa":[{"q":"딸과의 약속","a":"매달 한 번은 함께 새 책을 사러 가기로 했어요."},{"q":"재혼 후 꿈꾸는 저녁","a":"거실에 세 사람의 웃음이 오래 남아 있는 저녁이요."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","건강한 생활","솔직한 대화"],"meetStyle":["함께 운동·산책","주 1~2회 저녁 데이트","주말 반나절 나들이"],"tendency":["a","a","a","a","a"],"fictional":true},{"id":"s09","name":"이하경","gender":"f","age":50,"height":161,"region":"서울","district":"송파구","marital":"remarry","child":{"count":2,"school":"adult","living":"separate","desc":"대학생 자녀 둘, 각자의 생활을 하고 있어요"},"job":"플로리스트·가든 디자이너","org":"아틀리에 운영","edu":"원예학 학사","oneLiner":"꽃이 피는 데는 계절이 걸립니다. 마음도 그렇게 천천히 피어나길 바라요.","tags":["가드닝","수채화","클래식","여행"],"valuesIntro":"돌아보면 늘 식물처럼 조용히 곁을 지키는 사람이 소중했습니다. 이제는 저도 누군가의 곁에 그런 사람이 되고 싶어요.","valuesTags":["조용한 곁","자연 같은 리듬","서로의 자녀 존중"],"about":"작은 가든 아틀리에를 운영하며 정원을 설계하고 꽃을 다듬고 있어요. 아이 둘이 각자의 길을 걷기 시작하니, 문득 비어 버린 식탁이 외로워졌습니다. 그래도 여전히 꽃과 사람을 좋아하는 마음은 예전 그대로입니다.","lifestyle":[{"label":"아침","text":"옥상 정원의 꽃들을 살펴보며 물을 줘요."},{"label":"평일 낮","text":"고객의 정원을 다듬고, 틈틈이 수채화를 그립니다."},{"label":"주말","text":"클래식 공연을 찾거나, 가까운 시골로 꽃 구경을 갑니다."}],"ideal":"자신의 자녀를 서로의 자녀로 부담 없이 응원해 줄 수 있는 분. 조용한 저녁을 함께 부담 없이 나눌 수 있는 분이면 좋겠어요.","qa":[{"q":"제가 행복해지는 순간","a":"아침에 새로 핀 꽃을 발견했을 때요."},{"q":"다음 계절에 함께 하고픈 것","a":"작은 정원을 함께 가꾸는 일이에요."}],"badges":["marriage","edu"],"instant":false,"lifestyleTags":["정적인 저녁","가족 중심","여행과 탐험"],"meetStyle":["문화생활(공연·전시)","주말 반나절 나들이","조용한 카페 대화"],"tendency":["b","b","b","b","b"],"fictional":true},{"id":"s10","name":"최민석","gender":"m","age":51,"height":175,"region":"인천","district":"연수구 (송도)","marital":"remarry","child":null,"job":"해양플랜트 컨설팅 대표","org":"엔지니어링 컨설팅","edu":"조선해양공학 석사","oneLiner":"파도처럼 왔다 가는 날들 사이에서, 머물러 줄 사람을 찾습니다.","tags":["요트","사진","재즈","와인"],"valuesIntro":"젊을 때는 성취가 전부인 줄 알았는데, 지금은 누구와 저녁을 보내는지가 삶의 질을 결정하더군요.","valuesTags":["여유","경청","함께하는 저녁"],"about":"해양플랜트 분야에서 십여 년을 보내고 지금은 작은 컨설팅 회사를 꾸리고 있어요. 전 혼인에서는 아이가 없었습니다. 요트를 좋아해 주말이면 송도 앞바다에 배를 띄우고, 필름카메라로 항구의 풍경을 담습니다.","lifestyle":[{"label":"아침","text":"송도 센트럴파크를 한 바퀴 걸어요."},{"label":"주말","text":"바람이 좋으면 요트를 띄우고, 아니면 항구를 사진에 담습니다."},{"label":"저녁","text":"재즈 한 곡 틀어두고 와인을 한 잔 기울입니다."}],"ideal":"자기 삶의 속도를 알고 있는 분. 바다나 여행을 좋아하고, 서로의 지난 시간을 판단하지 않고 안아줄 수 있는 분이면 좋겠습니다.","qa":[{"q":"지금 가장 아끼는 것","a":"오래된 친구들과의 주말 아침이요."},{"q":"제가 바라는 결혼","a":"매일 같은 식탁에 앉아 안부를 묻는 일상이에요."}],"badges":["marriage","job","income"],"instant":false,"lifestyleTags":["여행과 탐험","함께하는 식사","일과 삶의 균형"],"meetStyle":["여행 함께 가기","주 1~2회 저녁 데이트","문화생활(공연·전시)"],"tendency":["b","b","b","b","b"],"fictional":true},{"id":"s11","name":"오세린","gender":"f","age":45,"height":162,"region":"대전","district":"유성구","marital":"remarry","child":{"count":1,"school":"teen","living":"with","desc":"고등학교 1학년 딸과 함께 살아요"},"job":"약사","org":"지역 약국 운영","edu":"약학대학 졸업","oneLiner":"좋은 약은 몸을 낫게 하고, 좋은 사람은 마음을 낫게 하더라고요.","tags":["제빵","필라테스","북클럽","반려견"],"valuesIntro":"서로의 하루를 세세히 챙기지 않아도, 안부 한마디로 마음을 놓을 수 있는 사이가 좋아요.","valuesTags":["안부의 힘","성실한 일상","아이 존중"],"about":"유성구에서 작은 약국을 십년 넘게 운영하고 있어요. 이웃의 얼굴을 기억하며 조제하는 일이 제겐 큰 기쁨입니다. 재혼 후 함께 살고 있는 중학생 딸과 작은 강아지가 제 하루의 중심이에요.","lifestyle":[{"label":"아침","text":"반려견과 함께 해 뜨는 길을 걸어요."},{"label":"주말","text":"제빵을 하거나 북클럽 모임에서 책 이야기를 나눕니다."},{"label":"저녁","text":"필라테스 한 시간으로 몸을 풀어요."}],"ideal":"아이와의 시간을 아껴줄 수 있는 분. 대전에 뿌리를 내리거나 두 도시를 오갈 수 있는 분이면 좋겠어요.","qa":[{"q":"약국에서 배운 것","a":"사람은 결국 말 한마디에 힘을 얻는다는 것."},{"q":"가장 좋아하는 주말","a":"딸과 강아지 셋이서 느긋하게 늦잠 자는 주말이요."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","건강한 생활","반려동물"],"meetStyle":["조용한 카페 대화","함께 운동·산책","집에서 함께 요리"],"tendency":["a","b","a","a","a"],"fictional":true},{"id":"s12","name":"배성훈","gender":"m","age":46,"height":174,"region":"전북","district":"전주시","marital":"remarry","child":{"count":1,"school":"elementary","living":"with","desc":"초등 2학년 딸과 함께 살아요"},"job":"한식 셰프","org":"로컬 다이닝 운영","edu":"조리학 전공","oneLiner":"제철 밥상처럼, 그때그때 가장 따뜻한 한 끼를 내어드리고 싶습니다.","tags":["요리","자전거","국악","텃밭"],"valuesIntro":"식탁에 앉기 전 서로의 하루에 먼저 귀 기울이는 가정을 꿈꿔요.","valuesTags":["귀 기울임","제철의 일상","아이와의 약속"],"about":"전주에서 한식을 다루는 작은 다이닝을 운영해요. 이혼 후 딸과 함께 살며 한 끼라도 정성껏 차려주려 애쓰고 있습니다. 이따금 국악 공연을 찾아가고, 가게 뒤 작은 텃밭에서 상추와 고추를 기릅니다.","lifestyle":[{"label":"아침","text":"딸을 학교에 보낸 뒤 장을 보러 시장에 갑니다."},{"label":"이른 오후","text":"자전거로 전주천을 한 바퀴 달려요."},{"label":"저녁","text":"딸이 잠들면 국악 방송을 틀어두고 내일 메뉴를 고민합니다."}],"ideal":"음식을 함께 나누며 대화를 즐기는 분. 아이에게 한 사람의 어른으로 다가와 주실 수 있는 분이면 좋겠습니다.","qa":[{"q":"제가 자신 있는 요리","a":"제철 나물 한 상차림이요."},{"q":"딸이 가장 좋아하는 건","a":"아빠가 끓여주는 미역국이에요."}],"badges":["marriage","job"],"instant":false,"lifestyleTags":["함께하는 식사","가족 중심","알뜰한 살림"],"meetStyle":["집에서 함께 요리","주말 반나절 나들이","주 1~2회 저녁 데이트"],"tendency":["a","a","a","a","a"],"fictional":true}],"badges":{"marriage":{"label":"혼인관계 확인(예시)","short":"혼인관계","desc":"혼인관계증명서로 혼인 이력을 확인한 프로필 (상용화 시 공식 서류 심사 연동)"},"job":{"label":"직장 인증(예시)","short":"직장","desc":"재직·경력 정보를 확인한 프로필 (상용화 시 재직 증명 심사 연동)"},"edu":{"label":"학력 인증(예시)","short":"학력","desc":"최종 학력을 확인한 프로필"},"income":{"label":"소득 확인(예시)","short":"소득","desc":"소득 수준을 확인한 프로필 (상용화 시 서류 심사 연동)"}},"regions":["서울","경기","인천","부산","대구","대전","전북"],"childSchoolLabel":{"elementary":"초등","teen":"중·고등","adult":"성인"},"childLivingLabel":{"with":"함께 양육","separate":"별거·독립"},"plans":[{"id":"free","name":"무료","price":0,"badge":"Basic","tagline":"가볍게 마음을 열어보세요","perks":["관심 보내기 하루 5회","기본 필터(지역·연령·자녀)","슈퍼 하트 체험 1개"],"superHearts":0},{"id":"silver","name":"실버","price":29000,"badge":"Silver","tagline":"대화의 온도를 높여보세요","perks":["관심 보내기 무제한","상대방 읽음 확인","재혼·자녀 상세 필터","슈퍼 하트 월 2개","프로필 부스트 주 1회"],"superHearts":2},{"id":"gold","name":"골드 VIP","price":59000,"badge":"Gold","tagline":"가장 품격 있는 매칭을","perks":["실버 혜택 전부","슈퍼 하트 월 5개","매칭 우선 노출","큐레이터 1:1 상담 월 1회"],"superHearts":5}],"packages":[{"id":"h10","hearts":10,"bonus":0,"super":0,"price":3900,"note":"가볍게 한 번"},{"id":"h30","hearts":30,"bonus":5,"super":0,"price":9900,"note":"가장 많이 찾는 구성"},{"id":"h100","hearts":100,"bonus":0,"super":3,"price":29000,"note":"슈퍼 하트 3개 포함"}],"freeDailyLikes":5,"welcomeSuperHearts":1,"lifestyleTags":["가족 중심","서로의 시간 존중","솔직한 대화","정적인 저녁","주말 나들이","건강한 생활","함께하는 식사","여행과 탐험","반려동물","취향 존중","알뜰한 살림","일과 삶의 균형"],"meetStyles":["조용한 카페 대화","주 1~2회 저녁 데이트","주말 반나절 나들이","함께 운동·산책","문화생활(공연·전시)","여행 함께 가기","집에서 함께 요리"],"interests":["독서","와인","재즈","등산","러닝","자전거","캠핑","사진","요리","여행","전시회","클래식 공연","피아노","반려견","가드닝","테니스"],"balanceQuestions":[{"id":"q1","k":"생활 리듬","q":"주말, 더 끌리는 쪽은?","a":{"label":"집에서 함께 요리하며 쉬기","badge":"홈베이스형"},"b":{"label":"새로운 곳으로 함께 떠나기","badge":"탐험형"}},{"id":"q2","k":"대화 스타일","q":"다툰 뒤 화해하는 방식은?","a":{"label":"바로 마주 앉아 솔직하게 이야기","badge":"솔직 소통형"},"b":{"label":"하룻밤 시간을 두고 차분히 정리","badge":"차분 정리형"}},{"id":"q3","k":"살림·재정","q":"결혼 후 돈 관리, 더 중요한 쪽은?","a":{"label":"공동 통장으로 투명하게","badge":"함께 살림형"},"b":{"label":"각자 생활비 비율로 나누고 따로","badge":"독립 재정형"}},{"id":"q4","k":"가족과의 거리","q":"가족과의 거리, 어느 쪽에 가까운가요?","a":{"label":"주말마다 가족·친지와 어울리는 따뜻한 집","badge":"온가족 온기형"},"b":{"label":"두 사람만의 시간을 지키는 단출한 집","badge":"둘만의 시간형"}},{"id":"q5","k":"앞으로의 시간","q":"앞으로의 시간은 어디에 더 두고 싶나요?","a":{"label":"아이와 함께하는 일상, 가족의 성장","badge":"가족 성장형"},"b":{"label":"둘의 여행과 취미, 함께 늙어가는 삶","badge":"부부 동행형"}}],"ageBands":[{"id":"30s","label":"30대"},{"id":"40s","label":"40대"},{"id":"50s","label":"50대 이상"}],"reportReasons":["불쾌한 언행·성희롱","사기·금전 요구 의심","허위 프로필 의심","자녀·혼인 정보 불일치","기타"]};
 </script>
 <script>
 /* ═══════════════════════════════════════════════════════════════
-   인연의 결 v1 플래그십 — 체험 시제품 (서버·실결제·본인인증 없음)
+   인연의 결 v2 — 체험 시제품 (서버·실결제·본인인증 없음)
    · 모든 기록은 브라우저 localStorage(iy: 접두사)에만 저장
    · 현금성 결제는 play-billing.js 의 체험 모드(virtual provider)만 사용
+   · v2: 가치관 밸런스 게임(5문항·성향 배지·호환도 실시간 재계산) · 궁합 리포트(항목별 막대)
+         대화 주제 룰렛 · 만남 약속 제안 카드 · 사진 공개 모드 · 안심 만남 체크인 메모
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
 
   var D = window.IY_DATA;
-  var VERSION = '1.0.0';
+  var VERSION = '2.0.0';
   var K = {
     profile: 'iy:profile', filters: 'iy:filters', likes: 'iy:likes', passes: 'iy:passes',
     matches: 'iy:matches', chats: 'iy:chats', quota: 'iy:quota', wallet: 'iy:wallet',
-    reports: 'iy:reports', blocks: 'iy:blocks', checklist: 'iy:checklist', onboarded: 'iy:onboarded'
+    reports: 'iy:reports', blocks: 'iy:blocks', checklist: 'iy:checklist', onboarded: 'iy:onboarded',
+    balance: 'iy:balance', privacy: 'iy:privacy', checkin: 'iy:checkin'
   };
   var PB_KEY = 'pb:entitlements:kr.maker.inyeongyeol';
   var PROFILE_IDS = D.profiles.map(function (p) { return p.id; });
@@ -848,6 +966,8 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   var OB = null;     /* 온보딩 초안 */
   var ED = null;     /* 프로필 편집 초안 */
   var FS = null;     /* 필터 시트 초안 */
+  var MP = null;     /* 만남 제안 카드 초안 */
+  var ICE_LAST = null; /* 대화 주제 룰렛 직전 선택 (연속 중복 방지) */
   var undoFn = null; /* 토스트 되돌리기 */
   var typingTimer = null;
   var DRAG = null, suppressHeroClick = false;
@@ -891,6 +1011,11 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       quota: { date: todayKey(), used: 0 },
       wallet: freshWallet(),
       reports: [], blocks: [], checklist: {}, onboarded: false,
+      balance: [null, null, null, null, null],
+      privacy: { photoMode: 'open' },
+      checkin: null,
+      ciDraft: { when: '', place: '', memo: '' },
+      ciErr: '',
       tab: 'discover', chatId: null, detailId: null, typing: null, confirmFn: null, provider: 'virtual'
     };
   }
@@ -985,7 +1110,16 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       for (var i = 0; i < v[id].length; i++) {
         var m = v[id][i];
         if (m && typeof m === 'object' && (m.from === 'me' || m.from === 'them') && typeof m.text === 'string' && typeof m.ts === 'number') {
-          arr.push({ from: m.from, text: m.text.slice(0, 200), ts: m.ts });
+          var item = { from: m.from, text: m.text.slice(0, 200), ts: m.ts };
+          if (m.from === 'me' && m.kind === 'meet' && m.card && typeof m.card === 'object') {
+            item.kind = 'meet';
+            item.card = {
+              place: typeof m.card.place === 'string' ? m.card.place.slice(0, 40) : '',
+              time: typeof m.card.time === 'string' ? m.card.time.slice(0, 40) : '',
+              course: typeof m.card.course === 'string' ? m.card.course.slice(0, 40) : ''
+            };
+          }
+          arr.push(item);
         }
       }
       if (arr.length !== v[id].length) dirty = true;
@@ -1031,6 +1165,39 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     try { var v = JSON.parse(raw); if (v === true) return true; } catch (e) { corrupt(K.onboarded, 'json'); return false; }
     corrupt(K.onboarded, 'shape'); return false;
   }
+  function emptyBalance() { return [null, null, null, null, null]; }
+  function loadBalance() {
+    var raw = lsGetRaw(K.balance); if (raw === null) return emptyBalance();
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.balance, 'json'); return emptyBalance(); }
+    if (!Array.isArray(v)) { corrupt(K.balance, 'shape'); return emptyBalance(); }
+    var out = [], dirty = false;
+    for (var i = 0; i < 5; i++) {
+      var x = v[i];
+      if (x === 'a' || x === 'b') out.push(x); else { out.push(null); if (x !== null && x !== undefined) dirty = true; }
+    }
+    if (v.length !== 5 || dirty) { repairs.push(K.balance + '|filtered'); lsSet(K.balance, out); }
+    return out;
+  }
+  function loadPrivacy() {
+    var raw = lsGetRaw(K.privacy); if (raw === null) return { photoMode: 'open' };
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.privacy, 'json'); return { photoMode: 'open' }; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.privacy, 'shape'); return { photoMode: 'open' }; }
+    if (v.photoMode === 'open' || v.photoMode === 'match') return { photoMode: v.photoMode };
+    if (v.photoMode !== undefined) { repairs.push(K.privacy + '|filtered'); lsSet(K.privacy, { photoMode: 'open' }); }
+    return { photoMode: 'open' };
+  }
+  function loadCheckin() {
+    var raw = lsGetRaw(K.checkin); if (raw === null) return null;
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.checkin, 'json'); return null; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.checkin, 'shape'); return null; }
+    if (typeof v.place !== 'string' && typeof v.when !== 'string') { corrupt(K.checkin, 'shape'); return null; }
+    return {
+      when: typeof v.when === 'string' ? v.when.slice(0, 30) : '',
+      place: typeof v.place === 'string' ? v.place.slice(0, 60) : '',
+      memo: typeof v.memo === 'string' ? v.memo.slice(0, 80) : '',
+      savedAt: typeof v.savedAt === 'number' && isFinite(v.savedAt) ? v.savedAt : 0
+    };
+  }
 
   function saveProfile() { if (S.profile) lsSet(K.profile, S.profile); else lsDel(K.profile); }
   function saveFilters() { lsSet(K.filters, S.filters); }
@@ -1041,6 +1208,9 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   function saveReports() { lsSet(K.reports, S.reports); }
   function saveChecklist() { lsSet(K.checklist, S.checklist); }
   function saveOnboarded() { lsSet(K.onboarded, true); }
+  function saveBalance() { lsSet(K.balance, S.balance); }
+  function savePrivacy() { lsSet(K.privacy, S.privacy); }
+  function saveCheckin() { if (S.checkin) lsSet(K.checkin, S.checkin); else lsDel(K.checkin); }
 
   /* ── 호환도 계산 ──────────────────────────────────────── */
   function compat(p) {
@@ -1073,10 +1243,100 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     if (ins.length) { s += Math.min(ins.length, 3) * 2; R.push({ w: 6 + ins.length, t: '관심사 ' + ins.length + '개 겹침', d: ins }); }
     var ms = (me.meet || []).filter(function (v) { return p.meetStyle.indexOf(v) >= 0; });
     if (ms.length) { s += Math.min(ms.length, 2) * 3; R.push({ w: 7 + ms.length, t: '만남 방식 ' + ms.length + '개 부합', d: ms }); }
+    /* v2: 가치관 밸런스 게임 답변이 있으면 항목마다 일치 +4 · 불일치 -2 로 실시간 재계산 */
+    var bal = S.balance || [], answered = 0, matched = 0;
+    var tend = p.tendency || [];
+    for (var bi = 0; bi < 5; bi++) {
+      if (bal[bi] === 'a' || bal[bi] === 'b') {
+        answered++;
+        if (tend[bi] === bal[bi]) matched++;
+      }
+    }
+    if (answered > 0) {
+      s += matched * 4 - (answered - matched) * 2;
+      R.push({ w: 7 + matched, t: '가치관 밸런스 ' + matched + '/' + answered + ' 일치', d: [] });
+    }
     s = Math.max(35, Math.min(98, Math.round(s)));
     R.sort(function (a, b) { return b.w - a.w; });
     if (!R.length) R.push({ w: 0, t: '새로 추천된 인연' });
     return { score: s, reasons: R };
+  }
+  /* v2: 궁합 리포트 — 혼인관·생활 리듬·관심사·대화 스타일·지역 조건 항목별 적합도(20~100) + 이유 코멘트 */
+  function report(p) {
+    var me = S.profile; if (!me) return null;
+    var w = me.want || {};
+    var bal = S.balance || [];
+    var tend = p.tendency || [];
+    var items = [];
+    /* 1) 혼인관 */
+    var s1, c1;
+    if (w.marital && w.marital !== 'any') {
+      if (p.marital === w.marital) { s1 = 100; c1 = '원하는 ' + maritalLabel(w.marital) + ' 조건과 정확히 맞아요.'; }
+      else { s1 = 30; c1 = '원하는 ' + maritalLabel(w.marital) + ' 조건과 달라 아쉬워요.'; }
+    } else if (p.marital === me.marital) {
+      s1 = 88; c1 = '같은 ' + maritalLabel(p.marital) + '이라 서로의 삶을 자연스럽게 이해해요.';
+    } else {
+      s1 = 62; c1 = '초혼·재혼 배경이 달라 서로의 시간을 존중하는 대화가 필요해요.';
+    }
+    items.push({ key: 'marital', label: '혼인관', score: s1, comment: c1 });
+    /* 2) 생활 리듬 */
+    var vs = (me.values || []).filter(function (v) { return p.lifestyleTags.indexOf(v) >= 0; });
+    var s2 = 40 + Math.min(vs.length, 3) * 18;
+    var c2 = vs.length
+      ? '생활 가치관 ' + vs.length + '개(' + vs.join(', ') + ')가 닮았어요.'
+      : '겹치는 생활 가치관은 적지만 서로의 리듬을 존중하면 채워갈 수 있어요.';
+    if (bal[0] === 'a' || bal[0] === 'b') {
+      if (tend[0] === bal[0]) { s2 = Math.min(100, s2 + 6); c2 += ' 밸런스 답변도 같은 생활 리듬이에요.'; }
+      else { s2 = Math.max(20, s2 - 8); c2 += ' 밸런스 답변은 조금 다른 생활 리듬을 보여줘요.'; }
+    }
+    items.push({ key: 'rhythm', label: '생활 리듬', score: s2, comment: c2 });
+    /* 3) 관심사 */
+    var ins = (me.interests || []).filter(function (v) { return p.tags.indexOf(v) >= 0; });
+    var s3 = [35, 62, 80, 92, 98][Math.min(ins.length, 4)];
+    var c3 = ins.length
+      ? '관심사 ' + ins.length + '개(' + ins.join(', ') + ')가 겹쳐 대화가 쉽게 이어져요.'
+      : '겹치는 관심사는 없지만 서로의 취미를 배워가는 즐거움이 있어요.';
+    items.push({ key: 'interest', label: '관심사', score: s3, comment: c3 });
+    /* 4) 대화 스타일 */
+    var meHonest = (me.values || []).indexOf('솔직한 대화') >= 0;
+    var pHonest = p.lifestyleTags.indexOf('솔직한 대화') >= 0 || p.valuesTags.some(function (t) {
+      return t.indexOf('솔직') >= 0 || t.indexOf('소통') >= 0 || t.indexOf('대화') >= 0;
+    });
+    var s4 = 55 + (meHonest && pHonest ? 20 : (meHonest || pHonest ? 8 : 0));
+    var c4 = meHonest && pHonest ? '둘 다 솔직한 대화를 중요하게 생각해요. 오해를 바로 풀기 좋은 조합이에요.'
+      : (meHonest || pHonest ? '한쪽이 솔직한 대화를 중요하게 여겨요. 차분히 맞춰가면 좋아요.'
+        : '표현 방식이 비슷한지 천천히 알아가 보세요.');
+    if (bal[1] === 'a' || bal[1] === 'b') {
+      if (tend[1] === bal[1]) { s4 = Math.min(100, s4 + 12); c4 += ' 밸런스 답변의 화해 방식도 잘 맞아요.'; }
+      else { s4 = Math.max(20, s4 - 6); c4 += ' 밸런스 답변은 화해 방식이 조금 달라요.'; }
+    }
+    items.push({ key: 'talk', label: '대화 스타일', score: s4, comment: c4 });
+    /* 5) 지역 조건 */
+    var s5, c5;
+    if (w.region && w.region !== 'any') {
+      if (p.region === w.region) { s5 = 100; c5 = '원하는 지역 ' + p.region + '에 살고 있어요.'; }
+      else { s5 = 30; c5 = '원하는 지역(' + w.region + ')과 달라 만남 거리를 조율해야 해요.'; }
+    } else if (p.region === me.region) {
+      s5 = 90; c5 = '같은 ' + p.region + ' 지역이라 만남이 편해요.';
+    } else {
+      s5 = 60; c5 = '서로 다른 지역(' + me.region + '·' + p.region + ')이지만 이동 시간을 맞추면 괜찮아요.';
+    }
+    items.push({ key: 'region', label: '지역 조건', score: s5, comment: c5 });
+    var c = compat(p);
+    return { items: items, score: c ? c.score : null };
+  }
+  function reportHTML(p) {
+    var r = report(p); if (!r) return '';
+    var rows = r.items.map(function (it) {
+      return '<div class="cr-row" data-cat="' + it.key + '">' +
+        '<span class="cr-k">' + esc(it.label) + '</span>' +
+        '<div class="cr-bar" role="img" aria-label="' + esc(it.label) + ' 적합도 ' + it.score + '퍼센트"><i style="width:' + it.score + '%"></i></div>' +
+        '<span class="cr-v">' + it.score + '%</span>' +
+        '<p class="cr-c">' + esc(it.comment) + '</p></div>';
+    }).join('');
+    return '<div class="dt-sec compat-report" id="compatReport"><h3>궁합 리포트</h3>' +
+      '<p class="cr-lead">항목별 적합도 · 종합 호환도 ' + r.score + '% (항목 점수와 종합 %는 반영 가중치가 달라 조금씩 다를 수 있어요)</p>' +
+      rows + '</div>';
   }
   function reasonChips(c, max) {
     if (!c) return '';
@@ -1137,6 +1397,89 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     var pill = document.getElementById('planPill');
     pill.textContent = planLabel(plan) + (S.wallet.badge ? ' · 프리미엄' : '');
     pill.classList.toggle('vip', plan !== 'free' || !!S.wallet.badge);
+    var bs = document.getElementById('balBannerSub');
+    if (bs) {
+      var bn = balCount();
+      bs.textContent = bn === 5 ? '5문항 완료 · 12명 호환도에 반영됨' : ('5문항 · 완료 ' + bn + '/5 · 호환도 정밀 추천');
+    }
+  }
+  function balCount() {
+    var n = 0;
+    for (var i = 0; i < 5; i++) if (S.balance[i] === 'a' || S.balance[i] === 'b') n++;
+    return n;
+  }
+  function photoModeLabel() { return S.privacy.photoMode === 'match' ? '매칭 시 공개' : '누구나 공개'; }
+  function photoCardHTML() {
+    var mode = S.privacy.photoMode === 'match' ? 'match' : 'open';
+    return '<div class="card privacy-card" id="photoCard">' +
+      '<h3>프로필 사진 공개 모드</h3>' +
+      '<p>내 사진(모노그램 카드)을 누구에게 보여줄지 골라요. 체험 시제품에서는 실제 사진 업로드가 없고 이 설정만 이 기기에 저장됩니다.</p>' +
+      '<div class="seg two" id="photoModeSeg" role="group" aria-label="프로필 사진 공개 모드" style="margin-top:10px">' +
+        '<button type="button" class="seg-btn' + (mode === 'open' ? ' on' : '') + '" data-act="photo-mode" data-mode="open" aria-pressed="' + (mode === 'open' ? 'true' : 'false') + '">누구나 공개</button>' +
+        '<button type="button" class="seg-btn' + (mode === 'match' ? ' on' : '') + '" data-act="photo-mode" data-mode="match" aria-pressed="' + (mode === 'match' ? 'true' : 'false') + '">매칭 시 공개</button>' +
+      '</div>' +
+      '<p class="photo-note" id="photoModeNote">' + (mode === 'match' ? '매칭된 상대에게만 사진이 공개돼요. 매칭 전에는 모노그램과 안내 문구만 보여요.' : '발견 목록에서 누구나 내 사진(모노그램)을 볼 수 있어요.') + '</p>' +
+      '<p class="mini-note">체험 시제품 · 설정값만 이 기기에 저장되며 실제 사진은 업로드되지 않습니다.</p>' +
+    '</div>';
+  }
+  function balanceSectionHTML() {
+    var qs = D.balanceQuestions || [];
+    var n = balCount();
+    var qhtml = qs.map(function (q, i) {
+      var cur = S.balance[i];
+      function opt(side) {
+        var o = q[side], on = cur === side;
+        return '<button type="button" class="bal-opt' + (on ? ' on' : '') + '" data-act="bal-pick" data-q="' + i + '" data-side="' + side + '" aria-pressed="' + (on ? 'true' : 'false') + '">' +
+          '<span class="bal-opt-k" aria-hidden="true">' + (side === 'a' ? 'A' : 'B') + '</span>' +
+          '<span class="bal-opt-t">' + esc(o.label) + '</span>' +
+          '<span class="bal-opt-b">' + esc(o.badge) + '</span></button>';
+      }
+      return '<div class="bal-q" data-q="' + i + '">' +
+        '<div class="bal-qhead"><span class="bal-num">Q' + (i + 1) + '</span><span class="bal-title">' + esc(q.k) + ' · ' + esc(q.q) + '</span></div>' +
+        '<div class="bal-opts">' + opt('a') + opt('b') + '</div></div>';
+    }).join('');
+    var badges = [];
+    for (var i = 0; i < 5; i++) if (S.balance[i] === 'a' || S.balance[i] === 'b') badges.push(qs[i][S.balance[i]].badge);
+    var badgeHTML = badges.length
+      ? '<span class="bal-badges-k">내 성향 배지</span>' + badges.map(function (b) { return '<span class="badge badge-gold bal-badge">' + esc(b) + '</span>'; }).join('')
+      : '<span class="bal-badges-k">내 성향 배지</span><span class="muted">아직 없어요 · 문항을 고르면 여기에 배지가 생겨요</span>';
+    var topHTML;
+    if (S.profile) {
+      var arr = D.profiles.map(function (p) { return { p: p, c: compat(p) }; }).sort(function (a, b) {
+        return (b.c ? b.c.score : 0) - (a.c ? a.c.score : 0);
+      }).slice(0, 3);
+      topHTML = '<div class="bal-top" id="balanceTop"><div class="bal-top-k">밸런스 반영 호환도 TOP 3' + (n ? ' · 방금 다시 계산됨' : '') + '</div>' +
+        arr.map(function (e) {
+          return '<div class="bal-top-row" data-id="' + e.p.id + '"><b>' + esc(e.p.name) + '</b><span class="bal-top-s">' + (e.c ? e.c.score : 0) + '% · ' + maritalLabel(e.p.marital) + ' · ' + esc(e.p.region) + '</span></div>';
+        }).join('') + '</div>';
+    } else {
+      topHTML = '<div class="bal-top" id="balanceTop"><div class="bal-top-k">밸런스 반영 호환도</div><p class="mini-note" style="margin-top:0">프로필을 만들면 12명 가상 프로필과의 호환도가 여기에 실시간으로 표시돼요.</p></div>';
+    }
+    return '<div class="section-head" id="balanceHead"><h2>가치관 밸런스 게임</h2><span id="balProgress" class="muted">' + n + ' / ' + qs.length + ' 완료</span></div>' +
+      '<div class="card bal-card" id="balanceCard">' +
+        '<p class="bal-lead">두 선택지 중 더 끌리는 쪽을 고르면 연애·결혼 성향 배지가 만들어지고, 12명 가상 프로필과의 호환도 %가 바로 다시 계산돼요.</p>' +
+        '<div id="balanceList">' + qhtml + '</div>' +
+        '<div class="bal-badges" id="balanceBadges">' + badgeHTML + '</div>' +
+        topHTML +
+        '<p class="mini-note">체험 시제품 · 가상 프로필 12인 대상 · 답변은 이 기기에만 저장되고 실제 회원 정보와 무관합니다.</p>' +
+      '</div>';
+  }
+  function pickBalance(qi, side) {
+    qi = parseInt(qi, 10);
+    if (!(qi >= 0 && qi < 5)) return;
+    if (side !== 'a' && side !== 'b') return;
+    var q = D.balanceQuestions[qi];
+    S.balance[qi] = side;
+    saveBalance();
+    renderAll();
+    showToast('성향 배지: ' + q[side].badge + (S.profile ? ' · 12명 호환도를 다시 계산했어요' : ' · 프로필을 만들면 호환도에 반영돼요'));
+  }
+  function setPhotoMode(mode) {
+    if (mode !== 'open' && mode !== 'match') return;
+    S.privacy.photoMode = mode;
+    savePrivacy();
+    renderAll();
+    showToast(mode === 'match' ? '사진 공개 모드: 매칭 시 공개로 설정했어요' : '사진 공개 모드: 누구나 공개로 설정했어요');
   }
 
   function heroCardHTML(p, c) {
@@ -1385,7 +1728,8 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     if (!me) {
       el.innerHTML = '<div class="card"><h3>아직 내 프로필이 없어요</h3>' +
         '<p>닉네임·결혼 구분·가치관을 입력하면 가치관 호환도(%)와 이유를 계산해 인연을 추천해 드려요. 입력한 내용은 이 기기에만 저장됩니다.</p>' +
-        '<button type="button" class="btn btn-primary btn-block" data-act="open-editor" style="margin-top:10px">프로필 작성하기</button></div>';
+        '<button type="button" class="btn btn-primary btn-block" data-act="open-editor" style="margin-top:10px">프로필 작성하기</button></div>' +
+        balanceSectionHTML();
       return;
     }
     var pct = completeness(me);
@@ -1398,14 +1742,17 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
         '<div class="mycard-block"><div class="mycard-k">나의 가치관</div><div class="chips">' + staticChips(me.values, '가치관을 선택해 주세요') + '</div></div>' +
         '<div class="mycard-block"><div class="mycard-k">함께하고 싶은 만남</div><div class="chips">' + staticChips(me.meet, '만남 방식을 선택해 주세요') + '</div></div>' +
         '<div class="mycard-block"><div class="mycard-k">관심사</div><div class="chips">' + staticChips(me.interests, '관심사를 골라 주세요') + '</div></div>' +
+        '<div class="mycard-block"><div class="mycard-k">사진 공개 모드</div><div class="chips"><span class="badge badge-gold" id="photoBadge">' + photoModeLabel() + '</span></div></div>' +
         '<div class="meter-row"><div class="meter" role="img" aria-label="프로필 완성도 ' + pct + '퍼센트"><i style="width:' + pct + '%"></i></div><span>프로필 완성도 ' + pct + '%</span></div>' +
       '</div>' +
       '<div class="profile-actions"><button type="button" class="btn btn-primary btn-block" data-act="open-editor">프로필 수정</button></div>' +
+      photoCardHTML() +
       '<div class="card"><h3>내가 바라는 인연</h3><ul class="kv-list">' +
         '<li>혼인 구분: ' + esc(wantText('marital', me.want.marital)) + '</li>' +
         '<li>연령대: ' + esc(wantText('ageBand', me.want.ageBand)) + '</li>' +
         '<li>지역: ' + esc(wantText('region', me.want.region)) + '</li>' +
-      '</ul><p class="mini-note">원하는 상대 조건에 가까울수록 호환도에 반영됩니다. 프로필 수정에서 바꿀 수 있어요.</p></div>';
+      '</ul><p class="mini-note">원하는 상대 조건에 가까울수록 호환도에 반영됩니다. 프로필 수정에서 바꿀 수 있어요.</p></div>' +
+      balanceSectionHTML();
   }
 
   /* ── 렌더: 안심 ──────────────────────────────────────── */
@@ -1413,12 +1760,68 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     var done = CK_ITEMS.filter(function (it) { return !!S.checklist[it.id]; }).length;
     document.getElementById('ckProgress').textContent = done + ' / ' + CK_ITEMS.length + ' 완료';
   }
+  function fmtWhen(v) {
+    var s = String(v || '');
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(s);
+    if (m) return m[1] + '.' + m[2] + '.' + m[3] + ' ' + m[4] + ':' + m[5];
+    return s.slice(0, 30);
+  }
+  function renderCheckin() {
+    var box = document.getElementById('checkinCard'); if (!box) return;
+    var d = S.ciDraft || { when: '', place: '', memo: '' };
+    var ck = S.checkin;
+    var saved = '';
+    if (ck) {
+      saved = '<div class="ci-saved" id="ciSaved"><b>체크인 메모 저장됨</b>' +
+        '<p>일시: ' + esc(fmtWhen(ck.when) || '미입력') + '</p>' +
+        '<p>장소: ' + esc(ck.place || '미입력') + '</p>' +
+        '<p>지인 연락 메모: ' + esc(ck.memo || '없음') + '</p>' +
+        '<p class="ci-time">' + (ck.savedAt ? fmtDateTime(ck.savedAt) + ' 저장 · ' : '') + '이 기기에만 보관 · 체험 시제품</p>' +
+        '<button type="button" class="btn btn-ghost btn-sm btn-block" id="ciClear" data-act="ci-clear">메모 지우기</button></div>';
+    }
+    box.innerHTML =
+      '<p class="mini-note" style="margin-top:0">만남 전에 일시·장소·지인에게 알릴 내용을 적어 두세요. 이 기기(localStorage)에만 저장되고 지인에게 실제로 전송되지는 않습니다.</p>' +
+      '<div class="field"><label for="ciWhen">만남 일시</label><input id="ciWhen" type="datetime-local" value="' + esc(d.when) + '"></div>' +
+      '<div class="field"><label for="ciPlace">만남 장소 <span class="hint">최대 60자</span></label><input id="ciPlace" type="text" maxlength="60" placeholder="예: 용산 조용한 카페" value="' + esc(d.place) + '"></div>' +
+      '<div class="field"><label for="ciMemo">지인 연락 메모 <span class="hint">선택 · 최대 80자</span></label><input id="ciMemo" type="text" maxlength="80" placeholder="예: 만남 전에 엄마에게 장소·시간 알리기" value="' + esc(d.memo) + '"></div>' +
+      (S.ciErr ? '<p class="err" id="ciErr">' + esc(S.ciErr) + '</p>' : '') +
+      '<div style="margin-top:10px"><button type="button" class="btn btn-primary btn-block" id="ciSave" data-act="ci-save">체크인 메모 저장</button></div>' +
+      saved;
+  }
+  function saveCheckinForm() {
+    var w = document.getElementById('ciWhen'), pl = document.getElementById('ciPlace'), mm = document.getElementById('ciMemo');
+    var d = {
+      when: w ? String(w.value || '').slice(0, 30) : '',
+      place: pl ? String(pl.value || '').trim().slice(0, 60) : '',
+      memo: mm ? String(mm.value || '').trim().slice(0, 80) : ''
+    };
+    S.ciDraft = d;
+    if (!d.when || !d.place) {
+      S.ciErr = '만남 일시와 장소를 입력해 주세요.';
+      renderCheckin();
+      return;
+    }
+    S.ciErr = '';
+    S.checkin = { when: d.when, place: d.place, memo: d.memo, savedAt: Date.now() };
+    saveCheckin();
+    renderCheckin();
+    showToast('안심 체크인 메모를 저장했어요 · 이 기기에만 보관');
+  }
+  function clearCheckin() {
+    S.checkin = null;
+    S.ciDraft = { when: '', place: '', memo: '' };
+    S.ciErr = '';
+    saveCheckin();
+    renderCheckin();
+    showToast('체크인 메모를 지웠어요');
+  }
   function renderSafety() {
     document.getElementById('ckList').innerHTML = CK_ITEMS.map(function (it) {
       var on = !!S.checklist[it.id];
       return '<label class="ck-item' + (on ? ' done' : '') + '"><input type="checkbox" data-ck="' + it.id + '"' + (on ? ' checked' : '') + '><span>' + esc(it.t) + '</span></label>';
     }).join('');
     updateCkProgress();
+    renderCheckin();
     document.getElementById('guideList').innerHTML = GUIDE.map(function (g) {
       return '<div class="gcard"><h3>' + esc(g.t) + '</h3><ul>' + g.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
     }).join('');
@@ -1456,6 +1859,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       '<p class="dt-meta">' + esc(p.job) + ' · ' + esc(p.org) + '</p>' +
       '<div class="dt-badges"><span class="badge badge-wine">' + maritalLabel(p.marital) + '</span>' + badges + '</div>' +
       (c ? '<div class="reasons">' + reasonChips(c, 6) + '</div>' : '') +
+      reportHTML(p) +
       '<div class="dt-sec"><h3>한 줄 소개</h3><p>“' + esc(p.oneLiner) + '”</p></div>' +
       '<div class="dt-sec"><h3>가치관</h3><div class="chips">' + p.valuesTags.map(function (v) { return '<span class="chip static">' + esc(v) + '</span>'; }).join('') + '</div><p style="margin-top:8px">' + esc(p.valuesIntro) + '</p></div>' +
       '<div class="dt-sec"><h3>자기소개</h3><p>' + esc(p.about) + '</p></div>' +
@@ -1554,6 +1958,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       '<h2 class="match-title">인연이 이어졌어요!</h2>' +
       '<p class="match-sub">' + (via === 'super' ? '슈퍼 하트로 ' : '') + '<b>' + esc(p.name) + '</b>님과 서로 마음이 통했어요.<br>이제 체험 대화로 첫인사를 건네보세요.</p>' +
       (c ? '<div class="reasons">' + reasonChips(c, 4) + '</div>' : '') +
+      (S.privacy.photoMode === 'match' ? '<p class="mini-note" id="matchPhotoNote">사진 공개 모드(매칭 시 공개) — 이제 이 인연에게만 내 사진(모노그램)이 보여요.</p>' : '') +
       '<button type="button" class="btn btn-primary btn-block" data-act="start-chat" data-id="' + id + '">대화 시작하기</button>' +
       '<button type="button" class="btn btn-ghost btn-block" data-act="close-match">계속 둘러보기</button>' +
       '<p class="mini-note" style="margin-top:10px">체험 시제품 · 상대는 가상 인물이며 실제 메시지 전송은 없습니다.</p>';
@@ -1631,7 +2036,11 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     for (var j = 0; j < msgs.length; j++) {
       var m = msgs[j];
       if (m.from === 'me') {
-        html += '<div class="msg me"><div class="bubble">' + esc(m.text) + '</div><div class="mstat">' + fmtTime(m.ts) + (j === lastMe ? ' · ' + readTxt : '') + '</div></div>';
+        if (m.kind === 'meet' && m.card) {
+          html += '<div class="msg me"><div class="meet-card"><span class="meet-k">만남 약속 제안</span><b class="meet-title">' + esc(m.card.place) + '</b><span class="meet-line">' + esc(m.card.time) + ' · ' + esc(m.card.course) + '</span></div><div class="mstat">' + fmtTime(m.ts) + (j === lastMe ? ' · ' + readTxt : '') + '</div></div>';
+        } else {
+          html += '<div class="msg me"><div class="bubble">' + esc(m.text) + '</div><div class="mstat">' + fmtTime(m.ts) + (j === lastMe ? ' · ' + readTxt : '') + '</div></div>';
+        }
       } else {
         html += '<div class="msg them"><div class="bubble">' + esc(m.text) + '</div><div class="mstat">' + fmtTime(m.ts) + '</div></div>';
       }
@@ -1667,7 +2076,9 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       var msgs = S.chats[id] || [];
       var lastMe = null;
       for (var i = msgs.length - 1; i >= 0; i--) if (msgs[i].from === 'me') { lastMe = msgs[i]; break; }
-      var reply = botReply(p, lastMe ? lastMe.text : '', msgs);
+      var reply = (lastMe && lastMe.kind === 'meet' && lastMe.card)
+        ? meetReply(p, lastMe.card, msgs)
+        : botReply(p, lastMe ? lastMe.text : '', msgs);
       msgs.push({ from: 'them', text: reply, ts: Date.now() });
       if (msgs.length > 60) msgs = msgs.slice(-60);
       S.chats[id] = msgs; saveChats();
@@ -1723,6 +2134,88 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       '그런 생각을 가지고 계셨군요. 저도 ' + p.lifestyleTags[0] + ' 부분은 특히 중요하게 생각해요.',
       '조금 더 알려주세요. 천천히 알아가는 게 좋아요.'
     ]);
+  }
+
+  /* ── v2: 대화 주제 룰렛 · 만남 약속 제안 카드 ───────────── */
+  function meetReply(p, card, msgs) {
+    var n = 0;
+    for (var i = 0; i < msgs.length; i++) if (msgs[i].from === 'them') n++;
+    var opts = [
+      '좋아요! ' + card.time + ' ' + card.place + ' 어떠세요? ' + p.region + '에서 찾기 편한 곳으로 알려드릴게요. ' + card.course + ' 코스면 부담 없이 좋아요 :)',
+      '제안 고마워요 :) ' + card.time + '은 괜찮아요. ' + card.place + ' 좋고, ' + card.course + '로 천천히 이야기 나눠요.',
+      '네, 좋아요! ' + card.time + '에 ' + card.place + '에서 뵈어요. ' + card.course + '이면 어색하지 않게 이야기 나누기 좋겠어요.'
+    ];
+    return opts[n % opts.length];
+  }
+  function icePool(p, msgs) {
+    var hasMe = false;
+    for (var i = 0; i < msgs.length; i++) if (msgs[i].from === 'me') { hasMe = true; break; }
+    if (!hasMe) return [
+      '안녕하세요 :) 프로필 보고 연락드려요. 오늘 하루는 어떠셨어요?',
+      '안녕하세요, ' + p.name + '님 :) 프로필 잘 봤어요. 편하게 이야기 나눠요.',
+      '반가워요! 주말엔 보통 뭐 하면서 쉬시는지 궁금해요.'
+    ];
+    var pool = TOPICS.map(function (t) { return t.q; });
+    pool.push('프로필에 ' + p.tags[0] + ' 좋아하시는 것 같던데, 어떤 점이 제일 좋으세요?');
+    pool.push('요즘 ' + p.job + ' 일은 어떠세요? 일과 쉼은 어떻게 나누고 계세요?');
+    pool.push('주말엔 보통 어떤 리듬으로 지내시는지 궁금해요?');
+    pool.push('"' + p.valuesTags[0] + '" 부분을 특히 중요하게 보신다고 했는데, 더 들려주실 수 있어요?');
+    return pool;
+  }
+  function topicRoulette() {
+    var id = S.chatId; if (!id) return;
+    var p = byId(id); if (!p) return;
+    var msgs = S.chats[id] || [];
+    var pool = icePool(p, msgs);
+    var key = id + (pool.length > 3 ? 'q' : 'g');
+    var idx = Math.floor(Math.random() * pool.length);
+    if (pool.length > 1 && ICE_LAST && ICE_LAST.key === key && ICE_LAST.idx === idx) idx = (idx + 1) % pool.length;
+    ICE_LAST = { key: key, idx: idx };
+    var text = String(pool[idx]).slice(0, 200);
+    var inp = document.getElementById('chatInput');
+    if (inp) {
+      inp.value = text;
+      try { inp.focus(); } catch (e) {}
+    }
+    showToast('대화 주제를 골라 입력창에 채웠어요 · 마음에 들면 전송해요');
+  }
+  function openMeetSheet() {
+    var id = S.chatId; if (!id) return;
+    var p = byId(id); if (!p) return;
+    MP = { place: '', time: '', course: '' };
+    var places = ['조용한 카페', '산책·공원', '전시·공연', '맛집 저녁', '집에서 함께 요리'];
+    var times = ['평일 저녁', '주말 점심', '주말 오후', '주말 저녁'];
+    var courses = ['커피 한 잔 (1시간)', '산책 후 차 (1시간 반)', '가벼운 식사 (2시간)', '전시 관람 (2시간)'];
+    openSheet('<div class="sheet-head"><h2>만남 약속 제안 카드</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead"><b>' + esc(p.name) + '</b>님께 장소·시간대·코스를 골라 약속 카드로 보내요. 카드를 보내면 상대가 가상 답장을 보내요. (체험 시제품)</p>' +
+      '<div class="sheet-block"><span class="flabel">장소 유형</span>' + chipsHTML('mp', 'place', places, MP.place, 1) + '</div>' +
+      '<div class="sheet-block"><span class="flabel">시간대</span>' + chipsHTML('mp', 'time', times, MP.time, 1) + '</div>' +
+      '<div class="sheet-block"><span class="flabel">가벼운 코스</span>' + chipsHTML('mp', 'course', courses, MP.course, 1) + '</div>' +
+      '<p class="err" id="mpErr" hidden></p>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-ghost" data-act="close-sheet">취소</button><button type="button" class="btn btn-primary" data-act="meet-send">약속 카드 보내기</button></div>');
+  }
+  function submitMeetProposal() {
+    if (!MP || !S.chatId) return;
+    var err = document.getElementById('mpErr');
+    if (!MP.place || !MP.time || !MP.course) {
+      if (err) { err.textContent = '장소·시간대·코스를 모두 선택해 주세요.'; err.hidden = false; }
+      return;
+    }
+    var card = { place: MP.place, time: MP.time, course: MP.course };
+    MP = null;
+    closeSheet();
+    sendMeetCard(card);
+  }
+  function sendMeetCard(card) {
+    var id = S.chatId; if (!id) return;
+    if (!S.chats[id]) S.chats[id] = [];
+    var text = ('만남 약속 제안: ' + card.place + ' · ' + card.time + ' · ' + card.course).slice(0, 200);
+    S.chats[id].push({ from: 'me', kind: 'meet', text: text, card: { place: card.place.slice(0, 40), time: card.time.slice(0, 40), course: card.course.slice(0, 40) }, ts: Date.now() });
+    if (S.chats[id].length > 60) S.chats[id] = S.chats[id].slice(-60);
+    saveChats();
+    renderChat(); scrollChatBottom();
+    scheduleBotReply(id);
+    showToast('만남 약속 카드를 보냈어요 · 상대의 가상 답장을 기다려요');
   }
 
   /* ── 안전 메뉴 · 신고 · 차단 ─────────────────────────── */
@@ -1813,6 +2306,8 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     clearTimeout(typingTimer);
     S = freshState();
     repairs = [];
+    MP = null;
+    ICE_LAST = null;
     ['detail', 'editor', 'chatView', 'matchModal'].forEach(function (id) { document.getElementById(id).hidden = true; });
     closeSheet();
     OB = { step: 0, nickname: '', marital: '', ageBand: '', region: '', values: [], meet: [], interests: [], intro: '' };
@@ -1835,7 +2330,7 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     var box = chip.closest('.chips[data-chips]');
     if (!box) return;
     var ctx = box.getAttribute('data-chips'), group = box.getAttribute('data-group'), max = parseInt(box.getAttribute('data-max') || '99', 10);
-    var st = ctx === 'ob' ? OB : ctx === 'ed' ? ED : ctx === 'fs' ? FS : null;
+    var st = ctx === 'ob' ? OB : ctx === 'ed' ? ED : ctx === 'fs' ? FS : ctx === 'mp' ? MP : null;
     if (!st) return;
     var val = chip.getAttribute('data-val');
     if (max === 1) {
@@ -2095,6 +2590,18 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
       case 'unblock': unblock(id); break;
       case 'ck-reset': S.checklist = {}; saveChecklist(); renderSafety(); showToast('체크리스트를 초기화했어요'); break;
       case 'reset-all': askResetAll(); break;
+      case 'goto-balance': (function () {
+        switchTab('profile');
+        var b = document.getElementById('balanceCard');
+        if (b) { try { var y = b.getBoundingClientRect().top + (window.pageYOffset || 0) - 96; window.scrollTo(0, Math.max(0, y)); } catch (e) {} }
+      })(); break;
+      case 'bal-pick': pickBalance(el.getAttribute('data-q'), el.getAttribute('data-side')); break;
+      case 'photo-mode': setPhotoMode(el.getAttribute('data-mode')); break;
+      case 'topic-roulette': topicRoulette(); break;
+      case 'meet-open': openMeetSheet(); break;
+      case 'meet-send': submitMeetProposal(); break;
+      case 'ci-save': saveCheckinForm(); break;
+      case 'ci-clear': clearCheckin(); break;
       default: break;
     }
   }
@@ -2117,6 +2624,9 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     var t = e.target; if (!t || !t.id) return;
     if (t.id === 'obIntro') { var c = document.getElementById('obIntroCount'); if (c) c.textContent = t.value.length + ' / 200'; }
     if (t.id === 'edIntro') { var c2 = document.getElementById('edIntroCount'); if (c2) c2.textContent = t.value.length + ' / 200'; }
+    if (t.id === 'ciWhen') { S.ciDraft.when = String(t.value || '').slice(0, 30); }
+    if (t.id === 'ciPlace') { S.ciDraft.place = String(t.value || '').slice(0, 60); }
+    if (t.id === 'ciMemo') { S.ciDraft.memo = String(t.value || '').slice(0, 80); }
   }
   function onChange(e) {
     var t = e.target; if (!t || !t.matches) return;
@@ -2205,6 +2715,10 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
     S.wallet = loadWallet();
     S.reports = loadReports();
     S.checklist = loadChecklist();
+    S.balance = loadBalance();
+    S.privacy = loadPrivacy();
+    S.checkin = loadCheckin();
+    if (S.checkin) S.ciDraft = { when: S.checkin.when, place: S.checkin.place, memo: S.checkin.memo };
 
     bindEvents();
     renderAll();
@@ -2234,9 +2748,15 @@ window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":
   /* 테스트·진단용 읽기 전용 훅 (쓰기 없음) */
   window.__iy = {
     version: VERSION,
-    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider })); },
+    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider, balance: S.balance, privacy: S.privacy, checkin: S.checkin })); },
     repairs: function () { return repairs.slice(); },
-    compat: function (id) { var p = byId(id); return p ? compat(p) : null; }
+    compat: function (id) { var p = byId(id); return p ? compat(p) : null; },
+    report: function (id) { var p = byId(id); return p ? report(p) : null; },
+    balanceBadges: function () {
+      var out = [], qs = D.balanceQuestions || [];
+      for (var i = 0; i < 5; i++) if (S.balance[i] === 'a' || S.balance[i] === 'b') out.push(qs[i][S.balance[i]].badge);
+      return out;
+    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

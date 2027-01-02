@@ -1575,6 +1575,74 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   .hs-field { min-width: 104px; }
 }
 
+
+/* ── 10차(v9): 단위당 자동 계산 도우미 · 최적 분할 비교 · 목표가/절약 요약 카드 ── */
+.gs-hero { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; margin-top: 10px; }
+.gs-cap { font-size: 11.5px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+.gs-total { font-size: 26px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; color: var(--text); }
+.gs-line { margin: 8px 0 0; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.gs-line.hit { color: #08603D; font-weight: 800; }
+.gs-line.over { color: var(--red); font-weight: 800; }
+@media (prefers-color-scheme: dark) { .gs-line.hit { color: #6EE7B7; } }
+.gs-mets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.gs-met { min-width: 0; display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 12px; padding: 9px 11px; }
+.gs-met.end { text-align: right; align-items: flex-end; }
+.gs-met b { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; }
+
+.calc-card { padding: 16px 18px 15px; }
+.calc-inputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.calc-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.calc-field .input { min-height: 44px; }
+.calc-unit { grid-column: 1 / -1; }
+.calc-result { margin-top: 10px; }
+.calc-primary { display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 14px; padding: 12px 14px; }
+.calc-primary-cap { font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.calc-big { font-size: 27px; font-weight: 800; letter-spacing: -.03em; line-height: 1.2; color: var(--text); }
+.calc-big small { font-size: 13px; font-weight: 700; margin-left: 4px; color: var(--quiet); }
+.calc-sub { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+.calc-empty { margin: 0; padding: 11px 12px; border-radius: 12px; background: var(--fill); color: var(--text); font-size: 12.5px; font-weight: 600; line-height: 1.5; }
+.calc-sub-title { margin: 12px 0 6px; font-size: 11.5px; font-weight: 800; color: var(--quiet); letter-spacing: .01em; }
+.calc-compare { display: flex; flex-direction: column; gap: 6px; }
+.cc-row { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 7px 10px; border-radius: 12px; background: var(--fill); color: var(--text); }
+.cc-row.mine { box-shadow: inset 0 0 0 1.5px var(--key); }
+.cc-row.best { box-shadow: inset 0 0 0 1.5px var(--green); }
+.cc-rank { flex: none; width: 30px; font-size: 11.5px; font-weight: 800; color: var(--quiet); }
+.cc-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.cc-name { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; font-size: 13.5px; font-weight: 800; color: var(--text); }
+.cc-best { display: inline-flex; align-items: center; min-height: 20px; padding: 1px 7px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 10px; font-weight: 800; white-space: nowrap; }
+.cc-sub { font-size: 11.5px; font-weight: 600; color: var(--quiet); line-height: 1.35; }
+.cc-right { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+.cc-val { font-size: 15px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.cc-unit { font-size: 10.5px; font-weight: 700; color: var(--quiet); white-space: nowrap; }
+.calc-note { margin: 8px 0 0; }
+
+.split-card { padding: 16px 18px 15px; }
+.sp-qty-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.sp-qty-label { font-size: 12.5px; font-weight: 800; color: var(--text); }
+.sp-step { display: inline-flex; align-items: center; gap: 6px; }
+.split-card .bn-step { width: 44px; height: 44px; }
+.split-card .bn-qv { min-width: 40px; }
+.sp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.sp-col { min-width: 0; display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 14px; padding: 10px 11px; }
+.sp-col.win { box-shadow: inset 0 0 0 1.5px var(--key); }
+.sp-cap { font-size: 11px; font-weight: 800; color: var(--quiet); line-height: 1.3; }
+.sp-place { font-size: 13px; font-weight: 800; color: var(--text); line-height: 1.35; word-break: keep-all; }
+.sp-total { font-size: 19px; font-weight: 800; letter-spacing: -.02em; color: var(--text); line-height: 1.3; }
+.sp-sub { font-size: 11px; font-weight: 600; color: var(--quiet); line-height: 1.4; word-break: keep-all; }
+.sp-plan { margin-top: 10px; }
+.sp-plan-title { font-size: 11.5px; font-weight: 800; color: var(--quiet); margin-bottom: 4px; }
+.sp-plan-row { display: flex; gap: 8px; align-items: baseline; padding: 5px 0; border-top: 1px dashed var(--line); font-size: 12.5px; line-height: 1.45; }
+.sp-plan-row:first-of-type { border-top: 0; }
+.sp-plan-title + .sp-plan-row { border-top: 0; }
+.sp-plan-mall { flex: none; min-width: 44px; font-weight: 800; color: var(--text); }
+.sp-plan-calc { flex: 1; min-width: 0; font-weight: 600; color: var(--text); word-break: keep-all; }
+.sp-plan-note { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.45; }
+@media (max-width: 359px) {
+  .calc-big { font-size: 23px; }
+  .sp-total { font-size: 17px; }
+  .gs-total { font-size: 22px; }
+  .sp-cols { grid-template-columns: 1fr; }
+}
 </style>
 </head>
 <body>
@@ -1667,6 +1735,18 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         <p class="sv-note">선택한 월 구매 횟수 × 12개월의 단순 곱셈 추정치예요. 실제 구매 횟수·가격 변동·쿠폰 조건에 따라 달라질 수 있어요.</p>
       </section>
 
+      <section class="card goal-sum-card hidden" id="goalSumCard" aria-labelledby="goalSumTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">목표가 도달 · 절약 요약 카드</span><h2 class="ck-title" id="goalSumTitle">목표가와 절약액을 한 장으로</h2></div>
+          <span class="ck-progress" id="goalSumBadge">목표 미설정</span>
+        </div>
+        <div class="gs-body" id="goalSumBody" aria-live="polite"></div>
+        <div class="ck-foot">
+          <p class="un-note" id="goalSumNote">1위 결제액·목표가 달성 여부·절약액을 한 번에 복사해요.</p>
+          <button type="button" class="ck-copy" id="btnCopyGoalSummary" aria-label="목표가·절약 요약 한 탭 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>요약 카드 복사</button>
+        </div>
+      </section>
+
       <section class="card unit-card hidden" id="unitCostCard" aria-labelledby="unitCostTitle">
         <div class="ck-head">
           <div><span class="ck-cap">실구매 체감 단가 · 무료배송 채움 가이드</span><h2 class="ck-title" id="unitCostTitle">배송비까지 넣은 1개 단가로 비교해요</h2></div>
@@ -1678,6 +1758,27 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
           <p class="un-note">구성 수량(예: 12병)을 입력한 판매처만 단가를 계산해요 · 배송비·쿠폰은 이 화면의 수량 기준이에요.</p>
           <button type="button" class="ck-copy" id="btnCopyUnit" aria-label="실구매 단가·무료배송 가이드 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>단가 가이드 복사</button>
         </div>
+      </section>
+
+      <section class="card calc-card hidden" id="calcCard" aria-labelledby="calcTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">단위당 자동 계산 도우미</span><h2 class="ck-title" id="calcTitle">100g당 · 100ml당 · 1개당으로 바로 비교해요</h2></div>
+          <span class="ck-progress" id="calcTag">100ml당</span>
+        </div>
+        <div class="calc-inputs">
+          <label class="calc-field"><span class="cmp-sel-cap">가격 (원 · 선택)</span>
+            <input type="number" id="calcPrice" class="input" inputmode="numeric" min="0" step="100" placeholder="예: 12800" aria-label="계산할 가격 (원)" autocomplete="off"></label>
+          <label class="calc-field"><span class="cmp-sel-cap">용량 · 무게 · 개수</span>
+            <input type="number" id="calcAmount" class="input" inputmode="decimal" min="0" step="any" placeholder="예: 2000" aria-label="용량·무게·개수" autocomplete="off"></label>
+          <label class="calc-field calc-unit"><span class="cmp-sel-cap">단위</span>
+            <select id="calcUnit" class="input" aria-label="단위 선택">
+              <option value="ml">ml (밀리리터)</option><option value="l">L (리터)</option><option value="g">g (그램)</option><option value="kg">kg (킬로그램)</option><option value="ea">개 (개수)</option>
+            </select></label>
+        </div>
+        <div class="calc-result" id="calcResult" aria-live="polite"></div>
+        <div class="calc-sub-title">현재 비교 목록에 바로 반영</div>
+        <div class="calc-compare" id="calcCompare" role="group" aria-label="현재 판매처 단위당 가격 비교"></div>
+        <p class="un-note calc-note" id="calcNote">용량·무게·개수를 입력하면 현재 판매처 결제액을 같은 단위로 환산해 바로 비교해요 · 입력값은 이 브라우저에만 저장돼요.</p>
       </section>
 
       <section class="card">
@@ -1794,6 +1895,26 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
         <div class="bn-sum" id="bundleSummary" aria-live="polite"></div>
         <div class="ck-foot">
           <button type="button" class="ck-copy" id="btnCopyBundle" aria-label="묶음 합산 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>묶음 합산 요약 복사</button>
+        </div>
+      </section>
+      <section class="card split-card hidden" id="splitCard" aria-labelledby="splitTitle">
+        <div class="ck-head">
+          <div><span class="ck-cap">묶음 구매 최적 분할 비교</span><h2 class="ck-title" id="splitTitle">한 곳에서 사기 vs 나눠 사기</h2></div>
+          <span class="ck-progress" id="splitBadge">분할 이득 없음</span>
+        </div>
+        <div class="sp-qty-row">
+          <span class="sp-qty-label">총 구매 수량</span>
+          <div class="sp-step">
+            <button type="button" class="bn-step" id="splitMinus" aria-label="총 구매 수량 1개 줄이기">−</button>
+            <span class="bn-qv" id="splitQtyVal" aria-live="polite">2개</span>
+            <button type="button" class="bn-step" id="splitPlus" aria-label="총 구매 수량 1개 늘리기">+</button>
+          </div>
+        </div>
+        <div class="sp-cols" id="splitCompare" aria-live="polite"></div>
+        <div class="sp-plan" id="splitPlan"></div>
+        <div class="ck-foot">
+          <p class="un-note" id="splitNote">배송비·조건부 무료배송·쿠폰·도서산간 추가비를 모두 합산한 실제 결제 총액이에요 · 쿠폰은 판매처당 1회 적용 기준이에요.</p>
+          <button type="button" class="ck-copy" id="btnCopySplit" aria-label="최적 분할 구매 요약 복사"><svg class="glyph" aria-hidden="true"><use href="#glyph-copy"></use></svg>분할 비교 복사</button>
         </div>
       </section>
     </div>
@@ -3559,6 +3680,9 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       if (hi0) hi0.classList.add('hidden');
       renderTarget(null, null);
       renderBundle(null, null);
+      renderGoalSummary(null, null);
+      renderCalc(null, null);
+      renderSplit(null, null);
       document.getElementById('btnShare').classList.add('hidden');
       document.getElementById('btnSaveShared').classList.add('hidden');
       document.getElementById('btnAddOffer').classList.remove('hidden');
@@ -3612,6 +3736,9 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
     renderBundle(prod, enriched);
     renderUnitCost(prod, enriched);
     renderHist(prod, enriched);
+    renderGoalSummary(prod, enriched);
+    renderCalc(prod, enriched);
+    renderSplit(prod, enriched);
 
     if (enriched.length === 0) {
       if (isPreview) {
@@ -4118,6 +4245,349 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   }
 
   /* Bind events */
+
+  /* =========================================================
+     10차(v9): 단위당 자동 계산 도우미(lp:calc) · 묶음 최적 분할 비교(lp:split) ·
+               목표가 도달/절약 요약 카드 (한 탭 복사)
+     ========================================================= */
+
+  const CALC_UNITS = ['ml', 'l', 'g', 'kg', 'ea'];
+  let calcState = { price: 0, amount: 0, unit: 'ml' };
+
+  function sanitizeCalc(v) {
+    const out = { price: 0, amount: 0, unit: 'ml' };
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return out;
+    const p = Number(v.price);
+    if (typeof v.price === 'number' && isFinite(p) && p >= 0 && p <= 1000000000) out.price = Math.round(p);
+    const a = Number(v.amount);
+    if (typeof v.amount === 'number' && isFinite(a) && a >= 0 && a <= 1000000000) out.amount = Math.round(a * 1000) / 1000;
+    if (typeof v.unit === 'string' && CALC_UNITS.indexOf(v.unit) >= 0) out.unit = v.unit;
+    return out;
+  }
+  function loadCalc() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:calc'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    calcState = sanitizeCalc(parsed);
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(calcState); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:calc', JSON.stringify(calcState)); } catch (e4) {} }
+  }
+  function saveCalc() {
+    try { localStorage.setItem('lp:calc', JSON.stringify(sanitizeCalc(calcState))); } catch (e) {}
+  }
+  function calcUnitText(u) { return u === 'ea' ? '개' : (u === 'l' ? 'L' : u); }
+  function calcBasisOf(unit) {
+    if (unit === 'g' || unit === 'kg') return { label: '100g당', short: '/100g', baseLabel: '1g당', per: 100, factor: unit === 'kg' ? 1000 : 1 };
+    if (unit === 'ml' || unit === 'l') return { label: '100ml당', short: '/100ml', baseLabel: '1ml당', per: 100, factor: unit === 'l' ? 1000 : 1 };
+    return { label: '1개당', short: '/1개', baseLabel: '1개당', per: 1, factor: 1 };
+  }
+  function fmtCalcPrice(n) {
+    if (n === null || n === undefined || !isFinite(n)) return '-';
+    const r = Math.round(n * 100) / 100;
+    const parts = String(r).split('.');
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.') + '원';
+  }
+  function parseCalcInputNum(raw) {
+    const str = String(raw == null ? '' : raw).trim();
+    if (!str) return 0;
+    const n = Number(str);
+    if (!isFinite(n) || n <= 0) return 0;
+    if (n > 1000000000) return 1000000000;
+    return n;
+  }
+  function onCalcInput(e) {
+    const id = e && e.target ? e.target.id : '';
+    if (id === 'calcPrice') {
+      calcState.price = Math.round(parseCalcInputNum(e.target.value));
+    } else if (id === 'calcAmount') {
+      calcState.amount = Math.round(parseCalcInputNum(e.target.value) * 1000) / 1000;
+    } else if (id === 'calcUnit') {
+      if (CALC_UNITS.indexOf(e.target.value) >= 0) calcState.unit = e.target.value;
+    }
+    saveCalc();
+    const prod = getViewProduct();
+    if (prod) renderCalc(prod, sortedOffers(prod));
+  }
+  function calcFigures(prod, enriched) {
+    const unit = calcState.unit;
+    const b = calcBasisOf(unit);
+    const price = calcState.price > 0 ? calcState.price : 0;
+    const amount = calcState.amount > 0 ? calcState.amount : 0;
+    const baseAmount = amount * b.factor;
+    let minePer = null, mineBase = null;
+    if (price > 0 && baseAmount > 0) { mineBase = price / baseAmount; minePer = mineBase * b.per; }
+    const offers = [];
+    if (prod && enriched && baseAmount > 0) {
+      const qty = Math.max(1, Number(prod.qty) || 1);
+      const totalBase = baseAmount * qty;
+      for (let i = 0; i < enriched.length; i++) {
+        const per = enriched[i].calc.total / totalBase * b.per;
+        offers.push({ entry: enriched[i], per: per });
+      }
+    }
+    return { unit: unit, basis: b, price: price, amount: amount, baseAmount: baseAmount, minePer: minePer, mineBase: mineBase, offers: offers };
+  }
+  function renderCalc(prod, enriched) {
+    const card = document.getElementById('calcCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const f = calcFigures(prod, enriched);
+    const tag = document.getElementById('calcTag');
+    if (tag) tag.textContent = f.basis.label;
+    const pEl = document.getElementById('calcPrice'), aEl = document.getElementById('calcAmount'), uEl = document.getElementById('calcUnit');
+    if (pEl && document.activeElement !== pEl) pEl.value = calcState.price > 0 ? String(calcState.price) : '';
+    if (aEl && document.activeElement !== aEl) aEl.value = calcState.amount > 0 ? String(calcState.amount) : '';
+    if (uEl && uEl.value !== calcState.unit) uEl.value = calcState.unit;
+    const resultEl = document.getElementById('calcResult');
+    const noteEl = document.getElementById('calcNote');
+    const cmpEl = document.getElementById('calcCompare');
+    let rows = [];
+    if (f.offers.length || f.minePer !== null) {
+      rows = f.offers.map(function(o) {
+        return { name: o.entry.offer.mall || '판매처', per: o.per, sub: '총 ' + fmtWon(o.entry.calc.total) + '원' + (prod.qty > 1 ? (' · ' + prod.qty + '개 기준') : ''), mine: false };
+      });
+      if (f.minePer !== null) rows.push({ name: '내 입력', per: f.minePer, sub: fmtWon(f.price) + '원 ÷ ' + f.amount + calcUnitText(f.unit), mine: true });
+      rows.sort(function(a, b) { return (a.per - b.per) || (a.mine ? -1 : 1); });
+    }
+    if (resultEl) {
+      if (f.amount <= 0) {
+        resultEl.innerHTML = '<p class="calc-empty">용량·무게·개수(예: 2000ml, 12개)를 입력하면 ' + escapeHtml(f.basis.label) + ' 가격을 계산하고, 현재 판매처 ' + enriched.length + '곳을 같은 단위로 환산해 바로 비교해요.</p>';
+      } else if (f.minePer === null) {
+        resultEl.innerHTML = '<p class="calc-empty">가격을 입력하면 ' + escapeHtml(f.amount + calcUnitText(f.unit)) + ' 기준 ' + escapeHtml(f.basis.label) + ' 가격을 계산해요. 아래에는 현재 판매처를 같은 수량으로 환산한 결과가 바로 반영돼요.</p>';
+      } else {
+        resultEl.innerHTML = '<div class="calc-primary"><span class="calc-primary-cap">내 입력 기준 · ' + escapeHtml(f.basis.label) + '</span>' +
+          '<b class="calc-big">' + fmtCalcPrice(f.minePer) + '<small>/' + escapeHtml(f.basis.label) + '</small></b>' +
+          '<span class="calc-sub">입력 ' + fmtWon(f.price) + '원 ÷ ' + escapeHtml(f.amount + calcUnitText(f.unit)) + ' = ' + escapeHtml(f.basis.baseLabel) + ' ' + fmtCalcPrice(f.mineBase) + '</span></div>';
+      }
+    }
+    if (cmpEl) {
+      let html = '';
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        html += '<div class="cc-row' + (i === 0 ? ' best' : '') + (r.mine ? ' mine' : '') + '">' +
+          '<span class="cc-rank">' + (i + 1) + '위</span>' +
+          '<span class="cc-main"><span class="cc-name">' + escapeHtml(r.name) + (i === 0 ? '<span class="cc-best">단위당 최저</span>' : '') + '</span>' +
+          '<span class="cc-sub">' + escapeHtml(r.sub) + '</span></span>' +
+          '<span class="cc-right"><b class="cc-val">' + fmtCalcPrice(r.per) + '</b><span class="cc-unit">' + escapeHtml(f.basis.label) + '</span></span></div>';
+      }
+      cmpEl.innerHTML = html;
+    }
+    if (noteEl) {
+      if (!rows.length) {
+        noteEl.textContent = '용량·무게·개수를 입력하면 현재 판매처 결제액을 같은 단위로 환산해 바로 비교해요 · 입력값은 이 브라우저에만 저장돼요.';
+      } else {
+        const mineIdx = rows.findIndex(function(r) { return r.mine; });
+        if (mineIdx >= 0) {
+          const top = rows[0];
+          let msg;
+          if (mineIdx === 0) {
+            msg = '내 입력이 현재 판매처 ' + f.offers.length + '곳 중 가장 저렴해요 · ' + f.basis.label + ' ' + fmtCalcPrice(top.per);
+          } else {
+            msg = '내 입력은 현재 판매처 ' + f.offers.length + '곳과 비교해 ' + (mineIdx + 1) + '위예요 · 1위 ' + top.name + ' ' + fmtCalcPrice(top.per) + ' (' + f.basis.label + ')보다 ' + fmtCalcPrice(rows[mineIdx].per - top.per) + ' 비싸요';
+          }
+          noteEl.textContent = msg;
+        } else {
+          noteEl.textContent = '현재 판매처 ' + rows.length + '곳을 ' + f.amount + calcUnitText(f.unit) + ' 기준으로 환산했어요 · 최저 ' + rows[0].name + ' ' + fmtCalcPrice(rows[0].per) + ' (' + f.basis.label + ') · 입력값은 이 브라우저에만 저장돼요.';
+        }
+      }
+    }
+  }
+
+  const SPLIT_MIN = 2, SPLIT_MAX = 30;
+  let splitQty = 2;
+
+  function sanitizeSplit(v) {
+    let q = SPLIT_MIN;
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      const n = Number(v.qty);
+      if (Number.isInteger(n) && n >= SPLIT_MIN && n <= SPLIT_MAX) q = n;
+    }
+    return { qty: q };
+  }
+  function loadSplit() {
+    let raw = null, parsed = null;
+    try { raw = localStorage.getItem('lp:split'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e2) { parsed = null; } }
+    const st = sanitizeSplit(parsed);
+    splitQty = st.qty;
+    let same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(st); } catch (e3) { same = false; }
+    if (!same) { try { localStorage.setItem('lp:split', JSON.stringify(st)); } catch (e4) {} }
+  }
+  function saveSplit() {
+    try { localStorage.setItem('lp:split', JSON.stringify({ qty: splitQty })); } catch (e) {}
+  }
+  function changeSplitQty(delta) {
+    const next = Math.max(SPLIT_MIN, Math.min(SPLIT_MAX, splitQty + delta));
+    if (next === splitQty) return;
+    splitQty = next;
+    saveSplit();
+    render();
+  }
+  function splitCalc(prod, enriched, N) {
+    const n = Math.max(SPLIT_MIN, Math.min(SPLIT_MAX, Math.round(Number(N) || SPLIT_MIN)));
+    let bestSingle = null;
+    for (let i = 0; i < enriched.length; i++) {
+      const o = enriched[i].offer;
+      const c = calcOffer(o, n, prod.island);
+      if (!bestSingle || c.total < bestSingle.total) bestSingle = { entry: enriched[i], calc: c, total: c.total };
+    }
+    const INF = Infinity;
+    let dp = new Array(n + 1).fill(INF);
+    dp[0] = 0;
+    const choices = [];
+    for (let i = 0; i < enriched.length; i++) {
+      const o = enriched[i].offer;
+      const opts = new Array(n + 1);
+      for (let x = 0; x <= n; x++) opts[x] = x === 0 ? 0 : calcOffer(o, x, prod.island).total;
+      const ndp = new Array(n + 1).fill(INF);
+      const ch = new Array(n + 1).fill(0);
+      for (let have = 0; have <= n; have++) {
+        if (dp[have] === INF) continue;
+        for (let x = 0; have + x <= n; x++) {
+          const cost = dp[have] + opts[x];
+          if (cost < ndp[have + x] - 1e-9) { ndp[have + x] = cost; ch[have + x] = x; }
+        }
+      }
+      dp = ndp;
+      choices.push(ch);
+    }
+    const alloc = new Array(enriched.length).fill(0);
+    let rem = n;
+    for (let i = enriched.length - 1; i >= 0; i--) {
+      const x = choices[i][rem];
+      alloc[i] = x;
+      rem -= x;
+    }
+    const parts = [];
+    let splitTotal = 0;
+    for (let i = 0; i < enriched.length; i++) {
+      if (alloc[i] > 0) {
+        const o = enriched[i].offer;
+        const c = calcOffer(o, alloc[i], prod.island);
+        parts.push({ offer: o, qty: alloc[i], calc: c });
+        splitTotal += c.total;
+      }
+    }
+    return { n: n, bestSingle: bestSingle, splitTotal: splitTotal, parts: parts, saved: Math.max(0, bestSingle.total - splitTotal) };
+  }
+  function renderSplit(prod, enriched) {
+    const card = document.getElementById('splitCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const r = splitCalc(prod, enriched, splitQty);
+    const qv = document.getElementById('splitQtyVal');
+    if (qv) qv.textContent = r.n + '개';
+    const badge = document.getElementById('splitBadge');
+    if (badge) badge.textContent = r.saved > 0 ? ('절약 ' + fmtWon(r.saved) + '원') : '분할 이득 없음';
+    const minus = document.getElementById('splitMinus'), plus = document.getElementById('splitPlus');
+    if (minus) minus.disabled = r.n <= SPLIT_MIN;
+    if (plus) plus.disabled = r.n >= SPLIT_MAX;
+    const singleMall = r.bestSingle.entry.offer.mall || '판매처';
+    const partsNames = r.parts.map(function(p) { return (p.offer.mall || '판매처') + ' ' + p.qty + '개'; }).join(' + ');
+    const cmp = document.getElementById('splitCompare');
+    if (cmp) {
+      const singleSub = buildBreakdown(r.bestSingle.entry.offer, r.bestSingle.calc, r.n) + ' → ' + fmtWon(r.bestSingle.total) + '원';
+      let splitSub;
+      if (r.saved > 0) splitSub = '한 곳에서 사는 것보다 ' + fmtWon(r.saved) + '원 절약';
+      else if (r.parts.length <= 1) splitSub = '한 곳에서 사는 것이 가장 저렴해요';
+      else splitSub = '한 곳에서 사는 것과 같은 금액이에요';
+      cmp.innerHTML = '<div class="sp-col"><span class="sp-cap">한 곳에서 사기</span><b class="sp-place">' + escapeHtml(singleMall) + '</b><span class="sp-total">' + fmtWon(r.bestSingle.total) + '원</span><span class="sp-sub">' + escapeHtml(singleSub) + '</span></div>' +
+        '<div class="sp-col' + (r.saved > 0 ? ' win' : '') + '"><span class="sp-cap">최저가 나눠 사기</span><b class="sp-place">' + escapeHtml(partsNames || singleMall) + '</b><span class="sp-total">' + fmtWon(r.splitTotal) + '원</span><span class="sp-sub">' + escapeHtml(splitSub) + '</span></div>';
+    }
+    const planEl = document.getElementById('splitPlan');
+    if (planEl) {
+      let html = '<div class="sp-plan-title">최적 분배 내역 · 총 ' + r.n + '개 · 배송비·쿠폰 합산</div>';
+      for (let i = 0; i < r.parts.length; i++) {
+        const p = r.parts[i];
+        html += '<div class="sp-plan-row"><span class="sp-plan-mall">' + escapeHtml(p.offer.mall || '판매처') + '</span><span class="sp-plan-calc">' + p.qty + '개 · ' + escapeHtml(buildBreakdown(p.offer, p.calc, p.qty)) + ' → ' + fmtWon(p.calc.total) + '원</span></div>';
+      }
+      if (r.parts.length === 1) html += '<p class="sp-plan-note">현재 조건에서는 한 곳에서 한 번에 사는 것이 가장 저렴해요.</p>';
+      else html += '<p class="sp-plan-note">' + r.parts.length + '곳으로 나누면 배송비·쿠폰을 합산해도 ' + (r.saved > 0 ? fmtWon(r.saved) + '원 더 저렴해요.' : '차이가 없어요.') + '</p>';
+      planEl.innerHTML = html;
+    }
+  }
+  function buildSplitText(prod, enriched) {
+    const r = splitCalc(prod, enriched, splitQty);
+    const lines = ['[최저가 배송비 비교 · 최적 분할 비교] ' + prod.name + ' · 총 ' + r.n + '개'];
+    lines.push('• 한 곳에서 사기: ' + (r.bestSingle.entry.offer.mall || '판매처') + ' ' + fmtWon(r.bestSingle.total) + '원');
+    lines.push('• 최저가 나눠 사기: ' + r.parts.map(function(p) { return (p.offer.mall || '판매처') + ' ' + p.qty + '개(' + fmtWon(p.calc.total) + '원)'; }).join(' + ') + ' = ' + fmtWon(r.splitTotal) + '원');
+    lines.push(r.saved > 0 ? ('최적 분할로 ' + fmtWon(r.saved) + '원 절약 · 배송비·조건부 무료배송·쿠폰·도서산간 합산 총액') : '한 곳에서 사는 것이 가장 저렴해요 (배송비·쿠폰 합산 총액)');
+    if (prod.island) lines.push('제주·도서산간 배송비 포함');
+    return lines.join('\n');
+  }
+
+  function goalSummaryFigures(prod, enriched) {
+    const best = enriched[0];
+    const bestTotal = best.calc.total;
+    let worst = best;
+    for (let i = 1; i < enriched.length; i++) { if (enriched[i].calc.total > worst.calc.total) worst = enriched[i]; }
+    const worstTotal = worst.calc.total;
+    const savedWorst = Math.max(0, worstTotal - bestTotal);
+    const second = enriched.length >= 2 ? enriched[1] : null;
+    const savedSecond = second ? Math.max(0, second.calc.total - bestTotal) : 0;
+    const hasTarget = targetAmount > 0;
+    let hits = 0;
+    if (hasTarget) { for (let i = 0; i < enriched.length; i++) { if (enriched[i].calc.total <= targetAmount) hits++; } }
+    const hit = hasTarget && bestTotal <= targetAmount;
+    const gap = hasTarget ? targetAmount - bestTotal : 0;
+    return { best: best, worst: worst, bestTotal: bestTotal, worstTotal: worstTotal, savedWorst: savedWorst, second: second, savedSecond: savedSecond, hasTarget: hasTarget, hits: hits, hit: hit, gap: gap };
+  }
+  function goalSummaryText(prod, enriched) {
+    if (!enriched || !enriched.length) return '';
+    const f = goalSummaryFigures(prod, enriched);
+    const bestMall = f.best.offer.mall || '판매처';
+    const lines = ['[최저가 배송비 비교 · 목표가·절약 요약] ' + prod.name + ' · ' + prod.qty + '개 기준'];
+    let first = '• 1위 ' + bestMall + ' ' + fmtWon(f.bestTotal) + '원';
+    if (f.best.calc.perUnit !== null) first += ' (' + f.best.calc.unitLabel + '당 ' + fmtWon(f.best.calc.perUnit) + '원)';
+    lines.push(first);
+    if (f.hasTarget) {
+      if (f.hit) lines.push('• 목표 ' + fmtWon(targetAmount) + '원 → 🎯 목표가 달성! 목표보다 ' + fmtWon(f.gap) + '원 저렴 · 판매처 ' + enriched.length + '곳 중 ' + f.hits + '곳이 목표 이하');
+      else lines.push('• 목표 ' + fmtWon(targetAmount) + '원 → 목표보다 ' + fmtWon(-f.gap) + '원 비싸요 · 판매처 ' + enriched.length + '곳 중 ' + f.hits + '곳이 목표 이하');
+    } else {
+      lines.push('• 목표가 미설정');
+    }
+    if (f.savedWorst > 0) lines.push('• 최고가 ' + (f.worst.offer.mall || '판매처') + ' ' + fmtWon(f.worstTotal) + '원 대비 ' + fmtWon(f.savedWorst) + '원 절약');
+    else lines.push('• 최고가와 같은 금액이에요 (' + fmtWon(f.worstTotal) + '원)');
+    if (f.second) {
+      if (f.savedSecond > 0) lines.push('• 2위 ' + (f.second.offer.mall || '판매처') + ' ' + fmtWon(f.second.calc.total) + '원 대비 ' + fmtWon(f.savedSecond) + '원 절약');
+      else lines.push('• 2위 ' + (f.second.offer.mall || '판매처') + '와 같은 금액이에요');
+    }
+    if (prod.island) lines.push('제주·도서산간 배송비 포함');
+    return lines.join('\n');
+  }
+  function renderGoalSummary(prod, enriched) {
+    const card = document.getElementById('goalSumCard');
+    if (!card) return;
+    if (!prod || !enriched || !enriched.length) { card.classList.add('hidden'); return; }
+    card.classList.remove('hidden');
+    const f = goalSummaryFigures(prod, enriched);
+    card.classList.toggle('over', f.hasTarget && !f.hit);
+    const badge = document.getElementById('goalSumBadge');
+    if (badge) {
+      badge.className = f.hasTarget ? ('target-badge ' + (f.hit ? 'hit' : 'over')) : 'ck-progress';
+      badge.textContent = f.hasTarget ? (f.hit ? '🎯 목표가 달성!' : '목표 초과 +' + fmtWon(-f.gap) + '원') : '목표 미설정';
+    }
+    const body = document.getElementById('goalSumBody');
+    if (body) {
+      const bestMall = f.best.offer.mall || '판매처';
+      let html = '<div class="gs-hero"><span class="gs-cap">1위 · ' + escapeHtml(bestMall) + ' · ' + prod.qty + '개 기준</span><b class="gs-total">' + fmtWon(f.bestTotal) + '원</b></div>';
+      if (f.hasTarget) {
+        html += '<p class="gs-line' + (f.hit ? ' hit' : ' over') + '">' + (f.hit ? ('🎯 목표 ' + fmtWon(targetAmount) + '원보다 ' + fmtWon(f.gap) + '원 저렴해요 · ' + enriched.length + '곳 중 ' + f.hits + '곳이 목표 이하') : ('목표 ' + fmtWon(targetAmount) + '원보다 ' + fmtWon(-f.gap) + '원 비싸요 · ' + enriched.length + '곳 중 ' + f.hits + '곳이 목표 이하')) + '</p>';
+      } else {
+        html += '<p class="gs-line">목표가를 설정하면 달성 여부와 부족액을 함께 알려드려요.</p>';
+      }
+      html += '<div class="gs-mets"><div class="gs-met"><span class="gs-cap">최고가 대비 절약</span><b>' + (f.savedWorst > 0 ? (fmtWon(f.savedWorst) + '원') : '0원') + '</b></div>' +
+        '<div class="gs-met end"><span class="gs-cap">' + (f.second ? ('2위 ' + escapeHtml(f.second.offer.mall || '판매처') + ' 대비') : '판매처 수') + '</span><b>' + (f.second ? (fmtWon(f.savedSecond) + '원 절약') : (enriched.length + '곳')) + '</b></div></div>';
+      body.innerHTML = html;
+    }
+  }
+  window.__lpSplit = { splitCalc: splitCalc, calcFigures: calcFigures };
+
   function bindEvents() {
     setupMallChips();
 
@@ -4572,6 +5042,37 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
       });
     });
 
+    /* 10차(v9): 단위당 계산 도우미 · 최적 분할 비교 · 목표가/절약 요약 카드 */
+    ['calcPrice', 'calcAmount', 'calcUnit'].forEach(function(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener('input', onCalcInput);
+      el.addEventListener('change', onCalcInput);
+    });
+    const splitMinusBtn = document.getElementById('splitMinus');
+    if (splitMinusBtn) splitMinusBtn.addEventListener('click', function() { changeSplitQty(-1); });
+    const splitPlusBtn = document.getElementById('splitPlus');
+    if (splitPlusBtn) splitPlusBtn.addEventListener('click', function() { changeSplitQty(1); });
+    const btnCopySplitEl = document.getElementById('btnCopySplit');
+    if (btnCopySplitEl) btnCopySplitEl.addEventListener('click', function() {
+      const prod = getViewProduct();
+      if (!prod) return;
+      const enriched = sortedOffers(prod);
+      if (!enriched.length) { showToast('복사할 비교 결과가 없어요'); return; }
+      copyText(buildSplitText(prod, enriched)).then(function(ok) {
+        showToast(ok ? '최적 분할 비교를 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+      });
+    });
+    const btnCopyGoalSumEl = document.getElementById('btnCopyGoalSummary');
+    if (btnCopyGoalSumEl) btnCopyGoalSumEl.addEventListener('click', function() {
+      const prod = getViewProduct();
+      if (!prod) return;
+      const enriched = sortedOffers(prod);
+      if (!enriched.length) { showToast('복사할 비교 결과가 없어요'); return; }
+      copyText(goalSummaryText(prod, enriched)).then(function(ok) {
+        showToast(ok ? '목표가·절약 요약을 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+      });
+    });
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') closeAllSheets();
     });
@@ -4828,6 +5329,8 @@ input[aria-invalid="true"]:focus { box-shadow: 0 0 0 2px var(--red); }
   loadTarget();
   loadBundle();
   loadHist();
+  loadCalc();
+  loadSplit();
   bindEvents();
   applySharedFromHash(true);
   render();

@@ -1545,6 +1545,70 @@ button { font-family: inherit; color: inherit; }
   }
 }
 /* ===== 13차 HANSU-GO v10 END ===== */
+/* ===== 14차(v11) 한수 · 정통 바둑 — 오늘의 챌린지 · 입문 가이드 · 기력 추천 · 형세 추이 ===== */
+.dc-card {
+  margin: 0 0 10px; padding: 11px 12px 10px; border-radius: 15px;
+  border: 1px solid rgba(233, 201, 140, .55);
+  background: linear-gradient(180deg, rgba(34, 28, 16, .95), rgba(14, 12, 8, .96));
+  box-shadow: inset 0 1px 0 rgba(255, 236, 190, .16), 0 4px 14px rgba(0, 0, 0, .4);
+}
+.dc-card.done { border-color: rgba(125, 255, 176, .55); background: linear-gradient(180deg, rgba(20, 40, 28, .95), rgba(8, 18, 12, .96)); }
+.dc-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.dc-badge { font-size: 12px; font-weight: 700; color: #ffe2a6; letter-spacing: .02em; }
+.dc-streak { font-size: 11.5px; font-weight: 700; color: #ffd23f; white-space: nowrap; }
+.dc-card.done .dc-streak { color: #8dffc0; }
+.dc-body { display: flex; align-items: center; gap: 9px; }
+.dc-num { flex: 0 0 auto; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 10px; font-family: "JetBrains Mono", monospace; font-size: 14px; font-weight: 700; color: #2a1602; background: linear-gradient(180deg, #ffe98a, #d9a94e); }
+.dc-txt { min-width: 0; flex: 1 1 auto; display: flex; flex-direction: column; gap: 2px; }
+.dc-txt b { font-size: 13px; color: #fff3d6; }
+.dc-txt small { font-size: 11px; color: #c8b998; line-height: 1.35; }
+.dc-go { flex: 0 0 auto; min-height: 40px; padding: 0 12px; border-radius: 11px; font-family: "Galmuri11", monospace; font-size: 12.5px; font-weight: 700; color: #2a1602; border: 1px solid #ffe9a0; background: linear-gradient(180deg, #ffe98a, #e2a83a); }
+.dc-go:active { transform: translateY(1px); }
+.dc-card.done .dc-go { color: #c8f2d8; border-color: rgba(141, 255, 192, .5); background: rgba(16, 40, 28, .9); }
+.dc-note { margin: 7px 0 0; font-size: 10.5px; line-height: 1.45; color: #a99b84; }
+
+.guide-card { padding: 11px 12px 12px; }
+.guide-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.guide-title { margin: 0; font-family: "Galmuri11", monospace; font-size: 14px; font-weight: 400; color: #ffe2bd; }
+.guide-sub { font-size: 10.5px; color: #a99b84; white-space: nowrap; }
+.guide-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 9px; }
+.guide-tab { min-height: 38px; padding: 4px 2px; border-radius: 10px; font-family: "Galmuri11", monospace; font-size: 12px; color: #cdbfae; background: #1a1520; border: 1px solid rgba(233, 201, 140, .22); }
+.guide-tab.on { color: #2a1602; font-weight: 700; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.guide-tab:active { transform: translateY(1px); }
+.guide-body { display: flex; align-items: center; gap: 10px; }
+.guide-fig { flex: 0 0 auto; line-height: 0; }
+.guide-svg { display: block; width: 132px; height: 132px; border-radius: 10px; box-shadow: 0 3px 10px rgba(0, 0, 0, .45); }
+.guide-copy { min-width: 0; flex: 1 1 auto; }
+.guide-copy b { display: block; font-size: 12.5px; color: #fff3d6; margin-bottom: 4px; }
+.guide-copy p { margin: 0 0 5px; font-size: 11.5px; line-height: 1.5; color: #d7cbb4; }
+.guide-copy .guide-tip { color: #ffe2a6; font-size: 11px; margin: 0; }
+@media (max-width: 340px) {
+  .guide-body { flex-direction: column; align-items: stretch; }
+  .guide-fig { display: flex; justify-content: center; }
+}
+
+.ai-rec { margin: 8px 0 2px; padding: 9px 10px; border-radius: 12px; border: 1px solid rgba(233, 201, 140, .42); background: linear-gradient(180deg, rgba(30, 24, 14, .9), rgba(12, 10, 7, .92)); }
+.ai-rec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.ai-rec-head span { font-size: 11.5px; color: #ffe2a6; font-weight: 700; }
+.ai-rec-head b { font-size: 12.5px; color: #fff3d6; }
+.ai-rec-reason { margin: 0 0 6px; font-size: 11.5px; line-height: 1.45; color: #d7cbb4; }
+.ai-rec-row { display: flex; }
+.ai-rec-btn { flex: 1 1 auto; min-height: 40px; border-radius: 10px; font-family: "Galmuri11", monospace; font-size: 12px; color: #ffe9bd; background: #1a1520; border: 1px solid rgba(233, 201, 140, .38); }
+.ai-rec-btn.on { color: #2a1602; font-weight: 700; background: linear-gradient(180deg, #ffe98a, #e2a83a); border-color: #ffe9a0; }
+.ai-rec-note { margin: 6px 0 0; font-size: 10.5px; line-height: 1.45; color: #a99b84; }
+.ai-rec .switch-row { margin-top: 6px; padding: 0; border: 0; background: none; }
+
+.trend-toggle { flex: 0 0 auto; min-height: 28px; padding: 2px 8px; border-radius: 999px; font-family: "Galmuri11", monospace; font-size: 10px; font-weight: 700; color: #bfb39b; background: #14110d; border: 1px solid rgba(233, 201, 140, .3); }
+.trend-toggle.on { color: #2a1602; background: linear-gradient(180deg, #ffe98a, #d9a94e); border-color: #ffe9a0; }
+.trend-box { margin: 4px 0 0; padding: 4px; border-radius: 10px; border: 1px solid rgba(233, 201, 140, .3); background: rgba(10, 12, 20, .9); }
+.trend-cv { display: block; width: 100%; height: 48px; }
+
+.solved-challenge { margin: 8px 0 2px; padding: 6px 8px; border-radius: 10px; border: 1px solid rgba(125, 255, 176, .5); background: rgba(14, 40, 28, .78); font-size: 12px; font-weight: 700; color: #a8ffd0; text-align: center; }
+.dc-chip { display: inline-block; margin-left: 4px; padding: 2px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 700; color: #2a1602; background: linear-gradient(180deg, #ffe98a, #d9a94e); }
+.result-rec { margin: 8px 0 2px; padding: 7px 8px; border-radius: 10px; border: 1px solid rgba(233, 201, 140, .42); background: rgba(30, 24, 14, .8); font-size: 11.5px; line-height: 1.45; color: #d7cbb4; }
+.result-rec b { color: #fff3d6; }
+.result-rec em { font-style: normal; color: #8dffc0; font-weight: 700; }
+/* ===== 14차(v11) END ===== */
 </style>
 </head>
 <body>
@@ -2383,12 +2447,14 @@ button { font-family: inherit; color: inherit; }
   // ─────────────────────────────── 설정 · 지갑 · 상점 (가상)
   var KEYS = {
     settings: 'hs:settings', wallet: 'hs:wallet', save: 'hs:save',
-    games: 'hs:games', puzzles: 'hs:puzzles', stats: 'hs:stats', favs: 'hs:favs'
+    games: 'hs:games', puzzles: 'hs:puzzles', stats: 'hs:stats', favs: 'hs:favs',
+    /* 14차(v11): 오늘의 사활 챌린지 스트릭 */
+    challenge: 'hs:challenge'
   };
 
   function defaultSettings() {
     /* 13차(v10): recent = 최근 3수 순서 강조 토글 (기존 키는 그대로) */
-    return { sound: true, coords: true, confirm: true, numbers: false, recent: true, boardSkin: 'kaya', stoneSkin: 'classic' };
+    return { sound: true, coords: true, confirm: true, numbers: false, recent: true, trend: false, autoLevel: true, boardSkin: 'kaya', stoneSkin: 'classic' };
   }
 
   function defaultWallet() {
@@ -2594,7 +2660,7 @@ button { font-family: inherit; color: inherit; }
     if (!s || typeof s !== 'object' || Array.isArray(s)) return d;
     for (var k in d) if (s[k] === undefined) s[k] = d[k];
     /* 손상된 불리언·미지의 스킨은 기본값으로 되돌린다 */
-    var bools = ['sound', 'coords', 'confirm', 'numbers', 'recent'];
+    var bools = ['sound', 'coords', 'confirm', 'numbers', 'recent', 'trend', 'autoLevel'];
     for (var i = 0; i < bools.length; i++) {
       if (typeof s[bools[i]] !== 'boolean') s[bools[i]] = d[bools[i]];
     }
@@ -2809,6 +2875,117 @@ button { font-family: inherit; color: inherit; }
     return g;
   }
 
+  /* ============================================================
+     14차(v11): 오늘의 사활 챌린지 · AI 기력 추천 (순수 로직)
+     ============================================================ */
+  function dayNumKey(key) {
+    var p = String(key).split('-');
+    if (p.length !== 3) return NaN;
+    return Math.floor(Date.UTC(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)) / 86400000);
+  }
+  /* 날짜 기반 고정 1문제 — 같은 날이면 언제 열어도 같은 문제(날짜가 하루 넘어가면 다음 문제로 순환) */
+  function dailyPuzzleIndex(now) {
+    var pz = (global.HS && global.HS.PUZZLES) || [];
+    var n = pz.length || 1;
+    var d = dayNumKey(dayKey(now));
+    if (!isFinite(d)) d = 0;
+    return ((d % n) + n) % n;
+  }
+  function dailyPuzzleId(now) {
+    var pz = (global.HS && global.HS.PUZZLES) || [];
+    if (!pz.length) return null;
+    return pz[dailyPuzzleIndex(now)].id;
+  }
+  function defaultChallenge() { return { lastSolved: '', streak: 0, best: 0, total: 0 }; }
+  function loadChallenge() {
+    var c = readJSON(KEYS.challenge, null);
+    var out = defaultChallenge();
+    if (!c || typeof c !== 'object' || Array.isArray(c)) return out;
+    out.lastSolved = (typeof c.lastSolved === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(c.lastSolved)) ? c.lastSolved : '';
+    out.streak = (typeof c.streak === 'number' && isFinite(c.streak)) ? Math.max(0, Math.min(100000, Math.floor(c.streak))) : 0;
+    out.best = (typeof c.best === 'number' && isFinite(c.best)) ? Math.max(0, Math.min(100000, Math.floor(c.best))) : 0;
+    out.total = (typeof c.total === 'number' && isFinite(c.total)) ? Math.max(0, Math.min(1000000, Math.floor(c.total))) : 0;
+    if (out.best < out.streak) out.best = out.streak;
+    return out;
+  }
+  function saveChallenge(c) { return writeJSON(KEYS.challenge, c || defaultChallenge()); }
+  /* 연속 달성 스트릭: 오늘 이미 풀었으면 유지, 어제 풀었으면 오늘 이어서 +1, 아니면 오늘부터 1일차 */
+  function challengeStatus(ch, now) {
+    now = now || Date.now();
+    var today = dayKey(now);
+    var yesterday = dayKey(now - 86400000);
+    var c = ch || defaultChallenge();
+    var solvedToday = c.lastSolved === today;
+    var streak = (typeof c.streak === 'number' && isFinite(c.streak)) ? Math.max(0, Math.floor(c.streak)) : 0;
+    var alive = solvedToday || c.lastSolved === yesterday;
+    return {
+      today: today, solvedToday: solvedToday,
+      streak: alive ? streak : 0, alive: alive,
+      best: (typeof c.best === 'number' && isFinite(c.best)) ? Math.floor(c.best) : 0,
+      total: (typeof c.total === 'number' && isFinite(c.total)) ? Math.floor(c.total) : 0,
+      puzzleId: dailyPuzzleId(now)
+    };
+  }
+  function recordChallengeSolve(ch, now) {
+    now = now || Date.now();
+    var today = dayKey(now);
+    var yesterday = dayKey(now - 86400000);
+    var out = (ch && typeof ch === 'object' && !Array.isArray(ch)) ? ch : defaultChallenge();
+    if (typeof out.streak !== 'number' || !isFinite(out.streak)) out.streak = 0;
+    if (typeof out.best !== 'number' || !isFinite(out.best)) out.best = 0;
+    if (typeof out.total !== 'number' || !isFinite(out.total)) out.total = 0;
+    if (out.lastSolved === today) return { changed: false, streak: out.streak, best: out.best, alive: true };
+    var next = (out.lastSolved === yesterday) ? (out.streak + 1) : 1;
+    out.lastSolved = today;
+    out.streak = next;
+    out.best = Math.max(next, out.best);
+    out.total = out.total + 1;
+    return { changed: true, streak: out.streak, best: out.best, alive: true };
+  }
+  /* AI 기력 추천 — 난이도별 승률(hs:stats.byDiff)만 보고 투명한 규칙으로 추천한다.
+     · 2판 이상 둔 난이도 중 승률 55% 이상인 가장 높은 단계 → 한 단계 위 추천
+     · 3판 이상 둔 난이도 중 승률 30% 미만인 가장 높은 단계 → 한 단계 아래 추천
+     · 그 외에는 기본 중급(7급) 추천 */
+  function recommendDifficulty(stats) {
+    var n = AI_LEVELS.length;
+    var bd = (stats && stats.byDiff && typeof stats.byDiff === 'object') ? stats.byDiff : {};
+    function recOf(lv) {
+      var r = bd[String(lv)] || {};
+      var w = (typeof r.wins === 'number' && isFinite(r.wins)) ? r.wins : 0;
+      var l = (typeof r.losses === 'number' && isFinite(r.losses)) ? r.losses : 0;
+      var d = (typeof r.draws === 'number' && isFinite(r.draws)) ? r.draws : 0;
+      var p = w + l + d;
+      return { played: p, wins: w, rate: p > 0 ? (w / p) : 0 };
+    }
+    var top = null, i, r;
+    for (i = 1; i <= n; i++) {
+      r = recOf(i);
+      if (r.played >= 2 && r.rate >= 0.55) top = i;
+    }
+    if (top !== null) {
+      var tgt = Math.min(n, top + 1);
+      var lvT = aiLevel(tgt);
+      var rt = recOf(top);
+      return { level: tgt, basis: 'up', from: top, label: lvT.short + ' · ' + lvT.name,
+        reason: 'AI ' + aiLevel(top).short + ' ' + rt.played + '판 ' + rt.wins + '승(승률 ' + Math.round(rt.rate * 100) + '%) — ' + lvT.name + ' 추천' };
+    }
+    var low = null;
+    for (i = 2; i <= n; i++) {
+      r = recOf(i);
+      if (r.played >= 3 && r.rate < 0.30) low = i;
+    }
+    if (low !== null) {
+      var tgt2 = Math.max(1, low - 1);
+      var lvT2 = aiLevel(tgt2);
+      var rl = recOf(low);
+      return { level: tgt2, basis: 'down', from: low, label: lvT2.short + ' · ' + lvT2.name,
+        reason: 'AI ' + aiLevel(low).short + ' ' + rl.played + '판 ' + rl.wins + '승(승률 ' + Math.round(rl.rate * 100) + '%) — ' + lvT2.name + ' 추천' };
+    }
+    var lvD = aiLevel(3);
+    return { level: 3, basis: 'default', from: 0, label: lvD.short + ' · ' + lvD.name,
+      reason: '아직 표본이 2판 미만이라 기본 ' + lvD.short + '(' + lvD.name + ')부터 추천합니다' };
+  }
+
   // ─────────────────────────────── 내보내기
   global.HS = {
     LETTERS: LETTERS,
@@ -2866,6 +3043,14 @@ button { font-family: inherit; color: inherit; }
     loadSavedGame: loadSavedGame,
     archiveGame: archiveGame,
     replayPosition: replayPosition,
+    dayKey: dayKey,
+    dailyPuzzleIndex: dailyPuzzleIndex,
+    dailyPuzzleId: dailyPuzzleId,
+    loadChallenge: loadChallenge,
+    saveChallenge: saveChallenge,
+    challengeStatus: challengeStatus,
+    recordChallengeSolve: recordChallengeSolve,
+    recommendDifficulty: recommendDifficulty,
     readJSON: readJSON,
     writeJSON: writeJSON,
     removeKey: removeKey
@@ -4164,7 +4349,13 @@ button { font-family: inherit; color: inherit; }
     toast: null,
     toastTimer: null,
     delArm: null,
-    screenKey: ''
+    screenKey: '',
+    /* 14차(v11): 입문 가이드 탭 · 오늘의 챌린지 · 형세 추이 스파크라인 · AI 기력 추천 */
+    guideTab: 'liberty',
+    challenge: null,
+    dailySolved: null,
+    trend: [],
+    lastRec: null
   };
 
   function now() { return Date.now(); }
@@ -4213,6 +4404,8 @@ button { font-family: inherit; color: inherit; }
     state.games = HS.loadGames();
     state.favs = HS.loadFavs();
     state.savedGame = HS.loadSavedGame();
+    state.challenge = HS.loadChallenge();
+    state.trend = [];
     SFX.setEnabled(state.settings.sound);
   }
 
@@ -4269,6 +4462,174 @@ button { font-family: inherit; color: inherit; }
       '<span class="switch' + (on ? ' on' : '') + '"><span class="knob"></span></span></button>';
   }
 
+  // ─────────────────────────────── 14차(v11) 공용 조각: 오늘의 챌린지 · 입문 가이드 · 형세 추이
+  function dailyChallengeCardHtml() {
+    var st = HS.challengeStatus(state.challenge, now());
+    var p = null;
+    for (var i = 0; i < HS.PUZZLES.length; i++) if (HS.PUZZLES[i].id === st.puzzleId) p = HS.PUZZLES[i];
+    if (!p) return '';
+    var fire = st.alive ? '🔥' : '✨';
+    var sub = st.solvedToday ? ('오늘 완료 · 연속 ' + st.streak + '일' + (st.best > 1 ? ' · 최고 ' + st.best + '일' : ''))
+      : (st.alive ? ('연속 ' + st.streak + '일 · 오늘 풀면 ' + (st.streak + 1) + '일!') : '오늘부터 새 스트릭 시작');
+    return '<div class="dc-card' + (st.solvedToday ? ' done' : '') + '" id="dailyChallengeCard" aria-label="오늘의 사활 챌린지">' +
+      '<div class="dc-head"><span class="dc-badge">📅 오늘의 사활 챌린지</span><span class="dc-streak" id="dcStreak">' + fire + ' 연속 ' + st.streak + '일</span></div>' +
+      '<div class="dc-body"><span class="dc-num" aria-hidden="true">' + pad2(p.num) + '</span>' +
+      '<div class="dc-txt"><b>' + esc(p.title) + '</b><small>' + esc(p.theme) + ' · ' + stars(p.level) + ' · ' + sub + '</small></div>' +
+      '<button class="dc-go" type="button" data-act="open-puzzle" data-id="' + p.id + '" id="dcGoBtn">' + (st.solvedToday ? '다시 보기' : '오늘의 도전') + '</button></div>' +
+      '<p class="dc-note">매일 자정에 날짜에 맞는 고정 문제 1개가 열립니다. 오늘의 문제를 맞히면 연속 달성 스트릭이 이어집니다.</p></div>';
+  }
+
+  var GUIDE_TABS = [
+    { id: 'liberty', label: '활로', title: '활로 — 돌의 숨구멍', body: '돌에 맞닿은 빈 교점이 활로입니다. 이어 있는 돌은 한 덩어리로 활로를 함께 셉니다.', tip: '활로가 0이 되면 그 돌(무리)은 상대에게 따입니다.' },
+    { id: 'atari', label: '단수', title: '단수 — 활로가 하나 남음', body: '상대 돌의 활로를 하나만 남기고 막는 수가 단수입니다.', tip: '단수를 걸면 상대는 그 자리를 막거나 다른 곳으로 도망쳐야 합니다.' },
+    { id: 'ko', label: '패', title: '패 — 바로 되따내기 금지', body: '한 점을 따냈는데 따낸 돌도 활로가 하나뿐이면, 상대는 곧바로 되따낼 수 없습니다.', tip: '패가 난 뒤에는 다른 곳을 한 번 둔 뒤에 되따낼 수 있습니다.' },
+    { id: 'territory', label: '집 계산', title: '집 — 내 돌로 둘러싸인 빈 점', body: '내 돌로 완전히 둘러싸인 빈 점이 집입니다. 한국 룰은 집 + 사석 + 덤으로 승부합니다.', tip: '살아 있는 돌 1개 = 1집, 따낸 돌 1개 = 1집, 백은 덤 6.5집을 더합니다.' }
+  ];
+  function guideSvg(id) {
+    var N = 7, x0 = 14, stp = 20;
+    function gx(i) { return x0 + i * stp; }
+    var aria = id === 'liberty' ? '활로 그림: 흑 돌 하나에 네 곳의 활로' : id === 'atari' ? '단수 그림: 활로가 하나만 남은 백 돌' : id === 'ko' ? '패 그림: 바로 되따내기 금지' : '집 계산 그림: 네 곳의 흑 집';
+    var out = '<svg class="guide-svg" viewBox="0 0 148 148" width="148" height="148" role="img" aria-label="' + aria + '">';
+    out += '<rect x="0" y="0" width="148" height="148" rx="10" fill="#e2b46a"/>';
+    out += '<rect x="1" y="1" width="146" height="146" rx="9" fill="none" stroke="#8a5a26" stroke-opacity="0.5"/>';
+    for (var i = 0; i < N; i++) {
+      out += '<line x1="' + gx(0) + '" y1="' + gx(i) + '" x2="' + gx(N - 1) + '" y2="' + gx(i) + '" stroke="#6b4a24" stroke-width="1.2"/>';
+      out += '<line x1="' + gx(i) + '" y1="' + gx(0) + '" x2="' + gx(i) + '" y2="' + gx(N - 1) + '" stroke="#6b4a24" stroke-width="1.2"/>';
+    }
+    function stone(x, y, c) {
+      var fill = c === 1 ? '#1a1a22' : '#faf6ea', edge = c === 1 ? '#d9c08a' : '#7a5a2c';
+      return '<circle cx="' + gx(x) + '" cy="' + gx(y) + '" r="8.6" fill="' + fill + '" stroke="' + edge + '" stroke-width="1.3"/>' +
+        '<ellipse cx="' + (gx(x) - 2.6) + '" cy="' + (gx(y) - 2.8) + '" rx="2.6" ry="1.8" fill="#ffffff" fill-opacity="' + (c === 1 ? '0.26' : '0.85') + '"/>';
+    }
+    function dot(x, y, col, txt, txtCol) {
+      return '<circle cx="' + gx(x) + '" cy="' + gx(y) + '" r="6.2" fill="' + col + '" stroke="#2a1600" stroke-width="1"/>' +
+        (txt ? '<text x="' + gx(x) + '" y="' + (gx(y) + 3.1) + '" text-anchor="middle" font-size="8.5" font-weight="700" fill="' + (txtCol || '#ffffff') + '" font-family="Galmuri11, monospace">' + txt + '</text>' : '');
+    }
+    function ring(x, y, col) { return '<circle cx="' + gx(x) + '" cy="' + gx(y) + '" r="10.6" fill="none" stroke="' + col + '" stroke-width="2.2"/>'; }
+    function txt(x, y, s, col, size) {
+      return '<text x="' + gx(x) + '" y="' + gx(y) + '" text-anchor="middle" font-size="' + (size || 9) + '" font-weight="700" fill="' + (col || '#2a1600') + '" font-family="Galmuri11, monospace">' + s + '</text>';
+    }
+    if (id === 'liberty') {
+      out += stone(3, 3, 1);
+      out += dot(2, 3, '#1f8f52', '1'); out += dot(4, 3, '#1f8f52', '2'); out += dot(3, 2, '#1f8f52', '3'); out += dot(3, 4, '#1f8f52', '4');
+      out += txt(3, 6.55, '빈 점 4곳 = 활로 4개', '#2a1600', 8.2);
+    } else if (id === 'atari') {
+      out += stone(3, 3, 2);
+      out += stone(3, 2, 1); out += stone(2, 3, 1); out += stone(4, 3, 1);
+      out += ring(3, 4, '#c2202c'); out += dot(3, 4, '#c2202c', '!', '#ffffff');
+      out += txt(3, 6.55, '마지막 활로 하나 → 단수!', '#2a1600', 8.2);
+    } else if (id === 'ko') {
+      out += stone(3, 2, 1); out += stone(2, 3, 1);
+      out += stone(3, 3, 2); out += stone(2, 4, 2); out += stone(4, 4, 2); out += stone(3, 5, 2);
+      out += dot(3, 4, '#1a1a22', '1', '#ffe066'); out += ring(3, 3, '#c2202c');
+      out += txt(3, 3, '✕', '#c2202c', 10);
+      out += txt(3, 6.55, '1에 두면 따내지만 ✕로 바로 못 둠', '#2a1600', 7.6);
+    } else {
+      out += stone(2, 0, 1); out += stone(2, 1, 1); out += stone(2, 2, 1); out += stone(0, 2, 1); out += stone(1, 2, 1);
+      out += dot(0, 0, '#ffd23f', ''); out += dot(1, 0, '#ffd23f', ''); out += dot(0, 1, '#ffd23f', ''); out += dot(1, 1, '#ffd23f', '');
+      out += txt(3.3, 4.5, '빈 점 4곳 = 흑 집 4집', '#2a1600', 8.2);
+      out += txt(4.2, 1.9, '흑 벽', '#2a1600', 8);
+    }
+    return out + '</svg>';
+  }
+  function renderGuideCard() {
+    var t = state.guideTab || 'liberty';
+    var def = GUIDE_TABS[0];
+    for (var i = 0; i < GUIDE_TABS.length; i++) if (GUIDE_TABS[i].id === t) def = GUIDE_TABS[i];
+    t = def.id;
+    var h = '<div class="card guide-card" id="guideCard" aria-label="입문자 바둑 규칙·용어 가이드">' +
+      '<div class="guide-head"><h2 class="guide-title">📚 입문자 바둑 가이드</h2><span class="guide-sub">단수·활로·패·집 계산</span></div>' +
+      '<div class="guide-tabs" id="guideTabs" role="tablist" aria-label="가이드 주제">';
+    for (var j = 0; j < GUIDE_TABS.length; j++) {
+      var g = GUIDE_TABS[j]; var on = g.id === t;
+      h += '<button class="guide-tab' + (on ? ' on' : '') + '" type="button" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-act="guideTab" data-t="' + g.id + '" id="guideTab_' + g.id + '">' + g.label + '</button>';
+    }
+    h += '</div><div class="guide-body" id="guideBody" role="tabpanel" data-tab="' + t + '">' +
+      '<div class="guide-fig">' + guideSvg(t) + '</div>' +
+      '<div class="guide-copy"><b>' + def.title + '</b><p>' + def.body + '</p><p class="guide-tip">💡 ' + def.tip + '</p></div>' +
+      '</div></div>';
+    return h;
+  }
+
+  /* 형세 추이 스파크라인 — 대국 중 수마다의 흑 형세(%)를 이어 그린다 */
+  function pushTrend(g) {
+    if (!g) return;
+    try {
+      var v = HS.estimatePosition(g).blackPct;
+      v = Math.max(0, Math.min(100, Math.round(v)));
+      if (!Array.isArray(state.trend)) state.trend = [];
+      state.trend.push(v);
+      if (state.trend.length > 400) state.trend.shift();
+    } catch (e) { /* ignore */ }
+  }
+  function rebuildTrend(g) {
+    state.trend = [];
+    if (!g) return;
+    try {
+      var rec = { size: g.size, komi: g.komi, mode: g.mode, difficulty: g.difficulty, humanColor: g.humanColor, handicap: g.handicap,
+        moves: (g.moves || []).map(function (m) { return [m.c, m.p]; }) };
+      var gp = HS.replayPosition(rec, 0);
+      state.trend.push(Math.max(0, Math.min(100, Math.round(HS.estimatePosition(gp).blackPct))));
+      for (var i = 0; i < rec.moves.length; i++) {
+        var mv = rec.moves[i];
+        if (mv[1] < 0) gp.pass(mv[0]); else gp.play(mv[1], mv[0]);
+        if (gp.phase !== 'play') break;
+        state.trend.push(Math.max(0, Math.min(100, Math.round(HS.estimatePosition(gp).blackPct))));
+      }
+    } catch (e) { state.trend = [50]; }
+  }
+  function drawTrend() {
+    var cv = $('trendCanvas');
+    if (!cv) return;
+    var arr = (Array.isArray(state.trend) && state.trend.length) ? state.trend : [50];
+    var boxW = 280;
+    try { if (cv.parentNode && cv.parentNode.getBoundingClientRect) boxW = Math.round(cv.parentNode.getBoundingClientRect().width) - 8; } catch (e) { boxW = 280; }
+    var cssW = Math.max(140, boxW), cssH = 48;
+    var dpr = Math.min(2, global.devicePixelRatio || 1);
+    var W = Math.round(cssW * dpr), H = Math.round(cssH * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    try { cv.style.width = cssW + 'px'; cv.style.height = cssH + 'px'; } catch (e) { /* ignore */ }
+    var c = null;
+    try { c = cv.getContext('2d'); } catch (e) { c = null; }
+    if (!c) return;
+    c.setTransform(dpr, 0, 0, dpr, 0, 0);
+    c.clearRect(0, 0, cssW, cssH);
+    c.fillStyle = '#0b0d15';
+    c.fillRect(0, 0, cssW, cssH);
+    var padX = 7, padY = 5, plotW = cssW - padX * 2, plotH = cssH - padY * 2 - 9;
+    var midY = padY + plotH / 2;
+    c.strokeStyle = 'rgba(233, 201, 140, 0.42)';
+    c.lineWidth = 1;
+    c.setLineDash([3, 3]);
+    c.beginPath(); c.moveTo(padX, midY); c.lineTo(padX + plotW, midY); c.stroke();
+    c.setLineDash([]);
+    var n = arr.length;
+    function xOf(i) { return n <= 1 ? padX + plotW / 2 : padX + plotW * i / (n - 1); }
+    function yOf(v) { return padY + plotH * (1 - Math.max(0, Math.min(100, v)) / 100); }
+    var g2 = c.createLinearGradient(0, padY, 0, padY + plotH);
+    g2.addColorStop(0, 'rgba(255, 217, 138, 0.30)');
+    g2.addColorStop(1, 'rgba(255, 217, 138, 0.02)');
+    c.beginPath();
+    c.moveTo(xOf(0), yOf(arr[0]));
+    for (var i = 1; i < n; i++) c.lineTo(xOf(i), yOf(arr[i]));
+    c.lineTo(xOf(n - 1), padY + plotH); c.lineTo(xOf(0), padY + plotH); c.closePath();
+    c.fillStyle = g2; c.fill();
+    c.beginPath();
+    c.moveTo(xOf(0), yOf(arr[0]));
+    for (var j = 1; j < n; j++) c.lineTo(xOf(j), yOf(arr[j]));
+    c.strokeStyle = '#ffd98a'; c.lineWidth = 1.7; c.lineJoin = 'round'; c.stroke();
+    c.beginPath(); c.arc(xOf(n - 1), yOf(arr[n - 1]), 2.6, 0, Math.PI * 2);
+    c.fillStyle = '#fff3cf'; c.fill();
+    c.strokeStyle = '#b8862e'; c.lineWidth = 1; c.stroke();
+    c.font = '700 8px "Galmuri11", monospace';
+    c.textBaseline = 'alphabetic';
+    c.fillStyle = 'rgba(255, 233, 189, 0.86)';
+    c.textAlign = 'left'; c.fillText('흑 우세', padX, cssH - 1.5);
+    c.textAlign = 'right'; c.fillText('백 우세', cssW - padX, cssH - 1.5);
+    c.textAlign = 'center'; c.fillStyle = 'rgba(220, 205, 175, 0.9)';
+    c.fillText('형세 추이 ' + n + '수', cssW / 2, cssH - 1.5);
+  }
+
   // ─────────────────────────────── 홈
   function renderHome() {
     var st = state.setup;
@@ -4277,6 +4638,8 @@ button { font-family: inherit; color: inherit; }
       '<span class="hero-kicker">한수 · 정통 바둑</span>' +
       '<h1 class="hero-title">한 수의 여유,<br>정통 바둑</h1>' +
       '<p class="hero-sub">9·13·19줄 · 한국 룰 계가 · 사활 12선 · 기보 복기까지</p></div></div>';
+
+    h += dailyChallengeCardHtml();
 
     var sv = state.savedGame;
     if (sv && sv.moves) {
@@ -4322,7 +4685,16 @@ button { font-family: inherit; color: inherit; }
         h += '<span class="style-chip' + (st.difficulty === sl.level ? ' on' : '') + '" role="listitem" data-sm="' + sl.level + '"><b>' + esc(sl.short) + '</b><em>' + esc(sl.style) + '</em></span>';
       }
       h += '</div>';
-      h += '<p class="hint-line style-note" id="aiStyleNote">' + esc(HS.AI_LEVELS[st.difficulty - 1].desc) + ' · <b>' + esc(HS.AI_LEVELS[st.difficulty - 1].style) + '</b> — ' + esc(HS.AI_LEVELS[st.difficulty - 1].styleNote) + '</p></div>';
+      h += '<p class="hint-line style-note" id="aiStyleNote">' + esc(HS.AI_LEVELS[st.difficulty - 1].desc) + ' · <b>' + esc(HS.AI_LEVELS[st.difficulty - 1].style) + '</b> — ' + esc(HS.AI_LEVELS[st.difficulty - 1].styleNote) + '</p>';
+      /* 14차(v11): AI 기력 추천 + 난이도 자동 조절 안내 */
+      var rec = HS.recommendDifficulty(state.stats);
+      var recLv = HS.aiLevel(rec.level);
+      h += '<div class="ai-rec" id="aiRecommend">' +
+        '<div class="ai-rec-head"><span>🎯 기력 추천</span><b id="aiRecLevel">' + esc(recLv.name) + '</b></div>' +
+        '<p class="ai-rec-reason" id="aiRecReason">' + esc(rec.reason) + '</p>' +
+        '<div class="ai-rec-row"><button class="ai-rec-btn' + (st.difficulty === rec.level ? ' on' : '') + '" type="button" data-act="applyRec" data-v="' + rec.level + '" id="aiRecApply">' + (st.difficulty === rec.level ? '✓ 추천 난이도 선택됨' : '추천 난이도로 선택') + '</button></div>' +
+        switchBtn('toggle', 'autoLevel', state.settings.autoLevel, '기력 자동 조절 (대국 후 승률로 다음 난이도 추천)') +
+        '<p class="ai-rec-note">AI 대국을 마치면 난이도별 승률을 계산해 다음 판 난이도를 추천으로 자동 조절합니다. 원하면 언제든 직접 바꿀 수 있어요.</p></div></div>';
 
       // 색
       h += '<div class="field"><div class="field-label">내 돌</div><div class="seg seg-3">';
@@ -4365,8 +4737,12 @@ button { font-family: inherit; color: inherit; }
       '<button class="quick-card" data-act="tab" data-v="records"><span class="qc-kicker">기보 · 복기</span><span class="qc-main">' + state.games.length + '<small>판</small></span><span class="qc-sub">저장된 기보</span></button>' +
       '</div>';
 
+    /* 14차(v11): 입문자 바둑 규칙·용어 가이드 (활로·단수·패·집 계산 4탭 시각화) */
+    h += renderGuideCard();
+
     // 환경 설정
     h += '<div class="card settings"><h2 class="card-title">환경 설정</h2>' +
+      switchBtn('toggle', 'trend', state.settings.trend, '대국 중 형세 추이 그래프 (스파크라인)') +
       switchBtn('toggle', 'sound', state.settings.sound, '효과음') +
       switchBtn('toggle', 'coords', state.settings.coords, '좌표 표시 (A~T · 1~19)') +
       switchBtn('toggle', 'confirm', state.settings.confirm, '착수 확인 (두 번 탭)') +
@@ -4477,9 +4853,14 @@ button { font-family: inherit; color: inherit; }
       }
       bp = Math.max(3, Math.min(97, bp));
       var posLabel = g.phase === 'scoring' ? '계가 형세' : '실시간 형세';
-      h += '<div class="live-pos" aria-label="' + posLabel + '">' +
-        '<div class="live-pos-head"><span>' + posLabel + ' · 흑 <b>' + bp + '%</b></span><span>백 <b>' + (100 - bp) + '%</b></span></div>' +
-        '<div class="live-bar"><span class="live-b" style="width:' + bp + '%"></span><span class="live-w" style="width:' + (100 - bp) + '%"></span></div></div>';
+      var trendOn = !!state.settings.trend;
+      h += '<div class="live-pos' + (trendOn ? ' with-trend' : '') + '" aria-label="' + posLabel + '">' +
+        '<div class="live-pos-head"><span>' + posLabel + ' · 흑 <b>' + bp + '%</b></span>' +
+        /* 14차(v11): 형세 추이 스파크라인 미니 토글 */
+        '<button class="trend-toggle' + (trendOn ? ' on' : '') + '" type="button" data-act="trend-toggle" aria-pressed="' + (trendOn ? 'true' : 'false') + '" id="trendToggle">📈 추이 ' + (trendOn ? 'ON' : 'OFF') + '</button>' +
+        '<span>백 <b>' + (100 - bp) + '%</b></span></div>' +
+        '<div class="live-bar"><span class="live-b" style="width:' + bp + '%"></span><span class="live-w" style="width:' + (100 - bp) + '%"></span></div>' +
+        (trendOn ? '<div class="trend-box" id="trendBox"><canvas id="trendCanvas" class="trend-cv" aria-label="형세 추이 스파크라인 그래프"></canvas></div>' : '') + '</div>';
     }
 
     if (g.phase === 'play') {
@@ -4550,6 +4931,8 @@ button { font-family: inherit; color: inherit; }
       '<p class="pl-sub">따내기 · 단수 · 축 · 환격 · 살리기 · 패 · 집 지키기</p></div>' +
       '<div class="pl-progress"><b>' + done + '</b><span>/ ' + HS.PUZZLES.length + ' 완료</span></div></div>';
     h += '<div class="pl-bar"><span style="width:' + pct + '%"></span></div>';
+    /* 14차(v11): 오늘의 사활 챌린지 배지 */
+    h += dailyChallengeCardHtml();
     /* 12차: 사활 즐겨찾기(hs:favs) 필터 토글 */
     var favs = state.favs || [];
     h += '<div class="fav-bar" id="favBar">' +
@@ -4606,6 +4989,7 @@ button { font-family: inherit; color: inherit; }
     var h = '<section class="puzzle-play">';
     h += '<div class="pz-head"><span class="theme-pill theme-' + p.theme + '">' + esc(p.theme) + '</span>' +
       '<span class="pz-stars">' + stars(p.level) + '</span>' +
+      (p.id === HS.dailyPuzzleId(now()) ? '<span class="dc-chip" id="pzDailyChip">📅 오늘의 챌린지</span>' : '') +
       '<span class="pz-turn">' + colorName(p.toPlay) + ' 차례</span></div>';
     h += '<div class="board-wrap"><canvas id="board" aria-label="사활 문제 바둑판"></canvas></div>';
     /* 9차: 피드백을 판 바로 아래에 두어 320px에서도 스크롤 없이 보이게 */
@@ -4993,6 +5377,11 @@ button { font-family: inherit; color: inherit; }
         '<div class="result-headline">' + esc(res.label || '') + '</div>' +
         '<div class="result-sub">' + esc(sub) + '</div>' +
         '<div class="result-detail">' + esc(detail) + '</div>' +
+        (rec.mode === 'ai' ? (function () {
+          var rr = HS.recommendDifficulty(state.stats);
+          var rl = HS.aiLevel(rr.level);
+          return '<div class="result-rec" id="resultRec">🎯 다음 판 추천 기력 · <b>' + esc(rl.name) + '</b> · ' + esc(rr.reason) + (state.settings.autoLevel ? ' <em>자동 조절됨</em>' : '') + '</div>';
+        })() : '') +
         '<div class="mr-box" id="mrBox">' +
         '<div class="mr-head"><span>수순 되감기 · 미니 복기</span><b id="mrInfo">' + esc(mInfo) + '</b></div>' +
         '<div class="mr-board-wrap"><canvas id="mrBoard" class="mr-board" aria-label="대국 수순 복기 판"></canvas></div>' +
@@ -5036,6 +5425,7 @@ button { font-family: inherit; color: inherit; }
         '<div class="solved-kicker">정답</div>' +
         '<div class="sheet-title">' + esc(p.title) + '</div>' +
         statHtml +
+        ((state.dailySolved && p.id === HS.dailyPuzzleId(now())) ? '<div class="solved-challenge" id="solvedChallenge">📅 오늘의 사활 챌린지 완료 · 🔥 연속 ' + state.dailySolved.streak + '일' + (state.dailySolved.changed ? ' (스트릭 +1)' : ' (오늘 이미 완료)') + '</div>' : '') +
         '<div class="sheet-body">' + esc(p.success) + '</div>' +
         (p.note ? '<div class="sheet-note">' + esc(p.note) + '</div>' : '') +
         '<div class="sheet-actions">' +
@@ -5202,6 +5592,8 @@ button { font-family: inherit; color: inherit; }
     }
     /* 11차: 결과 시트가 열려 있으면 미니 복기 판도 다시 그린다 */
     if (state.sheet && state.sheet.kind === 'result') drawMiniReview();
+    /* 14차(v11): 대국 중 형세 추이 스파크라인 */
+    if (state.screen === 'game' && state.settings && state.settings.trend) drawTrend();
   }
 
   // ─────────────────────────────── 대국 진행
@@ -5230,6 +5622,10 @@ button { font-family: inherit; color: inherit; }
     state.goldMove = -1;
     state.goldWhy = '';
     state.mrStep = 0;
+    /* 14차(v11): 새 대국 — 형세 추이 초기화 · 오늘의 챌린지 상태 초기화 */
+    state.dailySolved = null;
+    state.trend = [];
+    pushTrend(g);
     setNotice('info', g.handicap ? ('접바둑 ' + g.handicap + '점 — 백이 먼저 둡니다.') : (g.moves.length === 0 ? '흑 차례입니다. 판 위의 교점을 눌러 착수하세요.' : ''));
     if (st.mode === 'ai' && st.color === 'random') {
       setNotice('info', '돌가리기 결과 — ' + colorName(humanColor) + '을 잡았습니다.');
@@ -5255,6 +5651,8 @@ button { font-family: inherit; color: inherit; }
     state.freeUsed = false;
     state.goldMove = -1;
     state.goldWhy = '';
+    state.dailySolved = null;
+    rebuildTrend(g);
     setNotice('info', g.phase === 'scoring' ? '계가 중이던 대국입니다. 죽은 돌을 확인하세요.' : '두던 대국을 이어갑니다.');
     render();
     maybeAI();
@@ -5309,6 +5707,7 @@ button { font-family: inherit; color: inherit; }
       } else if (!state.notice) {
         state.notice = { type: 'info', text: baseText };
       }
+      pushTrend(cur);
       saveCurrentGame();
       render();
     }, 380);
@@ -5351,6 +5750,7 @@ button { font-family: inherit; color: inherit; }
     state.goldMove = -1;
     state.goldWhy = '';
     handleAfterHumanPlay(g, res, p);
+    pushTrend(g);
     saveCurrentGame();
     render();
     if (g.mode === 'ai' && g.turn !== g.humanColor) maybeAI();
@@ -5377,6 +5777,7 @@ button { font-family: inherit; color: inherit; }
     } else {
       state.notice = { type: 'info', text: colorName(c) + '이 한 수 쉬었습니다. 상대가 한 번 더 쉬면 계가합니다.' };
     }
+    pushTrend(g);
     saveCurrentGame();
     render();
     if (g.mode === 'ai' && g.turn !== g.humanColor) maybeAI();
@@ -5404,6 +5805,12 @@ button { font-family: inherit; color: inherit; }
     state.games = HS.loadGames();
     state.stats = HS.loadStats();
     state.wallet = HS.loadWallet();
+    /* 14차(v11): AI 대국 결과를 반영해 다음 판 난이도를 추천으로 자동 조절 */
+    if (rec && rec.mode === 'ai') {
+      var arec = HS.recommendDifficulty(state.stats);
+      state.lastRec = arec;
+      if (state.settings.autoLevel) state.setup.difficulty = arec.level;
+    }
     /* 11차: 미니 복기는 마지막 수(現在 국면)부터 시작 */
     state.mrStep = (rec && rec.moves) ? rec.moves.length : 0;
     if (rec && rec.result) {
@@ -5457,6 +5864,7 @@ button { font-family: inherit; color: inherit; }
     state.goldWhy = '';
     SFX.undo();
     setNotice('info', '한 수 되돌렸습니다.');
+    rebuildTrend(g);
     saveCurrentGame();
     render();
     if (g.mode === 'ai' && g.phase === 'play' && g.turn !== g.humanColor) maybeAI();
@@ -5566,6 +5974,8 @@ button { font-family: inherit; color: inherit; }
     state.sheet = null;
     state.screen = 'puzzle';
     state.captureFx = null;
+    state.dailySolved = null;
+    state.challenge = HS.loadChallenge();
     render();
   }
 
@@ -5630,6 +6040,15 @@ button { font-family: inherit; color: inherit; }
       if ((pz.hintsUsed || 0) === 0 && (pz.wrongCount || 0) === 0) state.puzzles.perfect[pz.id] = true;
       state.puzzles.tries = (state.puzzles.tries || 0) + 1;
       HS.savePuzzles(state.puzzles);
+      /* 14차(v11): 오늘의 사활 챌린지 — 날짜 기반 고정 문제를 맞히면 연속 달성 스트릭 기록 */
+      if (pz.id === HS.dailyPuzzleId(now())) {
+        var dcRes = HS.recordChallengeSolve(state.challenge, now());
+        HS.saveChallenge(state.challenge);
+        state.challenge = HS.loadChallenge();
+        state.dailySolved = { changed: !!dcRes.changed, streak: dcRes.streak, best: dcRes.best };
+      } else {
+        state.dailySolved = null;
+      }
       SFX.win();
       state.sheet = { kind: 'solved', puzzle: pz.p, hints: pz.hintsUsed || 0, wrong: pz.wrongCount || 0 };
       render();
@@ -5725,12 +6144,39 @@ button { font-family: inherit; color: inherit; }
         return;
       case 'toggle': {
         var k = ds.k;
-        if (k === 'sound' || k === 'coords' || k === 'confirm' || k === 'numbers' || k === 'recent') {
+        if (k === 'sound' || k === 'coords' || k === 'confirm' || k === 'numbers' || k === 'recent' || k === 'trend' || k === 'autoLevel') {
           state.settings[k] = !state.settings[k];
           HS.saveSettings(state.settings);
           if (k === 'sound') { SFX.setEnabled(state.settings.sound); if (state.settings.sound) SFX.tick(); }
           render();
         }
+        return;
+      }
+      /* 14차(v11): 입문 가이드 탭 전환 · 추천 난이도 선택 · 형세 추이 미니 토글 */
+      case 'guideTab': {
+        var gt = ds.t;
+        var okG = false;
+        for (var gi = 0; gi < GUIDE_TABS.length; gi++) if (GUIDE_TABS[gi].id === gt) okG = true;
+        if (!okG) return;
+        state.guideTab = gt;
+        SFX.tick();
+        render();
+        return;
+      }
+      case 'applyRec': {
+        var rlv = parseInt(ds.v, 10);
+        if (!(rlv >= 1 && rlv <= HS.AI_LEVELS.length)) rlv = 3;
+        state.setup.difficulty = rlv;
+        SFX.tick();
+        toast('AI 난이도를 ' + HS.aiLevel(rlv).name + '로 선택했습니다.');
+        render();
+        return;
+      }
+      case 'trend-toggle': {
+        state.settings.trend = !state.settings.trend;
+        HS.saveSettings(state.settings);
+        SFX.tick();
+        render();
         return;
       }
       case 'size': state.setup.size = parseInt(ds.v, 10); render(); return;
