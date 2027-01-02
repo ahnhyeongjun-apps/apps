@@ -1,4 +1,4 @@
-/* 아덴 크로니클 — 서비스 워커 (앱 셸 오프라인 캐시) · Play Store 빌드 v15-playstore
+/* 아덴 크로니클 — 서비스 워커 (앱 셸 오프라인 캐시) · Play Store 빌드 v16-playstore
  *
  * · 설치는 https / localhost 웹 호스팅에서만 조용히 등록된다. (Capacitor 앱 번들에서는 등록 안 함)
  * · 설치 시 앱 셸(HTML·매니페스트·아이콘·법적 고지 페이지)을 캐시해 인터넷 없이도 게임을 열 수 있습니다.
@@ -8,7 +8,7 @@
  * · 파일을 크게 바꿨다면 아래 CACHE_VERSION을 올려 주세요.
  */
 const CACHE_PREFIX = 'aden-chronicle-';
-const CACHE_VERSION = 'v15-playstore';
+const CACHE_VERSION = 'v16-playstore';
 const CACHE_NAME = CACHE_PREFIX + CACHE_VERSION;
 
 const APP_SHELL = [
@@ -40,7 +40,47 @@ const APP_SHELL = [
   './art/sprite-mage-back.png',
   './art/sprite-knight-front.png',
   './art/sprite-elf-front.png',
-  './art/sprite-mage-front.png'
+  './art/sprite-mage-front.png',
+  './art/mon-slime.png',
+  './art/mon-slime-walk.png',
+  './art/mon-goblin.png',
+  './art/mon-goblin-walk.png',
+  './art/mon-orc_warrior.png',
+  './art/mon-orc_warrior-walk.png',
+  './art/mon-skeleton.png',
+  './art/mon-skeleton-walk.png',
+  './art/mon-werewolf.png',
+  './art/mon-werewolf-walk.png',
+  './art/mon-dark_elf_scout.png',
+  './art/mon-dark_elf_scout-walk.png',
+  './art/mon-zombie.png',
+  './art/mon-zombie-walk.png',
+  './art/mon-ghoul.png',
+  './art/mon-ghoul-walk.png',
+  './art/mon-lich.png',
+  './art/mon-lich-walk.png',
+  './art/mon-hellhound.png',
+  './art/mon-hellhound-walk.png',
+  './art/mon-ogre.png',
+  './art/mon-ogre-walk.png',
+  './art/mon-flame_golem.png',
+  './art/mon-flame_golem-walk.png',
+  './art/mon-death_knight.png',
+  './art/mon-death_knight-walk.png',
+  './art/mon-succubus.png',
+  './art/mon-succubus-walk.png',
+  './art/mon-balrog.png',
+  './art/mon-balrog-walk.png',
+  './art/boss-orc_chief.png',
+  './art/boss-orc_chief-walk.png',
+  './art/boss-forest_guardian.png',
+  './art/boss-forest_guardian-walk.png',
+  './art/boss-tomb_lord.png',
+  './art/boss-tomb_lord-walk.png',
+  './art/boss-ifrit.png',
+  './art/boss-ifrit-walk.png',
+  './art/boss-dark_emperor.png',
+  './art/boss-dark_emperor-walk.png'
 ];
 
 self.addEventListener('install', function (event) {

@@ -1,0 +1,44 @@
+{
+  "id": "./",
+  "name": "인연의 결 — 초혼·재혼 프리미엄 매칭 체험",
+  "short_name": "인연의 결",
+  "description": "초혼·재혼·가치관 호환도로 인연을 추천하는 결혼·재혼 데이팅 체험 시제품(가상 프로필 12인 · 실제 회원·결제·본인인증 없음)",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF4EC",
+  "theme_color": "#6A2238",
+  "categories": [
+    "social",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

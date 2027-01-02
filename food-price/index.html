@@ -1094,6 +1094,77 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
   .sim-val { min-width: 48px; font-size: 12.5px; }
 }
 
+/* ── 9차(v8): 지역 외식 물가 리포트(fp:report) · 품목별 물가 지수 히트 뷰 ── */
+:root { --heat-1: #0E9F6E; --heat-2: #8FDBC0; --heat-3: #C9CED8; --heat-4: #F2B3A6; --heat-5: #D9563F; }
+@media (prefers-color-scheme: dark) {
+  :root { --heat-1: #3DDC97; --heat-2: #1F6B52; --heat-3: #4A5260; --heat-4: #8A4438; --heat-5: #FF8A76; }
+}
+.report-card, .heat-card { padding: 16px 18px 15px; }
+.report-controls { display: flex; align-items: flex-end; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.report-region { flex: 1; min-width: 108px; display: flex; flex-direction: column; gap: 4px; }
+.report-region select { width: 100%; min-width: 0; }
+.report-mode { flex: none; display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--fill); }
+.rm-chip { min-height: 44px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--text); font-size: 12.5px; font-weight: 800; white-space: nowrap; transition: background 160ms ease-out, color 160ms ease-out; }
+.rm-chip[aria-pressed="true"] { background: var(--key); color: var(--on-key); }
+.rm-chip:active { transform: scale(.97); }
+.report-body { margin-top: 12px; }
+.rp-hero { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 8px; }
+.rp-who { font-size: 12.5px; font-weight: 700; color: var(--quiet); }
+.rp-price { font-size: 27px; font-weight: 800; letter-spacing: -.03em; line-height: 1.15; }
+.rp-mets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+.rp-met { min-width: 0; display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 12px; padding: 9px 11px; }
+.rp-cap { font-size: 11px; font-weight: 700; color: var(--quiet); line-height: 1.3; }
+.rp-met b { font-size: 14.5px; font-weight: 800; letter-spacing: -.02em; line-height: 1.35; word-break: keep-all; }
+.rp-line { margin: 10px 0 0; font-size: 13px; font-weight: 600; line-height: 1.5; color: var(--text); }
+.rp-line b { font-weight: 800; }
+.rp-up { color: var(--bad); }
+.rp-down { color: var(--good); }
+.rp-annual-box { display: flex; flex-direction: column; gap: 2px; background: var(--fill); border-radius: 12px; padding: 9px 11px; margin-top: 8px; }
+.rp-annual-num { font-size: 17px; font-weight: 800; letter-spacing: -.02em; color: var(--bad); }
+.rp-annual-num.zero { color: var(--good); }
+.rp-cmp { display: flex; align-items: center; gap: 8px; background: var(--fill); border-radius: 14px; padding: 10px 12px; }
+.rp-cmp-cell { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.rp-cmp-cell.end { text-align: right; align-items: flex-end; }
+.rp-cmp-cell b { font-size: 17px; font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.rp-vs { flex: none; font-size: 11px; font-weight: 800; color: var(--quiet); }
+.report-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+.report-foot .rchart-note { margin: 0; flex: 1; min-width: 150px; }
+.report-share { flex: none; }
+.heat-top { display: flex; align-items: flex-end; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.heat-region { flex: 1; min-width: 108px; display: flex; flex-direction: column; gap: 4px; }
+.heat-region select { width: 100%; min-width: 0; }
+.heat-legend { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 11px; font-weight: 700; color: var(--quiet); }
+.heat-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 3px; vertical-align: -1px; }
+.heat-legend .lg-ch i { background: var(--heat-1); }
+.heat-legend .lg-mid i { background: var(--heat-3); }
+.heat-legend .lg-pr i { background: var(--heat-5); }
+.heat-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.heat-row { display: flex; flex-direction: column; gap: 6px; width: 100%; min-height: 52px; padding: 8px 10px; border: 0; border-radius: 12px; background: var(--fill); color: var(--text); text-align: left; transition: transform 110ms ease-out, box-shadow 140ms ease-out; }
+.heat-row.current { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--key); }
+.heat-row:active { transform: scale(.985); }
+.heat-top-line { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; min-width: 0; }
+.heat-name { font-size: 13px; font-weight: 800; white-space: nowrap; }
+.heat-now { display: inline-flex; align-items: center; min-height: 20px; padding: 1px 7px; border-radius: 999px; background: var(--key); color: var(--on-key); font-size: 10px; font-weight: 800; white-space: nowrap; }
+.heat-idx { margin-left: auto; font-size: 11.5px; font-weight: 800; color: var(--text); white-space: nowrap; }
+.heat-rank { font-size: 11.5px; font-weight: 800; color: var(--quiet); white-space: nowrap; }
+.heat-strip { display: flex; gap: 2px; width: 100%; }
+.hc { flex: 1; min-width: 0; height: 10px; border-radius: 3px; display: block; }
+.hc.l1 { background: var(--heat-1); }
+.hc.l2 { background: var(--heat-2); }
+.hc.l3 { background: var(--heat-3); }
+.hc.l4 { background: var(--heat-4); }
+.hc.l5 { background: var(--heat-5); }
+.hc.mark { outline: 2px solid var(--key); outline-offset: 1px; }
+.heat-note { margin: 8px 0 0; }
+@media (max-width: 359px) {
+  .rp-price { font-size: 24px; }
+  .rp-met b { font-size: 13.5px; }
+  .rp-cmp-cell b { font-size: 15.5px; }
+  .heat-name { font-size: 12.5px; }
+  .heat-idx, .heat-rank { font-size: 11px; }
+  .rm-chip { padding: 0 10px; font-size: 12px; }
+}
+
 </style>
 </head>
 <body>
@@ -1157,6 +1228,31 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       </div>
       <div class="cmp-result" id="cmpResult" aria-live="polite"></div>
       <p class="cmp-note">연간 차액은 ‘주 1회 × 52주’ 단순 곱셈으로 계산한 추정치예요. 실제 소비·가격 변동에 따라 달라질 수 있어요.</p>
+    </section>
+    <!-- 9차(v8): 지역 외식 물가 리포트 + 품목별 물가 지수 히트 뷰 -->
+    <section class="card report-card" id="reportCard" aria-labelledby="reportTitle">
+      <div class="rc-head"><div><span class="rc-cap">지역 외식 물가 리포트</span><h2 class="rc-title" id="reportTitle">지역 외식 물가 리포트</h2></div><span class="tag" id="reportTag"></span></div>
+      <div class="report-controls">
+        <label class="report-region"><span class="cmp-sel-cap" id="reportRegionCap">기준 지역</span><select id="reportRegion" class="input" aria-label="리포트 기준 지역"></select></label>
+        <div class="report-mode" id="reportMode" role="group" aria-label="리포트 기준 방식">
+          <button type="button" class="rm-chip" data-report-mode="region" aria-pressed="true">내 지역</button>
+          <button type="button" class="rm-chip" data-report-mode="cmp" aria-pressed="false">A vs B</button>
+        </div>
+      </div>
+      <div class="report-body" id="reportBody" aria-live="polite"></div>
+      <div class="report-foot">
+        <p class="rchart-note" id="reportNote">연간 차이는 ‘주 1회 × 52주’ 단순 곱셈 추정치예요 · 실제 소비·가격 변동에 따라 달라질 수 있어요.</p>
+        <button type="button" class="budget-copy report-share" id="btnShareReport" aria-label="외식 물가 리포트 한 줄 요약 복사·공유"><svg class="glyph" aria-hidden="true"><use href="#glyph-share"></use></svg>리포트 복사·공유</button>
+      </div>
+    </section>
+    <section class="card heat-card" id="heatCard" aria-labelledby="heatTitle">
+      <div class="rc-head"><div><span class="rc-cap">품목별 물가 지수</span><h2 class="rc-title" id="heatTitle">8개 메뉴 물가 지수 히트 뷰</h2></div><span class="tag" id="heatTag">전국 평균 = 100</span></div>
+      <div class="heat-top">
+        <label class="heat-region"><span class="cmp-sel-cap">기준 지역</span><select id="heatRegion" class="input" aria-label="물가 지수 기준 지역"></select></label>
+        <span class="heat-legend" aria-hidden="true"><span class="lg-ch"><i></i>저렴</span><span class="lg-mid"><i></i>평균</span><span class="lg-pr"><i></i>비쌈</span></span>
+      </div>
+      <div class="heat-list" id="heatList" role="group" aria-label="8개 외식 품목 물가 지수 히트 스트립"></div>
+      <p class="rchart-note heat-note" id="heatNote"></p>
     </section>
     <!-- 8차(v7): 지역별 Top 3 랭킹 보드 + 월간 외식비 시뮬레이터 -->
     <section class="card rank-card" id="rankCard" aria-labelledby="rankTitle">
@@ -1863,6 +1959,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         '</div>';
     }
     res.innerHTML = html;
+    renderReport();
   }
 
   /* =========================================================
@@ -2008,6 +2105,222 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
         row(' best', '최저 지역', f.minRegion, f.min) +
         '<p class="sim-line">' + line + '</p>';
     }
+  }
+
+  /* =========================================================
+     9차(v8): 지역 외식 물가 리포트(fp:report) · 품목별 물가 지수 히트 뷰
+     ========================================================= */
+  var REPORT_DEFAULT = { region: '서울', mode: 'region' };
+  var REPORT_MODES = ['region', 'cmp'];
+  var reportSel = { region: REPORT_DEFAULT.region, mode: REPORT_DEFAULT.mode };
+
+  function sanitizeReport(v) {
+    var out = { region: REPORT_DEFAULT.region, mode: REPORT_DEFAULT.mode };
+    if (v && typeof v === 'object' && !Array.isArray(v)) {
+      if (typeof v.region === 'string' && REGIONS.indexOf(v.region) >= 0) out.region = v.region;
+      if (typeof v.mode === 'string' && REPORT_MODES.indexOf(v.mode) >= 0) out.mode = v.mode;
+    }
+    return out;
+  }
+
+  function loadReport() {
+    var raw = null, parsed = null;
+    try { raw = localStorage.getItem('fp:report'); } catch (e) { raw = null; }
+    if (raw !== null) { try { parsed = JSON.parse(raw); } catch (e) { parsed = null; } }
+    reportSel = sanitizeReport(parsed);
+    var same = false;
+    try { same = raw !== null && JSON.stringify(parsed) === JSON.stringify(reportSel); } catch (e) { same = false; }
+    if (!same) { try { localStorage.setItem('fp:report', JSON.stringify(reportSel)); } catch (e) { /* ignore */ } }
+  }
+
+  function saveReport() {
+    try { localStorage.setItem('fp:report', JSON.stringify(sanitizeReport(reportSel))); } catch (e) { /* ignore */ }
+  }
+
+  function fillReportSelects() {
+    var ids = ['reportRegion', 'heatRegion'];
+    for (var k = 0; k < ids.length; k++) {
+      var sel = $(ids[k]);
+      if (!sel) continue;
+      if (!sel.options.length) {
+        var opts = '';
+        for (var i = 0; i < REGIONS.length; i++) opts += '<option value="' + esc(REGIONS[i]) + '">' + esc(REGIONS[i]) + '</option>';
+        sel.innerHTML = opts;
+      }
+      sel.value = reportSel.region;
+    }
+  }
+
+  function signedWon(n) {
+    return (n > 0 ? '+' : (n < 0 ? '-' : '')) + fmt(Math.abs(n)) + '원';
+  }
+
+  function reportFigures() {
+    var item = findFood(state.foodItem);
+    if (!item) return null;
+    var st = foodStats(item);
+    var out = { item: item, st: st, mode: reportSel.mode };
+    if (reportSel.mode === 'cmp') {
+      var ia = REGIONS.indexOf(cmpSel.a), ib = REGIONS.indexOf(cmpSel.b);
+      if (ia < 0 || ib < 0) return null;
+      var pa = item.vals[ia], pb = item.vals[ib];
+      out.a = { region: cmpSel.a, price: pa, rank: rankOfRegion(st, cmpSel.a) };
+      out.b = { region: cmpSel.b, price: pb, rank: rankOfRegion(st, cmpSel.b) };
+      out.gap = Math.abs(pa - pb);
+      out.annual = out.gap * 52;
+      out.cheaper = pa < pb ? out.a : (pb < pa ? out.b : null);
+      out.pricier = pa < pb ? out.b : (pb < pa ? out.a : null);
+    } else {
+      var idx = REGIONS.indexOf(reportSel.region);
+      var p = idx >= 0 ? item.vals[idx] : st.avg;
+      out.region = reportSel.region;
+      out.price = p;
+      out.rank = rankOfRegion(st, reportSel.region);
+      out.diffAvg = p - st.avg;
+      out.diffMin = p - st.min.price;
+      out.annualMin = out.diffMin * 52;
+    }
+    return out;
+  }
+
+  function buildReportLine() {
+    var f = reportFigures();
+    if (!f) return '';
+    var head = '[전국 음식가격 비교 · 지역 외식 물가 리포트] ' + f.item.name + ' ' + f.item.unit + ' (' + SURVEY.month + ') · ';
+    var tail = ' (주 1회 × 52주 단순 곱셈) · 전국 음식가격 비교 ' + PUBLIC_SHARE_URL;
+    if (f.mode === 'cmp') {
+      var cmpBody;
+      if (f.gap === 0) {
+        cmpBody = f.a.region + ' ' + won(f.a.price) + '(' + f.a.rank + '위) vs ' + f.b.region + ' ' + won(f.b.price) + '(' + f.b.rank + '위) → 두 지역 가격이 같아요 · 연간 차이 0원';
+      } else {
+        cmpBody = f.a.region + ' ' + won(f.a.price) + '(' + f.a.rank + '위) vs ' + f.b.region + ' ' + won(f.b.price) + '(' + f.b.rank + '위) → ' +
+          f.cheaper.region + '이(가) ' + won(f.gap) + ' 저렴 · 연간 차이 추정 ' + won(f.annual);
+      }
+      return head + '맞비교 A vs B · ' + cmpBody + tail;
+    }
+    var avgTxt = f.diffAvg === 0 ? '평균과 같음' : ('평균 대비 ' + signedWon(f.diffAvg));
+    var minTxt = f.diffMin <= 0 ? '내 지역이 전국 최저' : ('최저 ' + f.st.min.region + '보다 ' + won(f.diffMin) + ' 비쌈');
+    return head + '기준 지역 ' + f.region + ' ' + won(f.price) + ' (' + avgTxt + ', 16개 시도 중 ' + f.rank + '위) · 전국 최저 ' + f.st.min.region + ' ' + won(f.st.min.price) +
+      ' · 전국 평균 ' + won(f.st.avg) + ' · 전국 최고 ' + f.st.max.region + ' ' + won(f.st.max.price) + ' · ' + minTxt +
+      ' · 연간 차이 추정 ' + (f.annualMin > 0 ? '+' : '') + fmt(f.annualMin) + '원' + tail;
+  }
+
+  function renderReport() {
+    var body = $('reportBody');
+    if (!body) return;
+    var f = reportFigures();
+    if (!f) { body.innerHTML = ''; return; }
+    fillReportSelects();
+    var item = f.item;
+    var title = $('reportTitle');
+    if (title) title.textContent = item.name + ' · ' + (f.mode === 'cmp' ? '지역 A vs B 리포트' : f.region + ' 외식 물가 리포트');
+    var tag = $('reportTag');
+    if (tag) tag.textContent = item.unit + ' · ' + SURVEY.month;
+    var chips = document.querySelectorAll('#reportMode [data-report-mode]');
+    for (var c = 0; c < chips.length; c++) chips[c].setAttribute('aria-pressed', chips[c].getAttribute('data-report-mode') === f.mode ? 'true' : 'false');
+    var cap = $('reportRegionCap');
+    if (cap) cap.textContent = f.mode === 'cmp' ? '물가 지수 기준 지역' : '기준 지역';
+    if (f.mode === 'cmp') {
+      var a = f.a, b = f.b;
+      var line;
+      if (f.gap === 0) line = '두 지역 가격이 같아요 · 차액 <b>0원</b>';
+      else line = '<b class="cmp-cheap">' + esc(f.cheaper.region) + '</b>이(가) <b class="cmp-pricier">' + esc(f.pricier.region) + '</b>보다 <b>' + won(f.gap) + '</b> 저렴해요';
+      body.innerHTML =
+        '<div class="rp-cmp">' +
+          '<div class="rp-cmp-cell"><span class="rp-cap">지역 A · ' + esc(a.region) + ' · ' + a.rank + '위</span><b>' + won(a.price) + '</b></div>' +
+          '<span class="rp-vs" aria-hidden="true">VS</span>' +
+          '<div class="rp-cmp-cell end"><span class="rp-cap">지역 B · ' + esc(b.region) + ' · ' + b.rank + '위</span><b>' + won(b.price) + '</b></div>' +
+        '</div>' +
+        '<p class="rp-line">' + line + '</p>' +
+        '<div class="rp-mets">' +
+          '<div class="rp-met"><span class="rp-cap">가격 차액</span><b>' + won(f.gap) + '</b></div>' +
+          '<div class="rp-met"><span class="rp-cap">연간 차이 추정 · 주 1회 × 52주</span><b>' + won(f.annual) + '</b></div>' +
+        '</div>';
+      return;
+    }
+    var lvBadge = avgBadgeHTML(f.price, f.st.avg);
+    var pctAvg = f.st.avg > 0 ? Math.round(Math.abs(f.diffAvg) / f.st.avg * 100) : 0;
+    var avgWord = f.diffAvg === 0
+      ? '전국 평균과 같아요'
+      : ('전국 평균보다 <b>' + fmt(Math.abs(f.diffAvg)) + '원(' + pctAvg + '%)</b> ' + (f.diffAvg > 0 ? '비싸요' : '저렴해요'));
+    var minLine = f.diffMin <= 0
+      ? '내 지역이 <b class="rp-down">전국 최저</b>예요.'
+      : ('가장 싼 <b>' + esc(f.st.min.region) + '</b>보다 <b class="rp-up">' + won(f.diffMin) + '</b> 비싸요.');
+    body.innerHTML =
+      '<div class="rp-hero"><span class="rp-who">기준 지역 · ' + esc(f.region) + '</span><b class="rp-price">' + won(f.price) + '</b>' + lvBadge + '</div>' +
+      '<div class="rp-mets">' +
+        '<div class="rp-met"><span class="rp-cap">전국 최저</span><b>' + esc(f.st.min.region) + ' ' + fmt(f.st.min.price) + '원</b></div>' +
+        '<div class="rp-met"><span class="rp-cap">전국 평균 · 16개 시도</span><b>' + fmt(f.st.avg) + '원</b></div>' +
+        '<div class="rp-met"><span class="rp-cap">전국 최고</span><b>' + esc(f.st.max.region) + ' ' + fmt(f.st.max.price) + '원</b></div>' +
+        '<div class="rp-met"><span class="rp-cap">내 지역 순위</span><b>16개 시도 중 ' + f.rank + '위</b></div>' +
+      '</div>' +
+      '<p class="rp-line">' + esc(f.region) + '은(는) ' + avgWord + ' · ' + minLine + '</p>' +
+      '<div class="rp-annual-box"><span class="rp-cap">연간 외식비 차이 추정 · 최저 지역 대비 (주 1회 × 52주)</span><b class="rp-annual-num' + (f.annualMin <= 0 ? ' zero' : '') + '">' + (f.annualMin > 0 ? '+' : '') + fmt(f.annualMin) + '원</b></div>';
+  }
+
+  function handleShareReport() {
+    var line = buildReportLine();
+    if (!line) return;
+    function doneCopy() {
+      copyText(line).then(function (ok) {
+        showToast(ok ? '외식 물가 리포트를 복사했어요' : '복사가 안 돼요. 화면을 길게 눌러 직접 복사해 주세요');
+      });
+    }
+    if (navigator.share) {
+      try {
+        var p = navigator.share({ title: '전국 음식가격 비교 · 지역 외식 물가 리포트', text: line });
+        if (p && typeof p.then === 'function') {
+          p.then(function () { showToast('외식 물가 리포트를 공유했어요'); }, function (err) {
+            if (err && err.name === 'AbortError') return;
+            doneCopy();
+          });
+          return;
+        }
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    doneCopy();
+  }
+
+  function heatLevel(price, avg) {
+    if (!avg || avg <= 0) return 'l3';
+    var r = price / avg;
+    if (r <= 0.94) return 'l1';
+    if (r <= 1.00) return 'l2';
+    if (r <= 1.05) return 'l3';
+    if (r <= 1.12) return 'l4';
+    return 'l5';
+  }
+
+  function renderHeat() {
+    var box = $('heatList');
+    if (!box) return;
+    fillReportSelects();
+    var region = reportSel.region;
+    var idxR = REGIONS.indexOf(region);
+    var title = $('heatTitle');
+    if (title) title.textContent = region + ' 기준 · 8개 메뉴 물가 지수';
+    var html = '';
+    for (var i = 0; i < FOOD_ITEMS.length; i++) {
+      var it = FOOD_ITEMS[i];
+      var st = foodStats(it);
+      var p = idxR >= 0 ? it.vals[idxR] : st.avg;
+      var index = st.avg > 0 ? Math.round(p / st.avg * 100) : 100;
+      var rank = rankOfRegion(st, region);
+      var cur = it.id === state.foodItem;
+      var cells = '';
+      for (var j = 0; j < REGIONS.length; j++) {
+        cells += '<i class="hc ' + heatLevel(it.vals[j], st.avg) + (REGIONS[j] === region ? ' mark' : '') + '"></i>';
+      }
+      html += '<button type="button" class="heat-row' + (cur ? ' current' : '') + '" data-heat-item="' + esc(it.id) + '" aria-pressed="' + (cur ? 'true' : 'false') + '" aria-label="' + esc(it.name) + ' · ' + esc(region) + ' 지수 ' + index + ' · 16개 시도 중 ' + rank + '위' + (cur ? ' · 지금 보는 메뉴' : '') + ' · 탭하면 이 메뉴로 이동">' +
+        '<span class="heat-top-line"><span class="heat-name">' + esc(it.name) + '</span>' + (cur ? '<span class="heat-now">보는 중</span>' : '') +
+        '<span class="heat-idx">지수 ' + index + '</span>' + avgBadgeHTML(p, st.avg) + '<span class="heat-rank">' + rank + '위</span></span>' +
+        '<span class="heat-strip" aria-hidden="true">' + cells + '</span></button>';
+    }
+    box.innerHTML = html;
+    var note = $('heatNote');
+    if (note) note.textContent = '16칸은 왼쪽부터 서울·부산·대구·인천·대전·광주·울산·경기·강원·충북·충남·전북·전남·경북·경남·제주 순 · 테두리 친 칸이 기준 지역(' + region + ') · 메뉴를 탭하면 위 리포트가 그 메뉴로 바뀌어요.';
   }
 
   /* =========================================================
@@ -2399,6 +2712,8 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     renderFavBar();
     renderRankBoard();
     renderSim();
+    renderReport();
+    renderHeat();
   }
 
   function renderCafe() {
@@ -3013,6 +3328,45 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
       renderSim();
     });
 
+    /* 9차(v8): 지역 외식 물가 리포트 · 품목별 물가 지수 히트 뷰 */
+    $('reportRegion').addEventListener('change', function (e) {
+      var v = e.target.value;
+      if (REGIONS.indexOf(v) < 0) return;
+      reportSel.region = v;
+      saveReport();
+      renderReport();
+      renderHeat();
+    });
+    $('heatRegion').addEventListener('change', function (e) {
+      var v = e.target.value;
+      if (REGIONS.indexOf(v) < 0) return;
+      reportSel.region = v;
+      saveReport();
+      renderReport();
+      renderHeat();
+    });
+    $('reportMode').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-report-mode]');
+      if (!b) return;
+      var m = b.getAttribute('data-report-mode');
+      if (REPORT_MODES.indexOf(m) < 0 || m === reportSel.mode) return;
+      reportSel.mode = m;
+      saveReport();
+      renderReport();
+    });
+    $('btnShareReport').addEventListener('click', handleShareReport);
+    $('heatList').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-heat-item]');
+      if (!b) return;
+      var id = b.getAttribute('data-heat-item');
+      var it = findFood(id);
+      if (!it) return;
+      if (state.foodItem === id) { showToast('이미 보고 있는 메뉴예요'); return; }
+      state.foodItem = id;
+      renderFood();
+      showToast(it.name + ' 물가 지수로 이동했어요');
+    });
+
     $('food-sort').addEventListener('click', function (e) {
       var b = e.target.closest('[data-food-sort]');
       if (!b) return;
@@ -3555,6 +3909,7 @@ body { letter-spacing: -.004em; -webkit-font-smoothing: antialiased; }
     loadBudget();
     loadCmp();
     loadSim();
+    loadReport();
     $('mine-q').value = state.mineQ;
     $('mine-q-clr').hidden = !state.mineQ;
     renderFood();

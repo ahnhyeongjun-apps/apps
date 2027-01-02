@@ -1,0 +1,2248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#6A2238">
+<meta name="description" content="초혼·재혼의 이야기를 존중하며 가치관 호환도로 인연을 추천하는 결혼·재혼 데이팅 체험 시제품. 가상 프로필 12인, 실제 회원·결제·본인인증 없음.">
+<title>인연의 결 — 초혼·재혼 프리미엄 매칭 체험</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+<style>
+/* ═══════════════════════════════════════════════════════════════
+   인연의 결 — 웜 아이보리 · 딥 버건디 · 샴페인 골드
+   라이트/다크 모두 본문 텍스트 대비 4.5:1 이상 (검증: work/r17-inyeon/test_inyeon.py)
+   ═══════════════════════════════════════════════════════════════ */
+:root {
+  --bg: #FAF4EC;
+  --bg2: #F3E7D9;
+  --surface: #FFFDF9;
+  --surface2: #F5EBDD;
+  --ink: #2A1A20;
+  --ink2: #5A444E;
+  --quiet: #6C5860;
+  --line: #E4D4C2;
+  --line2: #D2BEA8;
+  --accent: #6A2238;
+  --btn: #6A2238;
+  --onbtn: #FFF7EF;
+  --goldtx: #6E4E18;
+  --goldbg: #F6EAD3;
+  --goldline: #C9A45E;
+  --ok: #1C5E42;
+  --okbg: #E1F0E8;
+  --danger: #9B2233;
+  --dangerbg: #FBE6E8;
+  --scrim: rgba(24, 12, 18, .58);
+  --shadow: 0 8px 26px rgba(74, 32, 46, .12);
+  --shadow2: 0 2px 8px rgba(74, 32, 46, .08);
+  --tabbar-h: 64px;
+  --serif: "Hahmlet", "Nanum Myeongjo", "Noto Serif KR", "Batang", Georgia, serif;
+  --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #151013;
+    --bg2: #1D1519;
+    --surface: #211820;
+    --surface2: #2C2029;
+    --ink: #F7EFE8;
+    --ink2: #D9C8CE;
+    --quiet: #C6B3BA;
+    --line: #3E2E38;
+    --line2: #54404C;
+    --accent: #F2A9BF;
+    --btn: #8A3350;
+    --onbtn: #FFF7EF;
+    --goldtx: #F0D29A;
+    --goldbg: #33261A;
+    --goldline: #8A6A3A;
+    --ok: #9BE0BE;
+    --okbg: #17342A;
+    --danger: #FFB4BE;
+    --dangerbg: #3D1B20;
+    --scrim: rgba(0, 0, 0, .66);
+    --shadow: 0 8px 26px rgba(0, 0, 0, .45);
+    --shadow2: 0 2px 8px rgba(0, 0, 0, .35);
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--ink); }
+body {
+  font-family: var(--sans);
+  font-size: 14.5px;
+  line-height: 1.55;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+}
+body.lock { overflow: hidden; }
+h1, h2, h3, p { margin: 0; }
+button { font-family: inherit; cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+[hidden] { display: none !important; }
+img { max-width: 100%; }
+a { color: var(--accent); }
+.muted { color: var(--quiet); font-size: 12px; font-weight: 500; }
+
+/* ── 앱 프레임 ─────────────────────────────────────────────── */
+#app { max-width: 520px; margin: 0 auto; min-height: 100dvh; position: relative; }
+.appbar {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--bg);
+  padding: calc(10px + env(safe-area-inset-top)) 16px 6px;
+  border-bottom: 1px solid var(--line);
+}
+.appbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.brand { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.seal {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--btn); color: var(--onbtn);
+  border: 2px solid var(--goldline);
+  font-family: var(--serif); font-size: 17px; font-weight: 700; line-height: 1;
+}
+.brand-name { font-family: var(--serif); font-size: 19px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.15; color: var(--ink); }
+.brand-sub { font-size: 11px; color: var(--quiet); line-height: 1.3; margin-top: 1px; }
+.demo-badge {
+  flex: none; font-size: 11px; font-weight: 800; line-height: 1.2; white-space: nowrap;
+  color: var(--goldtx); background: var(--goldbg); border: 1px solid var(--goldline);
+  border-radius: 999px; padding: 4px 9px;
+}
+.demo-note { margin-top: 6px; font-size: 11px; line-height: 1.4; color: var(--quiet); }
+
+main { padding: 10px 14px calc(var(--tabbar-h) + 34px + env(safe-area-inset-bottom)); }
+.view { display: block; }
+
+.tabbar {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%);
+  width: 100%; max-width: 520px; z-index: 30;
+  display: grid; grid-template-columns: repeat(5, 1fr);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom);
+  height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+}
+.tab {
+  border: 0; background: transparent; color: var(--quiet);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 48px; padding: 6px 2px; font-size: 11px; font-weight: 700; line-height: 1.1;
+}
+.tab svg { width: 22px; height: 22px; fill: currentColor; display: block; }
+.tab.on { color: var(--accent); }
+.tab.on span { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+
+/* ── 공통 구성요소 ─────────────────────────────────────────── */
+.card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 20px; padding: 14px; box-shadow: var(--shadow2);
+}
+.card + .card { margin-top: 10px; }
+.card h3 { font-family: var(--serif); font-size: 16px; font-weight: 800; margin-bottom: 4px; color: var(--ink); }
+.card p { font-size: 13px; color: var(--ink2); }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 16px 2px 8px; }
+.section-head h2 { font-family: var(--serif); font-size: 17px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; }
+.rec-tag {
+  font-size: 11px; font-weight: 800; color: var(--goldtx); background: var(--goldbg);
+  border: 1px solid var(--goldline); border-radius: 999px; padding: 2px 8px; white-space: nowrap;
+}
+.notice-box {
+  background: var(--goldbg); border: 1px solid var(--goldline); color: var(--goldtx);
+  border-radius: 16px; padding: 11px 13px; font-size: 12.5px; line-height: 1.55;
+}
+.notice-box strong { font-weight: 800; }
+.mini-note { font-size: 11.5px; color: var(--quiet); margin-top: 8px; line-height: 1.5; }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  min-height: 46px; padding: 0 16px; border-radius: 14px;
+  border: 1px solid transparent; font-size: 14px; font-weight: 700; line-height: 1.2; text-align: center;
+  color: var(--ink); background: var(--surface);
+}
+.btn-primary { background: var(--btn); color: var(--onbtn); border-color: var(--btn); }
+.btn-ghost { background: var(--surface); color: var(--ink); border-color: var(--line2); }
+.btn-gold { background: var(--goldbg); color: var(--goldtx); border-color: var(--goldline); }
+.btn-danger { background: var(--dangerbg); color: var(--danger); border-color: var(--danger); }
+.btn-block { display: flex; width: 100%; }
+.btn-sm { min-height: 40px; padding: 0 12px; font-size: 13px; border-radius: 12px; }
+.btn-xs { min-height: 40px; padding: 0 6px; font-size: 12px; border-radius: 12px; }
+.btn:disabled { color: var(--quiet); background: var(--surface2); border-color: var(--line); cursor: default; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.chip {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 12px; border-radius: 999px;
+  background: var(--surface); color: var(--ink2); border: 1px solid var(--line2);
+  font-size: 13px; font-weight: 700; line-height: 1.2;
+}
+.chip.on { background: var(--btn); color: var(--onbtn); border-color: var(--btn); }
+.chip.static { background: var(--goldbg); color: var(--goldtx); border-color: var(--goldline); }
+
+.field { margin-top: 12px; }
+.field > label, .field > .flabel { display: block; font-size: 13px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+.field .hint { font-size: 11.5px; color: var(--quiet); font-weight: 500; margin-left: 4px; }
+input[type="text"], select, textarea {
+  width: 100%; font-family: inherit; font-size: 15px; color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line2); border-radius: 12px;
+  padding: 10px 12px; min-height: 46px;
+}
+textarea { min-height: 92px; resize: vertical; line-height: 1.55; }
+input::placeholder, textarea::placeholder { color: var(--quiet); opacity: 1; }
+.err { color: var(--danger); font-size: 12.5px; font-weight: 700; margin-top: 8px; }
+.empty { text-align: center; color: var(--quiet); font-size: 13.5px; padding: 22px 10px; line-height: 1.6; }
+.empty .btn { margin-top: 10px; }
+
+/* ── 발견 ─────────────────────────────────────────────────── */
+.status-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.quota { font-size: 13px; font-weight: 700; color: var(--ink); display: inline-flex; align-items: center; gap: 5px; }
+.heart-ico { color: var(--accent); font-size: 15px; }
+.plan-pill {
+  font-size: 12px; font-weight: 800; color: var(--ink2); background: var(--surface2);
+  border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; white-space: nowrap;
+}
+.plan-pill.vip { color: var(--goldtx); background: var(--goldbg); border-color: var(--goldline); }
+
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; background: var(--surface2); border: 1px solid var(--line); border-radius: 999px; padding: 3px; }
+.seg-btn {
+  min-height: 40px; border: 0; border-radius: 999px; background: transparent;
+  color: var(--ink2); font-size: 13.5px; font-weight: 800;
+}
+.seg-btn.on { background: var(--btn); color: var(--onbtn); }
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 10px; }
+.count-pill {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px;
+  padding: 0 5px; border-radius: 999px; background: var(--goldbg); color: var(--goldtx);
+  border: 1px solid var(--goldline); font-size: 11px; font-weight: 800;
+}
+.sort-note { font-size: 12px; color: var(--quiet); font-weight: 600; }
+
+.hero-card {
+  background: var(--surface); border: 1px solid var(--goldline); border-radius: 24px;
+  padding: 14px; box-shadow: var(--shadow);
+  touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transition: transform .16s ease; will-change: transform;
+}
+.hero-card.dragging { transition: none; }
+.hero-top { display: flex; gap: 12px; }
+.hero-photo { position: relative; flex: none; width: 106px; height: 136px; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: var(--surface2); }
+.hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.compat-badge {
+  position: absolute; right: 5px; bottom: 5px;
+  display: inline-flex; align-items: baseline; gap: 1px;
+  background: var(--surface); color: var(--accent);
+  border: 1px solid var(--goldline); border-radius: 12px; padding: 2px 6px; line-height: 1.1;
+}
+.compat-badge b { font-size: 17px; font-weight: 800; }
+.compat-badge small { font-size: 10px; font-weight: 800; }
+.hero-info { flex: 1; min-width: 0; }
+.hero-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 5px; }
+.badge {
+  display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; line-height: 1.3;
+  padding: 2px 7px; border-radius: 999px; background: var(--surface2); color: var(--ink2); border: 1px solid var(--line);
+  white-space: nowrap;
+}
+.badge-wine { background: var(--btn); color: var(--onbtn); border-color: var(--btn); }
+.badge-gold { background: var(--goldbg); color: var(--goldtx); border-color: var(--goldline); }
+.hero-name { font-family: var(--serif); font-size: 22px; font-weight: 800; line-height: 1.2; color: var(--ink); }
+.hero-job { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
+.hero-line { font-size: 13px; color: var(--ink2); margin-top: 5px; line-height: 1.5; }
+.reasons { display: flex; flex-wrap: wrap; gap: 5px; margin: 11px 0 8px; }
+.reason {
+  font-size: 11.5px; font-weight: 700; line-height: 1.3; color: var(--goldtx); background: var(--goldbg);
+  border: 1px solid var(--goldline); border-radius: 9px; padding: 3px 7px;
+}
+.hero-meter { display: flex; align-items: center; gap: 8px; margin: 2px 0 4px; }
+.meter { flex: 1; height: 8px; background: var(--surface2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.meter i { display: block; height: 100%; background: var(--goldline); border-radius: 999px; }
+.hero-meter span { font-size: 12px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.hero-hint { font-size: 12.5px; color: var(--quiet); margin: 2px 0 4px; }
+.hero-actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 10px; }
+.act {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 58px; border-radius: 16px; border: 1px solid var(--line2);
+  background: var(--surface); color: var(--ink); font-size: 12.5px; font-weight: 800; line-height: 1.2;
+}
+.act b { font-size: 18px; line-height: 1.1; font-weight: 800; }
+.act-like { background: var(--btn); color: var(--onbtn); border-color: var(--btn); }
+.act-super { background: var(--goldbg); color: var(--goldtx); border-color: var(--goldline); }
+.act-pass { background: var(--surface); color: var(--ink); }
+.swipe-hint { text-align: center; font-size: 11px; color: var(--quiet); margin-top: 8px; }
+
+.feed-list { display: block; }
+.fcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow2); }
+.fcard-top { display: flex; gap: 10px; }
+.fava { flex: none; width: 68px; height: 88px; border-radius: 12px; object-fit: cover; border: 1px solid var(--line); background: var(--surface2); }
+.fbody { flex: 1; min-width: 0; }
+.frow1 { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.frow1 h3 { font-family: var(--serif); font-size: 17px; font-weight: 800; color: var(--ink); }
+.compat-mini {
+  flex: none; font-size: 12px; font-weight: 800; color: var(--accent); background: var(--surface2);
+  border: 1px solid var(--goldline); border-radius: 999px; padding: 2px 7px; white-space: nowrap;
+}
+.fmeta { font-size: 12px; color: var(--quiet); margin-top: 1px; }
+.fline { font-size: 12.5px; color: var(--ink2); margin-top: 3px; line-height: 1.45; }
+.fcard .reasons { margin: 7px 0 0; }
+.facts { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: 6px; margin-top: 10px; }
+
+/* ── 매칭 목록 ─────────────────────────────────────────────── */
+.list { display: block; }
+.mrow, .lrow {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; margin-bottom: 10px; box-shadow: var(--shadow2);
+}
+.mrow-top, .lrow-top { display: flex; gap: 10px; align-items: center; }
+.mava { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--surface2); }
+.mbody { flex: 1; min-width: 0; }
+.mhead { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.mhead b { font-family: var(--serif); font-size: 16px; font-weight: 800; color: var(--ink); }
+.mtime { font-size: 11px; color: var(--quiet); white-space: nowrap; }
+.mlast { font-size: 12.5px; color: var(--ink2); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mrow-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 10px; }
+.mrow-actions.one { grid-template-columns: 1fr; }
+
+/* ── 상점 ─────────────────────────────────────────────────── */
+.wallet-card { margin-top: 10px; }
+.wallet-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 8px; }
+.wallet-k { display: block; font-size: 11px; color: var(--quiet); font-weight: 600; }
+.wallet-v { display: block; font-size: 15px; font-weight: 800; color: var(--ink); margin-top: 1px; }
+.wallet-note { margin-top: 9px; font-size: 12px; color: var(--ink2); }
+
+.plan-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow2); }
+.plan-card.current { border-color: var(--goldline); }
+.plan-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.plan-name { font-family: var(--serif); font-size: 18px; font-weight: 800; color: var(--ink); }
+.plan-price { font-size: 13px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.plan-tag { font-size: 12px; color: var(--quiet); margin-top: 1px; }
+.plan-perks { list-style: none; padding: 0; margin: 8px 0 10px; }
+.plan-perks li { font-size: 12.5px; color: var(--ink2); padding-left: 14px; position: relative; line-height: 1.7; }
+.plan-perks li::before { content: "✦"; position: absolute; left: 0; top: 0; color: var(--goldtx); font-size: 10px; }
+
+.pack-card { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px; box-shadow: var(--shadow2); }
+.pack-info { min-width: 0; }
+.pack-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+.pack-note { font-size: 12px; color: var(--quiet); margin-top: 1px; }
+.pack-price { font-size: 13px; font-weight: 800; color: var(--accent); margin-top: 3px; }
+.pack-card .btn { flex: none; }
+
+.purchase-list { margin-bottom: 4px; }
+.purchase-row { display: flex; justify-content: space-between; gap: 8px; font-size: 12.5px; color: var(--ink2); padding: 6px 0; border-bottom: 1px solid var(--line); }
+.purchase-row:last-child { border-bottom: 0; }
+.purchase-row b { color: var(--ink); font-weight: 700; }
+.purchase-empty { font-size: 12.5px; color: var(--quiet); padding: 4px 0 8px; }
+
+/* ── 내 프로필 ─────────────────────────────────────────────── */
+.mycard { border: 1px solid var(--goldline); border-radius: 24px; padding: 16px; box-shadow: var(--shadow); }
+.mycard-top { display: flex; gap: 12px; align-items: center; }
+.mono {
+  flex: none; width: 58px; height: 58px; border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--btn); color: var(--onbtn); border: 2px solid var(--goldline);
+  font-family: var(--serif); font-size: 24px; font-weight: 800; line-height: 1;
+}
+.mycard-name-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mycard-name { font-family: var(--serif); font-size: 21px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.mycard-meta { font-size: 12.5px; color: var(--quiet); margin-top: 2px; }
+.mycard-line { font-size: 13px; color: var(--ink2); margin-top: 6px; white-space: pre-wrap; line-height: 1.55; }
+.mycard-line.placeholder { color: var(--quiet); }
+.mycard-block { margin-top: 12px; }
+.mycard-k { font-size: 11.5px; font-weight: 800; color: var(--goldtx); letter-spacing: .02em; margin-bottom: 5px; }
+.meter-row { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+.meter-row span { font-size: 12px; font-weight: 800; color: var(--accent); white-space: nowrap; }
+.profile-actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
+.kv-list { list-style: none; padding: 0; margin: 0; }
+.kv-list li { font-size: 12.5px; color: var(--ink2); line-height: 1.7; }
+
+/* ── 안심 ─────────────────────────────────────────────────── */
+.ck-item {
+  display: flex; align-items: flex-start; gap: 10px; padding: 10px 2px; border-bottom: 1px solid var(--line);
+  font-size: 13px; color: var(--ink); line-height: 1.5; cursor: pointer;
+}
+.ck-item:last-child { border-bottom: 0; }
+.ck-item input[type="checkbox"] { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--btn); }
+.ck-item.done span { color: var(--quiet); text-decoration: line-through; }
+.gcard { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; margin-bottom: 10px; box-shadow: var(--shadow2); }
+.gcard h3 { font-family: var(--serif); font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 5px; }
+.gcard ul { margin: 0; padding-left: 18px; }
+.gcard li { font-size: 12.5px; color: var(--ink2); line-height: 1.65; margin-bottom: 3px; }
+.tcard { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 11px 13px; margin-bottom: 8px; box-shadow: var(--shadow2); }
+.tcard-k { display: inline-block; font-size: 11px; font-weight: 800; color: var(--goldtx); background: var(--goldbg); border: 1px solid var(--goldline); border-radius: 999px; padding: 1px 8px; margin-bottom: 5px; }
+.tcard-q { font-size: 13.5px; font-weight: 700; color: var(--ink); line-height: 1.5; }
+.rrow { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 11px 13px; margin-bottom: 8px; box-shadow: var(--shadow2); }
+.rrow-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rrow b { font-size: 14px; color: var(--ink); }
+.rrow-reason { font-size: 12.5px; color: var(--ink2); margin-top: 2px; }
+.rrow-detail { font-size: 12px; color: var(--ink2); margin-top: 2px; white-space: pre-wrap; }
+.rrow-time { font-size: 11px; color: var(--quiet); margin-top: 3px; }
+.danger-card { border-color: var(--line2); margin-top: 14px; }
+.about-card { margin-top: 12px; }
+.about-card a { font-weight: 700; }
+.about-links { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 10px; }
+.about-links .btn { padding: 0 4px; font-size: 12px; text-decoration: none; }
+
+/* ── 오버레이 공통 ─────────────────────────────────────────── */
+.overlay { position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow-y: auto; -webkit-overflow-scrolling: touch; }
+.overlay-inner { max-width: 520px; margin: 0 auto; padding: calc(14px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom)); }
+.ov-head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.ov-title { font-family: var(--serif); font-size: 20px; font-weight: 800; color: var(--ink); flex: 1; }
+.icon-btn {
+  flex: none; width: 42px; height: 42px; border-radius: 13px; border: 1px solid var(--line2);
+  background: var(--surface); color: var(--ink); font-size: 18px; font-weight: 800; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+
+/* 프로필 상세 */
+.dt-photo { position: relative; width: 100%; aspect-ratio: 600 / 520; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); background: var(--surface2); }
+.dt-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; display: block; }
+.dt-name-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.dt-name { font-family: var(--serif); font-size: 26px; font-weight: 800; color: var(--ink); line-height: 1.15; }
+.dt-compat { flex: none; text-align: center; background: var(--surface); border: 1px solid var(--goldline); border-radius: 16px; padding: 5px 10px; }
+.dt-compat b { display: block; font-size: 22px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+.dt-compat span { display: block; font-size: 10.5px; font-weight: 700; color: var(--quiet); }
+.dt-meta { font-size: 13px; color: var(--quiet); margin-top: 3px; }
+.dt-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.dt-sec { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 13px; }
+.dt-sec h3 { font-family: var(--serif); font-size: 15.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+.dt-sec p { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+.dt-sec .chips { margin-top: 6px; }
+.dt-li { list-style: none; padding: 0; margin: 0; }
+.dt-li li { font-size: 12.5px; color: var(--ink2); line-height: 1.6; margin: 4px 0; }
+.dt-li b { color: var(--ink); }
+.dt-qa { margin-top: 6px; }
+.dt-qa p.q { font-size: 12.5px; font-weight: 800; color: var(--accent); }
+.dt-qa p.a { font-size: 13px; color: var(--ink2); margin-top: 1px; }
+.dt-note { font-size: 11.5px; color: var(--quiet); margin-top: 6px; line-height: 1.5; }
+.detail-bar {
+  position: sticky; bottom: 0; margin: 14px -16px calc(-28px - env(safe-area-inset-bottom));
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+  background: var(--bg); border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px;
+}
+
+/* 온보딩 */
+.ob-inner { display: flex; flex-direction: column; min-height: 100dvh; }
+.ob-top { display: flex; align-items: center; gap: 8px; margin-bottom: 18px; }
+.ob-brand { font-family: var(--serif); font-size: 17px; font-weight: 800; color: var(--ink); }
+.ob-dots { margin-left: auto; display: inline-flex; gap: 5px; }
+.ob-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line2); display: inline-block; }
+.ob-dot.on { background: var(--accent); width: 20px; border-radius: 999px; }
+.ob-body { flex: 1; }
+.ob-kicker { font-size: 12px; font-weight: 800; color: var(--goldtx); letter-spacing: .04em; margin-bottom: 6px; }
+.ob-title { font-family: var(--serif); font-size: 26px; font-weight: 800; line-height: 1.3; color: var(--ink); letter-spacing: -0.01em; }
+.ob-title.sm { font-size: 21px; }
+.ob-lead { font-size: 13.5px; color: var(--ink2); margin-top: 8px; line-height: 1.6; }
+.ob-body .notice-box { margin-top: 14px; }
+.ob-actions { display: flex; gap: 8px; margin-top: 18px; }
+.ob-actions .btn { flex: 1; }
+.ob-actions .btn.wide { flex: 1.4; }
+
+/* 편집 */
+.ed-form { margin-top: 6px; }
+.want-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 7px; }
+.want-grid label { display: block; font-size: 11.5px; color: var(--quiet); font-weight: 700; margin-bottom: 4px; }
+.want-grid select { padding: 8px 6px; font-size: 13px; min-height: 44px; }
+.counter { font-size: 11px; color: var(--quiet); text-align: right; margin-top: 3px; }
+
+/* 대화 */
+.chat { overflow: hidden; }
+.chat-inner { max-width: 520px; margin: 0 auto; height: 100dvh; display: flex; flex-direction: column; background: var(--bg); }
+.chat-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.chat-ava { flex: none; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 1px solid var(--line); background: var(--surface2); }
+.chat-who { flex: 1; min-width: 0; }
+.chat-who b { display: block; font-family: var(--serif); font-size: 16px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+.chat-who span { display: block; font-size: 11px; color: var(--quiet); }
+.chat-note { font-size: 11px; color: var(--quiet); background: var(--surface2); padding: 5px 14px; border-bottom: 1px solid var(--line); text-align: center; }
+.chat-msgs { flex: 1; overflow-y: auto; padding: 12px 12px 6px; display: flex; flex-direction: column; gap: 8px; }
+.chat-intro { text-align: center; font-size: 12px; color: var(--quiet); background: var(--surface2); border: 1px solid var(--line); border-radius: 14px; padding: 9px 12px; margin: 4px 10px; line-height: 1.55; }
+.msg { display: flex; flex-direction: column; max-width: 82%; }
+.msg.me { align-self: flex-end; align-items: flex-end; }
+.msg.them { align-self: flex-start; align-items: flex-start; }
+.bubble { font-size: 14px; line-height: 1.5; padding: 9px 12px; border-radius: 16px; white-space: pre-wrap; word-break: break-word; }
+.msg.me .bubble { background: var(--btn); color: var(--onbtn); border-bottom-right-radius: 5px; }
+.msg.them .bubble { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-bottom-left-radius: 5px; }
+.mstat { font-size: 10.5px; color: var(--quiet); margin-top: 2px; padding: 0 2px; }
+.typing .bubble { display: inline-flex; align-items: center; gap: 4px; }
+.typing .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--quiet); display: inline-block; animation: blink 1.1s infinite ease-in-out; }
+.typing .dot:nth-child(2) { animation-delay: .15s; }
+.typing .dot:nth-child(3) { animation-delay: .3s; }
+@keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+.quick-row { display: flex; gap: 7px; overflow-x: auto; padding: 8px 12px; scrollbar-width: none; }
+.quick-row::-webkit-scrollbar { display: none; }
+.qchip {
+  flex: none; min-height: 40px; padding: 0 12px; border-radius: 999px; white-space: nowrap;
+  background: var(--goldbg); color: var(--goldtx); border: 1px solid var(--goldline);
+  font-size: 12.5px; font-weight: 700;
+}
+.chat-form { display: flex; gap: 8px; padding: 8px 12px calc(10px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid var(--line); }
+.chat-form input { flex: 1; min-width: 0; min-height: 46px; }
+.chat-form .btn { flex: none; padding: 0 16px; }
+
+/* 매칭 성사 모달 */
+.overlay.modal { background: var(--scrim); display: flex; align-items: center; justify-content: center; padding: 20px; overflow-y: auto; }
+.match-box { width: 100%; max-width: 360px; background: var(--surface); border: 1px solid var(--goldline); border-radius: 26px; padding: 22px 18px 18px; text-align: center; box-shadow: var(--shadow); }
+.match-arts { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 10px; }
+.match-arts img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid var(--goldline); background: var(--surface2); }
+.match-arts .mono { width: 72px; height: 72px; font-size: 28px; }
+.match-heart { font-size: 22px; color: var(--accent); }
+.match-title { font-family: var(--serif); font-size: 23px; font-weight: 800; color: var(--ink); line-height: 1.25; }
+.match-sub { font-size: 13px; color: var(--ink2); margin-top: 6px; line-height: 1.55; }
+.match-box .reasons { justify-content: center; }
+.match-box .btn-block { margin-top: 8px; }
+
+/* 시트 */
+.sheet-backdrop { position: fixed; inset: 0; z-index: 60; background: var(--scrim); }
+.sheet {
+  position: fixed; left: 50%; bottom: 0; transform: translateX(-50%); z-index: 61;
+  width: 100%; max-width: 520px; max-height: 88dvh; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--line); border-bottom: 0;
+  border-radius: 24px 24px 0 0; padding: 16px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: var(--shadow);
+}
+.sheet-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.sheet-head h2 { font-family: var(--serif); font-size: 19px; font-weight: 800; color: var(--ink); }
+.sheet-lead { font-size: 13px; color: var(--ink2); line-height: 1.6; margin-bottom: 10px; }
+.sheet-block { margin-top: 12px; }
+.sheet-block .flabel { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); margin-bottom: 6px; }
+.sheet-actions { display: flex; gap: 8px; margin-top: 14px; }
+.sheet-actions .btn { flex: 1; }
+.sheet-actions.stack { flex-direction: column; }
+.rr-list { display: flex; flex-direction: column; gap: 6px; }
+.rr-item {
+  display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 8px 12px;
+  border: 1px solid var(--line2); border-radius: 13px; background: var(--surface);
+  font-size: 13.5px; color: var(--ink); font-weight: 600; cursor: pointer;
+}
+.rr-item input[type="radio"] { width: 20px; height: 20px; margin: 0; accent-color: var(--btn); flex: none; }
+.rr-item.on { border-color: var(--btn); background: var(--goldbg); color: var(--ink); }
+
+/* 토스트 */
+.toast {
+  position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + 18px + env(safe-area-inset-bottom));
+  transform: translateX(-50%); z-index: 80;
+  width: max-content; max-width: calc(100% - 28px);
+  display: flex; align-items: center; gap: 10px;
+  background: var(--ink); color: var(--bg);
+  border-radius: 14px; padding: 11px 14px; font-size: 13px; font-weight: 700; line-height: 1.4;
+  box-shadow: var(--shadow);
+}
+.toast-act { flex: none; border: 1px solid currentColor; background: transparent; color: inherit; border-radius: 9px; padding: 3px 8px; font-size: 12px; font-weight: 800; }
+
+/* 아주 좁은 화면(320px) 보정 */
+@media (max-width: 340px) {
+  .brand-name { font-size: 17px; }
+  .brand-sub { font-size: 10px; }
+  .demo-badge { font-size: 10px; padding: 3px 7px; }
+  .hero-photo { width: 92px; height: 120px; }
+  .hero-name { font-size: 20px; }
+  .ob-title { font-size: 23px; }
+  .wallet-v { font-size: 13.5px; }
+  .act { font-size: 11.5px; }
+  .about-links { grid-template-columns: 1fr; }
+  .want-grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-card { transition: none; }
+  .typing .dot { animation: none; opacity: .7; }
+}
+
+</style>
+</head>
+<body>
+<div id="app">
+  <header class="appbar" id="appbar">
+    <div class="appbar-row">
+      <div class="brand">
+        <span class="seal" aria-hidden="true">緣</span>
+        <div class="brand-t">
+          <h1 class="brand-name">인연의 결</h1>
+          <p class="brand-sub">초혼·재혼 프리미엄 매칭</p>
+        </div>
+      </div>
+      <span class="demo-badge" id="demoBadge">체험 시제품</span>
+    </div>
+    <p class="demo-note">가상 프로필 12인 · 모의 대화 · 체험 결제만 있는 데모입니다 (실제 회원·결제·본인인증 없음)</p>
+  </header>
+
+  <main id="main">
+    <!-- ───────────── 발견 ───────────── -->
+    <section id="view-discover" class="view" aria-label="발견">
+      <div class="status-strip">
+        <span class="quota"><span class="heart-ico" aria-hidden="true">♥</span><span id="quotaText">오늘 관심 0/5</span></span>
+        <span class="plan-pill" id="planPill">무료 회원</span>
+      </div>
+
+      <div class="seg" id="maritalSeg" role="group" aria-label="혼인 구분 필터">
+        <button type="button" class="seg-btn on" data-marital="all" aria-pressed="true">전체</button>
+        <button type="button" class="seg-btn" data-marital="first" aria-pressed="false">초혼</button>
+        <button type="button" class="seg-btn" data-marital="remarry" aria-pressed="false">재혼</button>
+      </div>
+
+      <div class="toolbar">
+        <button type="button" id="filterBtn" class="btn btn-ghost btn-sm" data-act="filter-open">필터 <span id="filterCount" class="count-pill">0</span></button>
+        <span class="sort-note">호환도 높은 순</span>
+      </div>
+
+      <div class="section-head" id="heroHead">
+        <h2>스마트 매칭 추천</h2>
+        <span class="rec-tag">오늘의 인연</span>
+      </div>
+      <div id="heroWrap"></div>
+
+      <div class="section-head">
+        <h2>다음 인연</h2>
+        <span id="feedCount" class="muted"></span>
+      </div>
+      <div id="feedList" class="feed-list"></div>
+      <div id="feedEmpty" class="empty" hidden></div>
+    </section>
+
+    <!-- ───────────── 매칭 ───────────── -->
+    <section id="view-matches" class="view" aria-label="매칭" hidden>
+      <div class="section-head">
+        <h2>이어진 인연</h2>
+        <span id="matchCount" class="muted"></span>
+      </div>
+      <div id="matchList" class="list"></div>
+      <div id="matchEmpty" class="empty" hidden>아직 이어진 인연이 없어요.<br>발견 탭에서 마음이 가는 분께 관심을 보내보세요.</div>
+
+      <div class="section-head">
+        <h2>보낸 관심</h2>
+        <span id="likedCount" class="muted"></span>
+      </div>
+      <div id="likedList" class="list"></div>
+      <div id="likedEmpty" class="empty" hidden>보낸 관심이 아직 없어요.</div>
+    </section>
+
+    <!-- ───────────── 멤버십 · 상점 ───────────── -->
+    <section id="view-shop" class="view" aria-label="멤버십과 상점" hidden>
+      <div class="notice-box" id="shopNotice">
+        <strong>체험 모드 · 실제 결제 없음</strong><br>
+        Google Play 결제 연동 전 시제품입니다. 구매 버튼을 눌러도 실제 결제가 이루어지지 않으며, 이 기기에만 가상 혜택이 적용됩니다. 표시된 가격은 예시입니다.
+      </div>
+
+      <div class="card wallet-card">
+        <div class="wallet-row">
+          <div><span class="wallet-k">현재 멤버십</span><b id="walletPlan" class="wallet-v">무료 회원</b></div>
+          <div><span class="wallet-k">보유 하트</span><b id="walletHearts" class="wallet-v">0개</b></div>
+          <div><span class="wallet-k">슈퍼 하트</span><b id="walletSuper" class="wallet-v">1개</b></div>
+        </div>
+        <p class="wallet-note" id="walletNote"></p>
+      </div>
+
+      <div class="section-head"><h2>멤버십</h2><span class="muted">월 예시 가격</span></div>
+      <div id="planList" class="list"></div>
+
+      <div class="section-head"><h2>하트 상점</h2><span class="muted">가상 하트 충전</span></div>
+      <div id="packList" class="list"></div>
+
+      <div class="section-head"><h2>프리미엄 배지</h2><span class="muted">체험 해금</span></div>
+      <div id="badgeList" class="list"></div>
+
+      <div class="section-head"><h2>구매 내역 · 복원</h2></div>
+      <div class="card">
+        <div id="purchaseList" class="purchase-list"></div>
+        <button type="button" class="btn btn-ghost btn-block" id="restoreBtn" data-act="restore">구매 복원</button>
+        <p class="mini-note">체험 모드에서는 이 기기에 저장된 가상 혜택을 다시 불러옵니다. 실제 스토어 빌드에서는 Google Play 구매 내역을 복원합니다.</p>
+      </div>
+    </section>
+
+    <!-- ───────────── 내 프로필 ───────────── -->
+    <section id="view-profile" class="view" aria-label="내 프로필" hidden>
+      <div id="profileBody"></div>
+    </section>
+
+    <!-- ───────────── 안심 ───────────── -->
+    <section id="view-safety" class="view" aria-label="안심" hidden>
+      <div class="notice-box">
+        <strong>체험 시제품 안내</strong><br>
+        실제 회원 DB·본인인증·서류 심사·신고 처리·결제가 없는 로컬 체험용 시제품입니다. 프로필 12인은 모두 가상 인물이며, 입력한 내용은 이 브라우저에만 저장됩니다.
+      </div>
+
+      <div class="section-head">
+        <h2>첫 만남 체크리스트</h2>
+        <span id="ckProgress" class="muted"></span>
+      </div>
+      <div class="card" id="ckList"></div>
+      <button type="button" class="btn btn-ghost btn-block" id="ckReset" data-act="ck-reset">체크 초기화</button>
+
+      <div class="section-head"><h2>안심 데이트 가이드</h2></div>
+      <div id="guideList" class="list"></div>
+
+      <div class="section-head"><h2>대화 주제 추천</h2><span class="muted">약속이 어색할 때</span></div>
+      <div id="topicList" class="list"></div>
+
+      <div class="section-head">
+        <h2>신고·차단 내역</h2>
+        <span id="reportCount" class="muted"></span>
+      </div>
+      <div id="reportList" class="list"></div>
+
+      <div class="card danger-card">
+        <h3>전체 체험 데이터 초기화</h3>
+        <p>프로필·관심·매칭·대화·체험 구매·체크리스트가 이 기기에서 모두 사라지고 처음 화면으로 돌아갑니다.</p>
+        <button type="button" class="btn btn-danger btn-block" id="resetAll" data-act="reset-all">전체 체험 데이터 초기화</button>
+      </div>
+
+      <div class="card about-card">
+        <h3>앱 정보</h3>
+        <p>인연의 결 — 체험 시제품 · 버전 1.0.0</p>
+        <p>개발자 안형준 · 문의 <a href="mailto:a7203@daum.net">a7203@daum.net</a></p>
+        <div class="about-links">
+          <a class="btn btn-ghost btn-sm" href="./privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>
+          <a class="btn btn-ghost btn-sm" href="./terms.html" target="_blank" rel="noopener">이용약관</a>
+          <a class="btn btn-ghost btn-sm" href="./support.html" target="_blank" rel="noopener">고객지원</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabbar" id="tabbar" role="tablist" aria-label="주요 메뉴">
+    <button type="button" class="tab on" role="tab" aria-selected="true" data-tab="discover" aria-label="발견">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3C10.2 19 4 14.6 4 9.2 4 6.4 6.1 4.3 8.7 4.3c1.4 0 2.6.6 3.3 1.6.7-1 1.9-1.6 3.3-1.6 2.6 0 4.7 2.1 4.7 4.9 0 5.4-6.2 9.8-8 11.1z"/></svg>
+      <span>발견</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="matches" aria-label="매칭">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.2h16c.6 0 1 .4 1 1v9.6c0 .6-.4 1-1 1H10.2L5 20.6v-3.8H4c-.6 0-1-.4-1-1V6.2c0-.6.4-1 1-1z"/></svg>
+      <span>매칭</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="shop" aria-label="멤버십과 상점">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.2 4h9.6L21 9.4 12 20.4 3 9.4 7.2 4z"/></svg>
+      <span>상점</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="profile" aria-label="내 프로필">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20.4c0-4 3.6-6.4 8-6.4s8 2.4 8 6.4z"/></svg>
+      <span>내 프로필</span>
+    </button>
+    <button type="button" class="tab" role="tab" aria-selected="false" data-tab="safety" aria-label="안심">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l7 2.8v5.8c0 4.4-2.9 7.4-7 9-4.1-1.6-7-4.6-7-9V6z"/></svg>
+      <span>안심</span>
+    </button>
+  </nav>
+</div>
+
+<!-- 1:1 체험 대화 -->
+<div id="chatView" class="overlay chat" role="dialog" aria-modal="true" aria-label="체험 대화" hidden>
+  <div class="chat-inner">
+    <header class="chat-head">
+      <button type="button" class="icon-btn" id="chatBack" data-act="chat-back" aria-label="대화 닫기">←</button>
+      <img id="chatAva" class="chat-ava" alt="" width="40" height="40">
+      <div class="chat-who">
+        <b id="chatName"></b>
+        <span id="chatMeta"></span>
+      </div>
+      <button type="button" class="icon-btn" id="chatSafety" data-act="chat-safety" aria-label="신고·차단 안전 메뉴">🛡</button>
+    </header>
+    <p class="chat-note">체험 대화 · 상대는 가상 인물이며 메시지는 이 기기에만 저장됩니다</p>
+    <div id="chatMsgs" class="chat-msgs" role="log" aria-live="polite"></div>
+    <div id="quickRow" class="quick-row" aria-label="빠른 답장"></div>
+    <form id="chatForm" class="chat-form" autocomplete="off">
+      <input id="chatInput" type="text" maxlength="200" placeholder="메시지를 입력하세요" aria-label="메시지 입력">
+      <button type="submit" id="chatSend" class="btn btn-primary">전송</button>
+    </form>
+  </div>
+</div>
+
+<!-- 프로필 상세 -->
+<div id="detail" class="overlay" role="dialog" aria-modal="true" aria-label="프로필 상세" hidden>
+  <div class="overlay-inner" id="detailBody"></div>
+</div>
+
+<!-- 내 프로필 편집 -->
+<div id="editor" class="overlay" role="dialog" aria-modal="true" aria-label="내 프로필 편집" hidden>
+  <div class="overlay-inner" id="editorBody"></div>
+</div>
+
+<!-- 첫 화면 온보딩 -->
+<div id="onboarding" class="overlay" role="dialog" aria-modal="true" aria-label="시작하기" hidden>
+  <div class="overlay-inner ob-inner">
+    <div class="ob-top">
+      <span class="seal" aria-hidden="true">緣</span>
+      <span class="ob-brand">인연의 결</span>
+      <span class="ob-dots" id="obDots" aria-hidden="true"></span>
+    </div>
+    <div id="obBody"></div>
+  </div>
+</div>
+
+<!-- 매칭 성사 -->
+<div id="matchModal" class="overlay modal" role="dialog" aria-modal="true" aria-label="인연 성사" hidden>
+  <div class="match-box" id="matchBody"></div>
+</div>
+
+<!-- 시트(필터·신고·구매 확인 등) -->
+<div id="sheetRoot"></div>
+<!-- 토스트 -->
+<div id="toast" class="toast" role="status" aria-live="polite" hidden><span id="toastMsg"></span><button type="button" id="toastAct" class="toast-act" data-act="toast-undo" hidden>되돌리기</button></div>
+
+<script src="./play-billing.js"></script>
+<script>
+window.IY_DATA = {"profiles":[{"id":"s01","name":"서지안","gender":"f","age":37,"height":167,"region":"서울","district":"서초구","marital":"first","child":null,"job":"변호사","org":"법무법인 파트너","edu":"법학전문대학원 졸업","oneLiner":"하루의 끝을 함께 정리해 줄 사람을 기다립니다.","tags":["클래식 공연","와인","주말 산책","독서"],"valuesIntro":"서로의 시간을 존중하는 관계가 오래 간다고 믿어요. 솔직함이 곧 다정함이라고 생각합니다.","valuesTags":["시간 존중","솔직한 대화","느긋한 저녁"],"about":"법무법인에서 가사·가족 분쟁을 주로 다루며 일곱 해째 일하고 있어요. 사람의 사연을 가만히 듣는 일이 제 일의 절반이라, 자연스레 경청하는 사람이 되었습니다. 소란스럽기보다는 잔잔하게 오래 이어지는 관계를 꿈꿔요.","lifestyle":[{"label":"평일 저녁","text":"요가로 몸을 풀고, 읽다 만 책을 마저 덮어요."},{"label":"주말","text":"예술의전당 공연이나 성수동의 작은 전시를 찾아가요."},{"label":"음식","text":"집밥을 좋아해요. 제철 재료로 한 접시 정도는 괜찮게 만듭니다."}],"ideal":"대화가 통해 웃을 수 있는 분. 지친 날의 침묵도 편안하게 나눌 수 있는 분이면 좋겠어요.","qa":[{"q":"결혼을 결심하게 될 순간은?","a":"이 사람과 아무 일 없는 주말이 가장 기대될 때일 것 같아요."},{"q":"나의 약속 방식","a":"중요한 날은 1년 전 캘린더에 적어두는 편입니다."}],"badges":["marriage","job","edu"],"instant":true,"lifestyleTags":["서로의 시간 존중","솔직한 대화","정적인 저녁"],"meetStyle":["문화생활(공연·전시)","조용한 카페 대화"],"fictional":true},{"id":"s02","name":"한도윤","gender":"m","age":38,"height":178,"region":"서울","district":"송파구","marital":"first","child":null,"job":"건축가","org":"1인 건축 스튜디오 운영","edu":"공과대 건축학과 졸업","oneLiner":"빈 공간에 사람의 온기를 설계하듯, 관계도 천천히 짓고 싶습니다.","tags":["건축 답사","필름카메라","러닝","재즈"],"valuesIntro":"천천히 쌓는 신뢰가 결국 가장 단단하다고 생각합니다. 집보다 밥상이 중요한 가정을 꿈꿔요.","valuesTags":["천천히 쌓는 신뢰","함께하는 밥상","서로의 꿈"],"about":"작은 건축 스튜디오를 혼자 꾸려 주거 공간을 설계하고 있어요. 좋은 집은 화려함이 아니라 빛이 머무는 시간에서 나온다고 믿습니다. 주말이면 오래된 동네를 걸으며 오래된 건물의 처마를 올려다봅니다.","lifestyle":[{"label":"아침","text":"해 뜨기 전 한강을 30분 달려요."},{"label":"주말","text":"필름카메라 한 대 메고 서울 구석구석을 답사합니다."},{"label":"저녁","text":"재즈 한 장 틀어두고 파스타나 국물 요리를 해요."}],"ideal":"자기 세계가 있는 분. 각자의 방이 있고, 그 사이를 오가는 복도가 따뜻한 분이면 좋겠습니다.","qa":[{"q":"나를 설명하는 한 단어","a":"낮은 목소리의 '괜찮아'라고 생각합니다."},{"q":"요즘 빠져 있는 것","a":"1960년대 서울의 주택 도면을 모으는 일이에요."}],"badges":["marriage","job","edu"],"instant":false,"lifestyleTags":["함께하는 식사","서로의 시간 존중","취향 존중"],"meetStyle":["주말 반나절 나들이","집에서 함께 요리","문화생활(공연·전시)"],"fictional":true},{"id":"s03","name":"윤채린","gender":"f","age":36,"height":163,"region":"경기","district":"성남시 분당구","marital":"first","child":null,"job":"소아청소년과 전문의","org":"대학병원 소속","edu":"의과대학 졸업","oneLiner":"아이들의 웃음을 지켜온 만큼, 우리 가정의 웃음도 정성껏 지키고 싶어요.","tags":["등산","베이킹","첼로","반려식물"],"valuesIntro":"작은 약속을 지키는 사람이 주는 안정감을 믿어요. 서로의 건강을 진심으로 챙기는 가족이 되고 싶습니다.","valuesTags":["약속을 지키는 다정함","건강한 일상","함께 웃는 저녁"],"about":"대학병원에서 아이들을 진료하고 있어요. 힘든 순간에도 부모님과 아이가 웃는 얼굴로 돌아가는 걸 볼 때 가장 보람차요. 퇴근 후에는 첼로를 조금씩 배우며, 연습이라기보다 마음을 고요히 다스리는 시간을 가집니다.","lifestyle":[{"label":"휴일 아침","text":"분당의 산책로를 걷고, 돌아와 식빵을 구워요."},{"label":"주말","text":"한 달에 한 번은 가까운 산을 오릅니다."},{"label":"저녁","text":"식물들의 물을 주며 오늘 진료를 정리해요."}],"ideal":"유머 감각이 있고 건강한 생활을 즐기는 분. 병원 일정이 고되어도 이해해 줄 수 있는 마음의 여유가 있다면 더 좋아요.","qa":[{"q":"나만의 스트레스 해소법","a":"반죽을 치대고 오븐 앞에 서 있는 시간이에요."},{"q":"첼로 연습을 하며 든 생각","a":"음이 겹쳐서 울리는 순간, 사람 사이도 그렇다고 생각했어요."}],"badges":["marriage","job","edu","income"],"instant":true,"lifestyleTags":["건강한 생활","가족 중심","함께하는 식사"],"meetStyle":["함께 운동·산책","집에서 함께 요리","조용한 카페 대화"],"fictional":true},{"id":"s04","name":"강태우","gender":"m","age":40,"height":180,"region":"서울","district":"마포구","marital":"first","child":null,"job":"데이터 사이언스 팀장","org":"IT 기업","edu":"컴퓨터공학 석사","oneLiner":"주말엔 커피 한 잔을 직접 볶아드릴 수 있는, 재미있는 사람입니다.","tags":["자전거","캠핑","커피 로스팅","SF소설"],"valuesIntro":"웃음이 잘 떠나지 않게 하는 것, 그리고 서로의 취향을 존중하는 것이 결혼의 기본이라 생각해요.","valuesTags":["유머","취향 존중","집에서 보내는 시간"],"about":"IT 기업에서 데이터 사이언스 팀을 이끌고 있어요. 일할 때는 꼼꼼하지만 집에서는 퍽 느긋한 편입니다. 커피 생두를 조금씩 볶다 보니 집에 미니 로스터가 생겼고, 주말 손님마다 취향을 물어 한 잔씩 내려줍니다.","lifestyle":[{"label":"출퇴근","text":"자전거로 30분, 한강 바람을 맞으며 다녀요."},{"label":"주말","text":"한 달에 한 번은 텐트를 치고 캠핑을 갑니다."},{"label":"밤","text":"SF소설 한 챕터 읽다가 잠드는 게 낙이에요."}],"ideal":"표정이 밝고 솔직하게 말하는 분. 제가 커피를 잘 내리는지 지적해 줄 만큼 편안한 사이면 좋겠습니다.","qa":[{"q":"오늘 아침 커피는?","a":"에티오피아 구지, 안목이 조금 생겼어요."},{"q":"결혼 후 가장 해보고 싶은 것","a":"주말마다 함께 차려 먹는 집밥 일기예요."}],"badges":["marriage","job","income"],"instant":false,"lifestyleTags":["취향 존중","주말 나들이","정적인 저녁"],"meetStyle":["주말 반나절 나들이","조용한 카페 대화","함께 운동·산책"],"fictional":true},{"id":"s05","name":"임수아","gender":"f","age":39,"height":165,"region":"부산","district":"해운대구","marital":"first","child":null,"job":"국문학과 교수","org":"국립대학교","edu":"문학 박사","oneLiner":"바다를 닮은 마음으로, 오래 읽히는 관계를 쓰고 싶습니다.","tags":["고전문학","바다 산책","다도","오페라"],"valuesIntro":"말로 다 설명되지 않는 순간에도 신뢰를 지키는 게 사랑이라고 생각합니다.","valuesTags":["깊이 읽는 마음","바다 같은 여유","예의 있는 다정함"],"about":"국문학과에서 고전소설을 가르치고 있어요. 옛 이야기 속 사람들이 왜 그렇게 사랑하고 갈등했는지 파헤치는 일이 취미이자 직업입니다. 저녁에는 광안대교가 보이는 산책길을 걷고, 집에 돌아오면 차를 한 잔 우립니다.","lifestyle":[{"label":"아침","text":"해운대 바닷바람을 맞으며 20분을 걸어요."},{"label":"수업 후","text":"학생들의 질문을 노트에 적어두고 오래 생각해요."},{"label":"주말","text":"다도를 배우러 부산 곳곳의 찻집을 다닙니다."}],"ideal":"대화의 온도가 따뜻한 분. 부산에 머물 수 있거나, 두 도시를 오가며 서로의 일을 응원할 수 있는 분이면 좋겠어요.","qa":[{"q":"좋아하는 문장","a":"'천천히 가는 물은 제 길을 잃지 않는다.'"},{"q":"인연을 만나는 나의 방식","a":"첫인상보다 세 번째 만남을 더 믿습니다."}],"badges":["marriage","job","edu"],"instant":false,"lifestyleTags":["정적인 저녁","솔직한 대화","여행과 탐험"],"meetStyle":["조용한 카페 대화","문화생활(공연·전시)","여행 함께 가기"],"fictional":true},{"id":"s06","name":"정우진","gender":"m","age":35,"height":176,"region":"대구","district":"수성구","marital":"first","child":null,"job":"공인회계사","org":"회계법인 시니어 매니저","edu":"경영학과 졸업","oneLiner":"숫자에 강하지만 마음에는 유연한, 약속을 지키는 사람입니다.","tags":["테니스","와인","피아노","여행"],"valuesIntro":"작은 약속을 지키는 게 큰 신뢰를 만든다고 배웠습니다. 서로의 가족에게도 다정한 사람이 되고 싶어요.","valuesTags":["약속","성실","따뜻한 유머"],"about":"회계법인에서 기업 감사를 하고 있어요. 숫자를 다루지만 사람을 다루는 일이 더 즐겁습니다. 어릴 때 배운 피아노를 지금도 주말마다 치고, 분기마다 한 번씩은 낯선 도시를 걸으며 마음을 환기합니다.","lifestyle":[{"label":"아침","text":"구장에서 테니스 한 게임, 땀 흘리면 하루가 가볍습니다."},{"label":"주말","text":"피아노로 재즈 발라드 한 곡을 연습해요."},{"label":"저녁","text":"와인 한 잔과 함께 여행 사진을 정리합니다."}],"ideal":"표현이 솔직하고 웃음이 많은 분. 대구에서의 생활을 함께 꾸려갈 수 있는 분이면 좋겠어요.","qa":[{"q":"감사할 줄 아는 마음","a":"일이 끝나면 꼭 상사에게도 고맙다고 인사합니다."},{"q":"서운해진 날의 해결법","a":"하는 말을 종이에 적어보고, 꼭 필요한 한 가지만 꺼냅니다."}],"badges":["marriage","job","edu","income"],"instant":false,"lifestyleTags":["건강한 생활","여행과 탐험","일과 삶의 균형"],"meetStyle":["함께 운동·산책","여행 함께 가기","주 1~2회 저녁 데이트"],"fictional":true},{"id":"s07","name":"김서현","gender":"f","age":44,"height":164,"region":"서울","district":"용산구","marital":"remarry","child":{"count":1,"school":"elementary","living":"with","desc":"초등 4학년 아들과 함께 살아요"},"job":"브랜드 마케팅 디렉터","org":"리빙 브랜드","edu":"불문학·경영학 학사","oneLiner":"한 번의 계절을 지나 다시 피어난 사람, 이번엔 더 다정하게 사랑하고 싶어요.","tags":["전시회","플라워 클래스","요리","캠핑"],"valuesIntro":"서로의 아이를 소중히 여기는 마음이 두 가족을 하나로 묶는다고 믿어요. 부모로서 서로의 시간을 존중해 주는 분이면 좋겠습니다.","valuesTags":["아이를 함께 아끼는 마음","투명한 소통","각자의 공간"],"about":"생활용품 브랜드에서 마케팅을 이끌고 있어요. 일이 바쁘지만 아들과의 저녁 시간은 지키려고 해요. 이혼 후 몇 해를 보내며 혼자서도 잘 살 수 있다는 걸 알았고, 그래서 이번엔 더 이상 다정해질 수 있는 사람을 만나고 싶어요.","lifestyle":[{"label":"평일 저녁","text":"아이 숙제를 곁에 앉아 함께 봐요."},{"label":"주말","text":"전시회를 찾거나, 집에서 플라워 클래스를 배워요."},{"label":"한 달에 한 번","text":"차로 한 시간 거리로 캠핑을 다녀옵니다."}],"ideal":"아이에게 따뜻하게 웃어줄 수 있는 분. 서로의 전 혼인 생활을 존중하고, 서두르지 않고 천천히 가까워질 수 있는 분이면 좋겠어요.","qa":[{"q":"다시 결혼을 결심하게 된 순간","a":"아이에게도, 나에게도 '평안한 저녁'이 필요하다는 걸 알았을 때예요."},{"q":"인연에게 먼저 약속해주고 싶은 것","a":"일주일에 한 번은 셋이서 식탁에 함께 앉는 것."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","솔직한 대화","주말 나들이"],"meetStyle":["주말 반나절 나들이","집에서 함께 요리","조용한 카페 대화"],"fictional":true},{"id":"s08","name":"박진호","gender":"m","age":47,"height":177,"region":"경기","district":"성남시 분당구","marital":"remarry","child":{"count":1,"school":"teen","living":"with","desc":"중학교 2학년 딸과 함께 살아요"},"job":"임상개발 본부장","org":"제약회사","edu":"약학대학 졸업","oneLiner":"서두르지 않되 나아가지 못하지는 않는 사람이 되고 싶습니다.","tags":["골프","등산","오디오","와인"],"valuesIntro":"지난 삶에서 배운 것은 결국 '꾸준함'이었습니다. 아이와 나의 생활 리듬을 이해해 줄 분과 편안한 가정을 꾸리고 싶어요.","valuesTags":["꾸준함","가정의 리듬 존중","솔직한 대화"],"about":"제약회사에서 신약 임상개발을 총괄하고 있어요. 직장에서는 냉정한 편이지만 집에서는 딸에게 한없이 무른 아빠입니다. 주말 아침에는 오래된 LP를 틀어두고 커피를 내리며, 한 달에 한 번은 산에 오릅니다.","lifestyle":[{"label":"아침","text":"딸을 학교에 태워주고 난 뒤 LP 한 면을 듣습니다."},{"label":"주말","text":"한 달에 한 번 북한산이나 청계산을 오릅니다."},{"label":"저녁","text":"요즘은 간단한 파스타와 와인 한 잔으로 하루를 마무리해요."}],"ideal":"자신의 일과 삶을 사랑하는 분. 아이의 존재를 부담이 아닌 기쁨으로 받아들일 수 있는 마음이면 좋겠어요.","qa":[{"q":"딸과의 약속","a":"매달 한 번은 함께 새 책을 사러 가기로 했어요."},{"q":"재혼 후 꿈꾸는 저녁","a":"거실에 세 사람의 웃음이 오래 남아 있는 저녁이요."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","건강한 생활","솔직한 대화"],"meetStyle":["함께 운동·산책","주 1~2회 저녁 데이트","주말 반나절 나들이"],"fictional":true},{"id":"s09","name":"이하경","gender":"f","age":50,"height":161,"region":"서울","district":"송파구","marital":"remarry","child":{"count":2,"school":"adult","living":"separate","desc":"대학생 자녀 둘, 각자의 생활을 하고 있어요"},"job":"플로리스트·가든 디자이너","org":"아틀리에 운영","edu":"원예학 학사","oneLiner":"꽃이 피는 데는 계절이 걸립니다. 마음도 그렇게 천천히 피어나길 바라요.","tags":["가드닝","수채화","클래식","여행"],"valuesIntro":"돌아보면 늘 식물처럼 조용히 곁을 지키는 사람이 소중했습니다. 이제는 저도 누군가의 곁에 그런 사람이 되고 싶어요.","valuesTags":["조용한 곁","자연 같은 리듬","서로의 자녀 존중"],"about":"작은 가든 아틀리에를 운영하며 정원을 설계하고 꽃을 다듬고 있어요. 아이 둘이 각자의 길을 걷기 시작하니, 문득 비어 버린 식탁이 외로워졌습니다. 그래도 여전히 꽃과 사람을 좋아하는 마음은 예전 그대로입니다.","lifestyle":[{"label":"아침","text":"옥상 정원의 꽃들을 살펴보며 물을 줘요."},{"label":"평일 낮","text":"고객의 정원을 다듬고, 틈틈이 수채화를 그립니다."},{"label":"주말","text":"클래식 공연을 찾거나, 가까운 시골로 꽃 구경을 갑니다."}],"ideal":"자신의 자녀를 서로의 자녀로 부담 없이 응원해 줄 수 있는 분. 조용한 저녁을 함께 부담 없이 나눌 수 있는 분이면 좋겠어요.","qa":[{"q":"제가 행복해지는 순간","a":"아침에 새로 핀 꽃을 발견했을 때요."},{"q":"다음 계절에 함께 하고픈 것","a":"작은 정원을 함께 가꾸는 일이에요."}],"badges":["marriage","edu"],"instant":false,"lifestyleTags":["정적인 저녁","가족 중심","여행과 탐험"],"meetStyle":["문화생활(공연·전시)","주말 반나절 나들이","조용한 카페 대화"],"fictional":true},{"id":"s10","name":"최민석","gender":"m","age":51,"height":175,"region":"인천","district":"연수구 (송도)","marital":"remarry","child":null,"job":"해양플랜트 컨설팅 대표","org":"엔지니어링 컨설팅","edu":"조선해양공학 석사","oneLiner":"파도처럼 왔다 가는 날들 사이에서, 머물러 줄 사람을 찾습니다.","tags":["요트","사진","재즈","와인"],"valuesIntro":"젊을 때는 성취가 전부인 줄 알았는데, 지금은 누구와 저녁을 보내는지가 삶의 질을 결정하더군요.","valuesTags":["여유","경청","함께하는 저녁"],"about":"해양플랜트 분야에서 십여 년을 보내고 지금은 작은 컨설팅 회사를 꾸리고 있어요. 전 혼인에서는 아이가 없었습니다. 요트를 좋아해 주말이면 송도 앞바다에 배를 띄우고, 필름카메라로 항구의 풍경을 담습니다.","lifestyle":[{"label":"아침","text":"송도 센트럴파크를 한 바퀴 걸어요."},{"label":"주말","text":"바람이 좋으면 요트를 띄우고, 아니면 항구를 사진에 담습니다."},{"label":"저녁","text":"재즈 한 곡 틀어두고 와인을 한 잔 기울입니다."}],"ideal":"자기 삶의 속도를 알고 있는 분. 바다나 여행을 좋아하고, 서로의 지난 시간을 판단하지 않고 안아줄 수 있는 분이면 좋겠습니다.","qa":[{"q":"지금 가장 아끼는 것","a":"오래된 친구들과의 주말 아침이요."},{"q":"제가 바라는 결혼","a":"매일 같은 식탁에 앉아 안부를 묻는 일상이에요."}],"badges":["marriage","job","income"],"instant":false,"lifestyleTags":["여행과 탐험","함께하는 식사","일과 삶의 균형"],"meetStyle":["여행 함께 가기","주 1~2회 저녁 데이트","문화생활(공연·전시)"],"fictional":true},{"id":"s11","name":"오세린","gender":"f","age":45,"height":162,"region":"대전","district":"유성구","marital":"remarry","child":{"count":1,"school":"teen","living":"with","desc":"고등학교 1학년 딸과 함께 살아요"},"job":"약사","org":"지역 약국 운영","edu":"약학대학 졸업","oneLiner":"좋은 약은 몸을 낫게 하고, 좋은 사람은 마음을 낫게 하더라고요.","tags":["제빵","필라테스","북클럽","반려견"],"valuesIntro":"서로의 하루를 세세히 챙기지 않아도, 안부 한마디로 마음을 놓을 수 있는 사이가 좋아요.","valuesTags":["안부의 힘","성실한 일상","아이 존중"],"about":"유성구에서 작은 약국을 십년 넘게 운영하고 있어요. 이웃의 얼굴을 기억하며 조제하는 일이 제겐 큰 기쁨입니다. 재혼 후 함께 살고 있는 중학생 딸과 작은 강아지가 제 하루의 중심이에요.","lifestyle":[{"label":"아침","text":"반려견과 함께 해 뜨는 길을 걸어요."},{"label":"주말","text":"제빵을 하거나 북클럽 모임에서 책 이야기를 나눕니다."},{"label":"저녁","text":"필라테스 한 시간으로 몸을 풀어요."}],"ideal":"아이와의 시간을 아껴줄 수 있는 분. 대전에 뿌리를 내리거나 두 도시를 오갈 수 있는 분이면 좋겠어요.","qa":[{"q":"약국에서 배운 것","a":"사람은 결국 말 한마디에 힘을 얻는다는 것."},{"q":"가장 좋아하는 주말","a":"딸과 강아지 셋이서 느긋하게 늦잠 자는 주말이요."}],"badges":["marriage","job","income"],"instant":true,"lifestyleTags":["가족 중심","건강한 생활","반려동물"],"meetStyle":["조용한 카페 대화","함께 운동·산책","집에서 함께 요리"],"fictional":true},{"id":"s12","name":"배성훈","gender":"m","age":46,"height":174,"region":"전북","district":"전주시","marital":"remarry","child":{"count":1,"school":"elementary","living":"with","desc":"초등 2학년 딸과 함께 살아요"},"job":"한식 셰프","org":"로컬 다이닝 운영","edu":"조리학 전공","oneLiner":"제철 밥상처럼, 그때그때 가장 따뜻한 한 끼를 내어드리고 싶습니다.","tags":["요리","자전거","국악","텃밭"],"valuesIntro":"식탁에 앉기 전 서로의 하루에 먼저 귀 기울이는 가정을 꿈꿔요.","valuesTags":["귀 기울임","제철의 일상","아이와의 약속"],"about":"전주에서 한식을 다루는 작은 다이닝을 운영해요. 이혼 후 딸과 함께 살며 한 끼라도 정성껏 차려주려 애쓰고 있습니다. 이따금 국악 공연을 찾아가고, 가게 뒤 작은 텃밭에서 상추와 고추를 기릅니다.","lifestyle":[{"label":"아침","text":"딸을 학교에 보낸 뒤 장을 보러 시장에 갑니다."},{"label":"이른 오후","text":"자전거로 전주천을 한 바퀴 달려요."},{"label":"저녁","text":"딸이 잠들면 국악 방송을 틀어두고 내일 메뉴를 고민합니다."}],"ideal":"음식을 함께 나누며 대화를 즐기는 분. 아이에게 한 사람의 어른으로 다가와 주실 수 있는 분이면 좋겠습니다.","qa":[{"q":"제가 자신 있는 요리","a":"제철 나물 한 상차림이요."},{"q":"딸이 가장 좋아하는 건","a":"아빠가 끓여주는 미역국이에요."}],"badges":["marriage","job"],"instant":false,"lifestyleTags":["함께하는 식사","가족 중심","알뜰한 살림"],"meetStyle":["집에서 함께 요리","주말 반나절 나들이","주 1~2회 저녁 데이트"],"fictional":true}],"badges":{"marriage":{"label":"혼인관계 확인(예시)","short":"혼인관계","desc":"혼인관계증명서로 혼인 이력을 확인한 프로필 (상용화 시 공식 서류 심사 연동)"},"job":{"label":"직장 인증(예시)","short":"직장","desc":"재직·경력 정보를 확인한 프로필 (상용화 시 재직 증명 심사 연동)"},"edu":{"label":"학력 인증(예시)","short":"학력","desc":"최종 학력을 확인한 프로필"},"income":{"label":"소득 확인(예시)","short":"소득","desc":"소득 수준을 확인한 프로필 (상용화 시 서류 심사 연동)"}},"regions":["서울","경기","인천","부산","대구","대전","전북"],"childSchoolLabel":{"elementary":"초등","teen":"중·고등","adult":"성인"},"childLivingLabel":{"with":"함께 양육","separate":"별거·독립"},"plans":[{"id":"free","name":"무료","price":0,"badge":"Basic","tagline":"가볍게 마음을 열어보세요","perks":["관심 보내기 하루 5회","기본 필터(지역·연령·자녀)","슈퍼 하트 체험 1개"],"superHearts":0},{"id":"silver","name":"실버","price":29000,"badge":"Silver","tagline":"대화의 온도를 높여보세요","perks":["관심 보내기 무제한","상대방 읽음 확인","재혼·자녀 상세 필터","슈퍼 하트 월 2개","프로필 부스트 주 1회"],"superHearts":2},{"id":"gold","name":"골드 VIP","price":59000,"badge":"Gold","tagline":"가장 품격 있는 매칭을","perks":["실버 혜택 전부","슈퍼 하트 월 5개","매칭 우선 노출","큐레이터 1:1 상담 월 1회"],"superHearts":5}],"packages":[{"id":"h10","hearts":10,"bonus":0,"super":0,"price":3900,"note":"가볍게 한 번"},{"id":"h30","hearts":30,"bonus":5,"super":0,"price":9900,"note":"가장 많이 찾는 구성"},{"id":"h100","hearts":100,"bonus":0,"super":3,"price":29000,"note":"슈퍼 하트 3개 포함"}],"freeDailyLikes":5,"welcomeSuperHearts":1,"lifestyleTags":["가족 중심","서로의 시간 존중","솔직한 대화","정적인 저녁","주말 나들이","건강한 생활","함께하는 식사","여행과 탐험","반려동물","취향 존중","알뜰한 살림","일과 삶의 균형"],"meetStyles":["조용한 카페 대화","주 1~2회 저녁 데이트","주말 반나절 나들이","함께 운동·산책","문화생활(공연·전시)","여행 함께 가기","집에서 함께 요리"],"interests":["독서","와인","재즈","등산","러닝","자전거","캠핑","사진","요리","여행","전시회","클래식 공연","피아노","반려견","가드닝","테니스"],"ageBands":[{"id":"30s","label":"30대"},{"id":"40s","label":"40대"},{"id":"50s","label":"50대 이상"}],"reportReasons":["불쾌한 언행·성희롱","사기·금전 요구 의심","허위 프로필 의심","자녀·혼인 정보 불일치","기타"]};
+</script>
+<script>
+/* ═══════════════════════════════════════════════════════════════
+   인연의 결 v1 플래그십 — 체험 시제품 (서버·실결제·본인인증 없음)
+   · 모든 기록은 브라우저 localStorage(iy: 접두사)에만 저장
+   · 현금성 결제는 play-billing.js 의 체험 모드(virtual provider)만 사용
+   ═══════════════════════════════════════════════════════════════ */
+(function () {
+  'use strict';
+
+  var D = window.IY_DATA;
+  var VERSION = '1.0.0';
+  var K = {
+    profile: 'iy:profile', filters: 'iy:filters', likes: 'iy:likes', passes: 'iy:passes',
+    matches: 'iy:matches', chats: 'iy:chats', quota: 'iy:quota', wallet: 'iy:wallet',
+    reports: 'iy:reports', blocks: 'iy:blocks', checklist: 'iy:checklist', onboarded: 'iy:onboarded'
+  };
+  var PB_KEY = 'pb:entitlements:kr.maker.inyeongyeol';
+  var PROFILE_IDS = D.profiles.map(function (p) { return p.id; });
+
+  var CK_ITEMS = [
+    { id: 'c1', t: '처음 만남은 낮 시간, 사람이 많은 공공장소에서' },
+    { id: 'c2', t: '가기 전에 신뢰하는 사람에게 만날 곳과 시간을 알리기' },
+    { id: 'c3', t: '내 교통수단으로 직접 귀가할 수 있게 준비하기' },
+    { id: 'c4', t: '마신 음료·잔에서 눈을 떼지 않기' },
+    { id: 'c5', t: '첫 만남은 1~2시간, 가볍게 마무리하기' },
+    { id: 'c6', t: '집 주소·계좌·직장 세부 정보는 천천히 열기' }
+  ];
+  var GUIDE = [
+    { t: '약속 전', items: [
+      '프로필의 직업·지역 정보가 서로 말이 맞는지 대화로 확인해 보세요.',
+      '첫 만남은 대중교통으로 직접 갈 수 있는 공공장소가 안전해요.',
+      '가족·친구에게 만남 사실과 귀가 시간을 미리 알려두세요.'
+    ] },
+    { t: '만남 중', items: [
+      '자리를 비울 땐 잔을 들고 가지 않거나 새로 주문하세요.',
+      '금전 요구, 투자·대출 권유, 신분 증빙 요구는 거절하고 안전 메뉴에서 신고하세요.',
+      '불편함을 느끼면 자리에서 정중히 일어나 바로 귀가하세요.'
+    ] },
+    { t: '만남 후', items: [
+      '편안했다면 고마운 점 한 가지를 전해 보세요.',
+      '관계가 급하게 무리한 요구를 할 땐 잠시 멈추고 신뢰하는 사람과 상의하세요.',
+      '이 앱의 대화는 가상 체험이므로 실제 결제나 개인정보를 요구하지 않습니다.'
+    ] }
+  ];
+  var TOPICS = [
+    { k: '가벼운 시작', q: '요즘 가장 즐거운 작은 일은 뭐예요?' },
+    { k: '가벼운 시작', q: '이번 주말, 어디로 산책 가고 싶으세요?' },
+    { k: '취미·일상', q: '주말엔 보통 뭐 하면서 리프레시해요?' },
+    { k: '취미·일상', q: '최근에 푹 빠진 취미가 있나요?' },
+    { k: '가치관', q: '결혼에서 가장 중요하게 보는 가치는 무엇인가요?' },
+    { k: '가치관', q: '의견이 다를 때 어떻게 풀어가는 편이세요?' },
+    { k: '재혼·가족', q: '자녀와 함께하는 시간 중 제일 좋아하는 순간은요?' },
+    { k: '재혼·가족', q: '두 사람이 함께 만들고 싶은 우리만의 규칙이 있나요?' }
+  ];
+
+  var S = null;      /* 앱 상태 */
+  var repairs = [];  /* 손상된 localStorage 복구 기록 (테스트 확인용) */
+  var OB = null;     /* 온보딩 초안 */
+  var ED = null;     /* 프로필 편집 초안 */
+  var FS = null;     /* 필터 시트 초안 */
+  var undoFn = null; /* 토스트 되돌리기 */
+  var typingTimer = null;
+  var DRAG = null, suppressHeroClick = false;
+
+  /* ── 유틸 ─────────────────────────────────────────────── */
+  function byId(id) { for (var i = 0; i < D.profiles.length; i++) if (D.profiles[i].id === id) return D.profiles[i]; return null; }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pad(n) { return n < 10 ? '0' + n : '' + n; }
+  function todayKey() { var d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function fmtTime(ts) { var d = new Date(ts); var h = d.getHours(); var ap = h < 12 ? '오전' : '오후'; var hh = h % 12; if (hh === 0) hh = 12; return ap + ' ' + hh + ':' + pad(d.getMinutes()); }
+  function fmtDateTime(ts) { var d = new Date(ts); return d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + ' ' + fmtTime(ts); }
+  function ageBandOf(age) { if (age < 40) return '30s'; if (age < 50) return '40s'; return '50s'; }
+  function bandLabel(b) { if (b === '30s') return '30대'; if (b === '40s') return '40대'; if (b === '50s') return '50대 이상'; return b; }
+  function maritalLabel(m) { return m === 'remarry' ? '재혼' : '초혼'; }
+  function planLabel(p) { return p === 'gold' ? '골드 VIP' : p === 'silver' ? '실버 멤버십' : '무료 회원'; }
+  function planSku(id) { return id === 'gold' ? 'vip_gold_monthly' : id === 'silver' ? 'vip_silver_monthly' : ''; }
+  function packSku(id) { return id === 'h30' ? 'hearts_30' : id === 'h100' ? 'hearts_100' : 'hearts_10'; }
+  function skuTitle(sku) {
+    var A = window.PlayBillingAdapter;
+    var list = (A && A.products) || [];
+    for (var i = 0; i < list.length; i++) if (list[i].sku === sku) return list[i].title;
+    return sku;
+  }
+
+  /* ── localStorage (손상값 복구 포함) ───────────────────── */
+  function lsGetRaw(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function corrupt(key, why) { repairs.push(key + '|' + why); lsDel(key); }
+
+  function freshWallet() { return { hearts: 0, superHearts: D.welcomeSuperHearts || 1, plan: 'free', badge: false, purchases: [] }; }
+  function freshState() {
+    return {
+      profile: null,
+      filters: { marital: 'all', regions: [], ageBands: [], values: [] },
+      likes: [], passes: [], matches: [], chats: {},
+      quota: { date: todayKey(), used: 0 },
+      wallet: freshWallet(),
+      reports: [], blocks: [], checklist: {}, onboarded: false,
+      tab: 'discover', chatId: null, detailId: null, typing: null, confirmFn: null, provider: 'virtual'
+    };
+  }
+
+  function loadIds(key) {
+    var raw = lsGetRaw(key); if (raw === null) return [];
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(key, 'json'); return []; }
+    if (!Array.isArray(v)) { corrupt(key, 'shape'); return []; }
+    var out = [];
+    for (var i = 0; i < v.length; i++) {
+      var x = v[i];
+      if (typeof x === 'string' && PROFILE_IDS.indexOf(x) >= 0 && out.indexOf(x) < 0) out.push(x);
+    }
+    if (out.length !== v.length) { repairs.push(key + '|filtered'); lsSet(key, out); }
+    return out;
+  }
+  function normProfile(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    if (typeof v.nickname !== 'string' || !v.nickname.trim()) return null;
+    if (v.marital !== 'first' && v.marital !== 'remarry') return null;
+    if (['30s', '40s', '50s'].indexOf(v.ageBand) < 0) return null;
+    if (D.regions.indexOf(v.region) < 0) return null;
+    if (!Array.isArray(v.values) || !Array.isArray(v.meet) || !Array.isArray(v.interests)) return null;
+    var w = (v.want && typeof v.want === 'object') ? v.want : {};
+    function clean(arr, vocab, max) {
+      var out = [];
+      for (var i = 0; i < arr.length; i++) { var x = arr[i]; if (typeof x === 'string' && vocab.indexOf(x) >= 0 && out.indexOf(x) < 0 && out.length < max) out.push(x); }
+      return out;
+    }
+    return {
+      nickname: v.nickname.trim().slice(0, 12), marital: v.marital, ageBand: v.ageBand, region: v.region,
+      values: clean(v.values, D.lifestyleTags, 4), meet: clean(v.meet, D.meetStyles, 3), interests: clean(v.interests, D.interests, 5),
+      want: {
+        marital: (w.marital === 'first' || w.marital === 'remarry') ? w.marital : 'any',
+        ageBand: (w.ageBand === '30s' || w.ageBand === '40s' || w.ageBand === '50s') ? w.ageBand : 'any',
+        region: (typeof w.region === 'string' && D.regions.indexOf(w.region) >= 0) ? w.region : 'any'
+      },
+      intro: typeof v.intro === 'string' ? v.intro.slice(0, 200) : '',
+      updatedAt: typeof v.updatedAt === 'number' ? v.updatedAt : 0
+    };
+  }
+  function loadProfile() {
+    var raw = lsGetRaw(K.profile); if (raw === null) return null;
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.profile, 'json'); return null; }
+    var p = normProfile(v);
+    if (!p) { corrupt(K.profile, 'shape'); return null; }
+    return p;
+  }
+  function loadFilters() {
+    var def = { marital: 'all', regions: [], ageBands: [], values: [] };
+    var raw = lsGetRaw(K.filters); if (raw === null) return def;
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.filters, 'json'); return def; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.filters, 'shape'); return def; }
+    var out = { marital: 'all', regions: [], ageBands: [], values: [] }, dirty = false;
+    if (v.marital === 'first' || v.marital === 'remarry' || v.marital === 'all') out.marital = v.marital; else if (v.marital !== undefined) dirty = true;
+    function arr(x, vocab) {
+      if (!Array.isArray(x)) { if (x !== undefined) dirty = true; return []; }
+      var f = [];
+      for (var i = 0; i < x.length; i++) { var y = x[i]; if (typeof y === 'string' && vocab.indexOf(y) >= 0 && f.indexOf(y) < 0) f.push(y); else dirty = true; }
+      return f;
+    }
+    out.regions = arr(v.regions, D.regions);
+    out.ageBands = arr(v.ageBands, ['30s', '40s', '50s']);
+    out.values = arr(v.values, D.lifestyleTags);
+    if (dirty) { repairs.push(K.filters + '|filtered'); lsSet(K.filters, out); }
+    return out;
+  }
+  function loadWallet() {
+    var raw = lsGetRaw(K.wallet); if (raw === null) return freshWallet();
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.wallet, 'json'); return freshWallet(); }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.wallet, 'shape'); return freshWallet(); }
+    var w = freshWallet(), dirty = false, i;
+    if (typeof v.hearts === 'number' && isFinite(v.hearts) && v.hearts >= 0) w.hearts = Math.min(Math.floor(v.hearts), 100000); else dirty = true;
+    if (typeof v.superHearts === 'number' && isFinite(v.superHearts) && v.superHearts >= 0) w.superHearts = Math.min(Math.floor(v.superHearts), 1000); else dirty = true;
+    if (v.plan === 'free' || v.plan === 'silver' || v.plan === 'gold') w.plan = v.plan; else if (v.plan !== undefined) dirty = true;
+    if (v.badge === true) w.badge = true; else if (v.badge !== false && v.badge !== undefined) dirty = true;
+    if (Array.isArray(v.purchases)) {
+      w.purchases = v.purchases.filter(function (x) { return x && typeof x === 'object' && typeof x.sku === 'string' && typeof x.ts === 'number'; }).slice(-20);
+      if (w.purchases.length !== v.purchases.length) dirty = true;
+    } else if (v.purchases !== undefined) dirty = true;
+    if (dirty) { repairs.push(K.wallet + '|filtered'); lsSet(K.wallet, w); }
+    return w;
+  }
+  function loadChats() {
+    var raw = lsGetRaw(K.chats); if (raw === null) return {};
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.chats, 'json'); return {}; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.chats, 'shape'); return {}; }
+    var out = {}, dirty = false;
+    Object.keys(v).forEach(function (id) {
+      if (PROFILE_IDS.indexOf(id) < 0 || !Array.isArray(v[id])) { dirty = true; return; }
+      var arr = [];
+      for (var i = 0; i < v[id].length; i++) {
+        var m = v[id][i];
+        if (m && typeof m === 'object' && (m.from === 'me' || m.from === 'them') && typeof m.text === 'string' && typeof m.ts === 'number') {
+          arr.push({ from: m.from, text: m.text.slice(0, 200), ts: m.ts });
+        }
+      }
+      if (arr.length !== v[id].length) dirty = true;
+      arr = arr.slice(-60);
+      if (arr.length) out[id] = arr;
+    });
+    if (dirty) { repairs.push(K.chats + '|filtered'); lsSet(K.chats, out); }
+    return out;
+  }
+  function loadQuota() {
+    var t = todayKey(), raw = lsGetRaw(K.quota);
+    if (raw === null) return { date: t, used: 0 };
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.quota, 'json'); return { date: t, used: 0 }; }
+    if (!v || typeof v !== 'object' || typeof v.date !== 'string' || typeof v.used !== 'number' || !isFinite(v.used)) { corrupt(K.quota, 'shape'); return { date: t, used: 0 }; }
+    if (v.date !== t) return { date: t, used: 0 };
+    return { date: t, used: Math.max(0, Math.floor(v.used)) };
+  }
+  function loadReports() {
+    var raw = lsGetRaw(K.reports); if (raw === null) return [];
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.reports, 'json'); return []; }
+    if (!Array.isArray(v)) { corrupt(K.reports, 'shape'); return []; }
+    var out = [];
+    for (var i = 0; i < v.length; i++) {
+      var r = v[i];
+      if (r && typeof r === 'object' && typeof r.id === 'string' && typeof r.reason === 'string' && typeof r.ts === 'number') {
+        out.push({ id: r.id, name: typeof r.name === 'string' ? r.name : r.id, reason: r.reason, detail: typeof r.detail === 'string' ? r.detail.slice(0, 200) : '', ts: r.ts, type: r.type === 'block' ? 'block' : 'report', released: r.released === true });
+      }
+    }
+    out = out.slice(0, 30);
+    if (out.length !== v.length) { repairs.push(K.reports + '|filtered'); lsSet(K.reports, out); }
+    return out;
+  }
+  function loadChecklist() {
+    var raw = lsGetRaw(K.checklist); if (raw === null) return {};
+    var v; try { v = JSON.parse(raw); } catch (e) { corrupt(K.checklist, 'json'); return {}; }
+    if (!v || typeof v !== 'object' || Array.isArray(v)) { corrupt(K.checklist, 'shape'); return {}; }
+    var out = {}, ids = CK_ITEMS.map(function (x) { return x.id; });
+    Object.keys(v).forEach(function (k) { if (ids.indexOf(k) >= 0 && v[k] === true) out[k] = true; });
+    return out;
+  }
+  function loadOnboarded() {
+    var raw = lsGetRaw(K.onboarded); if (raw === null) return false;
+    try { var v = JSON.parse(raw); if (v === true) return true; } catch (e) { corrupt(K.onboarded, 'json'); return false; }
+    corrupt(K.onboarded, 'shape'); return false;
+  }
+
+  function saveProfile() { if (S.profile) lsSet(K.profile, S.profile); else lsDel(K.profile); }
+  function saveFilters() { lsSet(K.filters, S.filters); }
+  function saveIds(key) { lsSet(K[key], S[key]); }
+  function saveChats() { lsSet(K.chats, S.chats); }
+  function saveQuota() { lsSet(K.quota, S.quota); }
+  function saveWallet() { lsSet(K.wallet, S.wallet); }
+  function saveReports() { lsSet(K.reports, S.reports); }
+  function saveChecklist() { lsSet(K.checklist, S.checklist); }
+  function saveOnboarded() { lsSet(K.onboarded, true); }
+
+  /* ── 호환도 계산 ──────────────────────────────────────── */
+  function compat(p) {
+    var me = S.profile;
+    if (!me) return null;
+    var s = 34, R = [];
+    var w = me.want || {};
+    if (w.marital && w.marital !== 'any') {
+      if (p.marital === w.marital) { s += 14; R.push({ w: 14, t: p.marital === 'first' ? '원하는 초혼 조건 일치' : '원하는 재혼 조건 일치' }); }
+      else s -= 10;
+    } else if (me.marital) {
+      if (p.marital === me.marital) { s += 8; R.push({ w: 8, t: p.marital === 'first' ? '같은 초혼끼리' : '같은 재혼끼리' }); }
+    }
+    var pb = ageBandOf(p.age);
+    if (w.ageBand && w.ageBand !== 'any') {
+      if (pb === w.ageBand) { s += 14; R.push({ w: 14, t: '원하는 ' + bandLabel(pb) + ' 연령대' }); }
+      else s -= 8;
+    } else if (me.ageBand) {
+      if (pb === me.ageBand) { s += 8; R.push({ w: 8, t: '비슷한 ' + bandLabel(pb) + ' 연령대' }); }
+    }
+    if (w.region && w.region !== 'any') {
+      if (p.region === w.region) { s += 14; R.push({ w: 14, t: '원하는 지역 ' + p.region }); }
+      else s -= 7;
+    } else if (me.region) {
+      if (p.region === me.region) { s += 8; R.push({ w: 8, t: '같은 ' + p.region + ' 지역' }); }
+    }
+    var vs = (me.values || []).filter(function (v) { return p.lifestyleTags.indexOf(v) >= 0; });
+    if (vs.length) { s += Math.min(vs.length, 3) * 4; R.push({ w: 10 + vs.length, t: '가치관 ' + vs.length + '개 일치', d: vs }); }
+    var ins = (me.interests || []).filter(function (v) { return p.tags.indexOf(v) >= 0; });
+    if (ins.length) { s += Math.min(ins.length, 3) * 2; R.push({ w: 6 + ins.length, t: '관심사 ' + ins.length + '개 겹침', d: ins }); }
+    var ms = (me.meet || []).filter(function (v) { return p.meetStyle.indexOf(v) >= 0; });
+    if (ms.length) { s += Math.min(ms.length, 2) * 3; R.push({ w: 7 + ms.length, t: '만남 방식 ' + ms.length + '개 부합', d: ms }); }
+    s = Math.max(35, Math.min(98, Math.round(s)));
+    R.sort(function (a, b) { return b.w - a.w; });
+    if (!R.length) R.push({ w: 0, t: '새로 추천된 인연' });
+    return { score: s, reasons: R };
+  }
+  function reasonChips(c, max) {
+    if (!c) return '';
+    return c.reasons.slice(0, max).map(function (r) { return '<span class="reason">' + esc(r.t) + '</span>'; }).join('');
+  }
+  function rankedFeed() {
+    var f = S.filters;
+    var arr = D.profiles.filter(function (p) {
+      if (S.blocks.indexOf(p.id) >= 0 || S.likes.indexOf(p.id) >= 0 || S.passes.indexOf(p.id) >= 0 || S.matches.indexOf(p.id) >= 0) return false;
+      if (f.marital !== 'all' && p.marital !== f.marital) return false;
+      if (f.regions.length && f.regions.indexOf(p.region) < 0) return false;
+      if (f.ageBands.length && f.ageBands.indexOf(ageBandOf(p.age)) < 0) return false;
+      if (f.values.length && !p.lifestyleTags.some(function (t) { return f.values.indexOf(t) >= 0; })) return false;
+      return true;
+    }).map(function (p) { return { p: p, c: compat(p) }; });
+    arr.sort(function (a, b) {
+      var sa = a.c ? a.c.score : -1, sb = b.c ? b.c.score : -1;
+      if (sb !== sa) return sb - sa;
+      return PROFILE_IDS.indexOf(a.p.id) - PROFILE_IDS.indexOf(b.p.id);
+    });
+    return arr;
+  }
+
+  /* ── 토스트 · 시트 · 오버레이 ─────────────────────────── */
+  function showToast(msg, opts) {
+    opts = opts || {};
+    document.getElementById('toastMsg').textContent = msg;
+    var act = document.getElementById('toastAct');
+    undoFn = null;
+    if (opts.label && typeof opts.fn === 'function') { act.hidden = false; act.textContent = opts.label; undoFn = opts.fn; }
+    else act.hidden = true;
+    document.getElementById('toast').hidden = false;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { document.getElementById('toast').hidden = true; undoFn = null; }, opts.ms || 4500);
+  }
+  function hideToast() { document.getElementById('toast').hidden = true; undoFn = null; }
+
+  function updateLock() {
+    var open = ['chatView', 'detail', 'editor', 'onboarding', 'matchModal'].some(function (id) { return !document.getElementById(id).hidden; });
+    if (document.querySelector('#sheetRoot .sheet')) open = true;
+    document.body.classList.toggle('lock', open);
+  }
+  function showOverlay(id) { var el = document.getElementById(id); el.hidden = false; updateLock(); }
+  function hideOverlay(id) { var el = document.getElementById(id); el.hidden = true; updateLock(); }
+  function openSheet(html) {
+    document.getElementById('sheetRoot').innerHTML =
+      '<div class="sheet-backdrop" data-act="close-sheet"></div>' +
+      '<div class="sheet" role="dialog" aria-modal="true">' + html + '</div>';
+    updateLock();
+  }
+  function closeSheet() { document.getElementById('sheetRoot').innerHTML = ''; updateLock(); }
+
+  /* ── 렌더: 상태 · 발견 ───────────────────────────────── */
+  function renderStatus() {
+    var plan = S.wallet.plan;
+    var qt = document.getElementById('quotaText');
+    qt.textContent = plan === 'free' ? ('오늘 관심 ' + S.quota.used + '/' + D.freeDailyLikes) : '관심 보내기 무제한';
+    var pill = document.getElementById('planPill');
+    pill.textContent = planLabel(plan) + (S.wallet.badge ? ' · 프리미엄' : '');
+    pill.classList.toggle('vip', plan !== 'free' || !!S.wallet.badge);
+  }
+
+  function heroCardHTML(p, c) {
+    var score = c ? c.score : null;
+    return '<article class="hero-card" id="heroCard" data-id="' + p.id + '">' +
+      '<div class="hero-top">' +
+        '<div class="hero-photo"><img src="./avatars/' + p.id + '.jpg" alt="' + esc(p.name) + ' 프로필 일러스트 (가상 인물)" draggable="false">' +
+          (score != null ? '<span class="compat-badge" aria-label="호환도 ' + score + '퍼센트"><b>' + score + '</b><small>%</small></span>' : '') +
+        '</div>' +
+        '<div class="hero-info">' +
+          '<div class="hero-badges"><span class="badge badge-wine">' + maritalLabel(p.marital) + '</span><span class="badge">' + esc(p.region) + ' · ' + p.age + '세</span><span class="badge">' + (p.gender === 'f' ? '여성' : '남성') + '</span></div>' +
+          '<h3 class="hero-name">' + esc(p.name) + '</h3>' +
+          '<p class="hero-job">' + esc(p.job) + ' · ' + esc(p.org) + '</p>' +
+          '<p class="hero-line">“' + esc(p.oneLiner) + '”</p>' +
+        '</div>' +
+      '</div>' +
+      '<div class="reasons">' + (c ? reasonChips(c, 3) : '<span class="reason">내 프로필을 쓰면 호환도가 보여요</span>') + '</div>' +
+      (score != null
+        ? '<div class="hero-meter"><div class="meter" role="img" aria-label="호환도 ' + score + '퍼센트"><i style="width:' + score + '%"></i></div><span>호환도 ' + score + '%</span></div>'
+        : '<p class="hero-hint">내 프로필을 완성하면 호환도 %와 이유가 표시돼요.</p>') +
+      '<button type="button" class="btn btn-ghost btn-block btn-sm" data-act="detail" data-id="' + p.id + '">프로필 자세히 보기</button>' +
+      '<div class="hero-actions">' +
+        '<button type="button" class="act act-pass" data-act="pass" data-id="' + p.id + '" aria-label="' + esc(p.name) + ' 넘기기"><b aria-hidden="true">✕</b><span>패스</span></button>' +
+        '<button type="button" class="act act-super" data-act="super" data-id="' + p.id + '" aria-label="' + esc(p.name) + '에게 슈퍼 하트 보내기"><b aria-hidden="true">◆</b><span>슈퍼하트</span></button>' +
+        '<button type="button" class="act act-like" data-act="like" data-id="' + p.id + '" aria-label="' + esc(p.name) + '에게 관심 보내기"><b aria-hidden="true">♥</b><span>관심</span></button>' +
+      '</div>' +
+      '<p class="swipe-hint">카드를 좌우로 밀어 패스 · 관심</p>' +
+    '</article>';
+  }
+
+  function feedCardHTML(p, c) {
+    return '<article class="fcard" data-id="' + p.id + '">' +
+      '<div class="fcard-top">' +
+        '<img class="fava" src="./avatars/' + p.id + '.jpg" alt="' + esc(p.name) + ' 프로필 일러스트 (가상 인물)">' +
+        '<div class="fbody">' +
+          '<div class="frow1"><h3>' + esc(p.name) + '</h3>' + (c ? '<span class="compat-mini">호환도 ' + c.score + '%</span>' : '') + '</div>' +
+          '<p class="fmeta">' + maritalLabel(p.marital) + ' · ' + esc(p.region) + ' · ' + p.age + '세 · ' + esc(p.job) + '</p>' +
+          '<p class="fline">' + esc(p.oneLiner) + '</p>' +
+          (c ? '<div class="reasons">' + reasonChips(c, 2) + '</div>' : '') +
+        '</div>' +
+      '</div>' +
+      '<div class="facts">' +
+        '<button type="button" class="btn btn-ghost btn-xs" data-act="detail" data-id="' + p.id + '" aria-label="' + esc(p.name) + ' 상세 프로필">상세 보기</button>' +
+        '<button type="button" class="btn btn-ghost btn-xs" data-act="pass" data-id="' + p.id + '" aria-label="' + esc(p.name) + ' 넘기기">패스</button>' +
+        '<button type="button" class="btn btn-primary btn-xs" data-act="like" data-id="' + p.id + '" aria-label="' + esc(p.name) + '에게 관심 보내기">관심 ♥</button>' +
+      '</div>' +
+    '</article>';
+  }
+
+  function filterCount() {
+    var f = S.filters;
+    return (f.marital !== 'all' ? 1 : 0) + f.regions.length + f.ageBands.length + f.values.length;
+  }
+  function renderDiscover() {
+    var f = S.filters;
+    var segs = document.querySelectorAll('#maritalSeg .seg-btn');
+    for (var i = 0; i < segs.length; i++) {
+      var on = segs[i].getAttribute('data-marital') === f.marital;
+      segs[i].classList.toggle('on', on); segs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    document.getElementById('filterCount').textContent = String(filterCount());
+    var list = rankedFeed();
+    var hero = list[0] || null;
+    var head = document.getElementById('heroHead'), wrap = document.getElementById('heroWrap');
+    if (hero) { head.hidden = false; wrap.innerHTML = heroCardHTML(hero.p, hero.c); }
+    else { head.hidden = true; wrap.innerHTML = ''; }
+    var rest = list.slice(1);
+    document.getElementById('feedCount').textContent = list.length ? '총 ' + list.length + '명' : '';
+    document.getElementById('feedList').innerHTML = rest.map(function (e) { return feedCardHTML(e.p, e.c); }).join('');
+    var empty = document.getElementById('feedEmpty');
+    if (!list.length) {
+      empty.hidden = false;
+      empty.innerHTML = filterCount() > 0
+        ? '<p>조건에 맞는 인연이 없어요.</p><button type="button" class="btn btn-ghost btn-sm" data-act="clear-filters">필터 초기화</button>'
+        : '<p>지금은 추천할 인연이 없어요.<br>매칭 탭에서 보낸 관심과 대화를 확인해 보세요.</p>';
+    } else if (rest.length === 0) {
+      empty.hidden = false; empty.innerHTML = '<p>오늘 추천한 인연을 모두 살펴봤어요.</p>';
+    } else { empty.hidden = true; empty.innerHTML = ''; }
+  }
+  function setMarital(m) { S.filters.marital = m; saveFilters(); renderDiscover(); }
+
+  /* ── 렌더: 매칭 ──────────────────────────────────────── */
+  function renderMatches() {
+    var ml = document.getElementById('matchList');
+    document.getElementById('matchCount').textContent = S.matches.length ? S.matches.length + '명' : '';
+    if (!S.matches.length) { ml.innerHTML = ''; document.getElementById('matchEmpty').hidden = false; }
+    else {
+      document.getElementById('matchEmpty').hidden = true;
+      ml.innerHTML = S.matches.map(function (id) {
+        var p = byId(id); if (!p) return '';
+        var msgs = S.chats[id] || [];
+        var last = msgs.length ? msgs[msgs.length - 1] : null;
+        var lastText = last ? (last.from === 'me' ? '나: ' : '') + last.text : '아직 대화가 없어요 · 먼저 인사를 건네보세요';
+        return '<div class="mrow" data-id="' + id + '">' +
+          '<div class="mrow-top">' +
+            '<img class="mava" src="./avatars/' + id + '.jpg" alt="' + esc(p.name) + ' 프로필 일러스트">' +
+            '<div class="mbody"><div class="mhead"><b>' + esc(p.name) + '</b><span class="mtime">' + (last ? fmtTime(last.ts) : '') + '</span></div>' +
+            '<p class="mlast">' + esc(lastText) + '</p></div>' +
+          '</div>' +
+          '<div class="mrow-actions">' +
+            '<button type="button" class="btn btn-primary btn-xs" data-act="chat" data-id="' + id + '" aria-label="' + esc(p.name) + '님과 대화하기">대화하기</button>' +
+            '<button type="button" class="btn btn-ghost btn-xs" data-act="cancel" data-id="' + id + '" aria-label="' + esc(p.name) + '님과의 매칭 취소">매칭 취소</button>' +
+          '</div></div>';
+      }).join('');
+    }
+    var pending = S.likes.filter(function (id) { return S.matches.indexOf(id) < 0; });
+    document.getElementById('likedCount').textContent = pending.length ? pending.length + '명' : '';
+    var ll = document.getElementById('likedList');
+    if (!pending.length) { ll.innerHTML = ''; document.getElementById('likedEmpty').hidden = false; }
+    else {
+      document.getElementById('likedEmpty').hidden = true;
+      ll.innerHTML = pending.map(function (id) {
+        var p = byId(id); if (!p) return '';
+        return '<div class="lrow" data-id="' + id + '"><div class="lrow-top">' +
+          '<img class="mava" src="./avatars/' + id + '.jpg" alt="' + esc(p.name) + ' 프로필 일러스트">' +
+          '<div class="mbody"><div class="mhead"><b>' + esc(p.name) + '</b><span class="mtime">' + maritalLabel(p.marital) + ' · ' + esc(p.region) + ' · ' + p.age + '세</span></div>' +
+          '<p class="mlast">관심을 보냈어요 · 답장을 기다리는 중</p></div></div>' +
+          '<div class="mrow-actions one"><button type="button" class="btn btn-ghost btn-xs" data-act="unlike" data-id="' + id + '" aria-label="' + esc(p.name) + ' 관심 거두기">관심 거두기</button></div></div>';
+      }).join('');
+    }
+  }
+
+  /* ── 렌더: 상점 ──────────────────────────────────────── */
+  function renderShop() {
+    var w = S.wallet;
+    document.getElementById('walletPlan').textContent = planLabel(w.plan);
+    document.getElementById('walletHearts').textContent = w.hearts + '개';
+    document.getElementById('walletSuper').textContent = w.superHearts + '개';
+    document.getElementById('walletNote').textContent = '체험 모드(virtual) · 실제 결제 없음 · ' + (w.badge ? '프리미엄 배지 보유' : '프리미엄 배지 미보유');
+    document.getElementById('planList').innerHTML = D.plans.map(function (pl) {
+      var cur = w.plan === pl.id;
+      var price = pl.price ? pl.price.toLocaleString('ko-KR') + '원 / 월 · 예시' : '0원';
+      var btn;
+      if (pl.id === 'free') btn = '<button type="button" class="btn btn-ghost btn-sm btn-block" disabled>' + (cur ? '사용 중' : '기본 제공') + '</button>';
+      else if (cur) btn = '<button type="button" class="btn btn-gold btn-sm btn-block" disabled>사용 중</button>';
+      else if (pl.id === 'silver' && w.plan === 'gold') btn = '<button type="button" class="btn btn-ghost btn-sm btn-block" disabled>골드 VIP 이용 중</button>';
+      else btn = '<button type="button" class="btn btn-primary btn-sm btn-block" data-act="buy" data-sku="' + planSku(pl.id) + '" aria-label="' + esc(pl.name) + ' 멤버십 체험 시작">' + esc(pl.name) + ' 체험 시작</button>';
+      return '<div class="plan-card' + (cur ? ' current' : '') + '">' +
+        '<div class="plan-head"><span class="plan-name">' + esc(pl.name) + '</span><span class="plan-price">' + price + '</span></div>' +
+        '<p class="plan-tag">' + esc(pl.tagline) + '</p>' +
+        '<ul class="plan-perks">' + pl.perks.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
+        btn + '</div>';
+    }).join('');
+    document.getElementById('packList').innerHTML = D.packages.map(function (pk) {
+      var t = pk.hearts + '개' + (pk.bonus ? ' + ' + pk.bonus + ' 보너스' : '') + (pk.super ? ' · 슈퍼 하트 ' + pk.super + '개' : '');
+      return '<div class="pack-card"><div class="pack-info"><div class="pack-title">하트 ' + t + '</div><div class="pack-note">' + esc(pk.note) + '</div><div class="pack-price">' + pk.price.toLocaleString('ko-KR') + '원 · 예시</div></div>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-act="buy" data-sku="' + packSku(pk.id) + '" aria-label="하트 ' + esc(t) + ' 가상 구매">가상 구매</button></div>';
+    }).join('');
+    document.getElementById('badgeList').innerHTML = '<div class="pack-card"><div class="pack-info"><div class="pack-title">프리미엄 프로필 배지</div><div class="pack-note">내 프로필 카드에 금테 ‘프리미엄’ 배지를 영구히 표시해요.</div><div class="pack-price">4,900원 · 예시 (영구)</div></div>' +
+      (w.badge ? '<button type="button" class="btn btn-gold btn-sm" disabled>보유 중</button>'
+               : '<button type="button" class="btn btn-primary btn-sm" data-act="buy" data-sku="premium_badge" aria-label="프리미엄 프로필 배지 체험 해금">체험 해금</button>') +
+      '</div>';
+    var pl = document.getElementById('purchaseList');
+    if (!w.purchases.length) pl.innerHTML = '<p class="purchase-empty">아직 체험 구매 내역이 없어요.</p>';
+    else pl.innerHTML = w.purchases.slice().reverse().slice(0, 6).map(function (x) {
+      return '<div class="purchase-row"><b>' + esc(x.title) + '</b><span>가상 · ' + fmtDateTime(x.ts) + '</span></div>';
+    }).join('');
+  }
+
+  /* ── 빌링(체험 모드) ─────────────────────────────────── */
+  function syncFromBilling() {
+    var A = window.PlayBillingAdapter;
+    if (!A || !A.isEntitled) return false;
+    var w = S.wallet, changed = false;
+    var plan = A.isEntitled('vip_gold_monthly') ? 'gold' : (A.isEntitled('vip_silver_monthly') ? 'silver' : 'free');
+    if (w.plan !== plan) { w.plan = plan; changed = true; }
+    var badge = !!A.isEntitled('premium_badge');
+    if (w.badge !== badge) { w.badge = badge; changed = true; }
+    if (changed) saveWallet();
+    return changed;
+  }
+  function openBuyConfirm(sku) {
+    var A = window.PlayBillingAdapter;
+    var list = (A && A.products) || [], prod = null;
+    for (var i = 0; i < list.length; i++) if (list[i].sku === sku) prod = list[i];
+    if (!prod) return;
+    var desc = sku === 'hearts_10' ? '가상 하트 10개가 충전됩니다.'
+      : sku === 'hearts_30' ? '가상 하트 35개(30개 + 보너스 5개)가 충전됩니다.'
+      : sku === 'hearts_100' ? '가상 하트 100개와 슈퍼 하트 3개가 충전됩니다.'
+      : sku === 'vip_silver_monthly' ? '실버 멤버십 혜택(관심 무제한 · 읽음 확인 · 슈퍼 하트 2개)이 이 기기에 적용됩니다.'
+      : sku === 'vip_gold_monthly' ? '골드 VIP 혜택(관심 무제한 · 읽음 확인 · 슈퍼 하트 5개 · 프리미엄 배지)이 이 기기에 적용됩니다.'
+      : '프리미엄 프로필 배지가 내 카드에 영구히 표시됩니다.';
+    openSheet('<div class="sheet-head"><h2>체험 구매 확인</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead"><b>' + esc(prod.title) + '</b> · ' + esc(prod.price_label) + '</p>' +
+      '<div class="notice-box"><strong>실제 결제가 이루어지지 않습니다.</strong><br>체험 모드에서는 Google Play 결제 대신 이 기기에만 가상 혜택이 적용됩니다. ' + esc(desc) + '</div>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-ghost" data-act="close-sheet">취소</button><button type="button" class="btn btn-primary" data-act="buy-confirm" data-sku="' + sku + '">체험으로 받기</button></div>');
+  }
+  function doPurchase(sku) {
+    var A = window.PlayBillingAdapter;
+    if (!A || !A.purchase) { showToast('결제 모듈을 불러오지 못했어요'); return Promise.resolve(); }
+    return A.purchase(sku).then(function (res) {
+      if (!res || !res.ok) { showToast('체험 구매를 완료하지 못했어요. 다시 시도해 주세요.'); return; }
+      applyPurchase(sku, res);
+    }, function () { showToast('체험 구매를 완료하지 못했어요. 다시 시도해 주세요.'); });
+  }
+  function applyPurchase(sku, res) {
+    var w = S.wallet, msg = '';
+    if (sku === 'hearts_10') { w.hearts += 10; msg = '가상 하트 10개를 충전했어요'; }
+    else if (sku === 'hearts_30') { w.hearts += 35; msg = '가상 하트 35개를 충전했어요'; }
+    else if (sku === 'hearts_100') { w.hearts += 100; w.superHearts += 3; msg = '가상 하트 100개와 슈퍼 하트 3개를 충전했어요'; }
+    else if (sku === 'vip_silver_monthly') { if (w.plan !== 'gold') w.plan = 'silver'; msg = '실버 멤버십 체험이 열렸어요'; }
+    else if (sku === 'vip_gold_monthly') { w.plan = 'gold'; msg = '골드 VIP 체험이 열렸어요'; }
+    else if (sku === 'premium_badge') { w.badge = true; msg = '프리미엄 프로필 배지를 해금했어요'; }
+    w.purchases.push({ sku: sku, title: skuTitle(sku), ts: Date.now(), virtual: !!(res && res.virtual) });
+    if (w.purchases.length > 20) w.purchases = w.purchases.slice(-20);
+    saveWallet();
+    renderAll();
+    showToast(msg + ' · 체험 모드(실제 결제 없음)');
+  }
+  function restorePurchases() {
+    var A = window.PlayBillingAdapter;
+    if (!A || !A.restorePurchases) return;
+    A.restorePurchases().then(function (res) {
+      syncFromBilling(); renderAll();
+      var n = (res && typeof res.restored === 'number') ? res.restored : 0;
+      showToast(n > 0 ? '구매 내역 ' + n + '건을 복원했어요' : '복원할 구매 내역이 없어요');
+    }, function () { showToast('구매 복원에 실패했어요'); });
+  }
+
+  /* ── 렌더: 내 프로필 ─────────────────────────────────── */
+  function completeness(me) {
+    var n = 0;
+    if (me.nickname) n++;
+    if (me.marital) n++;
+    if (me.ageBand) n++;
+    if (me.region) n++;
+    if (me.interests && me.interests.length) n++;
+    if (me.values && me.values.length) n++;
+    if (me.meet && me.meet.length) n++;
+    if (me.intro && me.intro.trim().length >= 10) n++;
+    return Math.round(n / 8 * 100);
+  }
+  function wantText(kind, v) {
+    if (!v || v === 'any') return '무관';
+    if (kind === 'marital') return v === 'first' ? '초혼' : '재혼';
+    if (kind === 'ageBand') return bandLabel(v);
+    return v;
+  }
+  function staticChips(arr, emptyText) {
+    if (!arr || !arr.length) return '<span class="muted">' + esc(emptyText) + '</span>';
+    return arr.map(function (v) { return '<span class="chip static">' + esc(v) + '</span>'; }).join('');
+  }
+  function renderProfile() {
+    var el = document.getElementById('profileBody');
+    var me = S.profile;
+    if (!me) {
+      el.innerHTML = '<div class="card"><h3>아직 내 프로필이 없어요</h3>' +
+        '<p>닉네임·결혼 구분·가치관을 입력하면 가치관 호환도(%)와 이유를 계산해 인연을 추천해 드려요. 입력한 내용은 이 기기에만 저장됩니다.</p>' +
+        '<button type="button" class="btn btn-primary btn-block" data-act="open-editor" style="margin-top:10px">프로필 작성하기</button></div>';
+      return;
+    }
+    var pct = completeness(me);
+    el.innerHTML = '<div class="section-head"><h2>내 프로필 카드</h2><span class="muted">이 기기에만 저장</span></div>' +
+      '<div class="card mycard">' +
+        '<div class="mycard-top"><div class="mono" aria-hidden="true">' + esc(me.nickname.charAt(0)) + '</div>' +
+          '<div><div class="mycard-name-row"><span class="mycard-name">' + esc(me.nickname) + '</span>' + (S.wallet.badge ? '<span class="badge badge-gold">프리미엄</span>' : '') + '</div>' +
+          '<p class="mycard-meta">' + maritalLabel(me.marital) + ' · ' + bandLabel(me.ageBand) + ' · ' + esc(me.region) + '</p></div></div>' +
+        '<p class="mycard-line' + (me.intro ? '' : ' placeholder') + '">' + esc(me.intro || '자기소개를 입력하면 첫인상이 더 따뜻해져요.') + '</p>' +
+        '<div class="mycard-block"><div class="mycard-k">나의 가치관</div><div class="chips">' + staticChips(me.values, '가치관을 선택해 주세요') + '</div></div>' +
+        '<div class="mycard-block"><div class="mycard-k">함께하고 싶은 만남</div><div class="chips">' + staticChips(me.meet, '만남 방식을 선택해 주세요') + '</div></div>' +
+        '<div class="mycard-block"><div class="mycard-k">관심사</div><div class="chips">' + staticChips(me.interests, '관심사를 골라 주세요') + '</div></div>' +
+        '<div class="meter-row"><div class="meter" role="img" aria-label="프로필 완성도 ' + pct + '퍼센트"><i style="width:' + pct + '%"></i></div><span>프로필 완성도 ' + pct + '%</span></div>' +
+      '</div>' +
+      '<div class="profile-actions"><button type="button" class="btn btn-primary btn-block" data-act="open-editor">프로필 수정</button></div>' +
+      '<div class="card"><h3>내가 바라는 인연</h3><ul class="kv-list">' +
+        '<li>혼인 구분: ' + esc(wantText('marital', me.want.marital)) + '</li>' +
+        '<li>연령대: ' + esc(wantText('ageBand', me.want.ageBand)) + '</li>' +
+        '<li>지역: ' + esc(wantText('region', me.want.region)) + '</li>' +
+      '</ul><p class="mini-note">원하는 상대 조건에 가까울수록 호환도에 반영됩니다. 프로필 수정에서 바꿀 수 있어요.</p></div>';
+  }
+
+  /* ── 렌더: 안심 ──────────────────────────────────────── */
+  function updateCkProgress() {
+    var done = CK_ITEMS.filter(function (it) { return !!S.checklist[it.id]; }).length;
+    document.getElementById('ckProgress').textContent = done + ' / ' + CK_ITEMS.length + ' 완료';
+  }
+  function renderSafety() {
+    document.getElementById('ckList').innerHTML = CK_ITEMS.map(function (it) {
+      var on = !!S.checklist[it.id];
+      return '<label class="ck-item' + (on ? ' done' : '') + '"><input type="checkbox" data-ck="' + it.id + '"' + (on ? ' checked' : '') + '><span>' + esc(it.t) + '</span></label>';
+    }).join('');
+    updateCkProgress();
+    document.getElementById('guideList').innerHTML = GUIDE.map(function (g) {
+      return '<div class="gcard"><h3>' + esc(g.t) + '</h3><ul>' + g.items.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+    document.getElementById('topicList').innerHTML = TOPICS.map(function (tp) {
+      return '<div class="tcard"><span class="tcard-k">' + esc(tp.k) + '</span><p class="tcard-q">' + esc(tp.q) + '</p></div>';
+    }).join('');
+    var rep = document.getElementById('reportList');
+    document.getElementById('reportCount').textContent = S.reports.length ? S.reports.length + '건' : '';
+    if (!S.reports.length) rep.innerHTML = '<div class="empty">신고하거나 차단한 상대가 없어요.</div>';
+    else rep.innerHTML = S.reports.map(function (r) {
+      var blocked = S.blocks.indexOf(r.id) >= 0;
+      return '<div class="rrow" data-id="' + esc(r.id) + '">' +
+        '<div class="rrow-top"><b>' + esc(r.name) + '</b>' + (blocked ? '<button type="button" class="btn btn-ghost btn-xs" data-act="unblock" data-id="' + esc(r.id) + '" aria-label="' + esc(r.name) + ' 차단 해제">차단 해제</button>' : '<span class="muted">차단 해제됨</span>') + '</div>' +
+        '<p class="rrow-reason">' + (r.type === 'report' ? '신고 사유: ' : '처리: ') + esc(r.reason) + '</p>' +
+        (r.detail ? '<p class="rrow-detail">' + esc(r.detail) + '</p>' : '') +
+        '<p class="rrow-time">' + fmtDateTime(r.ts) + ' · 체험(로컬) 처리</p></div>';
+    }).join('');
+  }
+
+  /* ── 프로필 상세 ─────────────────────────────────────── */
+  function openDetail(id) {
+    var p = byId(id); if (!p) return;
+    var c = compat(p);
+    S.detailId = id;
+    var lb = [];
+    p.lifestyle.forEach(function (x) { lb.push('<li><b>' + esc(x.label) + '</b> — ' + esc(x.text) + '</li>'); });
+    var qa = p.qa.map(function (x) { return '<div class="dt-qa"><p class="q">Q. ' + esc(x.q) + '</p><p class="a">' + esc(x.a) + '</p></div>'; }).join('');
+    var badges = p.badges.map(function (b) { return '<span class="badge">' + esc(D.badges[b].label) + '</span>'; }).join('');
+    var child = p.child ? '<div class="dt-sec"><h3>자녀 정보</h3><p>' + esc(p.child.desc) + ' · ' + esc(D.childSchoolLabel[p.child.school]) + ' · ' + esc(D.childLivingLabel[p.child.living]) + '</p></div>' : '';
+    var html = '<div class="ov-head"><button type="button" class="icon-btn" data-act="close-detail" aria-label="상세 닫기">←</button><span class="ov-title">프로필 상세</span><span class="badge badge-gold">가상 인물</span></div>' +
+      '<div class="dt-photo"><img src="./avatars/' + p.id + '.jpg" alt="' + esc(p.name) + ' 프로필 일러스트 (가상 인물)"></div>' +
+      '<div class="dt-name-row"><div><h2 class="dt-name">' + esc(p.name) + '</h2></div>' +
+        (c ? '<div class="dt-compat"><b>' + c.score + '%</b><span>호환도</span></div>' : '') + '</div>' +
+      '<p class="dt-meta">' + maritalLabel(p.marital) + ' · ' + esc(p.region) + ' ' + esc(p.district) + ' · ' + p.age + '세 · ' + p.height + 'cm · ' + (p.gender === 'f' ? '여성' : '남성') + '</p>' +
+      '<p class="dt-meta">' + esc(p.job) + ' · ' + esc(p.org) + '</p>' +
+      '<div class="dt-badges"><span class="badge badge-wine">' + maritalLabel(p.marital) + '</span>' + badges + '</div>' +
+      (c ? '<div class="reasons">' + reasonChips(c, 6) + '</div>' : '') +
+      '<div class="dt-sec"><h3>한 줄 소개</h3><p>“' + esc(p.oneLiner) + '”</p></div>' +
+      '<div class="dt-sec"><h3>가치관</h3><div class="chips">' + p.valuesTags.map(function (v) { return '<span class="chip static">' + esc(v) + '</span>'; }).join('') + '</div><p style="margin-top:8px">' + esc(p.valuesIntro) + '</p></div>' +
+      '<div class="dt-sec"><h3>자기소개</h3><p>' + esc(p.about) + '</p></div>' +
+      '<div class="dt-sec"><h3>라이프스타일</h3><ul class="dt-li">' + lb.join('') + '</ul></div>' +
+      '<div class="dt-sec"><h3>Q&amp;A</h3>' + qa + '</div>' +
+      '<div class="dt-sec"><h3>원하는 배우자상</h3><p>' + esc(p.ideal) + '</p></div>' +
+      '<div class="dt-sec"><h3>라이프스타일 가치관 태그</h3><div class="chips">' + p.lifestyleTags.map(function (v) { return '<span class="chip static">' + esc(v) + '</span>'; }).join('') + '</div>' +
+        '<h3 style="margin-top:10px">원하는 만남 방식</h3><div class="chips">' + p.meetStyle.map(function (v) { return '<span class="chip static">' + esc(v) + '</span>'; }).join('') + '</div></div>' +
+      child +
+      '<div class="dt-sec"><h3>가상 인물 안내</h3><p>이 프로필은 체험을 위해 만든 가상 인물이며 실존 인물이 아닙니다. 인증 배지도 예시이며 실제 본인인증·서류 심사가 아닙니다.</p></div>' +
+      '<div class="detail-bar">' +
+        '<button type="button" class="btn btn-ghost btn-sm" data-act="pass" data-id="' + p.id + '">패스 ✕</button>' +
+        '<button type="button" class="btn btn-gold btn-sm" data-act="super" data-id="' + p.id + '">슈퍼하트 ◆</button>' +
+        '<button type="button" class="btn btn-primary btn-sm" data-act="like" data-id="' + p.id + '">관심 ♥</button>' +
+      '</div>';
+    document.getElementById('detailBody').innerHTML = html;
+    document.getElementById('detail').scrollTop = 0;
+    showOverlay('detail');
+  }
+  function closeDetail() { S.detailId = null; hideOverlay('detail'); }
+
+  /* ── 좋아요 · 패스 · 매칭 ─────────────────────────────── */
+  function doPass(id) {
+    var p = byId(id); if (!p) return;
+    if (S.passes.indexOf(id) < 0) S.passes.push(id);
+    saveIds('passes');
+    if (S.detailId === id) closeDetail();
+    renderAll();
+    showToast('넘겼어요 · ' + p.name, { label: '되돌리기', fn: function () {
+      S.passes = S.passes.filter(function (x) { return x !== id; });
+      saveIds('passes'); renderAll(); showToast('되돌렸어요 · ' + p.name);
+    } });
+  }
+  function doLike(id, via) {
+    var p = byId(id); if (!p) return;
+    if (S.blocks.indexOf(id) >= 0) return;
+    if (via === 'super') {
+      if (S.wallet.superHearts < 1) { openNeedSuperSheet(); return; }
+    } else if (S.wallet.plan === 'free' && S.quota.used >= D.freeDailyLikes) {
+      openPaywall(id); return;
+    }
+    commitLike(id, via, via === 'super' ? { countQuota: false } : {});
+  }
+  function commitLike(id, via, opts) {
+    opts = opts || {};
+    var p = byId(id); if (!p) return;
+    var prevQuota = S.quota.used;
+    if (via === 'super') { S.wallet.superHearts = Math.max(0, S.wallet.superHearts - 1); saveWallet(); }
+    if (opts.countQuota !== false) { S.quota.used += 1; saveQuota(); }
+    if (S.likes.indexOf(id) < 0) S.likes.push(id);
+    saveIds('likes');
+    var matched = false;
+    if (via === 'super' || p.instant) {
+      if (S.matches.indexOf(id) < 0) { S.matches.push(id); saveIds('matches'); matched = true; }
+    }
+    if (S.detailId === id) closeDetail();
+    renderAll();
+    if (matched) { showMatchModal(id, via); return; }
+    if (opts.msg) { showToast(opts.msg); return; }
+    if (opts.undo === false) { showToast('관심을 보냈어요 · ' + p.name + '님의 응답을 기다려요'); return; }
+    showToast('관심을 보냈어요 · ' + p.name + '님의 응답을 기다려요', { label: '되돌리기', fn: function () {
+      S.likes = S.likes.filter(function (x) { return x !== id; }); saveIds('likes');
+      S.quota.used = prevQuota; saveQuota();
+      if (via === 'super') { S.wallet.superHearts += 1; saveWallet(); }
+      renderAll(); showToast('관심 보내기를 되돌렸어요');
+    } });
+  }
+  function useHeartLike(id) {
+    if (S.wallet.hearts < 1) { showToast('보유 하트가 없어요 · 상점에서 충전할 수 있어요'); return; }
+    var p = byId(id); if (!p) return;
+    S.wallet.hearts -= 1; saveWallet();
+    closeSheet();
+    commitLike(id, 'like', { undo: false, msg: '하트 1개를 사용해 관심을 보냈어요 · ' + p.name + '님의 응답을 기다려요' });
+  }
+  function openPaywall(id) {
+    var p = byId(id); if (!p) return;
+    openSheet('<div class="sheet-head"><h2>오늘의 관심 보내기 완료</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead">무료 회원은 하루 ' + D.freeDailyLikes + '회까지 관심을 보낼 수 있어요.<br><b>' + esc(p.name) + '</b>님에게 계속 마음을 전하는 방법을 골라 주세요.</p>' +
+      '<div class="sheet-actions stack">' +
+        '<button type="button" class="btn btn-gold" data-act="use-heart-like" data-id="' + id + '"' + (S.wallet.hearts < 1 ? ' disabled' : '') + '>하트 1개로 관심 보내기 (보유 ' + S.wallet.hearts + '개)</button>' +
+        '<button type="button" class="btn btn-primary" data-act="goto-shop">하트 충전 · 멤버십 보기</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="close-sheet">닫기</button>' +
+      '</div><p class="mini-note">체험 모드 · 실제 결제 없음. 하트는 상점에서 가상으로 충전할 수 있어요.</p>');
+  }
+  function openNeedSuperSheet() {
+    openSheet('<div class="sheet-head"><h2>슈퍼 하트가 없어요</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead">슈퍼 하트는 보내는 즉시 인연이 이어지는 특별한 마음이에요. 현재 보유: ' + S.wallet.superHearts + '개</p>' +
+      '<div class="sheet-actions stack"><button type="button" class="btn btn-primary" data-act="goto-shop">상점에서 충전하기</button><button type="button" class="btn btn-ghost" data-act="close-sheet">닫기</button></div>');
+  }
+  function showMatchModal(id, via) {
+    var p = byId(id); if (!p) return;
+    var c = compat(p);
+    var monogram = S.profile ? esc(S.profile.nickname.charAt(0)) : '緣';
+    document.getElementById('matchBody').innerHTML =
+      '<div class="match-arts"><span class="mono" aria-hidden="true">' + monogram + '</span><span class="match-heart" aria-hidden="true">♥</span><img src="./avatars/' + id + '.jpg" alt="' + esc(p.name) + ' 프로필 일러스트 (가상 인물)"></div>' +
+      '<h2 class="match-title">인연이 이어졌어요!</h2>' +
+      '<p class="match-sub">' + (via === 'super' ? '슈퍼 하트로 ' : '') + '<b>' + esc(p.name) + '</b>님과 서로 마음이 통했어요.<br>이제 체험 대화로 첫인사를 건네보세요.</p>' +
+      (c ? '<div class="reasons">' + reasonChips(c, 4) + '</div>' : '') +
+      '<button type="button" class="btn btn-primary btn-block" data-act="start-chat" data-id="' + id + '">대화 시작하기</button>' +
+      '<button type="button" class="btn btn-ghost btn-block" data-act="close-match">계속 둘러보기</button>' +
+      '<p class="mini-note" style="margin-top:10px">체험 시제품 · 상대는 가상 인물이며 실제 메시지 전송은 없습니다.</p>';
+    showOverlay('matchModal');
+  }
+  function closeMatchModal() { hideOverlay('matchModal'); }
+  function cancelMatch(id) {
+    var p = byId(id); if (!p) return;
+    var idx = S.matches.indexOf(id); if (idx < 0) return;
+    S.matches.splice(idx, 1); saveIds('matches');
+    var hadLike = S.likes.indexOf(id) >= 0;
+    if (hadLike) { S.likes = S.likes.filter(function (x) { return x !== id; }); saveIds('likes'); }
+    var chat = S.chats[id];
+    if (chat) { delete S.chats[id]; saveChats(); }
+    renderAll();
+    showToast('매칭을 취소했어요 · ' + p.name, { label: '되돌리기', fn: function () {
+      if (S.matches.indexOf(id) < 0) S.matches.push(id); saveIds('matches');
+      if (hadLike && S.likes.indexOf(id) < 0) S.likes.push(id); saveIds('likes');
+      if (chat) { S.chats[id] = chat; saveChats(); }
+      renderAll(); showToast('매칭을 되돌렸어요 · ' + p.name);
+    } });
+  }
+  function unlike(id) {
+    var p = byId(id); if (!p) return;
+    S.likes = S.likes.filter(function (x) { return x !== id; }); saveIds('likes');
+    renderAll();
+    showToast('관심을 거뒀어요 · ' + p.name, { label: '되돌리기', fn: function () {
+      if (S.likes.indexOf(id) < 0) S.likes.push(id); saveIds('likes'); renderAll(); showToast('되돌렸어요 · ' + p.name);
+    } });
+  }
+
+  /* ── 체험 대화 ───────────────────────────────────────── */
+  function quickReplies(p, msgs) {
+    var theirs = 0;
+    for (var i = 0; i < msgs.length; i++) if (msgs[i].from === 'them') theirs++;
+    if (theirs === 0) return ['안녕하세요 :) 프로필 보고 연락드려요', '주말엔 보통 뭐 하면서 지내세요?', '어떤 점이 가장 중요하세요?'];
+    if (theirs < 3) {
+      var q = ['취미로 뭐 하시는 걸 좋아하세요?', '이번 주말에 시간 괜찮으세요?', '고마워요, 이야기 편해요 :)'];
+      if (p.child) q.push('자녀 이야기도 들려주세요');
+      return q;
+    }
+    var q2 = ['커피 한 잔 하면서 더 이야기해요', '가치관 이야기 더 듣고 싶어요', '오늘 하루는 어떠셨어요?'];
+    if (p.child) q2.push('자녀 이야기도 들려주세요');
+    return q2;
+  }
+  function openChat(id) {
+    var p = byId(id); if (!p) return;
+    if (S.matches.indexOf(id) < 0) return;
+    S.chatId = id;
+    if (!S.chats[id]) S.chats[id] = [];
+    renderChat();
+    showOverlay('chatView');
+    setTimeout(scrollChatBottom, 40);
+  }
+  function closeChat() { S.chatId = null; hideOverlay('chatView'); renderAll(); }
+  function scrollChatBottom() {
+    var box = document.getElementById('chatMsgs');
+    if (box) box.scrollTop = box.scrollHeight;
+  }
+  function renderChat() {
+    var id = S.chatId; if (!id) return;
+    var p = byId(id); if (!p) return;
+    document.getElementById('chatName').textContent = p.name + ' · ' + p.age + '세';
+    document.getElementById('chatMeta').textContent = maritalLabel(p.marital) + ' · ' + p.region + ' · ' + p.job;
+    var ava = document.getElementById('chatAva');
+    ava.src = './avatars/' + id + '.jpg'; ava.alt = p.name + ' 프로필 일러스트 (가상 인물)';
+    var msgs = S.chats[id] || [];
+    var lastMe = -1;
+    for (var i = msgs.length - 1; i >= 0; i--) if (msgs[i].from === 'me') { lastMe = i; break; }
+    var readTxt = S.wallet.plan === 'free' ? '전달됨' : '읽음';
+    var html = '';
+    if (!msgs.length) {
+      html += '<div class="chat-intro">서로 관심을 주고받았어요. 아래 빠른 답장을 누르거나 첫인사를 직접 적어 보세요.<br>상대는 가상 인물이며 자동 답장으로 체험합니다.</div>';
+    }
+    for (var j = 0; j < msgs.length; j++) {
+      var m = msgs[j];
+      if (m.from === 'me') {
+        html += '<div class="msg me"><div class="bubble">' + esc(m.text) + '</div><div class="mstat">' + fmtTime(m.ts) + (j === lastMe ? ' · ' + readTxt : '') + '</div></div>';
+      } else {
+        html += '<div class="msg them"><div class="bubble">' + esc(m.text) + '</div><div class="mstat">' + fmtTime(m.ts) + '</div></div>';
+      }
+    }
+    if (S.typing === id) {
+      html += '<div class="msg them typing" id="typingInd"><div class="bubble"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div></div>';
+    }
+    document.getElementById('chatMsgs').innerHTML = html;
+    var qrs = quickReplies(p, msgs);
+    document.getElementById('quickRow').innerHTML = qrs.map(function (q) {
+      return '<button type="button" class="qchip" data-act="quick" data-text="' + esc(q) + '">' + esc(q) + '</button>';
+    }).join('');
+  }
+  function sendChat(text) {
+    var id = S.chatId; if (!id) return;
+    var p = byId(id); if (!p) return;
+    var t = String(text == null ? '' : text).trim().slice(0, 200); if (!t) return;
+    if (!S.chats[id]) S.chats[id] = [];
+    S.chats[id].push({ from: 'me', text: t, ts: Date.now() });
+    if (S.chats[id].length > 60) S.chats[id] = S.chats[id].slice(-60);
+    saveChats();
+    renderChat(); scrollChatBottom();
+    scheduleBotReply(id);
+  }
+  function scheduleBotReply(id) {
+    clearTimeout(typingTimer);
+    S.typing = id;
+    if (S.chatId === id) { renderChat(); scrollChatBottom(); }
+    typingTimer = setTimeout(function () {
+      if (S.typing !== id) return;
+      S.typing = null;
+      var p = byId(id); if (!p) return;
+      var msgs = S.chats[id] || [];
+      var lastMe = null;
+      for (var i = msgs.length - 1; i >= 0; i--) if (msgs[i].from === 'me') { lastMe = msgs[i]; break; }
+      var reply = botReply(p, lastMe ? lastMe.text : '', msgs);
+      msgs.push({ from: 'them', text: reply, ts: Date.now() });
+      if (msgs.length > 60) msgs = msgs.slice(-60);
+      S.chats[id] = msgs; saveChats();
+      if (S.chatId === id) { renderChat(); scrollChatBottom(); } else { renderAll(); }
+    }, 700);
+  }
+  function botReply(p, text, msgs) {
+    var t = String(text || '');
+    function has() { for (var i = 0; i < arguments.length; i++) if (t.indexOf(arguments[i]) >= 0) return true; return false; }
+    var n = 0;
+    for (var i = 0; i < msgs.length; i++) if (msgs[i].from === 'them') n++;
+    function pick(arr) { return arr[n % arr.length]; }
+    var tags = p.tags.slice(0, 3).join(', ');
+    if (has('안녕', '반가', '하이', '처음 뵙', '연락드려요')) return pick([
+      '안녕하세요 :) ' + p.name + '입니다. 프로필 봐 주셔서 반가워요.',
+      '반가워요! 이렇게 인사 건네주셔서 기뻐요. 편하게 이야기 나눠요.'
+    ]);
+    if (has('고마', '감사', '편해')) return pick([
+      '저야말로요 :) 편하게 이야기해 주셔서 좋아요.',
+      '고마워요. 천천히 알아가는 게 좋다고 생각해요.'
+    ]);
+    if (has('자녀', '아이', '아들', '딸', '양육')) {
+      if (p.child) return pick([
+        p.child.desc + '. 아이 이야기는 편하게 나눠 주셔도 돼요.',
+        '아이와 함께하는 저녁 시간을 가장 아껴요. 서로의 아이를 소중히 여기는 마음이 중요하다고 생각해요.'
+      ]);
+      return pick(['아직 아이는 없어요. 조카를 무척 아끼는 편이에요 :) 가족 이야기는 언제든 편하게 나눠요.', '아직 아이는 없어요. 가족 이야기는 부담 없이 나눠요.']);
+    }
+    if (has('재혼', '이혼', '전 결혼', '한 번의 결혼')) return p.marital === 'remarry'
+      ? pick(['네, 한 번의 결혼 생활을 정리하고 지금은 혼자 지내요. 서두르지 않고 서로를 알아가는 게 좋다고 생각해요.', '한 번의 계절을 지나 다시 마음을 열었어요. 서로의 지난 시간을 존중해 주시는 분이면 좋겠어요.'])
+      : pick(['저는 첫 결혼이에요. 상대의 지난 시간도 존중하며 천천히 알아가고 싶어요.', '첫 결혼이지만 서로의 이력이 다르다는 걸 자연스럽게 받아들이는 관계가 좋아요.']);
+    if (has('취미', '뭐 하시는', '뭐하', '주말엔', '주말에 뭐', '좋아하')) return pick([
+      '저는 ' + tags + '를 좋아해요. ' + p.lifestyle[1].text,
+      tags + '를 즐겨요. 한 가지를 오래 좋아하는 편이에요.'
+    ]);
+    if (has('만나', '약속', '커피', '저녁', '식사', '시간 괜찮', '볼까', '한 잔')) return pick([
+      '좋아요! ' + p.meetStyle[0] + ' 어떠세요? ' + p.region + '에서 편한 곳을 알려드릴게요.',
+      '그럼 이번 주말 어떠세요? ' + p.meetStyle[0] + ' 하면서 이야기 나누면 좋을 것 같아요.'
+    ]);
+    if (has('가치관', '중요', '결혼관', '생각')) return pick([p.valuesIntro, '제가 가장 중요하게 보는 건 ' + p.lifestyleTags[0] + ' 부분이에요. ' + p.valuesIntro]);
+    if (has('직업', '일하', '회사', '무슨 일', '하는 일')) return pick([
+      '저는 ' + p.org + '에서 ' + p.job + '로 일하고 있어요. ' + p.edu + ' 출신이에요.',
+      p.job + '로 일하고 있어요. ' + p.lifestyle[0].label + '에는 ' + p.lifestyle[0].text
+    ]);
+    if (has('이상형', '어떤 분', '어떤 사람')) return p.ideal;
+    if (has('오늘', '하루', '날씨', '기분')) return pick([
+      '오늘은 잔잔하지만 좋은 하루였어요. 그쪽은 어떠셨어요?',
+      '평범한 하루였는데 이렇게 이야기 나누니 기분이 좋아요. 그쪽 하루는 어땠어요?'
+    ]);
+    return pick([
+      '그렇군요. 이야기 더 들려주세요.',
+      '듣고 있어요 :) 편하게 말씀해 주세요.',
+      '그런 생각을 가지고 계셨군요. 저도 ' + p.lifestyleTags[0] + ' 부분은 특히 중요하게 생각해요.',
+      '조금 더 알려주세요. 천천히 알아가는 게 좋아요.'
+    ]);
+  }
+
+  /* ── 안전 메뉴 · 신고 · 차단 ─────────────────────────── */
+  function openSafetyMenu(id) {
+    var p = byId(id); if (!p) return;
+    openSheet('<div class="sheet-head"><h2>안전 메뉴 · ' + esc(p.name) + '</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead">불편함을 느꼈다면 신고하거나 차단할 수 있어요. 신고·차단한 상대는 목록과 대화에서 즉시 사라집니다.</p>' +
+      '<div class="sheet-actions stack">' +
+        '<button type="button" class="btn btn-danger" data-act="open-report" data-id="' + id + '">신고하기 (사유 선택)</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="ask-block" data-id="' + id + '">차단하기</button>' +
+        '<button type="button" class="btn btn-ghost" data-act="close-sheet">닫기</button>' +
+      '</div><p class="mini-note">체험 시제품에서는 실제 운영자에게 전달되지 않고 이 기기 안에서만 처리됩니다.</p>');
+  }
+  function openReportSheet(id) {
+    var p = byId(id); if (!p) return;
+    openSheet('<div class="sheet-head"><h2>신고 사유 선택</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead"><b>' + esc(p.name) + '</b>님과의 대화에서 불편했던 점을 알려 주세요. (체험 · 로컬 처리)</p>' +
+      '<div class="rr-list" role="radiogroup" aria-label="신고 사유">' +
+        D.reportReasons.map(function (r) {
+          return '<label class="rr-item" data-val="' + esc(r) + '"><input type="radio" name="rr" value="' + esc(r) + '"><span>' + esc(r) + '</span></label>';
+        }).join('') +
+      '</div>' +
+      '<div class="field"><label for="rDetail">상황 설명 <span class="hint">선택 · 최대 200자</span></label><textarea id="rDetail" maxlength="200" placeholder="어떤 점이 불편했는지 적어 주세요 (선택)"></textarea></div>' +
+      '<p class="err" id="rErr" hidden></p>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-ghost" data-act="close-sheet">취소</button><button type="button" class="btn btn-danger" data-act="submit-report" data-id="' + id + '">신고 접수</button></div>');
+  }
+  function submitReport(id) {
+    var sel = document.querySelector('#sheetRoot input[name="rr"]:checked');
+    var err = document.getElementById('rErr');
+    if (!sel) { if (err) { err.textContent = '신고 사유를 선택해 주세요.'; err.hidden = false; } return; }
+    var detailEl = document.getElementById('rDetail');
+    var detail = detailEl ? detailEl.value.trim().slice(0, 200) : '';
+    closeSheet();
+    processBlockOrReport(id, sel.value, detail, 'report');
+  }
+  function askBlock(id) {
+    var p = byId(id); if (!p) return;
+    openConfirm({
+      title: p.name + '님을 차단할까요?',
+      body: '차단하면 목록과 대화에서 즉시 사라지고 다시 대화할 수 없어요. 안심 탭에서 언제든 차단을 해제할 수 있습니다. (체험 · 로컬 처리)',
+      confirmLabel: '차단하기', tone: 'danger',
+      fn: function () { processBlockOrReport(id, '차단', '', 'block'); }
+    });
+  }
+  function processBlockOrReport(id, reason, detail, type) {
+    var p = byId(id); var name = p ? p.name : id;
+    if (S.blocks.indexOf(id) < 0) S.blocks.push(id);
+    saveIds('blocks');
+    S.reports.unshift({ id: id, name: name, reason: reason, detail: detail || '', ts: Date.now(), type: type, released: false });
+    if (S.reports.length > 30) S.reports = S.reports.slice(0, 30);
+    saveReports();
+    S.matches = S.matches.filter(function (x) { return x !== id; }); saveIds('matches');
+    S.likes = S.likes.filter(function (x) { return x !== id; }); saveIds('likes');
+    if (S.chats[id]) { delete S.chats[id]; saveChats(); }
+    if (S.detailId === id) closeDetail();
+    if (S.chatId === id) { S.chatId = null; hideOverlay('chatView'); }
+    renderAll();
+    showToast(type === 'report' ? '신고가 접수되어 목록에서 제외했어요 (체험 · 로컬 처리)' : '차단했어요 · 목록에서 제외했습니다');
+  }
+  function unblock(id) {
+    S.blocks = S.blocks.filter(function (x) { return x !== id; }); saveIds('blocks');
+    S.reports.forEach(function (r) { if (r.id === id) r.released = true; });
+    saveReports();
+    renderAll();
+    showToast('차단을 해제했어요 · 다시 추천 목록에 나타나요');
+  }
+  function openConfirm(opt) {
+    S.confirmFn = opt.fn || null;
+    openSheet('<div class="sheet-head"><h2>' + esc(opt.title) + '</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<p class="sheet-lead">' + esc(opt.body) + '</p>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-ghost" data-act="close-sheet">' + esc(opt.cancelLabel || '취소') + '</button>' +
+      '<button type="button" class="btn ' + (opt.tone === 'danger' ? 'btn-danger' : 'btn-primary') + '" data-act="confirm-yes">' + esc(opt.confirmLabel || '확인') + '</button></div>');
+  }
+  function askResetAll() {
+    openConfirm({
+      title: '전체 체험 데이터를 지울까요?',
+      body: '프로필·관심·매칭·대화·체험 구매·체크리스트가 이 기기에서 모두 사라지고 첫 화면으로 돌아갑니다. 실제 서버에는 아무 데이터도 없습니다.',
+      confirmLabel: '모두 지우기', tone: 'danger',
+      fn: resetAll
+    });
+  }
+  function resetAll() {
+    try {
+      var keys = [];
+      for (var i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      keys.forEach(function (k) { if (k && (k.indexOf('iy:') === 0 || k === PB_KEY)) localStorage.removeItem(k); });
+    } catch (e) {}
+    clearTimeout(typingTimer);
+    S = freshState();
+    repairs = [];
+    ['detail', 'editor', 'chatView', 'matchModal'].forEach(function (id) { document.getElementById(id).hidden = true; });
+    closeSheet();
+    OB = { step: 0, nickname: '', marital: '', ageBand: '', region: '', values: [], meet: [], interests: [], intro: '' };
+    renderAll(); updateLock();
+    renderOb(); showOverlay('onboarding');
+    showToast('모든 체험 데이터를 지웠어요');
+  }
+
+  /* ── 필터 시트 ───────────────────────────────────────── */
+  function chipsHTML(ctx, group, options, selected, max) {
+    var sel = selected || [];
+    return '<div class="chips" data-chips="' + ctx + '" data-group="' + group + '" data-max="' + max + '">' +
+      options.map(function (o) {
+        var v = typeof o === 'string' ? o : o.id, lab = typeof o === 'string' ? o : o.label;
+        var on = max === 1 ? (sel === v) : (sel.indexOf(v) >= 0);
+        return '<button type="button" class="chip' + (on ? ' on' : '') + '" data-val="' + esc(v) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + esc(lab) + '</button>';
+      }).join('') + '</div>';
+  }
+  function onChipClick(chip) {
+    var box = chip.closest('.chips[data-chips]');
+    if (!box) return;
+    var ctx = box.getAttribute('data-chips'), group = box.getAttribute('data-group'), max = parseInt(box.getAttribute('data-max') || '99', 10);
+    var st = ctx === 'ob' ? OB : ctx === 'ed' ? ED : ctx === 'fs' ? FS : null;
+    if (!st) return;
+    var val = chip.getAttribute('data-val');
+    if (max === 1) {
+      st[group] = val;
+      var kids = box.querySelectorAll('.chip');
+      for (var i = 0; i < kids.length; i++) {
+        var on = kids[i] === chip;
+        kids[i].classList.toggle('on', on); kids[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      }
+      return;
+    }
+    var arr = st[group];
+    if (!Array.isArray(arr)) { arr = st[group] = []; }
+    var idx = arr.indexOf(val);
+    if (idx >= 0) { arr.splice(idx, 1); chip.classList.remove('on'); chip.setAttribute('aria-pressed', 'false'); }
+    else if (arr.length >= max) {
+      var what = group === 'values' ? '가치관' : group === 'meet' ? '만남 조건' : group === 'interests' ? '관심사' : '항목';
+      showToast(what + '은(는) 최대 ' + max + '개까지 고를 수 있어요');
+    } else { arr.push(val); chip.classList.add('on'); chip.setAttribute('aria-pressed', 'true'); }
+  }
+  function openFilterSheet() {
+    FS = { regions: S.filters.regions.slice(), ageBands: S.filters.ageBands.slice(), values: S.filters.values.slice() };
+    openSheet('<div class="sheet-head"><h2>필터</h2><button type="button" class="icon-btn" data-act="close-sheet" aria-label="닫기">✕</button></div>' +
+      '<div class="sheet-block"><span class="flabel">지역</span>' + chipsHTML('fs', 'regions', D.regions, FS.regions, 99) + '</div>' +
+      '<div class="sheet-block"><span class="flabel">연령대</span>' + chipsHTML('fs', 'ageBands', D.ageBands, FS.ageBands, 99) + '</div>' +
+      '<div class="sheet-block"><span class="flabel">라이프스타일 가치관 <span class="hint">하나라도 겹치면 표시</span></span>' + chipsHTML('fs', 'values', D.lifestyleTags, FS.values, 99) + '</div>' +
+      '<div class="sheet-actions"><button type="button" class="btn btn-ghost" data-act="filter-reset">초기화</button><button type="button" class="btn btn-primary" data-act="filter-apply">필터 적용</button></div>');
+  }
+  function applyFilterSheet() {
+    S.filters.regions = FS.regions.slice(); S.filters.ageBands = FS.ageBands.slice(); S.filters.values = FS.values.slice();
+    saveFilters(); closeSheet(); renderDiscover();
+    showToast('필터를 적용했어요');
+  }
+  function resetAllFilters() {
+    S.filters = { marital: 'all', regions: [], ageBands: [], values: [] };
+    saveFilters(); closeSheet(); renderAll();
+    showToast('필터를 초기화했어요');
+  }
+
+  /* ── 온보딩 ──────────────────────────────────────────── */
+  function renderOb() {
+    var dots = '';
+    for (var i = 0; i < 4; i++) dots += '<span class="ob-dot' + (i === OB.step ? ' on' : '') + '"></span>';
+    document.getElementById('obDots').innerHTML = dots;
+    var b = document.getElementById('obBody');
+    if (OB.step === 0) {
+      b.innerHTML = '<p class="ob-kicker">결혼·재혼 프리미엄 매칭 체험</p>' +
+        '<h2 class="ob-title">마음이 머무는 자리,<br>인연의 결</h2>' +
+        '<p class="ob-lead">초혼과 재혼의 이야기를 서로 존중하며, 라이프스타일 가치관이 닿는 인연을 호환도(%)로 추천해 드립니다.</p>' +
+        '<div class="notice-box"><strong>체험 시제품 안내</strong><br>실제 회원 DB·본인인증·결제·신고 처리가 없는 로컬 체험용 시제품입니다. 프로필 12인은 모두 가상 인물이며, 입력한 내용은 이 기기에만 저장되고 어디로도 전송되지 않습니다.</div>' +
+        '<div class="ob-actions"><button type="button" class="btn btn-primary wide" data-act="ob-next">내 프로필 시작하기</button><button type="button" class="btn btn-ghost" data-act="ob-skip">먼저 둘러보기</button></div>';
+      return;
+    }
+    if (OB.step === 1) {
+      b.innerHTML = '<p class="ob-kicker">1 / 3 · 기본 정보</p><h2 class="ob-title sm">어떤 분인지 알려주세요</h2>' +
+        '<div class="field"><label for="obNick">닉네임 <span class="hint">최대 12자 · 실명 아니어도 돼요</span></label><input id="obNick" type="text" maxlength="12" placeholder="예: 달빛산책" value="' + esc(OB.nickname) + '"></div>' +
+        '<div class="field"><span class="flabel">결혼 구분</span>' + chipsHTML('ob', 'marital', [{ id: 'first', label: '초혼' }, { id: 'remarry', label: '재혼' }], OB.marital, 1) + '</div>' +
+        '<div class="field"><span class="flabel">연령대</span>' + chipsHTML('ob', 'ageBand', D.ageBands, OB.ageBand, 1) + '</div>' +
+        '<div class="field"><span class="flabel">지역</span>' + chipsHTML('ob', 'region', D.regions, OB.region, 1) + '</div>' +
+        '<p class="err" id="obErr" hidden></p>' +
+        '<div class="ob-actions"><button type="button" class="btn btn-ghost" data-act="ob-prev">이전</button><button type="button" class="btn btn-primary wide" data-act="ob-next">다음</button></div>';
+      return;
+    }
+    if (OB.step === 2) {
+      b.innerHTML = '<p class="ob-kicker">2 / 3 · 가치관</p><h2 class="ob-title sm">소중히 여기는 것을 골라주세요</h2>' +
+        '<div class="field"><span class="flabel">라이프스타일 가치관 <span class="hint">최대 4개</span></span>' + chipsHTML('ob', 'values', D.lifestyleTags, OB.values, 4) + '</div>' +
+        '<div class="field"><span class="flabel">원하는 만남 조건 <span class="hint">최대 3개</span></span>' + chipsHTML('ob', 'meet', D.meetStyles, OB.meet, 3) + '</div>' +
+        '<p class="err" id="obErr" hidden></p>' +
+        '<div class="ob-actions"><button type="button" class="btn btn-ghost" data-act="ob-prev">이전</button><button type="button" class="btn btn-primary wide" data-act="ob-next">다음</button></div>';
+      return;
+    }
+    b.innerHTML = '<p class="ob-kicker">3 / 3 · 관심사와 한마디</p><h2 class="ob-title sm">마지막으로 나를 소개해요</h2>' +
+      '<div class="field"><span class="flabel">관심사 <span class="hint">최대 5개 · 선택</span></span>' + chipsHTML('ob', 'interests', D.interests, OB.interests, 5) + '</div>' +
+      '<div class="field"><label for="obIntro">자기소개 <span class="hint">최대 200자 · 선택</span></label><textarea id="obIntro" maxlength="200" placeholder="어떤 사람인지, 어떤 관계를 꿈꾸는지 편하게 적어 주세요.">' + esc(OB.intro) + '</textarea><div class="counter" id="obIntroCount">' + OB.intro.length + ' / 200</div></div>' +
+      '<p class="err" id="obErr" hidden></p>' +
+      '<div class="ob-actions"><button type="button" class="btn btn-ghost" data-act="ob-prev">이전</button><button type="button" class="btn btn-primary wide" data-act="ob-next">시작하기</button></div>';
+  }
+  function obSync() {
+    var n = document.getElementById('obNick'); if (n) OB.nickname = n.value;
+    var t = document.getElementById('obIntro'); if (t) OB.intro = t.value;
+  }
+  function showObErr(msg) { var e = document.getElementById('obErr'); if (e) { e.textContent = msg; e.hidden = false; } }
+  function obNext() {
+    obSync();
+    if (OB.step === 1) {
+      var msg = '';
+      if (!OB.nickname.trim()) msg = '닉네임을 입력해 주세요.';
+      else if (!OB.marital) msg = '결혼 구분을 선택해 주세요.';
+      else if (!OB.ageBand) msg = '연령대를 선택해 주세요.';
+      else if (!OB.region) msg = '지역을 선택해 주세요.';
+      if (msg) { showObErr(msg); return; }
+    } else if (OB.step === 2) {
+      if (!OB.values.length) { showObErr('가치관을 하나 이상 선택해 주세요.'); return; }
+      if (!OB.meet.length) { showObErr('원하는 만남 방식을 하나 이상 선택해 주세요.'); return; }
+    }
+    if (OB.step >= 3) { finishOb(); return; }
+    OB.step += 1; renderOb();
+  }
+  function obPrev() { obSync(); if (OB.step > 0) { OB.step -= 1; renderOb(); } }
+  function finishOb() {
+    if (!OB.nickname.trim()) { OB.step = 1; renderOb(); showObErr('닉네임을 입력해 주세요.'); return; }
+    S.profile = {
+      nickname: OB.nickname.trim().slice(0, 12), marital: OB.marital, ageBand: OB.ageBand, region: OB.region,
+      interests: OB.interests.slice(0, 5), values: OB.values.slice(0, 4), meet: OB.meet.slice(0, 3),
+      want: { marital: 'any', ageBand: 'any', region: 'any' },
+      intro: OB.intro.trim().slice(0, 200), updatedAt: Date.now()
+    };
+    saveProfile();
+    S.onboarded = true; saveOnboarded();
+    hideOverlay('onboarding');
+    switchTab('discover');
+    showToast('환영해요, ' + S.profile.nickname + '님! 호환도 높은 순으로 인연을 추천해 드릴게요');
+  }
+  function obSkip() {
+    S.onboarded = true; saveOnboarded();
+    hideOverlay('onboarding');
+    renderAll();
+    showToast('프로필은 [내 프로필] 탭에서 언제든 만들 수 있어요');
+  }
+
+  /* ── 프로필 편집 ─────────────────────────────────────── */
+  function openEditor() {
+    var me = S.profile || { nickname: '', marital: '', ageBand: '', region: '', interests: [], values: [], meet: [], want: {}, intro: '' };
+    var w = me.want || {};
+    ED = {
+      nickname: me.nickname || '', marital: me.marital || '', ageBand: me.ageBand || '', region: me.region || '',
+      interests: (me.interests || []).slice(), values: (me.values || []).slice(), meet: (me.meet || []).slice(),
+      want: { marital: w.marital || 'any', ageBand: w.ageBand || 'any', region: w.region || 'any' },
+      intro: me.intro || ''
+    };
+    renderEditor();
+    var ed = document.getElementById('editor'); ed.scrollTop = 0;
+    showOverlay('editor');
+  }
+  function renderEditor() {
+    var regs = '<option value="any">무관</option>' + D.regions.map(function (r) { return '<option value="' + r + '">' + r + '</option>'; }).join('');
+    document.getElementById('editorBody').innerHTML =
+      '<div class="ov-head"><button type="button" class="icon-btn" data-act="close-editor" aria-label="편집 닫기">←</button><span class="ov-title">내 프로필</span></div>' +
+      '<p class="mini-note">입력한 내용은 이 기기에만 저장되며 실제 회원 가입이 아닙니다. 실제 이름·전화번호·이메일은 받지 않아요.</p>' +
+      '<div class="ed-form">' +
+        '<div class="field"><label for="edNick">닉네임 * <span class="hint">최대 12자</span></label><input id="edNick" type="text" maxlength="12" placeholder="예: 달빛산책" value="' + esc(ED.nickname) + '"></div>' +
+        '<div class="field"><span class="flabel">결혼 구분 *</span>' + chipsHTML('ed', 'marital', [{ id: 'first', label: '초혼' }, { id: 'remarry', label: '재혼' }], ED.marital, 1) + '</div>' +
+        '<div class="field"><span class="flabel">연령대 *</span>' + chipsHTML('ed', 'ageBand', D.ageBands, ED.ageBand, 1) + '</div>' +
+        '<div class="field"><span class="flabel">지역 *</span>' + chipsHTML('ed', 'region', D.regions, ED.region, 1) + '</div>' +
+        '<div class="field"><span class="flabel">관심사 <span class="hint">최대 5개</span></span>' + chipsHTML('ed', 'interests', D.interests, ED.interests, 5) + '</div>' +
+        '<div class="field"><span class="flabel">라이프스타일 가치관 * <span class="hint">최대 4개</span></span>' + chipsHTML('ed', 'values', D.lifestyleTags, ED.values, 4) + '</div>' +
+        '<div class="field"><span class="flabel">원하는 만남 조건 * <span class="hint">최대 3개</span></span>' + chipsHTML('ed', 'meet', D.meetStyles, ED.meet, 3) + '</div>' +
+        '<div class="field"><span class="flabel">원하는 상대 조건 <span class="hint">호환도 계산에 반영</span></span>' +
+          '<div class="want-grid">' +
+            '<div><label for="edWantMarital">혼인 구분</label><select id="edWantMarital"><option value="any">무관</option><option value="first">초혼</option><option value="remarry">재혼</option></select></div>' +
+            '<div><label for="edWantAge">연령대</label><select id="edWantAge"><option value="any">무관</option><option value="30s">30대</option><option value="40s">40대</option><option value="50s">50대 이상</option></select></div>' +
+            '<div><label for="edWantRegion">지역</label><select id="edWantRegion">' + regs + '</select></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="field"><label for="edIntro">자기소개 <span class="hint">최대 200자</span></label><textarea id="edIntro" maxlength="200" placeholder="어떤 사람인지, 어떤 관계를 꿈꾸는지 편하게 적어 주세요.">' + esc(ED.intro) + '</textarea><div class="counter" id="edIntroCount">' + ED.intro.length + ' / 200</div></div>' +
+        '<p class="err" id="edErr" hidden></p>' +
+        '<div class="sheet-actions"><button type="button" class="btn btn-ghost" data-act="close-editor">취소</button><button type="button" class="btn btn-primary" data-act="save-profile">저장</button></div>' +
+      '</div>';
+    document.getElementById('edWantMarital').value = ED.want.marital;
+    document.getElementById('edWantAge').value = ED.want.ageBand;
+    document.getElementById('edWantRegion').value = ED.want.region;
+  }
+  function edSync() {
+    var n = document.getElementById('edNick'); if (n) ED.nickname = n.value;
+    var t = document.getElementById('edIntro'); if (t) ED.intro = t.value;
+    var a = document.getElementById('edWantMarital'); if (a) ED.want.marital = a.value;
+    var b = document.getElementById('edWantAge'); if (b) ED.want.ageBand = b.value;
+    var c = document.getElementById('edWantRegion'); if (c) ED.want.region = c.value;
+  }
+  function saveEditor() {
+    edSync();
+    var missing = [];
+    if (!ED.nickname.trim()) missing.push('닉네임');
+    if (!ED.marital) missing.push('결혼 구분');
+    if (!ED.ageBand) missing.push('연령대');
+    if (!ED.region) missing.push('지역');
+    if (!ED.values.length) missing.push('가치관');
+    if (!ED.meet.length) missing.push('만남 조건');
+    var e = document.getElementById('edErr');
+    if (missing.length) { if (e) { e.textContent = missing.join(', ') + ' 항목을 확인해 주세요.'; e.hidden = false; } return; }
+    S.profile = {
+      nickname: ED.nickname.trim().slice(0, 12), marital: ED.marital, ageBand: ED.ageBand, region: ED.region,
+      interests: ED.interests.slice(0, 5), values: ED.values.slice(0, 4), meet: ED.meet.slice(0, 3),
+      want: { marital: ED.want.marital, ageBand: ED.want.ageBand, region: ED.want.region },
+      intro: ED.intro.trim().slice(0, 200), updatedAt: Date.now()
+    };
+    saveProfile();
+    if (!S.onboarded) { S.onboarded = true; saveOnboarded(); }
+    hideOverlay('editor');
+    renderAll();
+    showToast('프로필을 저장했어요 · 호환도를 다시 계산했어요');
+  }
+
+  /* ── 전체 렌더 ───────────────────────────────────────── */
+  function renderAll() {
+    renderStatus();
+    renderDiscover();
+    renderMatches();
+    renderShop();
+    renderProfile();
+    renderSafety();
+    if (S.chatId) renderChat();
+  }
+  function switchTab(tab) {
+    S.tab = tab;
+    ['discover', 'matches', 'shop', 'profile', 'safety'].forEach(function (t) {
+      document.getElementById('view-' + t).hidden = (t !== tab);
+    });
+    var tabs = document.querySelectorAll('#tabbar .tab');
+    for (var i = 0; i < tabs.length; i++) {
+      var on = tabs[i].getAttribute('data-tab') === tab;
+      tabs[i].classList.toggle('on', on); tabs[i].setAttribute('aria-selected', on ? 'true' : 'false');
+    }
+    try { window.scrollTo(0, 0); } catch (e) {}
+    renderAll();
+  }
+
+  /* ── 이벤트 ──────────────────────────────────────────── */
+  function handleAct(el) {
+    var act = el.getAttribute('data-act');
+    var id = el.getAttribute('data-id');
+    switch (act) {
+      case 'detail': openDetail(id); break;
+      case 'pass': doPass(id); break;
+      case 'like': doLike(id, 'like'); break;
+      case 'super': doLike(id, 'super'); break;
+      case 'chat': openChat(id); break;
+      case 'cancel': cancelMatch(id); break;
+      case 'unlike': unlike(id); break;
+      case 'start-chat': closeMatchModal(); openChat(id); break;
+      case 'close-match': closeMatchModal(); break;
+      case 'close-detail': closeDetail(); break;
+      case 'open-editor': openEditor(); break;
+      case 'close-editor': hideOverlay('editor'); break;
+      case 'save-profile': saveEditor(); break;
+      case 'ob-next': obNext(); break;
+      case 'ob-prev': obPrev(); break;
+      case 'ob-skip': obSkip(); break;
+      case 'buy': openBuyConfirm(el.getAttribute('data-sku')); break;
+      case 'buy-confirm': (function () { var sku = el.getAttribute('data-sku'); closeSheet(); doPurchase(sku); })(); break;
+      case 'restore': restorePurchases(); break;
+      case 'goto-shop': closeSheet(); switchTab('shop'); break;
+      case 'use-heart-like': useHeartLike(id); break;
+      case 'filter-open': openFilterSheet(); break;
+      case 'filter-apply': applyFilterSheet(); break;
+      case 'filter-reset': resetAllFilters(); break;
+      case 'clear-filters': resetAllFilters(); break;
+      case 'close-sheet': closeSheet(); break;
+      case 'confirm-yes': (function () { var fn = S.confirmFn; S.confirmFn = null; closeSheet(); if (fn) fn(); })(); break;
+      case 'toast-undo': (function () { var uf = undoFn; hideToast(); if (uf) uf(); })(); break;
+      case 'chat-back': closeChat(); break;
+      case 'chat-safety': if (S.chatId) openSafetyMenu(S.chatId); break;
+      case 'quick': sendChat(el.getAttribute('data-text')); break;
+      case 'open-report': openReportSheet(id); break;
+      case 'ask-block': askBlock(id); break;
+      case 'submit-report': submitReport(id); break;
+      case 'unblock': unblock(id); break;
+      case 'ck-reset': S.checklist = {}; saveChecklist(); renderSafety(); showToast('체크리스트를 초기화했어요'); break;
+      case 'reset-all': askResetAll(); break;
+      default: break;
+    }
+  }
+  function onClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (suppressHeroClick && t.closest('#heroCard')) { suppressHeroClick = false; return; }
+    var tabBtn = t.closest('#tabbar .tab');
+    if (tabBtn) { switchTab(tabBtn.getAttribute('data-tab')); return; }
+    var segBtn = t.closest('#maritalSeg .seg-btn');
+    if (segBtn) { setMarital(segBtn.getAttribute('data-marital')); return; }
+    var chip = t.closest('.chip[data-val]');
+    if (chip) { onChipClick(chip); return; }
+    var actEl = t.closest('[data-act]');
+    if (actEl) { handleAct(actEl); return; }
+    var hero = t.closest('#heroCard');
+    if (hero) { openDetail(hero.getAttribute('data-id')); return; }
+  }
+  function onInput(e) {
+    var t = e.target; if (!t || !t.id) return;
+    if (t.id === 'obIntro') { var c = document.getElementById('obIntroCount'); if (c) c.textContent = t.value.length + ' / 200'; }
+    if (t.id === 'edIntro') { var c2 = document.getElementById('edIntroCount'); if (c2) c2.textContent = t.value.length + ' / 200'; }
+  }
+  function onChange(e) {
+    var t = e.target; if (!t || !t.matches) return;
+    if (t.name === 'rr') {
+      var items = document.querySelectorAll('#sheetRoot .rr-item');
+      for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', items[i].querySelector('input').checked);
+      return;
+    }
+    if (t.matches('#ckList input[type="checkbox"]')) {
+      var id = t.getAttribute('data-ck');
+      if (t.checked) S.checklist[id] = true; else delete S.checklist[id];
+      saveChecklist();
+      var label = t.closest('.ck-item'); if (label) label.classList.toggle('done', t.checked);
+      updateCkProgress();
+    }
+  }
+  function onSubmitChat(e) {
+    e.preventDefault();
+    var inp = document.getElementById('chatInput');
+    var t = inp.value;
+    if (!t || !t.trim()) return;
+    inp.value = '';
+    sendChat(t);
+  }
+
+  /* 히어로 카드 스와이프 (좌: 패스, 우: 관심) */
+  function onHeroDown(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var card = t.closest('#heroCard');
+    if (!card || t.closest('button')) return;
+    DRAG = { card: card, id: card.getAttribute('data-id'), x: e.clientX, y: e.clientY, dx: 0, active: false, pid: e.pointerId };
+  }
+  function onHeroMove(e) {
+    if (!DRAG || e.pointerId !== DRAG.pid) return;
+    var dx = e.clientX - DRAG.x, dy = e.clientY - DRAG.y;
+    if (!DRAG.active) {
+      if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) {
+        DRAG.active = true; DRAG.card.classList.add('dragging');
+        try { DRAG.card.setPointerCapture(e.pointerId); } catch (err) {}
+      } else if (Math.abs(dy) > 10) { DRAG = null; return; }
+      else return;
+    }
+    DRAG.dx = dx;
+    DRAG.card.style.transform = 'translateX(' + dx + 'px) rotate(' + (dx / 22) + 'deg)';
+    DRAG.card.style.opacity = String(Math.max(0.55, 1 - Math.abs(dx) / 420));
+  }
+  function onHeroUp(e) {
+    if (!DRAG) return;
+    if (e && e.pointerId !== undefined && DRAG.pid !== undefined && e.pointerId !== DRAG.pid) return;
+    var d = DRAG; DRAG = null;
+    if (!d.active) return;
+    d.card.classList.remove('dragging');
+    d.card.style.transform = ''; d.card.style.opacity = '';
+    suppressHeroClick = true;
+    setTimeout(function () { suppressHeroClick = false; }, 450);
+    if (d.dx >= 70) doLike(d.id, 'like');
+    else if (d.dx <= -70) doPass(d.id);
+  }
+
+  function bindEvents() {
+    document.addEventListener('click', onClick);
+    document.addEventListener('input', onInput);
+    document.addEventListener('change', onChange);
+    document.getElementById('chatForm').addEventListener('submit', onSubmitChat);
+    var hw = document.getElementById('heroWrap');
+    hw.addEventListener('pointerdown', onHeroDown);
+    document.addEventListener('pointermove', onHeroMove);
+    document.addEventListener('pointerup', onHeroUp);
+    document.addEventListener('pointercancel', onHeroUp);
+  }
+
+  /* ── 부팅 ────────────────────────────────────────────── */
+  function boot() {
+    S = freshState();
+    S.onboarded = loadOnboarded();
+    S.profile = loadProfile();
+    S.filters = loadFilters();
+    S.likes = loadIds(K.likes);
+    S.passes = loadIds(K.passes);
+    S.matches = loadIds(K.matches);
+    S.blocks = loadIds(K.blocks);
+    S.chats = loadChats();
+    S.quota = loadQuota();
+    S.wallet = loadWallet();
+    S.reports = loadReports();
+    S.checklist = loadChecklist();
+
+    bindEvents();
+    renderAll();
+
+    if (!S.onboarded) {
+      OB = { step: 0, nickname: '', marital: '', ageBand: '', region: '', values: [], meet: [], interests: [], intro: '' };
+      renderOb();
+      showOverlay('onboarding');
+    }
+
+    var A = window.PlayBillingAdapter;
+    if (A && A.init) {
+      A.init().then(function (r) {
+        S.provider = (r && r.provider) || 'virtual';
+        syncFromBilling();
+        renderAll();
+      }, function () {});
+    }
+
+    try {
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  /* 테스트·진단용 읽기 전용 훅 (쓰기 없음) */
+  window.__iy = {
+    version: VERSION,
+    state: function () { return JSON.parse(JSON.stringify({ profile: S.profile, filters: S.filters, likes: S.likes, passes: S.passes, matches: S.matches, blocks: S.blocks, reports: S.reports, wallet: S.wallet, quota: S.quota, chats: S.chats, checklist: S.checklist, onboarded: S.onboarded, provider: S.provider })); },
+    repairs: function () { return repairs.slice(); },
+    compat: function (id) { var p = byId(id); return p ? compat(p) : null; }
+  };
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+  else boot();
+})();
+
+</script>
+</body>
+</html>

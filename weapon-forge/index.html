@@ -1313,6 +1313,76 @@ a { color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .auto-btn, .auto-stop { transition: none; } }
 /* ===== 12차 WEAPON FORGE v13 END ===== */
+
+/* ===== 13차 WEAPON FORGE v14 — 등급 승급 컷인 · 시련 보스 위압 연출 · 보상 팝업 · 기대값 표 ===== */
+.tier-cutin {
+  position: absolute; left: 50%; top: 34%; transform: translate(-50%, 6px) scale(.86);
+  z-index: 9; pointer-events: none; opacity: 0; max-width: 96%;
+  padding: 9px 20px 10px; border-radius: 13px; text-align: center; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(58, 30, 74, .96), rgba(20, 8, 28, .96) 60%, rgba(10, 4, 16, .97));
+  border: 2px solid #e6b8ff;
+  box-shadow: 0 0 0 1px rgba(90, 40, 120, .9), 0 0 0 5px rgba(210, 150, 255, .2), 0 8px 26px rgba(0, 0, 0, .7), 0 0 34px rgba(190, 110, 255, .58), inset 0 1px 0 rgba(255, 240, 255, .4);
+}
+.tier-cutin b { display: block; font-family: "Black Han Sans", "Pretendard", sans-serif; font-size: 15px; font-weight: 900; letter-spacing: .04em; color: #fff3ff; text-shadow: 0 0 14px rgba(210, 130, 255, .95), 0 2px 0 rgba(24, 4, 34, .95); }
+.tier-cutin span { display: block; margin-top: 3px; font-size: 11.5px; font-weight: 800; color: #ffd7ff; letter-spacing: .02em; }
+.tier-cutin.show { animation: tierCutinIn 2.6s cubic-bezier(.16, 1.2, .3, 1) forwards; }
+@keyframes tierCutinIn {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(.84); }
+  12% { opacity: 1; transform: translate(-50%, 0) scale(1.04); }
+  20% { transform: translate(-50%, 0) scale(1); }
+  82% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -8px) scale(.97); }
+}
+.reward-pop {
+  position: absolute; left: 50%; top: 40%; transform: translate(-50%, 0) scale(.8);
+  z-index: 10; pointer-events: none; opacity: 0; text-align: center; white-space: nowrap;
+  padding: 10px 18px; border-radius: 14px;
+  background: radial-gradient(circle at 50% 0%, rgba(255, 232, 168, .22), transparent 68%), linear-gradient(180deg, rgba(52, 36, 10, .95), rgba(18, 11, 3, .96));
+  border: 2px solid #ffe08a;
+  box-shadow: 0 0 0 1px rgba(120, 72, 12, .9), 0 8px 26px rgba(0, 0, 0, .7), 0 0 30px rgba(255, 190, 70, .58);
+}
+.reward-pop b { display: block; font-family: "Black Han Sans", "Pretendard", sans-serif; font-size: 13px; font-weight: 900; color: #fff6d2; text-shadow: 0 0 12px rgba(255, 200, 90, .8), 0 2px 0 rgba(30, 14, 0, .95); }
+.reward-pop i { display: block; margin-top: 3px; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 800; color: #ffe08a; letter-spacing: .01em; }
+.reward-pop em { display: block; margin-top: 2px; font-style: normal; font-size: 10.5px; font-weight: 700; color: #ffd9a0; }
+.reward-pop.show { animation: rewardPop 2.1s cubic-bezier(.16, 1.3, .3, 1) forwards; }
+@keyframes rewardPop {
+  0% { opacity: 0; transform: translate(-50%, 14px) scale(.78); }
+  16% { opacity: 1; transform: translate(-50%, 0) scale(1.06); }
+  26% { transform: translate(-50%, 0) scale(1); }
+  78% { opacity: 1; transform: translate(-50%, -6px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -22px) scale(.96); }
+}
+.st-streak { margin-top: 3px; font-size: 10.5px; color: #d8bf95; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.sim-card { padding: 9px 11px 10px; }
+.sim-table { display: flex; flex-direction: column; gap: 4px; }
+.sim-row {
+  display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 5px; align-items: center;
+  padding: 6px 8px; border-radius: 9px;
+  background: rgba(8, 5, 12, .55); border: 1px solid rgba(255, 255, 255, .06);
+}
+.sim-row.head { background: transparent; border: 0; padding: 0 8px 2px; }
+.sim-row.head span { font-size: 9.5px; font-weight: 800; letter-spacing: .03em; color: #a8957f; }
+.sim-row.head span:not(:first-child) { text-align: right; }
+.sim-row.now { border-color: rgba(255, 205, 120, .42); background: linear-gradient(180deg, rgba(56, 38, 10, .8), rgba(16, 11, 4, .7)); }
+.sim-goal { font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 800; color: #ffe08a; white-space: nowrap; }
+.sim-goal small { display: block; font-family: inherit; font-size: 9.5px; font-weight: 700; color: #b6a48c; }
+.sim-try, .sim-gold { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 12.5px; font-weight: 700; color: #ffd9a0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-try small, .sim-gold small { display: block; font-size: 9.5px; font-weight: 700; color: #b6a48c; }
+.sim-try { line-height: 1.15; }
+.sim-foot { margin: 7px 0 0; font-size: 10px; color: #a8957f; line-height: 1.45; }
+.sim-warn { color: #ffb08a; font-weight: 800; }
+@media (max-width: 360px) {
+  .sim-row { grid-template-columns: 1.15fr .95fr 1fr; padding: 5px 6px; gap: 3px; }
+  .sim-try, .sim-gold, .sim-goal { font-size: 11.5px; }
+  .tier-cutin { padding: 8px 12px 9px; }
+  .tier-cutin b { font-size: 13px; }
+  .reward-pop { padding: 8px 13px; }
+  .reward-pop i { font-size: 13.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tier-cutin.show, .reward-pop.show { animation: none; opacity: 1; transform: translate(-50%, 0); }
+}
+/* ===== 13차 WEAPON FORGE v14 END ===== */
 </style>
 </head>
 <body>
@@ -1351,6 +1421,9 @@ a { color: inherit; }
     <div class="stamp" id="stamp" data-kind="success" aria-live="polite"></div>
     <div class="record-banner" id="recordBanner" aria-live="polite"></div>
     <div class="ms-banner" id="msBanner" aria-live="polite"></div>
+    <!-- 13차(v14): 등급 승급 컷인 · 시련 처치 보상 팝업 -->
+    <div class="tier-cutin" id="tierCutin" aria-live="polite"></div>
+    <div class="reward-pop" id="rewardPop" aria-live="polite"></div>
   </main>
 
   <section class="panel" id="panel">
@@ -1486,6 +1559,14 @@ a { color: inherit; }
           <div class="st-cell gold"><span>최고 강화 수치</span><b id="stBest">+0</b></div>
         </div>
         <div class="st-sub" id="statsSub">실패 = 유지 0 · 하락 0 · 파괴 0 · 보호 0</div>
+        <div class="st-streak" id="statsStreak">연속 성공 0 · 최고 0 · 최다 연속 파괴 0</div>
+      </div>
+
+      <!-- 13차(v14): 강화 기대값 시뮬레이션 — 구간별 기대 시도·기대 골드·보호석 효과 미리보기 -->
+      <div class="card sim-card" id="simCard" aria-label="강화 기대값 시뮬레이션">
+        <div class="card-head"><span>🔮 강화 기대값</span><span class="costline" id="simNote">보호석 OFF</span></div>
+        <div class="sim-table" id="simTable" role="table" aria-label="구간별 기대 시도 횟수와 기대 골드"></div>
+        <p class="sim-foot" id="simFoot">현재 확률표와 보호석 동작을 마르코프 기대값으로 계산한 값입니다. 실제 결과는 확률에 따라 달라집니다.</p>
       </div>
 
       <!-- 9차: 최근 강화 기록 로그 (최대 8줄) -->
@@ -1791,12 +1872,17 @@ function commitEnhance(s, w, res) {
   s.stats.spent += res.cost;
   if (res.blessUsed) s.bless = Math.max(0, s.bless - 1);
   if (res.protectUsed) s.protect = Math.max(0, s.protect - 1);
-  if (res.outcome === 'great') { s.stats.great++; s.stats.success++; s.stats.streak++; }
-  else if (res.outcome === 'success') { s.stats.success++; s.stats.streak++; }
-  else if (res.outcome === 'maintain') { s.stats.maintain++; s.stats.streak = 0; }
+  if (res.outcome === 'great') { s.stats.great++; s.stats.success++; s.stats.streak++; s.stats.destroyStreak = 0; }
+  else if (res.outcome === 'success') { s.stats.success++; s.stats.streak++; s.stats.destroyStreak = 0; }
+  else if (res.outcome === 'maintain') { s.stats.maintain++; s.stats.streak = 0; s.stats.destroyStreak = 0; }
   else if (res.outcome === 'protected') { s.stats.protected++; s.stats.streak = 0; if (res.preOutcome === 'destroy') s.stats.destroyAverted++; else s.stats.dropAverted++; }
-  else if (res.outcome === 'drop') { s.stats.drop++; s.stats.streak = 0; }
-  else if (res.outcome === 'destroy') { s.stats.destroyed++; s.stats.streak = 0; }
+  else if (res.outcome === 'drop') { s.stats.drop++; s.stats.streak = 0; s.stats.destroyStreak = 0; }
+  else if (res.outcome === 'destroy') {
+    s.stats.destroyed++; s.stats.streak = 0;
+    /* 13차: 연속 파괴 흐름 기록 */
+    s.stats.destroyStreak = (s.stats.destroyStreak || 0) + 1;
+    if (s.stats.destroyStreak > (s.stats.maxDestroyStreak || 0)) s.stats.maxDestroyStreak = s.stats.destroyStreak;
+  }
   if (s.stats.streak > s.stats.bestStreak) s.stats.bestStreak = s.stats.streak;
   s.lv[w] = res.to;
   if (res.to > (s.best.weapon[w] || 0)) s.best.weapon[w] = res.to;
@@ -1960,7 +2046,9 @@ function defaultState() {
     stats: {
       attempts: 0, success: 0, great: 0, maintain: 0, drop: 0, destroyed: 0, protected: 0,
       dropAverted: 0, destroyAverted: 0, streak: 0, bestStreak: 0, sold: 0, sellGold: 0,
-      spent: 0, trialRuns: 0, trialGold: 0, bossKills: 0
+      spent: 0, trialRuns: 0, trialGold: 0, bossKills: 0,
+      /* 13차(v14): 연속 파괴 흐름 · 등급 승급 횟수 (기존 키는 그대로) */
+      destroyStreak: 0, maxDestroyStreak: 0, tierUps: 0
     },
     quests: { dailyDate: '', dailyStreak: 0, freeAt: 0, bossGemDate: '', bossGemCount: 0, claimed: {} },
     muted: false,
@@ -2014,6 +2102,10 @@ function sanitizeStats(st, d) {
   if (out.protected > out.attempts) out.protected = out.attempts;
   if (out.bestStreak > out.attempts) out.bestStreak = out.attempts;
   if (out.streak > out.bestStreak) out.streak = out.bestStreak;
+  if (out.destroyStreak > out.attempts) out.destroyStreak = out.attempts;
+  if (out.maxDestroyStreak > out.attempts) out.maxDestroyStreak = out.attempts;
+  if (out.destroyStreak > out.maxDestroyStreak) out.destroyStreak = out.maxDestroyStreak;
+  if (out.tierUps > out.attempts) out.tierUps = out.attempts;
   return out;
 }
 function fillBoolMap(keys, val) {
@@ -2537,6 +2629,8 @@ var FX = {
   hammer: { t: -1, dur: 0.52, struck: false },
   rune: { t: -1, dur: 0.9, col: '#ffd23f', col2: '#fff6c8', bolt: false, mythic: false, to: 0 },
   furnaceBoost: 0, record: 0,
+  /* 13차(v14): 시련 보스 공격/피격 컷인 (레터박스 + 큰 글씨) */
+  cutin: { t: -1, dur: 0.6, type: 'hit', title: '', sub: '', col: '#ffd23f' },
   parts: [], texts: [], ambient: [], rings: [], smoke: [],
   trial: null
 };
@@ -2601,6 +2695,7 @@ function stepFx(dt) {
     if (FX.hammer.t > FX.hammer.dur) FX.hammer.t = -1;
   }
   if (FX.rune.t >= 0) { FX.rune.t += dt; if (FX.rune.t > FX.rune.dur) FX.rune.t = -1; }
+  if (FX.cutin.t >= 0) { FX.cutin.t += dt; if (FX.cutin.t > FX.cutin.dur) FX.cutin.t = -1; }
 
   var i, p;
   for (i = FX.parts.length - 1; i >= 0; i--) {
@@ -2670,6 +2765,10 @@ function hammerImpactFx() {
 }
 
 /* 시련 보스 위협/공격 연출 */
+/* 13차(v14): 시련 컷인 — 보스의 공격/피격/처치 순간 화면을 잠깐 잠그고 큰 글씨를 띄운다 */
+function startCutin(type, title, sub, col, dur) {
+  FX.cutin = { t: 0, dur: dur || 0.62, type: type || 'hit', title: title || '', sub: sub || '', col: col || '#ffd23f' };
+}
 function trialBossRoar() {
   var tr = FX.trial;
   if (!tr || tr.target !== 'boss') return;
@@ -2680,6 +2779,8 @@ function trialBossRoar() {
   spawnRing(0, H * 0.58 - H * 0.42, '#ff7a4a', 0.5, 0, 150);
   spawnParts(W / 2, H * 0.56, 14, { cols: ['#ff8a4a', '#ffd070', '#ffffff'], spMin: 60, spMax: 230, grav: 260, szMin: 1.4, szMax: 3.2, shape: 'spark', lifeMin: 0.25, lifeMax: 0.55 });
   spawnSmoke(W / 2, H * 0.57, 4, { cols: ['#5a3a3a', '#3a2a30'], rMin: 12, rMax: 24, lifeMin: 0.6, lifeMax: 1.1 });
+  /* 13차(v14): 보스 반격 컷인 */
+  startCutin('attack', 'BOSS STRIKE', '보스의 반격이 들어옵니다 — 흔들림 주의', '#ff8a4a', 0.66);
 }
 
 /* ============================================================
@@ -5395,6 +5496,30 @@ function drawBossArt(ctx, W, H, boss, tr, t) {
   var gy = -S * 0.52;
   ctx.fillStyle = rg(ctx, 0, gy, 0, 0, gy, S * 0.62, [[0, rgba(boss.glow, 0.26 + 0.10 * auraP)], [0.55, rgba(boss.glow, 0.09)], [1, rgba(boss.glow, 0)]]);
   circle(ctx, 0, gy, S * 0.62); ctx.fill();
+  /* 13차(v14): 위압 오라 — 바닥을 조이는 붉은 파동 2겹 + 떠도는 불티 파편 */
+  for (var pr = 0; pr < 2; pr++) {
+    var pk = ((t * (0.3 + pr * 0.14) + pr * 0.5) % 1);
+    var prr = S * (0.2 + pk * 0.52);
+    ctx.strokeStyle = rgba(boss.glow, (1 - pk) * 0.4 * (0.55 + 0.45 * auraP));
+    ctx.lineWidth = 2.6 * (1 - pk) + 0.6;
+    ctx.beginPath();
+    ctx.ellipse(0, -2, prr, Math.max(2, prr * 0.26), 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = rg(ctx, 0, -S * 0.1, 0, 0, -S * 0.1, S * 0.6, [[0, rgba(boss.glow, 0.14 + 0.1 * auraP)], [1, rgba(boss.glow, 0)]]);
+  ctx.beginPath(); ctx.ellipse(0, -S * 0.08, S * 0.48, S * 0.18, 0, 0, Math.PI * 2); ctx.fill();
+  for (var di = 0; di < 7; di++) {
+    var da = t * (0.28 + di * 0.045) + di * 1.7;
+    var dr = S * (0.32 + 0.07 * Math.sin(t * 0.7 + di));
+    var dx2 = Math.cos(da) * dr, dy2 = -S * 0.48 + Math.sin(da) * S * 0.2;
+    ctx.fillStyle = rgba(di % 2 ? '#ffd070' : boss.glow, 0.32 + 0.24 * Math.abs(Math.sin(t * 1.7 + di)));
+    ctx.fillRect(dx2 - 1.4, dy2 - 1.4, 2.8, 2.8);
+  }
+  ctx.restore();
+  /* 위압 그림자: 발밑에 깔리는 짙은 판 */
+  ctx.save();
+  ctx.fillStyle = rg(ctx, 0, 0, 2, 0, 0, S * 0.5, [[0, 'rgba(0,0,0,0.55)'], [0.6, 'rgba(0,0,0,0.26)'], [1, 'rgba(0,0,0,0)']]);
+  ctx.beginPath(); ctx.ellipse(0, 0, S * 0.5, S * 0.12, 0, 0, Math.PI * 2); ctx.fill();
   ctx.restore();
   /* 본체: 내용 하단(발끝)이 로컬 0(baseY)에 닿도록 배치 */
   ctx.save();
@@ -5677,6 +5802,58 @@ function resizeStage() {
   stageCtx = cv.getContext('2d');
 }
 
+/* 13차(v14): 컷인 연출 — 상하 레터박스 + 대각 섬광 + 큰 제목 */
+function drawCutin(ctx, W, H) {
+  var c = FX.cutin;
+  var k = clamp(c.t / c.dur, 0, 1);
+  var a = Math.min(1, k / 0.14, (1 - k) / 0.26);
+  if (a <= 0.01) return;
+  ctx.save();
+  ctx.globalAlpha = 0.82 * a;
+  ctx.fillStyle = '#05040a';
+  var bh = H * 0.1;
+  ctx.fillRect(0, 0, W, bh * 0.9);
+  ctx.fillRect(0, H - bh * 0.9, W, bh * 0.9);
+  /* 대각 섬광 띠 */
+  ctx.globalAlpha = 0.3 * a;
+  ctx.fillStyle = c.col;
+  var off = (k - 0.5) * W * 1.6;
+  poly(ctx, [[W / 2 + off - W * 0.5, H * 0.16], [W / 2 + off - W * 0.2, H * 0.16], [W / 2 + off + W * 0.1, H * 0.84], [W / 2 + off - W * 0.2, H * 0.84]]);
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  var pop = 1.06 - 0.06 * Math.min(1, k / 0.18);
+  var fs = Math.max(17, Math.min(W * 0.085, 30));
+  ctx.save();
+  ctx.translate(W / 2, H * 0.5);
+  ctx.scale(pop, pop);
+  ctx.font = '900 ' + fs.toFixed(1) + 'px "Black Han Sans", "Pretendard", system-ui, sans-serif';
+  ctx.globalAlpha = a;
+  ctx.lineWidth = Math.max(2, fs * 0.14);
+  ctx.strokeStyle = 'rgba(8,4,0,0.92)';
+  ctx.strokeText(c.title, 0, 0);
+  ctx.fillStyle = c.type === 'attack' ? '#ffd0b8' : (c.type === 'hit' ? '#fff3c4' : c.col);
+  ctx.shadowColor = c.col; ctx.shadowBlur = 16;
+  ctx.fillText(c.title, 0, 0);
+  ctx.shadowBlur = 0;
+  if (c.sub) {
+    var sfs = Math.max(10, fs * 0.44);
+    ctx.font = '800 ' + sfs.toFixed(1) + 'px "Pretendard", system-ui, sans-serif';
+    ctx.lineWidth = Math.max(2, sfs * 0.2);
+    ctx.strokeText(c.sub, 0, fs * 0.86);
+    ctx.fillStyle = '#ffe9c2';
+    ctx.fillText(c.sub, 0, fs * 0.86);
+  }
+  ctx.restore();
+  /* 좌우 금테 슬라이드 */
+  ctx.globalAlpha = a * 0.9;
+  ctx.fillStyle = '#ffe08a';
+  ctx.fillRect(W / 2 - W * 0.32 * Math.min(1, k / 0.2), H * 0.16 + bh * 0.9, W * 0.64 * Math.min(1, k / 0.2), 1.6);
+  ctx.fillRect(W / 2 - W * 0.32 * Math.min(1, k / 0.2), H - bh * 0.9 - 1.6, W * 0.64 * Math.min(1, k / 0.2), 1.6);
+  ctx.restore();
+}
+
 function paint() {
   if (!stageCtx) resizeStage();
   var ctx = stageCtx;
@@ -5698,6 +5875,9 @@ function paint() {
   if (UI.tab === 'trial' && FX.trial) drawTrialScene(ctx, W, H, FX.time);
   else drawForgeScene(ctx, W, H, FX.time);
   ctx.restore();
+
+  /* 13차(v14): 시련 컷인 (레터박스 + 큰 글씨) — 흔들림 바깥 화면 좌표에 그린다 */
+  if (FX.cutin && FX.cutin.t >= 0) drawCutin(ctx, W, H);
 
   if (FX.flash > 0) {
     ctx.globalAlpha = 1;
@@ -6162,6 +6342,8 @@ function statsSummary() {
   return {
     attempts: attempts, success: success, fail: fail, destroyed: destroyed, great: great,
     maintain: maintain, drop: drop, protect: protN, spent: spent, rate: rate,
+    streak: st.streak || 0, bestStreak: st.bestStreak || 0, destroyStreak: st.destroyStreak || 0,
+    destroyRate: destroyed > 0 ? (destroyed / attempts * 100) : 0,
     best: (S.best && S.best.overall) || 0
   };
 }
@@ -6175,6 +6357,108 @@ function renderStatsCard() {
   setText('stBest', '+' + fmt(x.best));
   setText('statsRate', x.attempts > 0 ? ('성공률 ' + x.rate.toFixed(1) + '%') : '성공률 —');
   setText('statsSub', '실패 = 유지 ' + fmt(x.maintain) + ' · 하락 ' + fmt(x.drop) + ' · 파괴 ' + fmt(x.destroyed) + ' · 보호 ' + fmt(x.protect));
+  /* 13차: 연속 성공/연속 파괴 흐름 요약 */
+  setText('statsStreak', '연속 성공 ' + fmt(x.streak) + ' · 최고 ' + fmt(x.bestStreak) + ' · 최다 연속 파괴 ' + fmt(x.destroyStreak) + (x.attempts > 0 ? (' · 시도당 ' + (x.spent / x.attempts).toFixed(0) + ' G') : ''));
+}
+
+/* ---------- 13차: 강화 기대값(마르코프) 시뮬레이션 ----------
+   현재 확률표와 보호석 동작만으로 "목표까지 몇 번 굴리고 얼마가 드는가"를 기대값으로 풉니다.
+   상태(강화 단계)별 기대 시도 횟수·기대 골드·기대 보호석을 값 반복(Gauss–Seidel)으로 수렴시킵니다. */
+var _simCache = {};
+function simulateEnhance(fromLv, target, protectOn) {
+  fromLv = clamp(Math.round(Number(fromLv) || 0), 0, MAX_LV);
+  target = clamp(Math.round(Number(target) || 0), 0, MAX_LV);
+  if (target <= fromLv) return { attempts: 0, gold: 0, stones: 0, steps: 0 };
+  var key = fromLv + '|' + target + '|' + (protectOn ? 1 : 0);
+  if (_simCache[key]) return _simCache[key];
+  var E = [], G = [], S = [], x;
+  for (x = 0; x <= MAX_LV; x++) { E[x] = 0; G[x] = 0; S[x] = 0; }
+  var damp = 0.6, it = 0, maxDelta = 0;
+  for (it = 0; it < 4000; it++) {
+    maxDelta = 0;
+    for (x = target - 1; x >= 0; x--) {
+      var p = ratesFor(x, false);
+      var pg = p.great / 100, ps = p.success / 100, pm = p.maintain / 100, pd = p.drop / 100, px = p.destroy / 100;
+      var up1 = Math.min(target, x + 1), up2 = Math.min(target, x + 2);
+      var ce = 1 + pg * E[up2] + ps * E[up1] + pm * E[x];
+      var cg = costFor(x) + pg * G[up2] + ps * G[up1] + pm * G[x];
+      var cs = 0;
+      if (protectOn) {
+        ce += (pd + px) * E[x];
+        cg += (pd + px) * G[x];
+        cs = (pd + px) * (1 + S[x]) + pg * S[up2] + ps * S[up1] + pm * S[x];
+      } else {
+        ce += pd * E[Math.max(0, x - 1)] + px * E[0];
+        cg += pd * G[Math.max(0, x - 1)] + px * G[0];
+      }
+      var de = Math.abs(ce - E[x]), dg = Math.abs(cg - G[x]);
+      if (de > maxDelta) maxDelta = de;
+      if (dg > maxDelta) maxDelta = dg;
+      E[x] += (ce - E[x]) * damp;
+      G[x] += (cg - G[x]) * damp;
+      if (protectOn) S[x] += (cs - S[x]) * damp;
+    }
+    if (it > 40 && maxDelta < 0.002) break;
+  }
+  var out = { attempts: E[fromLv], gold: Math.max(0, G[fromLv]), stones: protectOn ? Math.max(0, S[fromLv]) : 0, steps: it, converged: maxDelta < 0.05 };
+  _simCache[key] = out;
+  return out;
+}
+function shortGold(n) {
+  n = Math.max(0, Math.round(n));
+  if (n >= 100000000) return Math.round(n / 10000000) / 10 + '억 G';
+  if (n >= 10000) return Math.round(n / 1000) / 10 + '만 G';
+  return fmt(n) + ' G';
+}
+function shortTry(n) {
+  var v = Math.max(0, n);
+  if (v >= 1000) return (Math.round(v / 100) / 10) + '천회';
+  if (v >= 100) return String(Math.round(v)) + '회';
+  return v.toFixed(v < 10 ? 2 : 1) + '회';
+}
+/* 기대값 표에 넣을 목표 단계 — 지금부터 +5 · +10 · 다음 마일스톤 */
+function simTargets(lv) {
+  var out = [], push = function (t) { if (t > lv && t <= MAX_LV && out.indexOf(t) < 0) out.push(t); };
+  push(lv + 5);
+  push(lv + 10);
+  push(nextMilestone(lv));
+  if (!out.length) push(MAX_LV);
+  out.sort(function (a, b) { return a - b; });
+  return out.slice(0, 3);
+}
+function renderSimCard() {
+  var host = el('simTable');
+  if (!host) return;
+  var w = S.weapon, lv = S.lv[w];
+  var protOn = !!(UI.protectOn && S.protect > 0);
+  var note = el('simNote');
+  if (note) {
+    note.textContent = lv >= MAX_LV ? 'MAX 도달' : (protOn ? ('보호석 ON · 남은 ' + S.protect + '개') : '보호석 OFF');
+  }
+  if (lv >= MAX_LV) {
+    host.innerHTML = '<div class="sim-row head"><span>목표</span><span>기대 시도</span><span>기대 골드</span></div>' +
+      '<div class="sim-row now"><span class="sim-goal">+' + MAX_LV + '<small>최고 단계 완성</small></span><span class="sim-try">0회</span><span class="sim-gold">0 G</span></div>';
+    return;
+  }
+  var rows = '<div class="sim-row head"><span>목표</span><span>기대 시도</span><span>기대 골드</span></div>';
+  var tg = simTargets(lv);
+  for (var i = 0; i < tg.length; i++) {
+    var t = tg[i];
+    var sim = simulateEnhance(lv, t, protOn);
+    var alt = simulateEnhance(lv, t, !protOn);
+    var altLbl = protOn ? '보호석 없이 ' + shortGold(alt.gold) : '보호석 시 ' + shortGold(alt.gold) + (alt.stones >= 1 ? ' · 🛡' + alt.stones.toFixed(1) + '개' : '');
+    var p = ratesFor(lv, false);
+    rows += '<div class="sim-row' + (i === 0 ? ' now' : '') + '">' +
+      '<span class="sim-goal">+' + t + '<small>' + (t - lv) + '단계 남음 · 성공 ' + pctStr(p.great + p.success) + (p.destroy > 0 ? ' · 파괴 ' + pctStr(p.destroy) : '') + '</small></span>' +
+      '<span class="sim-try">' + shortTry(sim.attempts) + '<small>' + (sim.converged ? '기대값' : '근사') + '</small></span>' +
+      '<span class="sim-gold">' + shortGold(sim.gold) + '<small>' + altLbl + '</small></span></div>';
+  }
+  host.innerHTML = rows;
+  var foot = el('simFoot');
+  if (foot) {
+    var cur = simulateEnhance(lv, Math.min(MAX_LV, lv + 1), protOn);
+    foot.innerHTML = '지금 한 번(+' + lv + '→+' + Math.min(MAX_LV, lv + 1) + ')의 기대 비용 <b>' + shortGold(cur.gold) + '</b> · 현재 확률표와 보호석 동작을 계산한 기대값입니다. 실제 결과는 확률에 따라 달라집니다.';
+  }
 }
 
 /* ---------- forge ---------- */
@@ -6217,6 +6501,9 @@ function resolveCharge() {
   var isRecord = (res.outcome === 'success' || res.outcome === 'great') && res.to > prevBest && res.to > 0;
   /* 11차: +10/+30/+50/+70/+90/+100 마일스톤 최초 돌파 */
   var msHit = (res.to > prevBest) ? msCrossed(prevBest, res.to) : 0;
+  /* 13차(v14): 등급(티어) 승급 컷인 — 성공/대성공으로 10단위 경계를 넘을 때 */
+  var newTier = tierOf(res.to);
+  if (newTier > tierOf(lv) && res.to >= 10) { S.stats.tierUps = (S.stats.tierUps || 0) + 1; }
   recordEnhanceLog(res, w, msHit);
   dexRegister(S, S.dex);
   persist(['gold', 'protect', 'bless', 'lv:' + w, 'best', 'stats', 'log', 'dex']);
@@ -6224,6 +6511,7 @@ function resolveCharge() {
   if (S.protect <= 0) UI.protectOn = false;
   if (S.bless <= 0) UI.blessOn = false;
   playOutcomeFx(res, w, lv, prevBest, isRecord, msHit);
+  if (newTier > tierOf(lv) && res.to >= 10) showTierCutin(w, newTier, res.to);
   updateUI();
   /* 버튼이 결과와 함께 짧게 부풀며 번쩍이는 후광 효과 */
   var ebtn = el('btnEnhance');
@@ -6369,6 +6657,37 @@ function showMilestoneBanner(w, m) {
   e.classList.add('show');
   if (_msTimer && typeof clearTimeout === 'function') clearTimeout(_msTimer);
   if (typeof setTimeout === 'function') _msTimer = setTimeout(function () { e.classList.remove('show'); }, 3000);
+}
+
+/* 13차(v14): 등급 승급 컷인 — 녹슨 → 강철 → 에메랄드 → 빙결 → … → 제네시스 */
+var _tierTimer = 0;
+function showTierCutin(w, tierIdx, toLv) {
+  var e = el('tierCutin');
+  if (!e) return;
+  var nm = TIER_NAMES[tierIdx][w] || TIER_NAMES[tierIdx].sword;
+  var grade = ['녹슨', '강철', '에메랄드', '빙결', '용살', '천벌', '오메가', '이클립스', '아스트라', '크로노스', '제네시스'][tierIdx] || '';
+  e.innerHTML = '<b>등급 승급 · ' + grade + '</b><span>+' + toLv + ' ' + nm + ' — ' + (tierIdx + 1) + '단계 진화!</span>';
+  e.classList.remove('show');
+  try { void e.offsetWidth; } catch (err) { }
+  e.classList.add('show');
+  if (_tierTimer && typeof clearTimeout === 'function') clearTimeout(_tierTimer);
+  if (typeof setTimeout === 'function') _tierTimer = setTimeout(function () { e.classList.remove('show'); }, 2700);
+}
+/* 13차(v14): 시련 보상 팝업 — 처치 보상(골드·크리스탈)을 무대 위에 크게 띄운다 */
+var _rewardTimer = 0;
+function showRewardPop(o) {
+  var e = el('rewardPop');
+  if (!e || !o) return;
+  var parts = [];
+  if (o.gold) parts.push('+' + fmt(o.gold) + ' G');
+  if (o.gem) parts.push('+' + fmt(o.gem) + ' 💎');
+  if (!parts.length) return;
+  e.innerHTML = '<b>' + (o.title || '시련 보상') + '</b><i>' + parts.join(' · ') + '</i>' + (o.sub ? '<em>' + o.sub + '</em>' : '');
+  e.classList.remove('show');
+  try { void e.offsetWidth; } catch (err) { }
+  e.classList.add('show');
+  if (_rewardTimer && typeof clearTimeout === 'function') clearTimeout(_rewardTimer);
+  if (typeof setTimeout === 'function') _rewardTimer = setTimeout(function () { e.classList.remove('show'); }, 2200);
 }
 
 function playOutcomeFx(res, w, lv, prevBest, isRecord, msHit) {
@@ -6584,6 +6903,8 @@ function doHit(manual) {
   if (r.crit) {
     FX.shake = Math.max(FX.shake, 0.3);
     FX.flash = Math.max(FX.flash, 0.16); FX.flashCol = '#fff3c4';
+    /* 13차(v14): 치명타 피격 컷인 */
+    if (tr.target === 'boss') startCutin('hit', 'CRITICAL', fmt(dmg) + ' 피해 · 급소 타격!', '#ffd23f', 0.5);
   }
   Sfx.hit(r.crit);
 
@@ -6642,6 +6963,12 @@ function finishTrial(killed) {
     target: tr.target, name: tr.name, killed: killed, gold: gold, gem: gem,
     dmg: tr.dmg, hits: tr.hits, crits: tr.crits, note: note, bossIdx: tr.bossIdx, bossName: tr.name
   };
+  /* 13차(v14): 처치/수련 보상 팝업 — 무대 위에서 크게 반짝인다 */
+  showRewardPop({
+    title: killed ? ('🏆 ' + tr.name + ' 격파!') : (tr.target === 'boss' ? '시련 종료' : '수련 완료'),
+    gold: gold, gem: gem,
+    sub: killed ? ('보스 처치 · 하루 크리스탈 ' + (S.quests.bossGemCount || 0) + '/' + DAILY_GEM_KILLS) : ('누적 피해 ' + fmt(tr.dmg))
+  });
   UI.trial = null;
   updateUI();
   renderTrialPane();
@@ -7127,6 +7454,8 @@ function renderForge() {
   /* 12차: 자동 강화 컨트롤 + 대장간 통계 요약 카드 */
   updateAutoUI();
   renderStatsCard();
+  /* 13차(v14): 구간별 기대 시도·기대 골드 시뮬레이션 표 */
+  renderSimCard();
 }
 
 /* 11차: 최고 강화 마일스톤(+10/30/50/70/90/100) 진행 바 + 무기 도감 수집률 카드 */

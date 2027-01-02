@@ -1507,6 +1507,44 @@ button { font-family: inherit; color: inherit; }
 }
 @media (prefers-reduced-motion: reduce) { .io-btn, .fav-toggle { transition: none; } }
 /* ===== 12차 HANSU-GO v9 END ===== */
+/* ===== 13차 HANSU-GO v10 — AI 스타일 칩 · 최근 3수 강조 · 원목 마감 ===== */
+.style-chips { display: flex; gap: 5px; margin: 7px 0 0; flex-wrap: wrap; }
+.style-chip {
+  display: inline-flex; align-items: baseline; gap: 4px;
+  padding: 4px 9px; border-radius: 999px;
+  background: rgba(8, 9, 14, .62); border: 1px solid rgba(214, 178, 112, .2);
+  font-size: 10.5px; font-weight: 700; color: #bfb39b; white-space: nowrap;
+}
+.style-chip b { font-size: 11px; color: #e5d6b8; }
+.style-chip em { font-style: normal; font-size: 10px; font-weight: 700; color: #9fd8c4; }
+.style-chip.on {
+  background: linear-gradient(180deg, rgba(98, 212, 176, .18), rgba(98, 212, 176, .06));
+  border-color: rgba(98, 212, 176, .6); color: #dcfff2;
+  box-shadow: inset 0 1px 0 rgba(224, 255, 245, .22), 0 0 12px rgba(98, 212, 176, .18);
+}
+.style-chip.on b { color: #eafff8; }
+.style-chip.on em { color: #8af0cf; }
+.style-note b { color: #a9efd9; }
+.style-pill {
+  margin-left: 6px; padding: 2px 8px; border-radius: 999px;
+  font-size: 10.5px; font-weight: 800; letter-spacing: .01em;
+  color: #d9fff1; background: rgba(98, 212, 176, .16);
+  border: 1px solid rgba(98, 212, 176, .42);
+}
+@media (max-width: 360px) {
+  .style-chip { padding: 3px 7px; font-size: 10px; }
+  .style-chip b { font-size: 10.4px; }
+  .style-chip em { font-size: 9.5px; }
+}
+@media (prefers-reduced-motion: reduce) { .style-chip { transition: none; } }
+/* 좁은 화면: 사활 피드백을 두 줄로 압축해 고정 도크를 가리지 않게 한다 */
+@media (max-width: 360px), (max-height: 700px) {
+  .puzzle-play .notice {
+    font-size: 12px; line-height: 1.4; padding: 8px 11px;
+    display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+  }
+}
+/* ===== 13차 HANSU-GO v10 END ===== */
 </style>
 </head>
 <body>
@@ -2033,11 +2071,11 @@ button { font-family: inherit; color: inherit; }
 
   // ─────────────────────────────── AI (기기 내 전술 엔진)
   var AI_LEVELS = [
-    { level: 1, name: '18급 입문', short: '입문', desc: '처음 두는 분께', noise: 78, capture: 0.55, defense: 0.45, atari: 0.4, depth: 1, topK: 1, slack: 26 },
-    { level: 2, name: '12급 초급', short: '초급', desc: '기본기를 익히는 단계', noise: 44, capture: 0.82, defense: 0.74, atari: 0.62, depth: 1, topK: 1, slack: 19 },
-    { level: 3, name: '7급 중급', short: '중급', desc: '단수와 따내기를 안다', noise: 22, capture: 1, defense: 0.95, atari: 0.85, depth: 1, topK: 1, slack: 12 },
-    { level: 4, name: '2급 상급', short: '상급', desc: '수읽기와 형태를 본다', noise: 9, capture: 1, defense: 1, atari: 1, depth: 2, topK: 4, slack: 6 },
-    { level: 5, name: '3단 고수', short: '고수', desc: '빈틈을 노리는 두터운 수', noise: 3, capture: 1, defense: 1, atari: 1, depth: 2, topK: 4, slack: 2 }
+    { level: 1, name: '18급 입문', short: '입문', style: '따라가기', styleNote: '상대에게 붙어 따라 두는 초보 스타일', desc: '처음 두는 분께', noise: 78, capture: 0.55, defense: 0.45, atari: 0.4, depth: 1, topK: 1, slack: 26 },
+    { level: 2, name: '12급 초급', short: '초급', style: '기본기', styleNote: '절단·연결을 차분히 익히는 단계', desc: '기본기를 익히는 단계', noise: 44, capture: 0.82, defense: 0.74, atari: 0.62, depth: 1, topK: 1, slack: 19 },
+    { level: 3, name: '7급 중급', short: '중급', style: '단수·따내기', styleNote: '단수와 따내기를 먼저 보는 적극적 스타일', desc: '단수와 따내기를 안다', noise: 22, capture: 1, defense: 0.95, atari: 0.85, depth: 1, topK: 1, slack: 12 },
+    { level: 4, name: '2급 상급', short: '상급', style: '수읽기·형태', styleNote: '두 수 앞을 읽고 형태를 갖추는 스타일', desc: '수읽기와 형태를 본다', noise: 9, capture: 1, defense: 1, atari: 1, depth: 2, topK: 4, slack: 6 },
+    { level: 5, name: '3단 고수', short: '고수', style: '두터운 실리', styleNote: '빈틈을 노리며 두터움과 실리를 챙기는 스타일', desc: '빈틈을 노리는 두터운 수', noise: 3, capture: 1, defense: 1, atari: 1, depth: 2, topK: 4, slack: 2 }
   ];
 
   /* 저장된 난이도 값이 손상되어도 안전한 난이도 이름을 돌려준다 (1~AI_LEVELS.length 밖이면 중급=3) */
@@ -2349,7 +2387,8 @@ button { font-family: inherit; color: inherit; }
   };
 
   function defaultSettings() {
-    return { sound: true, coords: true, confirm: true, numbers: false, boardSkin: 'kaya', stoneSkin: 'classic' };
+    /* 13차(v10): recent = 최근 3수 순서 강조 토글 (기존 키는 그대로) */
+    return { sound: true, coords: true, confirm: true, numbers: false, recent: true, boardSkin: 'kaya', stoneSkin: 'classic' };
   }
 
   function defaultWallet() {
@@ -2552,8 +2591,19 @@ button { font-family: inherit; color: inherit; }
   function loadSettings() {
     var s = readJSON(KEYS.settings, null);
     var d = defaultSettings();
-    if (!s || typeof s !== 'object') return d;
+    if (!s || typeof s !== 'object' || Array.isArray(s)) return d;
     for (var k in d) if (s[k] === undefined) s[k] = d[k];
+    /* 손상된 불리언·미지의 스킨은 기본값으로 되돌린다 */
+    var bools = ['sound', 'coords', 'confirm', 'numbers', 'recent'];
+    for (var i = 0; i < bools.length; i++) {
+      if (typeof s[bools[i]] !== 'boolean') s[bools[i]] = d[bools[i]];
+    }
+    var okB = false, b;
+    for (b = 0; b < BOARDS.length; b++) if (BOARDS[b].id === s.boardSkin) okB = true;
+    if (!okB) s.boardSkin = d.boardSkin;
+    var okS = false, c;
+    for (c = 0; c < STONES.length; c++) if (STONES[c].id === s.stoneSkin) okS = true;
+    if (!okS) s.stoneSkin = d.stoneSkin;
     return s;
   }
   function saveSettings(s) { return writeJSON(KEYS.settings, s); }
@@ -3027,13 +3077,22 @@ button { font-family: inherit; color: inherit; }
     } catch (e) {}
   }
 
-  // 나무 바둑판에 돌을 놓는 "딱" 소리
-  function clack(c, pitchMul, delay, vol) {
-    var p = (pitchMul || 1) * (0.94 + Math.random() * 0.12);
-    woodNoise(c, { freq: 2300 * p, q: 4.2, gain: 0.42 * vol, dur: 0.055, delay: delay || 0 });
-    tone(c, { freq: 1180 * p, endFreq: 720 * p, type: 'triangle', gain: 0.30 * vol, dur: 0.055, delay: delay || 0 });
-    tone(c, { freq: 268 * p, endFreq: 190 * p, type: 'sine', gain: 0.22 * vol, dur: 0.085, delay: (delay || 0) + 0.004 });
-    woodNoise(c, { freq: 3400 * p, q: 6, gain: 0.16 * vol, dur: 0.03, delay: (delay || 0) + 0.013 });
+  // 나무 바둑판에 돌을 놓는 "딱" 소리 — 13차(v10): 흑돌(옥)은 높고 단단하게, 백돌(조개)은 낮고 둥글게.
+  //   공격적인 어택 + 나무 몸통울림 + 짧은 잔향 3단 레이어로 손맛을 살린다.
+  function clack(c, pitchMul, delay, vol, color) {
+    var colMul = color === 1 ? 1.09 : (color === 2 ? 0.93 : 1);
+    var p = (pitchMul || 1) * colMul * (0.95 + Math.random() * 0.1);
+    var d = delay || 0;
+    // 1) 돌과 판이 부딪히는 어택 (단단한 나무 울림)
+    woodNoise(c, { freq: 2450 * p, q: 4.6, gain: 0.44 * vol, dur: 0.05, delay: d });
+    // 2) 돌의 몸통 (돌마다 미세하게 다르게)
+    tone(c, { freq: 1220 * p, endFreq: 690 * p, type: 'triangle', gain: 0.30 * vol, dur: 0.052, delay: d });
+    // 3) 판의 저음 울림 (손에 남는 무게)
+    tone(c, { freq: 264 * p, endFreq: 176 * p, type: 'sine', gain: 0.24 * vol, dur: 0.10, delay: d + 0.004 });
+    // 4) 윗면의 짧은 틱 (결이 갈라지는 소리)
+    woodNoise(c, { freq: 3600 * p, q: 6.5, gain: 0.15 * vol, dur: 0.026, delay: d + 0.012 });
+    // 5) 잔향 한 겹 (방 안에 퍼지는 꼬리)
+    tone(c, { freq: 560 * p, endFreq: 470 * p, type: 'sine', gain: 0.07 * vol, dur: 0.16, delay: d + 0.02 });
   }
 
   var SFX = {
@@ -3045,15 +3104,19 @@ button { font-family: inherit; color: inherit; }
       var c = getCtx(); if (!c) return;
       tone(c, { freq: 1500, endFreq: 1100, type: 'triangle', gain: 0.10, dur: 0.03 });
     },
-    place: function () {
+    place: function (color) {
       var c = getCtx(); if (!c) return;
-      clack(c, 1, 0, 1);
+      clack(c, 1, 0, 1, color || 0);
     },
-    capture: function (n) {
+    capture: function (n, color) {
       var c = getCtx(); if (!c) return;
-      clack(c, 0.82, 0, 0.95);
-      clack(c, 0.70, 0.075, 0.7);
-      if (n > 2) clack(c, 0.62, 0.15, 0.5);
+      /* 13차(v10): 따냄음 — 돌이 판에서 들려 나가는 '딸깍' + 최대 4연타 + 낮은 여운 */
+      clack(c, 0.80, 0, 0.95, color || 0);
+      clack(c, 0.68, 0.07, 0.72, color || 0);
+      if (n > 1) clack(c, 0.60, 0.145, 0.55, color || 0);
+      if (n > 2) clack(c, 0.54, 0.215, 0.42, color || 0);
+      if (n > 3) clack(c, 0.50, 0.284, 0.32, color || 0);
+      tone(c, { freq: 196, endFreq: 148, type: 'sine', gain: 0.16, dur: 0.26, delay: 0.02 });
     },
     atari: function () {
       var c = getCtx(); if (!c) return;
@@ -3082,10 +3145,15 @@ button { font-family: inherit; color: inherit; }
     },
     win: function () {
       var c = getCtx(); if (!c) return;
-      var notes = [523, 587, 659, 784, 1047];
+      /* 13차(v10): 승리음 — 3화음 상승 + 옥타브 반짝임 + 나무를 한 번 쓰는 마무리 */
+      var notes = [523.25, 659.25, 783.99, 1046.5];
       for (var i = 0; i < notes.length; i++) {
-        tone(c, { freq: notes[i], type: 'triangle', gain: 0.16, dur: 0.24, delay: i * 0.09 });
+        tone(c, { freq: notes[i], type: 'triangle', gain: 0.16, dur: 0.26, delay: i * 0.085 });
+        tone(c, { freq: notes[i] * 2, type: 'sine', gain: 0.055, dur: 0.2, delay: i * 0.085 + 0.01 });
       }
+      tone(c, { freq: 523.25, type: 'sine', gain: 0.10, dur: 0.5, delay: 0.34 });
+      tone(c, { freq: 1568, type: 'sine', gain: 0.07, dur: 0.42, delay: 0.36 });
+      clack(c, 1.02, 0.03, 0.5, 0);
     },
     lose: function () {
       var c = getCtx(); if (!c) return;
@@ -3582,6 +3650,29 @@ button { font-family: inherit; color: inherit; }
       ctx.restore();
     }
 
+    /* 13차(v10): 원목 대국판 사진 같은 마감 — 왼쪽 위 램프 광원 + 네온한 오일 광택 */
+    ctx.save();
+    try { ctx.globalCompositeOperation = 'soft-light'; } catch (e) { /* ignore */ }
+    var lampG = ctx.createRadialGradient(S * 0.26, S * 0.18, S * 0.02, S * 0.26, S * 0.18, S * 1.02);
+    lampG.addColorStop(0, 'rgba(255, 244, 214, 0.85)');
+    lampG.addColorStop(0.45, 'rgba(255, 232, 190, 0.28)');
+    lampG.addColorStop(1, 'rgba(20, 10, 2, 0.34)');
+    ctx.fillStyle = lampG;
+    ctx.fillRect(0, 0, S, S);
+    ctx.restore();
+    /* 입체 모서리: 위·왼면 밝은 베벨, 아래·오른면 그늘 */
+    ctx.save();
+    ctx.lineWidth = Math.max(1.6, S * 0.008);
+    ctx.strokeStyle = 'rgba(255, 240, 205, 0.34)';
+    ctx.beginPath();
+    ctx.moveTo(1.4, S - 2.4); ctx.lineTo(1.4, 1.4); ctx.lineTo(S - 2.4, 1.4);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(16, 8, 2, 0.42)';
+    ctx.beginPath();
+    ctx.moveTo(S - 1.4, 2.4); ctx.lineTo(S - 1.4, S - 1.4); ctx.lineTo(2.4, S - 1.4);
+    ctx.stroke();
+    ctx.restore();
+
     var n = view.size || 9;
     var showCoords = !!view.showCoords;
     var pad = Math.round(S * (showCoords ? 0.068 : 0.046) * 10) / 10;
@@ -3895,6 +3986,60 @@ button { font-family: inherit; color: inherit; }
       if (wEl >= 0 && wEl < 700) scheduleRipple();
     }
 
+    /* 13차(v10): 기름먹인 원목의 마감 광택 — 대각 하이라이트 띠 + 모서리 비네트 (돌을 가리지 않게 옅게) */
+    ctx.save();
+    try { ctx.globalCompositeOperation = 'soft-light'; } catch (e) { /* ignore */ }
+    var sheenG = ctx.createLinearGradient(0, S * 0.9, S, S * 0.1);
+    sheenG.addColorStop(0, 'rgba(255, 246, 216, 0)');
+    sheenG.addColorStop(0.45, 'rgba(255, 246, 216, 0.22)');
+    sheenG.addColorStop(0.55, 'rgba(255, 252, 232, 0.3)');
+    sheenG.addColorStop(1, 'rgba(255, 246, 216, 0)');
+    ctx.fillStyle = sheenG;
+    ctx.fillRect(0, 0, S, S);
+    var vgS = ctx.createRadialGradient(S * 0.5, S * 0.48, S * 0.34, S * 0.5, S * 0.5, S * 0.78);
+    vgS.addColorStop(0, 'rgba(0, 0, 0, 0)');
+    vgS.addColorStop(1, 'rgba(14, 7, 0, 0.26)');
+    ctx.fillStyle = vgS;
+    ctx.fillRect(0, 0, S, S);
+    ctx.restore();
+
+    /* 13차(v10): 최근 3수 순서 강조 — 마지막 수부터 역순 배지(1=마지막) + 옅은 궤적 링
+       (마지막 수의 화이트 헤일로·금박 링을 가리지 않도록 배지·링을 돌 안쪽에만 그린다) */
+    if (view.recent && view.recent.on && view.recent.list && view.recent.list.length) {
+      var rl = view.recent.list;
+      for (var ri = 0; ri < rl.length; ri++) {
+        var rp2 = rl[ri];
+        if (!(rp2 >= 0 && rp2 < n * n) || !view.board[rp2]) continue;
+        var age = rl.length - 1 - ri;   /* 0 = 마지막 수 */
+        var rx = pad + (rp2 % n) * cell, ry = pad + Math.floor(rp2 / n) * cell;
+        ctx.save();
+        /* 궤적 링: 오래된 수일수록 옅고 작게 (마지막 수는 기존 헤일로가 담당) */
+        if (age > 0) {
+          ctx.globalAlpha = age === 1 ? 0.55 : 0.32;
+          ctx.strokeStyle = '#ffd98a';
+          ctx.lineWidth = Math.max(1, r * 0.1);
+          ctx.beginPath();
+          ctx.arc(rx, ry, r * (age === 1 ? 0.95 : 0.86), 0, TAU);
+          ctx.stroke();
+        }
+        /* 순서 배지 (돌 위 오른쪽 위 모서리 안쪽) */
+        var bx2 = rx + r * 0.5, by2 = ry - r * 0.5;
+        var br = Math.max(4.6, r * 0.24);
+        ctx.globalAlpha = age === 0 ? 1 : (age === 1 ? 0.92 : 0.78);
+        ctx.fillStyle = age === 0 ? '#ffd98a' : 'rgba(26, 15, 4, 0.92)';
+        ctx.beginPath(); ctx.arc(bx2, by2, br, 0, TAU); ctx.fill();
+        ctx.strokeStyle = age === 0 ? 'rgba(40, 22, 2, 0.92)' : 'rgba(255, 214, 130, 0.92)';
+        ctx.lineWidth = Math.max(0.9, br * 0.24);
+        ctx.stroke();
+        ctx.fillStyle = age === 0 ? '#2a1602' : '#ffe9b8';
+        ctx.font = '800 ' + (br * 1.2).toFixed(1) + 'px "JetBrains Mono", Pretendard, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(String(age + 1), bx2, by2 + br * 0.04);
+        ctx.restore();
+      }
+    }
+
     // 테두리(판 액자 느낌) — 먹빛 외곽 + 금박 실선
     ctx.strokeStyle = 'rgba(20,10,2,0.72)';
     ctx.lineWidth = Math.max(1.8, S * 0.011);
@@ -4169,7 +4314,15 @@ button { font-family: inherit; color: inherit; }
         h += '<button class="chip' + (don ? ' on' : '') + '" data-act="difficulty" data-v="' + lv.level + '" aria-pressed="' + don + '">' +
           '<b>' + lv.short + '</b><small>' + lv.name.replace(lv.short + ' ', '') + '</small></button>';
       }
-      h += '</div><p class="hint-line">' + esc(HS.AI_LEVELS[st.difficulty - 1].desc) + '</p></div>';
+      h += '</div>';
+      /* 13차(v10): AI 난이도별 스타일 칩 — 선택한 난이도의 두는 결을 보여 준다 */
+      h += '<div class="style-chips" id="aiStyleChips" role="list" aria-label="AI 스타일">';
+      for (var sd = 0; sd < HS.AI_LEVELS.length; sd++) {
+        var sl = HS.AI_LEVELS[sd];
+        h += '<span class="style-chip' + (st.difficulty === sl.level ? ' on' : '') + '" role="listitem" data-sm="' + sl.level + '"><b>' + esc(sl.short) + '</b><em>' + esc(sl.style) + '</em></span>';
+      }
+      h += '</div>';
+      h += '<p class="hint-line style-note" id="aiStyleNote">' + esc(HS.AI_LEVELS[st.difficulty - 1].desc) + ' · <b>' + esc(HS.AI_LEVELS[st.difficulty - 1].style) + '</b> — ' + esc(HS.AI_LEVELS[st.difficulty - 1].styleNote) + '</p></div>';
 
       // 색
       h += '<div class="field"><div class="field-label">내 돌</div><div class="seg seg-3">';
@@ -4218,6 +4371,7 @@ button { font-family: inherit; color: inherit; }
       switchBtn('toggle', 'coords', state.settings.coords, '좌표 표시 (A~T · 1~19)') +
       switchBtn('toggle', 'confirm', state.settings.confirm, '착수 확인 (두 번 탭)') +
       switchBtn('toggle', 'numbers', state.settings.numbers, '착수 번호 표시 (1, 2, 3…)') +
+      switchBtn('toggle', 'recent', state.settings.recent, '최근 3수 순서 강조 (마지막 수부터 역순)') +
       '<p class="fine">효과음은 기기 안에서 합성하고, 대국 기록은 이 기기에만 저장됩니다. AI는 기기 안에서 즉시 두는 전술 엔진이며 KataGo 같은 신경망 엔진이 아닙니다.</p>' +
       '<div class="store-entry"><span class="se-txt">스토어 상품 · 구매 복원 · 약관<br><b>실제 결제 연동 전 · 체험 모드</b></span>' +
       '<button class="btn-outline btn-sm" data-act="open-store">설정 · 상점</button></div>' +
@@ -4283,7 +4437,10 @@ button { font-family: inherit; color: inherit; }
     return '<div class="player-bar' + (active ? ' active ' + (color === 1 ? 'b' : 'w') : '') + '">' +
       '<span class="stone-dot ' + (color === 1 ? 'b' : 'w') + '"></span>' +
       '<div class="pb-info"><div class="pb-name">' + esc(name) + '</div>' +
-      '<div class="pb-meta"><span class="cap-badge' + (capN > 0 ? ' has' : '') + (popping ? ' pop' : '') + '">따낸 돌 <b>' + capN + '</b></span></div></div>' +
+      '<div class="pb-meta"><span class="cap-badge' + (capN > 0 ? ' has' : '') + (popping ? ' pop' : '') + '">따낸 돌 <b>' + capN + '</b></span>' +
+      /* 13차(v10): AI 상대의 두는 스타일 칩 */
+      (isAI ? '<span class="style-pill" id="aiStylePill">' + esc(HS.aiLevel(g.difficulty).style) + '</span>' : '') +
+      '</div></div>' +
       (active ? '<span class="turn-pill">' + colorName(color) + ' 차례</span>' : '') +
       '</div>';
   }
@@ -4929,6 +5086,17 @@ button { font-family: inherit; color: inherit; }
     }
     return map;
   }
+  /* 13차(v10): 최근 3수 위치 — 마지막 수부터 역순 3개 (패스는 빼고) */
+  function recentThree(moves, board) {
+    var out = [];
+    if (!moves) return out;
+    for (var i = moves.length - 1; i >= 0 && out.length < 3; i--) {
+      var m = moves[i];
+      var p = (typeof m === 'number') ? m : (Array.isArray(m) ? m[1] : (m && m.p));
+      if (typeof p === 'number' && p >= 0) out.unshift(p);
+    }
+    return out;
+  }
   function captureStones(before, after) {
     var out = [];
     for (var i = 0; i < before.length && i < after.length; i++) {
@@ -4953,6 +5121,7 @@ button { font-family: inherit; color: inherit; }
         gold: (state.goldMove >= 0 ? { p: state.goldMove, t0: state.goldT0 || 0 } : null),
         showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
         numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(g.moves) : null,
+        recent: { on: !!st.recent, list: st.recent ? recentThree(g.moves, g.board) : [] },
         capture: state.captureFx || null
       };
       if (g.phase === 'scoring' && g.score) {
@@ -4972,6 +5141,7 @@ button { font-family: inherit; color: inherit; }
         hint: (state.pzHintLevel >= 2 && state.pzHintPoint >= 0) ? state.pzHintPoint : -1, solution: sol,
         showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
         numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(pz.moveList || []) : null,
+        recent: { on: !!st.recent, list: st.recent ? recentThree(pz.moveList || [], pz.board) : [] },
         capture: state.captureFx || null, wrong: state.pzWrong || null
       };
     }
@@ -4982,7 +5152,8 @@ button { font-family: inherit; color: inherit; }
         size: rp.rec.size, board: rp.game.board, lastMove: lastMove,
         pending: -1, turnColor: rp.game.turn, hint: -1,
         showCoords: st.coords, skinBoard: st.boardSkin, skinStone: st.stoneSkin,
-        numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(rp.rec.moves.slice(0, rp.step)) : null
+        numbersOn: !!st.numbers, numbers: st.numbers ? moveNumbersOf(rp.rec.moves.slice(0, rp.step)) : null,
+        recent: { on: !!st.recent, list: st.recent ? recentThree(rp.rec.moves.slice(0, rp.step), rp.game.board) : [] }
       };
     }
     return null;
@@ -5123,11 +5294,11 @@ button { font-family: inherit; color: inherit; }
       var baseText = 'AI가 ' + label + '에 두었습니다.';
       state.notice = null;
       if (mv.cap > 0) {
-        SFX.capture(mv.cap);
+        SFX.capture(mv.cap, 3 - cur.turn);
         state.capPop = { c: 3 - cur.turn, t: Date.now() };
         state.notice = { type: 'warn', text: baseText + ' ' + colorName(cur.turn) + ' ' + mv.cap + '점을 따냈습니다.' };
       } else {
-        SFX.place();
+        SFX.place(3 - cur.turn);
       }
       var at = atariNoticeFor(cur);
       if (at) {
@@ -5147,11 +5318,11 @@ button { font-family: inherit; color: inherit; }
     var base = colorName(3 - g.turn) + ' ' + HS.coordLabel(g.size, p) + '에 두었습니다.';
     state.notice = null;
     if (res.cap > 0) {
-      SFX.capture(res.cap);
+      SFX.capture(res.cap, 3 - g.turn);
       state.capPop = { c: 3 - g.turn, t: Date.now() };
       state.notice = { type: 'good', text: base + ' ' + colorName(3 - g.turn) + ' ' + res.cap + '점을 따냈습니다.' };
     } else {
-      SFX.place();
+      SFX.place(3 - g.turn);
     }
     var at = atariNoticeFor(g);
     if (at) {
@@ -5398,16 +5569,49 @@ button { font-family: inherit; color: inherit; }
     render();
   }
 
+  /* 13차(v10): 사활 오답 한 줄 해설 — 문제 데이터(정답 가지·목표 종류)로 왜 틀렸는지 한 줄로 설명한다.
+     (좁은 화면에서도 도크를 가리지 않도록 정답을 앞에, 이유를 뒤에 짧게 둔다) */
+  function goalShort(type) {
+    if (type === 'capture') return '마지막 활로를 끊어 따내는 자리';
+    if (type === 'atari') return '상대를 단수로 모는 자리';
+    if (type === 'live') return '두 눈을 나누는 급소';
+    if (type === 'ko') return '패를 만드는 자리';
+    if (type === 'connect') return '끊긴 두 무리를 잇는 자리';
+    if (type === 'doubleAtari') return '양쪽을 동시에 단수로 모는 자리';
+    return '이 문제의 급소';
+  }
+  function goalReason(type) {
+    return goalShort(type) + '입니다.';
+  }
+  function wrongExplain(pz, p) {
+    var node = pz.node || {};
+    var keys = node.moves ? Object.keys(node.moves) : [];
+    var goal = (pz.p && pz.p.goal) || {};
+    var coord = HS.coordLabel(pz.size, p);
+    var whyMap = {
+      capture: '상대 활로가 아니라 돌이 잡히지 않습니다',
+      atari: '상대가 단수에 몰리지 않습니다',
+      live: '두 눈이 나뉘지 않아 살지 못합니다',
+      ko: '패가 서지 않습니다',
+      connect: '두 무리가 이어지지 않습니다',
+      doubleAtari: '한쪽만 노려 양단수가 되지 않습니다'
+    };
+    var why = whyMap[goal.type] || '이 문제의 급소가 아닙니다';
+    var ans = keys.length ? ('정답은 ' + keys.join(' / ') + ' — ' + goalShort(goal.type)) : '정답 자리를 다시 살펴보세요';
+    return '오답 · ' + ans + '. ' + coord + '는 ' + why + '.';
+  }
+
   function puzzlePlay(p) {
     var pz = state.puzzle;
     if (!pz || pz.status !== 'playing') return;
     state.pzSolution = -1;
     var beforeBoard = pz.board.slice();
+    var moverColor = pz.turn;
     var res = pz.play(p);
     if (!res.ok) {
       if (res.reason === 'wrong') {
         state.pzWrong = { p: p, t: Date.now() };
-        state.pzFeedback = { type: 'warn', text: '그 수는 정답이 아니에요. 다시 생각해 보세요. (오답 ' + pz.wrongCount + '회' + (pz.wrongCount >= 2 ? ' · 힌트를 보거나 다시 도전해 보세요' : '') + ')' };
+        state.pzFeedback = { type: 'warn', text: wrongExplain(pz, p) + ' (오답 ' + pz.wrongCount + '회' + (pz.wrongCount >= 2 ? ' · 힌트를 보거나 다시 도전해 보세요' : '') + ')' };
         SFX.wrong();
         render();
       }
@@ -5417,7 +5621,7 @@ button { font-family: inherit; color: inherit; }
     state.pzHintLevel = 0;
     state.pzHintPoint = -1;
     noteCapture(beforeBoard, pz.board);
-    if (res.captured > 0) SFX.capture(res.captured); else SFX.place();
+    if (res.captured > 0) SFX.capture(res.captured, moverColor); else SFX.place(moverColor);
     if (res.solved) {
       state.pzFeedback = null;
       state.puzzles.solved[pz.id] = true;
@@ -5521,7 +5725,7 @@ button { font-family: inherit; color: inherit; }
         return;
       case 'toggle': {
         var k = ds.k;
-        if (k === 'sound' || k === 'coords' || k === 'confirm' || k === 'numbers') {
+        if (k === 'sound' || k === 'coords' || k === 'confirm' || k === 'numbers' || k === 'recent') {
           state.settings[k] = !state.settings[k];
           HS.saveSettings(state.settings);
           if (k === 'sound') { SFX.setEnabled(state.settings.sound); if (state.settings.sound) SFX.tick(); }

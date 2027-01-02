@@ -108,6 +108,26 @@ canvas#game {
   touch-action: none;
 }
 
+/* 13차: 콤보 피버 — 화면 테두리가 금빛으로 고동친다 (레이아웃 이동 없는 box-shadow만) */
+.screen.fever {
+  border-color: rgba(255, 224, 120, .92);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, .95),
+    0 0 0 4px rgba(46, 34, 8, .95),
+    0 0 0 5px rgba(255, 214, 112, .78),
+    inset 0 0 0 1px rgba(255, 236, 170, .5),
+    0 0 44px rgba(255, 196, 60, .58),
+    0 18px 48px rgba(0, 0, 0, .82);
+  animation: feverPulse 1.5s ease-in-out infinite;
+}
+@keyframes feverPulse {
+  0%, 100% { box-shadow: 0 0 0 1px rgba(0, 0, 0, .95), 0 0 0 4px rgba(46, 34, 8, .95), 0 0 0 5px rgba(255, 214, 112, .6), inset 0 0 0 1px rgba(255, 236, 170, .38), 0 0 30px rgba(255, 196, 60, .42), 0 18px 48px rgba(0, 0, 0, .82); }
+  50% { box-shadow: 0 0 0 1px rgba(0, 0, 0, .95), 0 0 0 4px rgba(56, 40, 10, .95), 0 0 0 5px rgba(255, 232, 152, .95), inset 0 0 0 1px rgba(255, 246, 200, .6), 0 0 52px rgba(255, 210, 80, .7), 0 18px 48px rgba(0, 0, 0, .82); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .screen.fever { animation: none; }
+}
+
 .crt {
   position: absolute; inset: 0; z-index: 6; pointer-events: none;
   background:
@@ -1483,6 +1503,21 @@ function sfx(name) {
     case 'laser': beep(1400, 0.3, 'sawtooth', 0.09, 160); noiseBurst(0.3, 0.16, 3200, 300); break;
     case 'orb': beep(320, 0.2, 'sine', 0.06, 180); break;
     case 'combo': beep(660 + Math.min(6, comboMult) * 80, 0.05, 'square', 0.04, 0, 0); break;
+    /* 13차: 보스 등장 경보 · 콤보 피버 · 처치 슬로모션 피날레 */
+    case 'bossIntro':
+      beep(120, 0.5, 'sawtooth', 0.12, 62);
+      beep(90, 0.6, 'square', 0.09, 48, 0.12);
+      noiseBurst(0.45, 0.14, 900, 120, 0.05);
+      break;
+    case 'fever':
+      [784, 988, 1175, 1568].forEach(function (f, i) { beep(f, 0.1, 'square', 0.06, 0, i * 0.07); });
+      noiseBurst(0.22, 0.1, 5200, 1800, 0.02);
+      break;
+    case 'finale':
+      beep(70, 1.1, 'sine', 0.13, 34);
+      beep(140, 0.9, 'triangle', 0.07, 60, 0.08);
+      noiseBurst(0.9, 0.12, 600, 60, 0.1);
+      break;
     case 'gameover': [392, 330, 262, 196].forEach(function (f, i) { beep(f, 0.28, 'triangle', 0.11, 0, i * 0.2); }); break;
     case 'loop': [523, 659, 784, 1047, 1319].forEach(function (f, i) { beep(f, 0.12, 'square', 0.07, 0, i * 0.08); }); break;
   }
@@ -1656,7 +1691,10 @@ function drawBossArt(g, b) {
   const S = 66;   /* 논리 좌표 기준(내용 62.7 × 34.2) — 히트박스 47×26 위에 자연스럽게 겹침 */
   const deadFlip = b.dead && Math.floor(b.deathT / 4) % 2 === 0;
   g.save();
-  g.translate(b.x, b.y);
+  /* 13차: 발사 반동·피격 흠림 — 기체가 뒤로 눌리며 한 번 움찔한다 */
+  const kick = b.recoil > 0 ? b.recoil : 0;
+  g.translate(b.x, b.y - kick * 0.9);
+  if (kick > 0.05) { g.scale(1 + kick * 0.012, 1 - kick * 0.02); }
   /* 적 보스는 아래(플레이어)를 향해 기수를 내리도록 상하 반전 */
   g.scale(1, -1);
   if (b.dead) g.globalAlpha = 0.55 + 0.35 * Math.abs(Math.sin(b.deathT * 0.3));
@@ -1665,6 +1703,29 @@ function drawBossArt(g, b) {
     g.globalCompositeOperation = 'lighter';
     g.globalAlpha = 0.82;
     g.drawImage(A.flash, -S / 2, -S / 2, S, S);
+  }
+  /* 13차: 누적 피해로 벌어진 장갑 균열 — 맞은 자리에서 금빛으로 벼라진다 */
+  if (b.cracks && b.cracks.length) {
+    g.globalCompositeOperation = 'lighter';
+    for (let ci = 0; ci < b.cracks.length; ci++) {
+      const cr = b.cracks[ci];
+      const a = clamp(cr.life / 180, 0, 1) * 0.75;
+      if (a <= 0.02) continue;
+      g.strokeStyle = 'rgba(255,214,130,' + a.toFixed(3) + ')';
+      g.lineWidth = 0.8 + a;
+      g.beginPath();
+      g.moveTo(cr.x, cr.y);
+      g.lineTo(cr.x + cr.dx * 0.5, cr.y + cr.dy * 0.5);
+      g.lineTo(cr.x + cr.dx, cr.y + cr.dy);
+      g.stroke();
+      g.strokeStyle = 'rgba(255,255,255,' + (a * 0.7).toFixed(3) + ')';
+      g.lineWidth = 0.5;
+      g.beginPath();
+      g.moveTo(cr.x, cr.y);
+      g.lineTo(cr.x + cr.dx, cr.y + cr.dy);
+      g.stroke();
+    }
+    g.globalCompositeOperation = 'source-over';
   }
   g.restore();
   return true;
@@ -1727,6 +1788,40 @@ function drawGlow(g, color, x, y, radius, alpha) {
   g.globalCompositeOperation = 'source-over';
   g.globalAlpha = pa;
 }
+/* 13차: 보스/엘리트 발사 순간의 묵직한 총구 섬광 + 반동 흔들기 (피해 판정은 기존과 동일) */
+let muzzles = [];
+function bossMuzzle(b, x, y, ang, col, power) {
+  var pw = power || 1;
+  var a = (ang === undefined || ang === null) ? Math.PI / 2 : ang;
+  muzzles.push({ x: x + Math.cos(a) * 5.5 * pw, y: y + Math.sin(a) * 5.5 * pw, a: a, r: 9 * pw, t: 0, life: 9 + 3 * pw, col: col || '#ffd98a' });
+  if (muzzles.length > 24) muzzles.splice(0, muzzles.length - 24);
+  if (b) b.recoil = 3.4 * pw;
+  shake = Math.max(shake, 1.5 * pw);
+}
+function updateMuzzles(dt) {
+  for (var i = muzzles.length - 1; i >= 0; i--) {
+    muzzles[i].t += dt;
+    if (muzzles[i].t >= muzzles[i].life) muzzles.splice(i, 1);
+  }
+}
+function drawMuzzles(g) {
+  for (var i = 0; i < muzzles.length; i++) {
+    var m = muzzles[i];
+    var k = clamp(1 - m.t / m.life, 0, 1);
+    drawGlow(g, m.col, m.x, m.y, m.r * (0.7 + 0.7 * (1 - k)), 0.55 * k);
+    g.save();
+    g.globalCompositeOperation = 'lighter';
+    g.globalAlpha = k * 0.9;
+    g.fillStyle = '#ffffff';
+    g.beginPath();
+    g.moveTo(m.x + Math.cos(m.a) * m.r * 0.9, m.y + Math.sin(m.a) * m.r * 0.9);
+    g.lineTo(m.x + Math.cos(m.a + 2.5) * m.r * 0.34, m.y + Math.sin(m.a + 2.5) * m.r * 0.34);
+    g.lineTo(m.x + Math.cos(m.a + Math.PI) * m.r * 0.28, m.y + Math.sin(m.a + Math.PI) * m.r * 0.28);
+    g.lineTo(m.x + Math.cos(m.a - 2.5) * m.r * 0.34, m.y + Math.sin(m.a - 2.5) * m.r * 0.34);
+    g.closePath(); g.fill();
+    g.restore();
+  }
+}
 
 /* ---------------- world state ---------------- */
 let state = 'title';          // title | playing | paused | dying | gameover
@@ -1756,6 +1851,27 @@ let uiTick = 0;
 let recordThisRun = false;
 let bossKills = 0;            /* 12차: 전투 리포트 — 한 판에서 격파한 보스 수 */
 let restartArm = false;       /* 12차: 일시정지 즉시 재시작 확인 상태 */
+/* 13차(v10): 보스 위압 연출 · 콤보 피버 · 보스 처치 슬로모션 피날레 */
+let bossIntroT = 0;           /* 보스 등장 이름/위협도 배너 남은 프레임 */
+let eliteCount = 0;           /* 이번 웨이브 엘리트 수 */
+let eliteAnnounced = false;
+let feverT = 0, feverTotal = 1, feverArmed = false, feverFires = 0, feverAwarded = 0, feverFxT = 0;
+let bossFinale = null;        /* {t, dur, x, y, id, scale} — 보스 처치 슬로모션 피날레 */
+const BOSS_THREAT = {
+  1: { stars: 2, title: '철갑 요새함', tag: '장갑 · 포탑', col: '#ff7a8a' },
+  2: { stars: 3, title: '광폭 레이저함', tag: '레이저 · 추적', col: '#c88cff' },
+  3: { stars: 4, title: '심연의 지배자', tag: '소환 · 원형탄', col: '#ffc84a' }
+};
+function bossThreat(b) {
+  var base = BOSS_THREAT[(b && b.id) || 1] || BOSS_THREAT[1];
+  var lp = Math.max(0, loop - 1);
+  return { stars: clamp(base.stars + lp, 1, 5), title: base.title, tag: base.tag, col: base.col };
+}
+function threatStars(n) {
+  var s = '';
+  for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆';
+  return s;
+}
 let liveRecordShown = false, recordPulse = 0, hudSafeX = 190, recordToastTimer = 0;
 let lastTs = 0;
 
@@ -2109,6 +2225,8 @@ function pickupFx(x, y, col) {
 function bossPhaseShift(b, col) {
   col = col || '#ff3d8b';
   hitstop = Math.max(hitstop, 18);
+  /* 13차: 페이즈 전환 시 장갑이 갈라진 파편이 사방으로 튄다 */
+  addShards(b.x, b.y, 12, 3.4, ['#dfe8ff', '#9fb0d0', '#ffe066', col]);
   shake = Math.max(shake, 18);
   flash = Math.max(flash, 0.88); flashColor = '#ffffff';
   addFlash(b.x, b.y, 54, 22, '#ffffff');
@@ -2341,12 +2459,13 @@ function refreshCombo(silent) {
   }
   comboMult = m;
   if (m > maxMult) maxMult = m;
+  checkFever();
 }
 function updateCombo(dt) {
   if (comboPop > 0) comboPop = Math.max(0, comboPop - dt * 0.085);
   if (comboTimer > 0) {
     comboTimer -= dt;
-    if (comboTimer <= 0) { combo = 0; comboMult = 1; comboTimer = 0; comboPop = 0; }
+    if (comboTimer <= 0) { combo = 0; comboMult = 1; comboTimer = 0; comboPop = 0; feverAwarded = 0; }
   }
 }
 function registerKill(x, y, base) {
@@ -2359,9 +2478,41 @@ function registerKill(x, y, base) {
   ach.kills = Math.min(99999999, (ach.kills || 0) + 1);
   if (ach.kills >= 100) unlockAch('kills100');
   refreshCombo();
-  const gained = Math.round(base * comboMult);
+  /* 13차: 콤보 피버 — 격추 점수에 배율이 한 번 더 곱해진다 */
+  const fm = comboMult * feverMul();
+  const gained = Math.round(base * fm);
   addScore(gained);
-  addText('+' + gained, x, y - 6, comboMult >= 4 ? '#ffe066' : '#dff3ff', comboMult >= 4 ? 1.0 : 0.82, 42);
+  addText('+' + gained, x, y - 6, feverT > 0 ? '#ffef9c' : (comboMult >= 4 ? '#ffe066' : '#dff3ff'), feverT > 0 ? 1.06 : (comboMult >= 4 ? 1.0 : 0.82), 42);
+}
+/* 13차: 콤보 피버(점수 ×2) — 콤보 20·배율 ×7에 도달하면 4.5초간 발동 */
+function feverMul() { return feverT > 0 ? 2 : 1; }
+function feverActive() { return feverT > 0; }
+function startFever() {
+  if (feverT > 0) return false;
+  feverTotal = 270;
+  feverT = feverTotal;
+  feverFires++;
+  feverArmed = true;
+  hitstop = Math.max(hitstop, 6);
+  flash = Math.max(flash, 0.35); flashColor = '#ffe066';
+  shake = Math.max(shake, 10);
+  rings.push({ x: player ? player.x : W / 2, y: player ? player.y : H - 60, r: 6, max: 190, speed: 6.5, color: '#ffe066', w: 3 });
+  rings.push({ x: player ? player.x : W / 2, y: player ? player.y : H - 60, r: 4, max: 140, speed: 4.6, color: '#fff6c8', w: 2 });
+  burst(player ? player.x : W / 2, player ? player.y : H - 60, function () { return pick(['#ffe066', '#fff6c8', '#ffb347', '#ffffff']); }, 40, 5.2, 1.25);
+  addShards(player ? player.x : W / 2, player ? player.y : H - 60, 12, 3.6, ['#ffe066', '#fff6c8', '#ffb347']);
+  banner('COMBO FEVER', '콤보 피버 · 점수 ×2', 96);
+  sfx('fever');
+  if (UI.screen && UI.screen.classList) UI.screen.classList.add('fever');
+  return true;
+}
+/* 콤보 20 · 배율 ×7 에 도달하면 피버 발동 — 같은 배율에서 반복 발동하지 않고,
+   콤보가 끊긴 뒤 다시 쌓으면 또 터진다. */
+function checkFever() {
+  if (feverT > 0) return;
+  if (combo < 20 || comboMult < 7) return;
+  if (feverAwarded === comboMult) return;
+  feverAwarded = comboMult;
+  startFever();
 }
 
 /* ---------------- player ---------------- */
@@ -2678,6 +2829,28 @@ const ENEMY_DEF = {
   asteroidSmall: { hp: 2, r: 5, score: 80 },
   debris: { hp: 3, r: 5, score: 60 }
 };
+/* 13차: 정예(엘리트) 적기 — 웨이브 데이터의 elite 표기를 받아 체력·점수·공격 패턴을 강화한다.
+   일반 적의 패턴·판정은 그대로 두고, elite 플래그가 켜진 적만 추가 패턴을 쓴다. */
+function markElite(e, type) {
+  if (!e) return e;
+  e.elite = true;
+  const mul = type === 'carrier' ? 1.9 : (type === 'cruiser' ? 2.1 : 2.6);
+  e.hp = Math.max(2, Math.round(e.hp * mul));
+  e.maxHp = e.hp;
+  e.score = Math.round(e.score * 2.6);
+  e.eliteT = 0;
+  e.eliteCd = irnd(46, 70);
+  e.shell = type === 'cruiser' ? 2 : (type === 'carrier' ? 1 : 0);
+  return e;
+}
+function announceElite() {
+  eliteCount++;
+  if (eliteAnnounced) return;
+  eliteAnnounced = true;
+  banner('ELITE', '정예 편대 출격', 74);
+  sfx('warn');
+  rings.push({ x: W / 2, y: 118, r: 6, max: 96, speed: 3.2, color: '#ffd98a', w: 2 });
+}
 function spawnEnemy(type, x, y, o) {
   const d = ENEMY_DEF[type];
   if (!d) return null;
@@ -2693,11 +2866,70 @@ function spawnEnemy(type, x, y, o) {
     charge: 0, dir: Math.random() < 0.5 ? -1 : 1, aimX: x,
     drop: (o && o.drop) || null, phase: Math.random() * TAU
   };
+  if (o && o.elite) { markElite(e, type); announceElite(); }
   enemies.push(e);
   return e;
 }
+/* 13차: 정예 적기 패턴 — 발사 전에 붉은 예고선·조준 표시를 먼저 보여 줘 피할 틈을 준다 */
+function updateElite(e, dt, spd) {
+  e.eliteT += dt;
+  if (e.type === 'cruiser') {
+    if (e.state === 'enter') {
+      e.y += 0.85 * dt;
+      if (e.y >= e.targetY) { e.state = 'hover'; e.baseX = e.x; }
+    } else {
+      e.x = e.baseX + Math.sin(e.eliteT * 0.026 + e.phase) * 34;
+      e.y = e.targetY + Math.sin(e.eliteT * 0.045) * 9;
+    }
+  } else if (e.type === 'carrier') {
+    if (e.state === 'enter') {
+      e.y += 0.5 * dt;
+      if (e.y >= e.targetY) { e.state = 'hover'; e.baseX = e.x; }
+    } else {
+      e.x = e.baseX + Math.sin(e.eliteT * 0.019 + e.phase) * 44;
+      e.y = e.targetY + Math.sin(e.eliteT * 0.032) * 7;
+      e.spawnT = (e.spawnT === undefined ? 120 : e.spawnT) - dt;
+      if (e.spawnT <= 0) {
+        e.spawnT = 150;
+        for (let k = -1; k <= 1; k += 2) {
+          const dn = spawnEnemy('drone', e.x + k * 14, e.y + 8, {});
+          if (dn) { dn.hp = Math.round(dn.hp * 1.4); dn.maxHp = dn.hp; }
+        }
+        bossMuzzle(e, e.x, e.y + 8, Math.PI / 2, '#39e7ff', 0.8);
+      }
+    }
+  } else {
+    e.y += 0.95 * spd * dt;
+    e.x = e.baseX + Math.sin(e.eliteT * 0.062 + e.phase) * (e.amp * 0.8);
+  }
+  /* 정예기는 진입(enter) 상태에 머무르지 않고 전투 상태로 넘어간다 */
+  if (e.state === 'enter' && (e.eliteT > 16 || e.y > 24)) e.state = 'hover';
+  e.eliteCd -= dt;
+  if (e.eliteCd > 0) return;
+  if (e.state === 'enter') return;
+  if (e.y < 10 || e.y > H * 0.7) return;
+  const aim = Math.atan2((player ? player.y : H) - e.y, (player ? player.x : W / 2) - e.x);
+  if (e.type === 'cruiser') {
+    const angs = [];
+    for (let i = -2; i <= 2; i++) angs.push(aim + i * 0.16);
+    pushTele({ kind: 'fan', dur: 26, x: e.x, y: e.y + 8, angs: angs, speed: 2.1 * spd, r: 2, small: true });
+    e.eliteCd = Math.max(78, 122 - 8 * loop);
+  } else if (e.type === 'carrier') {
+    fireAimedSpread(e.x, e.y + 8, 3, 0.2, 1.9 * spd, 3);
+    bossMuzzle(e, e.x, e.y + 8, aim, '#39e7ff', 1);
+    e.eliteCd = Math.max(80, 130 - 8 * loop);
+  } else {
+    /* 정예 요격기: 예고선 뒤 3갈래 집중포 + 옆으로 돌진 */
+    const marks = [{ x: clamp(player ? player.x : W / 2, 12, W - 12), y: clamp(player ? player.y : H - 60, H * 0.42, H - 16) }];
+    pushTele({ kind: 'fan', dur: 24, x: e.x, y: e.y + 6, angs: [aim - 0.13, aim, aim + 0.13], speed: 2.4 * spd, r: 2, small: true, marks: marks });
+    e.dir = (player && player.x > e.x) ? -1 : 1;
+    e.eliteCd = Math.max(64, 104 - 7 * loop);
+  }
+  sfx('warn');
+}
 function updateEnemy(e, dt) {
   const spd = 1 + 0.12 * (loop - 1);
+  if (e.elite) { updateElite(e, dt, spd); return; }
   switch (e.type) {
     case 'drone':
       e.y += 1.35 * spd * dt;
@@ -2791,6 +3023,17 @@ function updateEnemies(dt) {
 }
 function damageEnemy(e, dmg, hx, hy) {
   if (!e || e.dead) return;
+  /* 13차: 정예 장갑(실드) — 앞의 몇 대는 금빛 장갑이 받아낸다 (탱킹감) */
+  if (e.elite && e.shell > 0 && dmg > 0) {
+    e.shell--;
+    e.hitFlash = 3;
+    sfx('shieldBreak');
+    const sx = hx !== undefined ? hx : e.x, sy = hy !== undefined ? hy : e.y;
+    hitFx(sx, sy, { color: '#ffd98a', scale: 1.25, flashR: 13, ring: 16, boom: true });
+    rings.push({ x: e.x, y: e.y, r: 4, max: 30, speed: 3, color: '#ffe066', w: 1.8 });
+    addShards(sx, sy, 4, 2.8, ['#ffe066', '#ffffff', '#9fb0d0']);
+    return;
+  }
   e.hp -= dmg;
   e.hitFlash = 3;
   if (e.hp <= 0) {
@@ -2808,8 +3051,14 @@ function killEnemy(e, byBomb) {
   e.dead = true;
   const idx = enemies.indexOf(e);
   if (idx >= 0) enemies.splice(idx, 1);
-  const big = (e.type === 'carrier' || e.type === 'asteroid');
-  explosion(e.x, e.y, big ? 1.6 : 0.9);
+  const big = (e.type === 'carrier' || e.type === 'asteroid') || !!e.elite;
+  explosion(e.x, e.y, e.elite ? 1.8 : (big ? 1.6 : 0.9));
+  if (e.elite) {
+    addShards(e.x, e.y, 8, 4, ['#ffe066', '#9fb0d0', '#ffffff']);
+    rings.push({ x: e.x, y: e.y, r: 4, max: 54, speed: 3, color: '#ffd98a', w: 2 });
+    shake = Math.max(shake, 6);
+    addText('ELITE DOWN', e.x, e.y - 12, '#ffe066', 0.85, 46);
+  }
   sfx(big ? 'explodeBig' : 'explode');
   if (e.type === 'runner') explosion(e.x, e.y, 1.2, ['#ffffff', '#ffe066', '#ff9f1c', '#ff4d2e']);
   if (e.waveMob && waveState && waveState.total > 0) waveState.killed = Math.min(waveState.total, (waveState.killed || 0) + 1);
@@ -3025,9 +3274,10 @@ function drawTelegraphs(g) {
         g.globalAlpha = 1;
       }
     } else if (tg.kind === 'fan') {
+      const reach = tg.small ? 150 : 300;
       for (let j = 0; j < tg.angs.length; j++) {
         const a = tg.angs[j];
-        const ex = tg.x + Math.cos(a) * 300, ey = tg.y + Math.sin(a) * 300;
+        const ex = tg.x + Math.cos(a) * reach, ey = tg.y + Math.sin(a) * reach;
         g.strokeStyle = 'rgba(255, 56, 68,' + (0.12 + 0.14 * blink).toFixed(3) + ')';
         g.lineWidth = 6;
         g.beginPath(); g.moveTo(tg.x, tg.y); g.lineTo(ex, ey); g.stroke();
@@ -3117,7 +3367,7 @@ function isBossWave(w) { return w === 3 || w === 6 || w === 9; }
 function makeBoss1() {
   const m = 1 + 0.45 * (loop - 1);
   const b = {
-    id: 1, name: '철갑 드레드노트', x: W / 2, y: -44, ty: 98, w: 47, h: 26,
+    id: 1, name: '철갑 드레드노트', x: W / 2, y: -44, ty: 114, w: 47, h: 26,
     hp: Math.round(200 * m), maxHp: Math.round(200 * m),
     t: 0, hitFlash: 0, dead: false, deathT: 0, entering: true, phase: 1,
     fanT: 55, ringT: 130, ringAng: 0, turrets: []
@@ -3129,7 +3379,7 @@ function makeBoss1() {
 function makeBoss2() {
   const m = 1 + 0.45 * (loop - 1);
   return {
-    id: 2, name: '네불라 바이퍼', x: W / 2, y: -44, ty: 100, w: 42, h: 22,
+    id: 2, name: '네불라 바이퍼', x: W / 2, y: -44, ty: 116, w: 42, h: 22,
     hp: Math.round(250 * m), maxHp: Math.round(250 * m),
     t: 0, hitFlash: 0, dead: false, deathT: 0, entering: true, phase: 1,
     dir: 1, laserT: 90, orbT: 150, streamT: 30, streamN: 0
@@ -3138,7 +3388,7 @@ function makeBoss2() {
 function makeBoss3() {
   const m = 1 + 0.45 * (loop - 1);
   return {
-    id: 3, name: '코어 오버로드', x: W / 2, y: -44, ty: 116, w: 28, h: 28,
+    id: 3, name: '코어 오버로드', x: W / 2, y: -44, ty: 132, w: 28, h: 28,
     hp: Math.round(360 * m), maxHp: Math.round(360 * m),
     t: 0, hitFlash: 0, dead: false, deathT: 0, entering: true, phase: 1,
     spiralT: 0, spiralAng: 0, ringT: 110, ringAng: 0, summonT: 130, rot: 0, shotCount: 0
@@ -3152,6 +3402,12 @@ function spawnBoss(id) {
   shake = Math.max(shake, 8);
   rings.push({ x: W / 2, y: 46, r: 6, max: 120, speed: 4.5, color: '#ff7ae8', w: 2.5 });
   rings.push({ x: W / 2, y: 46, r: 2, max: 76, speed: 3.4, color: '#ffe2a6', w: 2 });
+  /* 13차: 보스 등장 — 이름·위협도 배너를 2.2초간 띄우고 중저음 경보를 울린다 */
+  bossIntroT = 132;
+  eliteCount = 0;
+  eliteAnnounced = false;
+  boss.finale = 0;
+  sfx('bossIntro');
 }
 function spawnBossesForTest(id) { spawnBoss(id); return boss; }
 
@@ -3160,6 +3416,13 @@ function updateBoss(dt) {
   const b = boss;
   b.t += dt;
   if (b.hitFlash > 0) b.hitFlash -= dt;
+  if (b.recoil > 0) b.recoil = Math.max(0, b.recoil - dt * 0.7);
+  if (b.cracks && b.cracks.length) {
+    for (let ci = b.cracks.length - 1; ci >= 0; ci--) {
+      b.cracks[ci].life -= dt;
+      if (b.cracks[ci].life <= 0) b.cracks.splice(ci, 1);
+    }
+  }
   if (b.dead) {
     b.deathT += dt;
     if (Math.floor(b.deathT / 8) !== Math.floor((b.deathT - dt) / 8)) {
@@ -3200,6 +3463,7 @@ function updateBoss1(b, dt) {
       if (tu.fireT <= 0) {
         tu.fireT = Math.max(55, (110 - 8 * loop) * rate);
         fireAimedSpread(tu.x, tu.y + 6, 3, 0.22, 2.0 * spd, 2);
+        bossMuzzle(b, tu.x, tu.y + 6, Math.PI / 2, '#ffd98a', 1);
       }
     }
   }
@@ -3221,6 +3485,7 @@ function updateBoss1(b, dt) {
         const a = aim + (i - (n - 1) / 2) * spread;
         addEBullet(b.x, b.y + 12, Math.cos(a) * 1.9 * spd, Math.sin(a) * 1.9 * spd, 2, 'shot');
       }
+      bossMuzzle(b, b.x, b.y + 12, aim, '#ffb347', 1.5);
       sfx('bossShot');
     }
   }
@@ -3230,6 +3495,7 @@ function updateBoss1(b, dt) {
     b.ringAng += 0.23;
     const n = rage ? 20 : 16;
     fireRing(b.x, b.y + 4, n, 1.45 * spd, b.ringAng, 2, 'shot');
+    bossMuzzle(b, b.x, b.y + 4, Math.PI / 2, '#ff6ab0', 1.3);
     rings.push({ x: b.x, y: b.y, r: 6, max: 30, speed: 2.2, color: '#ff3d8b', w: 2 });
     sfx('bossShot');
   }
@@ -3271,6 +3537,7 @@ function updateBoss2(b, dt) {
       const a = Math.PI / 2 + (i - (n - 1) / 2) * 0.75;
       addEBullet(b.x + Math.cos(a) * 10, b.y + 10, Math.cos(a) * 1.1, Math.abs(Math.sin(a)) * 1.1 + 0.2, 4, 'orb');
     }
+    bossMuzzle(b, b.x, b.y + 10, Math.PI / 2, '#c08bff', 1.6);
     sfx('orb');
   }
   b.streamT -= dt;
@@ -3283,6 +3550,7 @@ function updateBoss2(b, dt) {
       const ang = a + off + i * 0.09;
       addEBullet(b.x + i * 4, b.y + 10, Math.cos(ang) * 2.5 * scale, Math.sin(ang) * 2.5 * scale, 2, 'shot');
     }
+    bossMuzzle(b, b.x, b.y + 10, a, '#ff9ad8', 0.9);
   }
   if (b.phase === 1 && b.hp <= b.maxHp * 0.4) {
     b.phase = 2;
@@ -3324,6 +3592,7 @@ function updateBoss3(b, dt) {
       b.ringT = Math.max(100, 150 - 8 * loop);
       b.ringAng += 0.2;
       fireRing(b.x, b.y, 14, 1.3 * scale, b.ringAng, 2, 'shot');
+      bossMuzzle(b, b.x, b.y, Math.PI / 2, '#ffc84a', 1.2);
       sfx('bossShot');
     }
     b.summonT -= dt;
@@ -3388,10 +3657,21 @@ function damageTurret(b, tu, dmg, hx, hy) {
   }
 }
 function damageBoss(b, dmg, hx, hy, silent) {
-  if (!b || b.dead) return;
+  if (!b || b.dead || !(dmg > 0)) return;
   b.hp -= dmg;
   b.hitFlash = 3;
+  b.recoil = Math.max(b.recoil || 0, 1.2);
   const bcol = b.id === 1 ? '#9fc4ff' : (b.id === 2 ? '#d98bff' : '#ffd98a');
+  /* 13차: 맞은 자리에 장갑 균열을 남기고 금속 파편을 함께 튀긴다 (최대 12개) */
+  if (hx !== undefined) {
+    if (!b.cracks) b.cracks = [];
+    b.cracks.push({
+      x: hx - b.x, y: -(hy - b.y),
+      dx: rnd(-7, 7), dy: rnd(-6, 6), life: 180
+    });
+    if (b.cracks.length > 12) b.cracks.splice(0, b.cracks.length - 12);
+    if (!silent) addShards(hx, hy, 3, 2.4, ['#dfe8ff', '#9fb0d0', bcol]);
+  }
   if (hx !== undefined && !silent) hitFx(hx, hy, { color: bcol, scale: 1.3, flashR: 12, ring: 13, boom: true });
   else if (hx !== undefined) hitFx(hx, hy, { color: bcol, scale: 0.9, flashR: 7, ring: 8 });
   if (b.hp <= 0) { b.hp = 0; bossDie(b); }
@@ -3400,20 +3680,24 @@ function bossDie(b) {
   if (b.dead) return;
   b.dead = true;
   b.deathT = 0;
+  b.recoil = 6;
   bossKills++;   /* 12차: 전투 리포트 — 보스 처치 수 */
   /* 11차: 첫 보스 격파 업적 · 남은 예고선 정리 */
   clearTelegraphs();
   unlockAch('boss');
-  hitstop = 26; shake = 24; flash = 1; flashColor = '#ffffff';
-  sfx('bossDown');
   clearEnemyBullets(true);
   beams.length = 0;
-  rings.push({ x: b.x, y: b.y, r: 6, max: 128, speed: 5, color: '#ffe066', w: 2.5 });
-  rings.push({ x: b.x, y: b.y, r: 3, max: 88, speed: 4, color: '#39e7ff', w: 2 });
+  bossIntroT = 0;
+  /* 13차: 처치 슬로모션 + 다중 폭발 피날레 (약 1.6초) */
+  bossFinale = { t: 0, dur: 96, x: b.x, y: b.y, id: b.id, booms: 0, next: 4, done: false };
+  hitstop = 8; shake = 12; flash = 0.55; flashColor = '#ffffff';
+  sfx('finale');
+  rings.push({ x: b.x, y: b.y, r: 6, max: 128, speed: 2.4, color: '#ffe066', w: 2.5 });
+  rings.push({ x: b.x, y: b.y, r: 3, max: 88, speed: 2, color: '#39e7ff', w: 2 });
   addFlash(b.x, b.y, 46, 24, '#ffffff');
-  addShards(b.x, b.y, 16, 5, ['#ffe066', '#39e7ff', '#9fb0d0']);
+  addShards(b.x, b.y, 16, 3.2, ['#ffe066', '#39e7ff', '#9fb0d0']);
   addPuffs(b.x, b.y, 8, 2.0);
-  burst(b.x, b.y, function () { return pick(['#ffffff', '#ffe066', '#ff7a2e', '#39e7ff']); }, 40, 5.4, 1.35);
+  burst(b.x, b.y, function () { return pick(['#ffffff', '#ffe066', '#ff7a2e', '#39e7ff']); }, 26, 3.6, 1.35);
   const list = enemies.slice();
   for (let i = 0; i < list.length; i++) killEnemy(list[i], true);
   const drops = ['P', 'H', 'B', 'star', 'star', 'S'];
@@ -3424,6 +3708,40 @@ function bossDie(b) {
   kills++;
   combo++; comboTimer = COMBO_TIME; if (combo > maxCombo) maxCombo = combo;
   refreshCombo(true);
+}
+/* 처치 피날레 진행 — 다중 폭발을 예약하고 마지막에 터뜨린다 */
+function updateBossFinale(dtRaw) {
+  const f = bossFinale;
+  if (!f) return;
+  f.t += dtRaw;
+  if (f.t >= f.next && !f.done) {
+    const bx = f.x + rnd(-38, 38), by = f.y + rnd(-16, 18);
+    explosion(bx, by, 1.5 + (f.booms % 3) * 0.2, ['#ffffff', '#ffe066', '#ff9f1c', '#ff4d2e']);
+    addShards(bx, by, 6, 3.6, ['#ffe066', '#9fb0d0', '#39e7ff', '#ff7a2e']);
+    addPuffs(bx, by, 3, 1.5);
+    rings.push({ x: bx, y: by, r: 3, max: 46, speed: 2.6, color: '#ffd98a', w: 1.6 });
+    shake = Math.max(shake, 5.5);
+    hitstop = Math.max(hitstop, 2.4);
+    sfx('explodeBig');
+    f.booms++;
+    f.next = f.t + 11;
+    if (f.booms % 2 === 0) { flash = Math.max(flash, 0.18); flashColor = '#ffe9a8'; }
+  }
+  if (f.t >= f.dur && !f.done) {
+    /* 마지막 한 방: 화면을 덮는 섬광 + 이중 충격파 + 금빛 파편 폭풍 */
+    f.done = true;
+    bigExplosion(f.x, f.y, 2.6);
+    addFlash(f.x, f.y, 90, 30, '#ffffff');
+    rings.push({ x: f.x, y: f.y, r: 4, max: 168, speed: 4.2, color: '#ffffff', w: 3 });
+    rings.push({ x: f.x, y: f.y, r: 3, max: 132, speed: 3.2, color: '#ffe066', w: 2.4 });
+    burst(f.x, f.y, function () { return pick(['#ffffff', '#ffe066', '#ff7a2e', '#39e7ff']); }, 52, 4.6, 1.4);
+    addShards(f.x, f.y, 22, 5, ['#ffe066', '#39e7ff', '#9fb0d0', '#ffffff']);
+    shake = Math.max(shake, 20);
+    flash = Math.max(flash, 0.7); flashColor = '#ffffff';
+    sfx('bossDown');
+    boss = null;
+    bossFinale = null;
+  }
 }
 
 /* ---------------- waves ---------------- */
@@ -3501,7 +3819,34 @@ function waveEvents(w, lp) {
     default:
       break;
   }
+  applyEliteMarks(ev, w, lp);
   ev.sort(function (a, b) { return a.t - b.t; });
+  return ev;
+}
+/* 13차: 웨이브 전순에 정예 편대를 결정적으로 배치한다 (웨이브·루프에 따라 수가 늘어난다) */
+function applyEliteMarks(ev, w, lp) {
+  var want = w >= 8 ? 4 : (w >= 6 ? 3 : (w >= 4 ? 2 : (w >= 2 ? 1 : 0)));
+  if (lp && lp > 1) want += Math.min(2, lp - 1);
+  if (!want) return ev;
+  var cand = [];
+  var i;
+  for (i = 0; i < ev.length; i++) {
+    var t = ev[i].type;
+    if (t !== 'interceptor' && t !== 'cruiser' && t !== 'carrier') continue;
+    if (ev[i].o && ev[i].o.drop) continue;
+    cand.push(i);
+  }
+  if (!cand.length) return ev;
+  var stepv = cand.length / want;
+  for (var k = 0; k < want; k++) {
+    var idx = cand[Math.min(cand.length - 1, Math.floor(k * stepv + stepv * 0.5))];
+    var base = ev[idx].o || {};
+    var nw = {};
+    for (var key in base) if (Object.prototype.hasOwnProperty.call(base, key)) nw[key] = base[key];
+    nw.elite = true;
+    if (!nw.amp) nw.amp = 30;
+    ev[idx].o = nw;
+  }
   return ev;
 }
 function totalWaveNum() { return (loop - 1) * 9 + wave; }
@@ -3512,6 +3857,8 @@ function banner(main, sub, frames) {
 }
 function startWave(w) {
   wave = w;
+  eliteAnnounced = false;
+  eliteCount = 0;
   const total = totalWaveNum();
   if (total > bestWave) { bestWave = total; lsSet(SS.wave, String(bestWave)); }
   /* 11차: 웨이브 5 도달 업적 */
@@ -3596,6 +3943,10 @@ function enterTitle() {
   enemies = []; pBullets = []; eBullets = []; items = []; particles = []; texts = []; rings = []; beams = [];
   flashes = []; puffs = []; pillars = []; pendingBooms = []; phaseFx = [];
   boss = null; player = null; clearTelegraphs();
+  bossFinale = null; bossIntroT = 0; muzzles.length = 0;
+  feverT = 0; feverAwarded = 0; feverFires = 0; feverArmed = false;
+  eliteCount = 0; eliteAnnounced = false;
+  if (UI.screen && UI.screen.classList) UI.screen.classList.remove('fever');
   shake = 0; flash = 0; hitstop = 0; bannerT = 0; hurtT = 0; comboPop = 0;
   combo = 0; comboTimer = 0; comboMult = 1;
   drag.active = false; drag.id = null;
@@ -3628,6 +3979,11 @@ function startGame() {
   clearTelegraphs();
   liveRecordShown = false; recordPulse = 0;
   if (UI.recordToast && UI.recordToast.classList) UI.recordToast.classList.remove('show');
+  /* 13차: 보스 연출·피버·총구 섬광 초기화 */
+  bossFinale = null; bossIntroT = 0; muzzles.length = 0; recoil = 0;
+  feverT = 0; feverAwarded = 0; feverFires = 0; feverArmed = false; feverTotal = 1;
+  eliteCount = 0; eliteAnnounced = false;
+  if (UI.screen && UI.screen.classList) UI.screen.classList.remove('fever');
   drag.active = false; drag.id = null;
   player = newPlayer();
   if (psConsume('bomb_pack_5')) {
@@ -3882,6 +4238,20 @@ function updatePlaying(dt) {
   if (flash > 0) flash = Math.max(0, flash - 0.055 * dt);
   if (bannerT > 0) bannerT -= dt;
   if (recordPulse > 0) recordPulse = Math.max(0, recordPulse - dt);
+  /* 13차: 콤보 피버 — 발동 중에는 콤보가 끓지 않고 금빛 불티가 기체 주위를 훅쓸다 */
+  if (feverT > 0) {
+    comboTimer = Math.max(comboTimer, 24);
+    feverFxT += dt;
+    while (feverFxT >= 2.6) {
+      feverFxT -= 2.6;
+      const a = rnd(0, TAU), rr = rnd(10, 22);
+      particles.push({ x: player.x + Math.cos(a) * rr, y: player.y + Math.sin(a) * rr, vx: -Math.sin(a) * 0.6, vy: Math.cos(a) * 0.6 - 0.4,
+        life: rnd(12, 22), max: 22, drag: 0.94, color: pick(['#ffe066', '#fff6c8', '#ffb347']), size: 1 });
+    }
+  } else if (UI.screen && UI.screen.classList && UI.screen.classList.contains('fever')) {
+    UI.screen.classList.remove('fever');
+    if (player) addText('FEVER END', player.x, player.y - 30, '#ffe066', 0.9, 40);
+  }
   /* 9차: 플레이 중 최고 기록을 넘어서는 순간 금박 토스트로 축하 (저장은 기존처럼 게임오버 때) */
   if (!liveRecordShown && highScore > 0 && score > highScore) {
     liveRecordShown = true;
@@ -3889,8 +4259,15 @@ function updatePlaying(dt) {
   }
 }
 
-function step(dt) {
+function step(dtRaw) {
+  /* 13차: 보스 처치 피날레 — 0.34배 슬로모션 (피날레 타이머는 실시간으로 흐른다) */
+  const slowMo = (bossFinale && !bossFinale.done) ? 0.34 : 1;
+  const dt = dtRaw * slowMo;
   time += dt;
+  if (bossFinale) updateBossFinale(dtRaw);
+  if (muzzles.length) updateMuzzles(dt);
+  if (bossIntroT > 0) bossIntroT = Math.max(0, bossIntroT - dt);
+  if (feverT > 0) feverT = Math.max(0, feverT - dtRaw);
   if (state === 'paused' || state === 'gameover') return;
   if (hitstop > 0) { hitstop -= dt; return; }
   updateStars(dt);
@@ -4031,6 +4408,7 @@ function drawEnemies(g) {
     // type-tinted aura
     const aurac = e.type === 'drone' ? '#ff3d81' : e.type === 'interceptor' ? '#a8ff3e' : e.type === 'cruiser' ? '#b06bff' : e.type === 'carrier' ? '#39e7ff' : e.type === 'runner' ? '#ff5a3c' : (e.type === 'asteroid' || e.type === 'asteroidSmall' || e.type === 'debris') ? '#9fb0d0' : null;
     if (aurac) drawGlow(g, aurac, e.x, e.y, (e.r || 6) * 2.2, 0.26 + 0.08 * Math.sin(time * 0.12 + i));
+    if (e.elite) drawEliteSig(g, e);
     const flip = (e.type === 'asteroidSmall' || e.type === 'debris') && (e.vx || 0) < -0.05;
     drawSprite(g, e.sprite, e.x, e.y, { flash: e.hitFlash > 0, flip: flip });
     // mini hp bar for tanky enemies
@@ -4051,6 +4429,34 @@ function drawEnemies(g) {
       }
     }
   }
+}
+
+/* 13차: 정예 표식 — 금빛 장갑 링 · ELITE 태그 · 남은 장갑(실드) 점 */
+function drawEliteSig(g, e) {
+  const rr = (e.r || 6) * 1.85;
+  const pulse = 0.55 + 0.45 * Math.abs(Math.sin(time * 0.12 + (e.phase || 0)));
+  g.save();
+  drawGlow(g, '#ffd98a', e.x, e.y, rr * 1.5, 0.24 * pulse);
+  g.strokeStyle = 'rgba(20,10,2,0.72)';
+  g.lineWidth = 3.4;
+  g.beginPath(); g.arc(e.x, e.y, rr, 0, TAU); g.stroke();
+  g.strokeStyle = 'rgba(255,217,138,' + (0.55 + 0.35 * pulse).toFixed(2) + ')';
+  g.lineWidth = 1.5;
+  g.setLineDash([3.4, 2.6]);
+  g.lineDashOffset = -time * 0.35;
+  g.beginPath(); g.arc(e.x, e.y, rr, 0, TAU); g.stroke();
+  g.setLineDash([]);
+  /* ELITE 태그 */
+  drawText(g, 'ELITE', e.x, e.y - (e.r || 6) - 13, '#ffe9a8', 5.4, 'arcade', 'center', 0.95, 'rgba(20,10,2,0.9)');
+  /* 남은 장갑 점 */
+  if (e.shell > 0) {
+    for (let s = 0; s < e.shell; s++) {
+      const dx = e.x - ((e.shell - 1) * 4) / 2 + s * 4;
+      g.fillStyle = '#ffe066';
+      g.fillRect(Math.round(dx) - 1, Math.round(e.y - (e.r || 6) - 7), 2.4, 2.4);
+    }
+  }
+  g.restore();
 }
 
 function drawBoss(g) {
@@ -4134,6 +4540,7 @@ function drawWorld(g) {
   drawEnemies(g);
   drawBoss(g);
   drawTelegraphs(g);
+  if (feverT > 0) drawFeverAura(g);
   drawPlayer(g);
   // player bullets (multi-layer glow)
   for (let i = 0; i < pBullets.length; i++) {
@@ -4167,9 +4574,41 @@ function drawWorld(g) {
       drawSprite(g, 'eshot', b.x, b.y);
     }
   }
+  drawMuzzles(g);
   drawParticles(g);
   drawRings(g);
   drawTexts(g);
+}
+
+/* 13차: 콤보 피버 — 기체를 감싸는 금빛 광륜과 회전하는 광선 */
+function drawFeverAura(g) {
+  if (!player || player.dead) return;
+  const p = player;
+  const k = clamp(feverT / Math.max(1, feverTotal), 0, 1);
+  const pulse = 0.6 + 0.4 * Math.abs(Math.sin(time * 0.22));
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 10; i++) {
+    const a = time * 0.05 + i * TAU / 10;
+    const r0 = 15, r1 = 15 + 16 * (0.5 + 0.5 * Math.sin(time * 0.16 + i));
+    const grd = g.createLinearGradient(p.x + Math.cos(a) * r0, p.y + Math.sin(a) * r0, p.x + Math.cos(a) * r1, p.y + Math.sin(a) * r1);
+    grd.addColorStop(0, 'rgba(255,224,102,' + (0.55 * k * pulse).toFixed(3) + ')');
+    grd.addColorStop(1, 'rgba(255,180,60,0)');
+    g.strokeStyle = grd;
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.moveTo(p.x + Math.cos(a) * r0, p.y + Math.sin(a) * r0);
+    g.lineTo(p.x + Math.cos(a) * r1, p.y + Math.sin(a) * r1);
+    g.stroke();
+  }
+  g.restore();
+  drawGlow(g, '#ffd23f', p.x, p.y, 26 + 5 * pulse, 0.28 * k);
+  g.strokeStyle = 'rgba(255,224,102,' + (0.5 * k).toFixed(3) + ')';
+  g.lineWidth = 1.4;
+  g.setLineDash([5, 3]);
+  g.lineDashOffset = -time * 0.9;
+  g.beginPath(); g.arc(p.x, p.y, 19, 0, TAU); g.stroke();
+  g.setLineDash([]);
 }
 
 function drawAttract(g) {
@@ -4560,16 +4999,36 @@ function drawHUD(g) {
     drawText(g, 'COMBO ' + combo, px0 + pw - 7, py0 + 37, hot ? '#ffe9a8' : '#a9bede', 6, 'arcade', 'right');
     g.restore();
   }
+  /* 13차: 콤보 피버 칩 — 남은 시간 막대와 함께 금빛으로 빛난다 */
+  if (feverT > 0) {
+    const fk = clamp(feverT / Math.max(1, feverTotal), 0, 1);
+    const fw = 66, fh = 15, fx = W - fw - 10, fy = 152;
+    glassCapsule(g, fx, fy, fw, fh, 6, {
+      top: 'rgba(58,40,10,0.95)', mid: 'rgba(28,18,4,0.92)', bot: 'rgba(10,6,2,0.9)',
+      edge: 'rgba(255,224,102,0.92)', gold: 'rgba(255,190,90,0.5)'
+    });
+    drawGlow(g, '#ffd23f', fx + fw / 2, fy + fh / 2, 26, 0.24 + 0.12 * Math.abs(Math.sin(time * 0.28)));
+    drawText(g, 'FEVER ×2', fx + fw / 2, fy + 5.2, '#fff6c8', 6, 'arcade', 'center', 1, 'rgba(0,0,0,0.85)');
+    rrPath(g, fx + 5, fy + 9.4, fw - 10, 3.4, 1.7);
+    g.fillStyle = 'rgba(3,3,8,0.85)';
+    g.fill();
+    if (fw * fk > 3) {
+      rrPath(g, fx + 5, fy + 9.4, Math.max(3, (fw - 10) * fk), 3.4, 1.7);
+      g.fillStyle = '#ffe066';
+      g.fill();
+    }
+  }
   drawMiniProgress(g);
 }
 
 function drawBossBar(g) {
   if (!boss || boss.dead) return;
-  const bw = W - 64, bx = 32, by = 71, bh = 6.2;
+  const bw = W - 64, bx = 32, by = 81.5, bh = 6.2;
   const p2 = boss.phase === 2;
   const pct = Math.max(0, Math.round(clamp(boss.hp / boss.maxHp, 0, 1) * 100));
-  // 10차: 글래스 보스 플레이트 (상단 하이라이트·이중 금테·페이즈 색상)
-  glassCapsule(g, 22, 55, W - 44, 33, 8.5, {
+  const th = bossThreat(boss);
+  // 10차: 글래스 보스 플레이트 (상단 하이라이트·이중 금테·페이즈 색상) — 13차: 위협도 행 포함
+  glassCapsule(g, 22, 55, W - 44, 42, 8.5, {
     top: p2 ? 'rgba(52,16,24,0.94)' : 'rgba(34,18,44,0.94)',
     mid: p2 ? 'rgba(26,8,14,0.92)' : 'rgba(14,10,30,0.92)',
     bot: 'rgba(4,4,14,0.9)',
@@ -4581,6 +5040,10 @@ function drawBossBar(g) {
   drawText(g, 'BOSS', 29, 62.2, p2 ? '#ff9f92' : '#ffd98a', 6, 'arcade', 'left', 0.95, 'rgba(0,0,0,0.85)');
   drawText(g, boss.name, W / 2, 62.2, '#ffedcc', 11, 'kr', 'center', 1, 'rgba(0,0,0,0.9)');
   drawText(g, pct + '%', W - 29, 62.2, p2 ? '#ffb8aa' : '#ffd2dc', 6, 'arcade', 'right', 1, 'rgba(0,0,0,0.85)');
+  /* 13차: 위협도 — 별 5개 + 칭호 (페이즈 2에서는 붉게 점멸) */
+  const thBlink = p2 ? (0.6 + 0.4 * Math.abs(Math.sin(time * 0.2))) : 1;
+  drawText(g, '위협도 ' + threatStars(th.stars), 29, 72.8, p2 ? '#ffb8a8' : '#ffd98a', 7, 'kr', 'left', thBlink, 'rgba(0,0,0,0.85)');
+  drawText(g, th.title + ' · ' + th.tag, W - 29, 72.8, '#e8d8c0', 8, 'kr', 'right', 0.92, 'rgba(0,0,0,0.85)');
   // HP 게이지 (광택 필)
   glossBar(g, bx, by, bw, bh, boss.hp / boss.maxHp, '#ff2f7e', '#ff7ad1', p2 ? 'boss2' : 'boss');
   // 중앙 눈금
@@ -4591,7 +5054,7 @@ function drawBossBar(g) {
     for (let i = 0; i < boss.turrets.length; i++) {
       const tu = boss.turrets[i];
       if (!tu.alive) continue;
-      const tw = 28, ty = by + bh + 2.2, th = 4.6;
+      const tw = 28, ty = by + bh + 2.2, th = 4.0;
       const tx = i === 0 ? bx : bx + bw - tw;
       rrPath(g, tx, ty, tw, th, 2.3);
       g.fillStyle = 'rgba(2,3,10,0.95)';
@@ -4671,6 +5134,73 @@ function drawBanner(g) {
   g.globalAlpha = 1;
 }
 
+/* 13차: 보스 등장 — 이름·칭호·위협도 배너 (보스 바 아래 중앙에 2.2초간) */
+function drawBossIntro(g) {
+  if (bossIntroT <= 0 || !boss || boss.dead) return;
+  const b = boss;
+  const th = bossThreat(b);
+  const el = 132 - bossIntroT;
+  const a = Math.min(1, el / 12, bossIntroT / 16);
+  /* 13차: 보스 기체·보스 바를 가리지 않도록 무대 아래쪽(플레이어 위 여백)에 띄운다 */
+  const top = 300;
+  g.save();
+  g.globalAlpha = a;
+  glassCapsule(g, 26, top, W - 52, 52, 9, {
+    top: 'rgba(52,16,26,0.92)', mid: 'rgba(22,8,14,0.92)', bot: 'rgba(6,4,10,0.9)',
+    edge: 'rgba(255,120,110,0.9)', gold: 'rgba(255,190,120,0.4)', spec: 'rgba(255,220,200,0.22)'
+  });
+  drawGlow(g, th.col, W / 2, top + 20, 74, 0.28 * a);
+  drawText(g, 'BOSS APPROACHING', W / 2, top + 11, '#ffd6c2', 6.4, 'arcade', 'center', 1, 'rgba(20,4,8,0.9)');
+  drawText(g, b.name, W / 2, top + 25, '#ffffff', 12, 'kr', 'center', 1, 'rgba(20,4,8,0.95)');
+  drawText(g, th.title + ' · ' + th.tag, W / 2, top + 37, '#ffe9c2', 9, 'kr', 'center', 0.95, 'rgba(20,4,8,0.9)');
+  drawText(g, '위협도 ' + threatStars(th.stars), W / 2, top + 46, '#ffd98a', 7, 'kr', 'center', 1, 'rgba(20,4,8,0.9)');
+  g.restore();
+}
+
+/* 13차: 처치 피날레 오버레이 — 금빛 광선과 슬로모션 표시 */
+function drawFinaleOverlay(g) {
+  const f = bossFinale;
+  if (!f) return;
+  const k = clamp(f.t / f.dur, 0, 1);
+  g.save();
+  g.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < 14; i++) {
+    const a = i * TAU / 14 + f.t * 0.012;
+    const r0 = 18, r1 = 18 + 210 * (0.35 + 0.65 * k);
+    const grd = g.createLinearGradient(f.x + Math.cos(a) * r0, f.y + Math.sin(a) * r0, f.x + Math.cos(a) * r1, f.y + Math.sin(a) * r1);
+    grd.addColorStop(0, 'rgba(255,246,200,' + (0.5 * (1 - k)).toFixed(3) + ')');
+    grd.addColorStop(1, 'rgba(255,180,60,0)');
+    g.strokeStyle = grd;
+    g.lineWidth = 3.4 * (1 - k) + 0.8;
+    g.beginPath();
+    g.moveTo(f.x + Math.cos(a) * r0, f.y + Math.sin(a) * r0);
+    g.lineTo(f.x + Math.cos(a) * r1, f.y + Math.sin(a) * r1);
+    g.stroke();
+  }
+  g.restore();
+  const pop = 1 + 0.12 * Math.sin(f.t * 0.35);
+  g.save();
+  g.translate(W / 2, 176);
+  g.scale(pop, pop);
+  g.translate(-W / 2, -176);
+  drawText(g, 'BOSS DOWN', W / 2, 176, '#fff6c8', 21, 'arcade', 'center', Math.min(1, f.t / 6), 'rgba(60,20,0,0.95)');
+  g.restore();
+  drawText(g, 'SLOW MOTION', W / 2, 194, '#ffd98a', 7, 'arcade', 'center', 0.85, 'rgba(0,0,0,0.85)');
+  /* 남은 슬로모션 게이지 */
+  const gw = 108, gx = W / 2 - gw / 2, gy = 203;
+  rrPath(g, gx, gy, gw, 4, 2);
+  g.fillStyle = 'rgba(3,4,10,0.8)';
+  g.fill();
+  const fw = Math.round(gw * (1 - k));
+  if (fw > 1) {
+    rrPath(g, gx, gy, Math.max(3, fw), 4, 2);
+    const lg = g.createLinearGradient(gx, 0, gx + gw, 0);
+    lg.addColorStop(0, '#ffd23f'); lg.addColorStop(1, '#fff6c8');
+    g.fillStyle = lg;
+    g.fill();
+  }
+}
+
 function render() {
   const g = ctx;
   if (!g) return;
@@ -4693,7 +5223,23 @@ function render() {
     drawHUD(g);
     drawBossBar(g);
     drawWarning(g);
-    drawBanner(g);
+    /* 13차: 피날레 슬로모션 중에는 일반 배너를 잠시 숨겨 'BOSS DOWN' 연출과 겹치지 않게 한다 */
+    if (!bossFinale) drawBanner(g);
+    drawBossIntro(g);
+    drawFinaleOverlay(g);
+    /* 13차: 콤보 피버 중 화면 전체 금빛 호흡 */
+    if (feverT > 0) {
+      const fk = clamp(feverT / Math.max(1, feverTotal), 0, 1);
+      const fv = g.createRadialGradient(W / 2, H * 0.62, H * 0.24, W / 2, H / 2, H * 0.78);
+      fv.addColorStop(0, 'rgba(255,200,60,0)');
+      fv.addColorStop(1, 'rgba(255,170,30,' + (0.16 + 0.1 * Math.abs(Math.sin(time * 0.2))).toFixed(3) + ')');
+      g.fillStyle = fv;
+      g.fillRect(0, 0, W, H);
+      if (fk > 0.985) {
+        g.fillStyle = 'rgba(255,236,180,0.14)';
+        g.fillRect(0, 0, W, H);
+      }
+    }
   }
   if (flash > 0.01) {
     g.globalAlpha = Math.min(1, flash) * 0.60;
